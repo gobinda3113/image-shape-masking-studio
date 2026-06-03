@@ -2,12 +2,13 @@ interface IconProps {
   size?: number;
   className?: string;
   strokeWidth?: number;
+  style?: React.CSSProperties;
 }
 
-const iconBase = (size: number, className?: string) => ({
+const iconBase = (size: number, className?: string, style?: React.CSSProperties) => ({
   width: size, height: size, viewBox: '0 0 24 24', fill: 'none',
   stroke: 'currentColor', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const,
-  className,
+  className, style,
 });
 
 export const SunIcon = ({ size = 20, className }: IconProps) => (
@@ -143,5 +144,11 @@ export const LockIcon = ({ size = 18, className }: IconProps) => (
 export const BoltIcon = ({ size = 18, className }: IconProps) => (
   <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+  </svg>
+);
+
+export const ChevronDownIcon = ({ size = 18, className, style }: IconProps) => (
+  <svg {...iconBase(size, className, style)} strokeWidth={2} aria-hidden="true">
+    <path d="M6 9l6 6 6-6" />
   </svg>
 );
