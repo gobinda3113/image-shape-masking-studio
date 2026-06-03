@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maskstudio.app/sitemap.xml
+Sitemap: https://imageshapechanger.com/sitemap.xml
