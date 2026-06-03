@@ -45,14 +45,14 @@ export function BlogIndex() {
 
           <div className="tutorial-grid">
             {POSTS.map(p => (
-              <article key={p.slug} className="tutorial-card" style={{ cursor: 'pointer' }} onClick={() => window.location.href = `/blog/${p.slug}`}>
+              <a key={p.slug} href={`/blog/${p.slug}`} className="tutorial-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
                 <h3>{p.title}</h3>
                 <p>{p.desc}</p>
                 <div className="meta">
                   <span>{p.date}</span>
                   <span>{p.readTime}</span>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>

@@ -100,9 +100,21 @@ export default function App() {
   // Update document title + meta on route change
   useEffect(() => {
     const meta = ROUTE_META[route] || ROUTE_META['/'];
+    const url = `https://imageshapechanger.com${route}`;
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.desc);
+
+    const setAttr = (sel: string, attr: string, val: string) => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute(attr, val);
+    };
+
+    setAttr('meta[name="description"]', 'content', meta.desc);
+    setAttr('link[rel="canonical"]', 'href', url);
+    setAttr('meta[property="og:title"]', 'content', meta.title);
+    setAttr('meta[property="og:description"]', 'content', meta.desc);
+    setAttr('meta[property="og:url"]', 'content', url);
+    setAttr('meta[name="twitter:title"]', 'content', meta.title);
+    setAttr('meta[name="twitter:description"]', 'content', meta.desc);
   }, [route]);
 
   const isEditor = route === '/editor';
