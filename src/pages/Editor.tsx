@@ -41,6 +41,15 @@ interface AdjustConfig {
   blur: number;        // 0-20
 }
 
+interface SvgOverlay {
+  src: string;
+  img: HTMLImageElement;
+  scale: number;
+  offsetX: number;
+  offsetY: number;
+  rotation: number;
+}
+
 interface ImageItem {
   id: string;
   name: string;
@@ -48,6 +57,7 @@ interface ImageItem {
   img: HTMLImageElement | null;
   shapeId: string;
   customSvgPath?: string;
+  svgOverlay?: SvgOverlay;
   adjust: AdjustConfig;
   effects: EffectConfig;
   bg: BgConfig;
@@ -278,6 +288,21 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number
   ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
   ctx.restore();
 
+  // SVG overlay (drawn on top of the masked image)
+  if (item.svgOverlay) {
+    ctx.save();
+    const ov = item.svgOverlay;
+    const ovScale = ov.scale / 100;
+    const ovCx = size / 2 + (ov.offsetX / 100) * (size / 2);
+    const ovCy = size / 2 + (ov.offsetY / 100) * (size / 2);
+    ctx.translate(ovCx, ovCy);
+    ctx.rotate((ov.rotation * Math.PI) / 180);
+    const ow = ov.img.width * ovScale;
+    const oh = ov.img.height * ovScale;
+    ctx.drawImage(ov.img, -ow / 2, -oh / 2, ow, oh);
+    ctx.restore();
+  }
+
   // Border
   if (item.effects.border) {
     ctx.save();
@@ -354,7 +379,7 @@ export function EditorPage() {
         continue;
       }
       if (file.type.includes('svg') || file.name.toLowerCase().endsWith('.svg')) {
-        showToast(`"${file.name}" is an SVG. Use the Custom SVG dropzone in the Shapes panel.`, 'danger');
+        showToast(`"${file.name}" is an SVG. Use the SVG overlay in the Effects panel.`, 'danger');
         continue;
       }
       if (file.size > 25 * 1024 * 1024) {
@@ -695,6 +720,38 @@ export function EditorPage() {
   // ============================================
   // RANDOM BLOB
   // ============================================
+  // ============================================
+  // SVG OVERLAY
+  // ============================================
+  const handleSvgOverlay = useCallback(async (file: File) => {
+    if (!active) { showToast('Add an image first', 'info'); return; }
+    if (!file.type.includes('svg') && !file.name.toLowerCase().endsWith('.svg')) {
+      showToast('Please upload an SVG file.', 'danger');
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await loadImage(url);
+      updateActive({ svgOverlay: { src: url, img, scale: 100, offsetX: 0, offsetY: 0, rotation: 0 } });
+      showToast('SVG overlay applied', 'success');
+    } catch {
+      URL.revokeObjectURL(url);
+      showToast('Failed to load SVG', 'danger');
+    }
+  }, [active, updateActive]);
+
+  const removeSvgOverlay = useCallback(() => {
+    if (!active?.svgOverlay) return;
+    URL.revokeObjectURL(active.svgOverlay.src);
+    updateActive({ svgOverlay: undefined });
+    showToast('SVG overlay removed', 'success');
+  }, [active, updateActive]);
+
+  const updateSvgOverlay = useCallback((patch: Partial<SvgOverlay>) => {
+    if (!active?.svgOverlay) return;
+    updateActive({ svgOverlay: { ...active.svgOverlay, ...patch } });
+  }, [active, updateActive]);
+
   const randomBlob = useCallback(() => {
     if (!active) { showToast('Add an image first', 'info'); return; }
     const path = generateBlobPath(Math.floor(Math.random() * 1e6));
@@ -759,7 +816,7 @@ export function EditorPage() {
 
       <hr className="divider" />
       <div className="panel-section-title">Custom SVG</div>
-      <SvgDropzone onFile={handleCustomSvg} />
+      <SvgDropzone onFile={handleCustomSvg} label="Upload Shape SVG" />
     </div>
   );
 
@@ -807,6 +864,25 @@ export function EditorPage() {
           <SliderRow label="Size" value={active.effects.glowSize} min={0} max={80} unit="px" onChange={(v) => updateEffects({ glowSize: v })} />
           <ColorRow label="Color" value={active.effects.glowColor} onChange={(v) => updateEffects({ glowColor: v })} />
         </>
+      )}
+      <hr className="divider" />
+      <div className="panel-section-title">SVG Overlay</div>
+      <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginBottom: 10, lineHeight: 1.5 }}>
+        Upload an SVG to place on top of your image. Position it freely.
+      </div>
+      {active.svgOverlay ? (
+        <>
+          <SliderRow label="Scale" value={active.svgOverlay.scale} min={10} max={300} unit="%" onChange={(v) => updateSvgOverlay({ scale: v })} />
+          <SliderRow label="Offset X" value={active.svgOverlay.offsetX} min={-100} max={100} unit="%" onChange={(v) => updateSvgOverlay({ offsetX: v })} />
+          <SliderRow label="Offset Y" value={active.svgOverlay.offsetY} min={-100} max={100} unit="%" onChange={(v) => updateSvgOverlay({ offsetY: v })} />
+          <SliderRow label="Rotation" value={active.svgOverlay.rotation} min={-180} max={180} unit="°" onChange={(v) => updateSvgOverlay({ rotation: v })} />
+          <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+            <SvgDropzone onFile={handleSvgOverlay} label="Replace" />
+            <button className="btn btn-secondary btn-sm" onClick={removeSvgOverlay} style={{ flex: 1 }}>Remove</button>
+          </div>
+        </>
+      ) : (
+        <SvgDropzone onFile={handleSvgOverlay} label="Upload SVG Overlay" />
       )}
     </div>
   ) : <EmptyState />;
@@ -1143,7 +1219,7 @@ function EmptyState() {
   );
 }
 
-function SvgDropzone({ onFile }: { onFile: (f: File) => void }) {
+function SvgDropzone({ onFile, label }: { onFile: (f: File) => void; label?: string }) {
   const [hover, setHover] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   return (
@@ -1158,7 +1234,7 @@ function SvgDropzone({ onFile }: { onFile: (f: File) => void }) {
         tabIndex={0}
         onKeyDown={(e) => e.key === 'Enter' && ref.current?.click()}
       >
-        Drop SVG file<br /><span style={{ fontSize: 11, color: 'var(--color-text-subtle)' }}>or click to upload (max 1 MB)</span>
+        {label || 'Drop SVG file'}<br /><span style={{ fontSize: 11, color: 'var(--color-text-subtle)' }}>or click to upload</span>
       </div>
       <input ref={ref} type="file" accept=".svg,image/svg+xml" style={{ display: 'none' }} onChange={(e) => { if (e.target.files?.[0]) onFile(e.target.files[0]); e.target.value = ''; }} />
     </>
