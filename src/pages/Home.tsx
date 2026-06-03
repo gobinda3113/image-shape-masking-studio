@@ -25,7 +25,7 @@ export function HomePage({ onNavigate }: Props) {
               Real-time editing, multiple exports, complete privacy.
             </p>
             <div className="hero-cta">
-              <a href="/editor" className="btn btn-dark" onClick={(e) => nav(e, '/editor')}>
+              <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
                 Launch Editor
                 <ArrowRightIcon size={16} />
               </a>

@@ -12,7 +12,7 @@ html::-webkit-scrollbar { display: none; }
 :root,
 [data-theme="light"] {
   --color-text: #1a1a1a;
-  --color-text-muted: #6b6b6b;
+  --color-text-muted: #555555;
   --color-text-subtle: #9a9a9a;
   --color-bg: #fafaf7;
   --color-bg-elevated: #ffffff;
