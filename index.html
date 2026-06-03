@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#fa5d29" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'" />
+    <title>Image Shape Changer</title>
+    <meta name="description" content="Transform photos with 100+ shape masks. Real-time editing, custom SVG support, batch export. 100% client-side — your images never leave your device." />
+    <meta name="keywords" content="image masking, photo editor, shape cutter, svg mask, photo shapes, image clipping, free online editor" />
+    <meta name="author" content="Image Shape Changer" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://maskstudio.app" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Image Shape Changer" />
+    <meta property="og:description" content="Transform photos with 100+ shape masks. 100% client-side, completely private." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maskstudio.app" />
+    <meta property="og:image" content="https://maskstudio.app/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Image Shape Changer" />
+    <meta property="og:site_name" content="Image Shape Changer" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Image Shape Changer" />
+    <meta name="twitter:description" content="Transform photos with 100+ shape masks. 100% client-side." />
+    <meta name="twitter:image" content="https://maskstudio.app/og-image.svg" />
+    <meta name="twitter:image:alt" content="Image Shape Changer" />
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fa5d29' d='M12 2L2 8.5l10 6.5 10-6.5z'/%3E%3Cpath fill='%23fa5d29' opacity='0.6' d='M2 15.5l10 6.5 10-6.5L12 9z'/%3E%3C/svg%3E" />
+
+    <!-- Preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Image Shape Changer",
+      "description": "Transform photos with shape masks, real-time editing, and custom SVG support. 100% client-side.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "image": "https://maskstudio.app/og-image.svg"
+    }
+    </script>
+
+    <!-- Hide skip-link before CSS loads -->
+    <style>.skip-link { position: absolute; top: -100%; left: 8px; }</style>
+
+    <!-- Prevent FOUC for theme -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('oisc_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.classList.add('preload');
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
