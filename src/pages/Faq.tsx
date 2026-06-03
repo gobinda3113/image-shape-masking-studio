@@ -13,7 +13,7 @@ const FAQS = [
 
   { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 45 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic. Plus unlimited custom SVG uploads.' },
   { cat: 'Shapes', q: 'Can I upload my own SVG?', a: 'Yes. Use the "Custom SVG" dropzone in the Shapes panel. We support paths, circles, rectangles, polygons, and ellipses.' },
-  { cat: 'Shapes', q: 'What if my SVG is invalid?', a: 'The editor will show a clear error toast and ignore the file. Try simplifying complex SVGs (e.g., flatten groups, remove transforms).' },
+  { cat: 'Shapes', q: 'What if my SVG is invalid?', a: 'If the SVG contains no supported elements (path, circle, rect, ellipse, polygon), the editor shows "Could not parse SVG. Try a simpler file." Unsupported elements like transforms and strokes are silently ignored. For best results, flatten your SVG to a single merged path.' },
   { cat: 'Shapes', q: 'Can I generate random blob shapes?', a: 'Yes. The Organic category includes preset blobs, and the editor exposes a "Random Blob" generator under the Shapes panel.' },
 
   { cat: 'Editing', q: 'How many images can I load at once?', a: 'Up to 5 images simultaneously. Each retains its own shape, adjustments, and effects.' },

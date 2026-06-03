@@ -74,7 +74,7 @@ const TUTORIALS: Tutorial[] = [
       { heading: 'Upload your SVG', text: 'In the Shapes panel, use the "Custom SVG" dropzone. Drag an SVG file or click to browse. The editor parses it on the fly.' },
       { heading: 'Supported elements', text: 'The parser extracts paths from <path d="...">, <circle>, <rect>, <ellipse>, <polygon>, and <polyline> elements. All other elements are ignored.' },
       { heading: 'ViewBox handling', text: 'SVGs with a viewBox attribute are automatically scaled to the 100×100 coordinate system used by the shape library. SVGs without a viewBox are sized proportionally.' },
-      { heading: 'Error handling', text: 'If your SVG contains unsupported features (groups with transforms, complex strokes, embedded images), the editor shows a clear error toast. Try flattening the SVG in a vector editor before uploading.' },
+      { heading: 'Error handling', text: 'If the SVG contains no supported elements at all, the editor shows "Could not parse SVG. Try a simpler file." Unsupported elements like transforms, strokes, and embedded images are silently ignored — only path, circle, rect, ellipse, and polygon data is extracted.' },
     ],
     tip: 'For best results, export your SVG from Illustrator or Figma as a single merged path with no strokes — only fills.',
   },
