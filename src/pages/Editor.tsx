@@ -1026,28 +1026,6 @@ function EmptyState() {
   );
 }
 
-function SvgDropzone({ onFile }: { onFile: (f: File) => void }) {
-  const [hover, setHover] = useState(false);
-  const ref = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <div
-        className={`svg-dropzone ${hover ? 'dragover' : ''}`}
-        onDragOver={(e) => { e.preventDefault(); setHover(true); }}
-        onDragLeave={() => setHover(false)}
-        onDrop={(e) => { e.preventDefault(); setHover(false); if (e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]); }}
-        onClick={() => ref.current?.click()}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === 'Enter' && ref.current?.click()}
-      >
-        Drop SVG file<br /><span style={{ fontSize: 11, color: 'var(--color-text-subtle)' }}>or click to upload (max 1 MB)</span>
-      </div>
-      <input ref={ref} type="file" accept=".svg,image/svg+xml" style={{ display: 'none' }} onChange={(e) => { if (e.target.files?.[0]) onFile(e.target.files[0]); e.target.value = ''; }} />
-    </>
-  );
-}
-
 // ============================================
 // BOTTOM SHEET
 // ============================================
