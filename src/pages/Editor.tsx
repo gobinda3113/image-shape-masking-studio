@@ -41,15 +41,6 @@ interface AdjustConfig {
   blur: number;        // 0-20
 }
 
-interface SvgOverlay {
-  src: string;
-  img: HTMLImageElement;
-  scale: number;
-  offsetX: number;
-  offsetY: number;
-  rotation: number;
-}
-
 interface ImageItem {
   id: string;
   name: string;
@@ -57,7 +48,6 @@ interface ImageItem {
   img: HTMLImageElement | null;
   shapeId: string;
   customSvgPath?: string;
-  svgOverlay?: SvgOverlay;
   adjust: AdjustConfig;
   effects: EffectConfig;
   bg: BgConfig;
@@ -90,91 +80,6 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     img.onerror = () => reject(new Error('Image failed to load'));
     img.src = src;
   });
-}
-
-function parseSvgPath(svgText: string): string | null {
-  try {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(svgText, 'image/svg+xml');
-    if (doc.querySelector('parsererror')) return null;
-    const svg = doc.querySelector('svg');
-    if (!svg) return null;
-
-    // Get viewBox or width/height
-    let vbX = 0, vbY = 0, vbW = 100, vbH = 100;
-    const vb = svg.getAttribute('viewBox');
-    if (vb) {
-      const parts = vb.split(/[\s,]+/).map(Number);
-      if (parts.length === 4) { [vbX, vbY, vbW, vbH] = parts; }
-    } else {
-      const w = parseFloat(svg.getAttribute('width') || '100');
-      const h = parseFloat(svg.getAttribute('height') || '100');
-      if (!isNaN(w) && w > 0) vbW = w;
-      if (!isNaN(h) && h > 0) vbH = h;
-    }
-
-    // Collect path data from all supported elements
-    const paths: string[] = [];
-
-    doc.querySelectorAll('path').forEach(p => {
-      const d = p.getAttribute('d');
-      if (d) paths.push(d);
-    });
-    doc.querySelectorAll('circle').forEach(c => {
-      const cx = parseFloat(c.getAttribute('cx') || '0');
-      const cy = parseFloat(c.getAttribute('cy') || '0');
-      const r = parseFloat(c.getAttribute('r') || '0');
-      if (r > 0) paths.push(`M${cx - r},${cy} A${r},${r} 0 1,0 ${cx + r},${cy} A${r},${r} 0 1,0 ${cx - r},${cy} Z`);
-    });
-    doc.querySelectorAll('rect').forEach(r => {
-      const x = parseFloat(r.getAttribute('x') || '0');
-      const y = parseFloat(r.getAttribute('y') || '0');
-      const w = parseFloat(r.getAttribute('width') || '0');
-      const h = parseFloat(r.getAttribute('height') || '0');
-      const rx = parseFloat(r.getAttribute('rx') || '0');
-      if (rx > 0) {
-        paths.push(`M${x + rx},${y} H${x + w - rx} Q${x + w},${y} ${x + w},${y + rx} V${y + h - rx} Q${x + w},${y + h} ${x + w - rx},${y + h} H${x + rx} Q${x},${y + h} ${x},${y + h - rx} V${y + rx} Q${x},${y} ${x + rx},${y} Z`);
-      } else {
-        paths.push(`M${x},${y} H${x + w} V${y + h} H${x} Z`);
-      }
-    });
-    doc.querySelectorAll('ellipse').forEach(e => {
-      const cx = parseFloat(e.getAttribute('cx') || '0');
-      const cy = parseFloat(e.getAttribute('cy') || '0');
-      const rx = parseFloat(e.getAttribute('rx') || '0');
-      const ry = parseFloat(e.getAttribute('ry') || '0');
-      if (rx > 0 && ry > 0) paths.push(`M${cx - rx},${cy} A${rx},${ry} 0 1,0 ${cx + rx},${cy} A${rx},${ry} 0 1,0 ${cx - rx},${cy} Z`);
-    });
-    doc.querySelectorAll('polygon, polyline').forEach(p => {
-      const pts = (p.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number);
-      if (pts.length >= 4) {
-        let d = `M${pts[0]},${pts[1]}`;
-        for (let i = 2; i < pts.length; i += 2) d += ` L${pts[i]},${pts[i + 1]}`;
-        if (p.tagName === 'polygon') d += ' Z';
-        paths.push(d);
-      }
-    });
-
-    if (paths.length === 0) return null;
-
-    // Combine paths and normalize to 100x100 viewbox
-    const combined = paths.join(' ');
-    // We need to translate/scale: translate(-vbX, -vbY), scale(100/vbW, 100/vbH)
-    // Since we can't easily transform path data string, we'll wrap by transforming at draw time
-    // Simpler: use the path as-is in a custom viewbox, then scale during render
-    // For consistency, normalize via SVG transform during use
-    // We'll encode the path with viewbox info — but our renderer expects 100x100
-    // Return path that includes a scale factor encoded as a special token? No — let's just normalize numerically isn't trivial.
-    // Workaround: rebuild Path2D using transform matrix in renderer based on viewbox
-    // For simplicity here we'll use M-only translation when path already fits
-    // Final solution: prefix path with a comment-like marker we strip later, OR return path that is already in 100x100
-
-    // Encode viewbox metadata alongside path data as JSON
-    return JSON.stringify({ _svgMeta: true, vbX, vbY, vbW, vbH, d: combined });
-  } catch (e) {
-    console.error('SVG parse error', e);
-    return null;
-  }
 }
 
 function applyCustomSvgPath(rawPath: string, _ctx: CanvasRenderingContext2D, size: number): Path2D {
@@ -288,21 +193,6 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number
   ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
   ctx.restore();
 
-  // SVG overlay (drawn on top of the masked image)
-  if (item.svgOverlay) {
-    ctx.save();
-    const ov = item.svgOverlay;
-    const ovScale = ov.scale / 100;
-    const ovCx = size / 2 + (ov.offsetX / 100) * (size / 2);
-    const ovCy = size / 2 + (ov.offsetY / 100) * (size / 2);
-    ctx.translate(ovCx, ovCy);
-    ctx.rotate((ov.rotation * Math.PI) / 180);
-    const ow = ov.img.width * ovScale;
-    const oh = ov.img.height * ovScale;
-    ctx.drawImage(ov.img, -ow / 2, -oh / 2, ow, oh);
-    ctx.restore();
-  }
-
   // Border
   if (item.effects.border) {
     ctx.save();
@@ -378,10 +268,7 @@ export function EditorPage() {
         showToast(`"${file.name}" is not an image.`, 'danger');
         continue;
       }
-      if (file.type.includes('svg') || file.name.toLowerCase().endsWith('.svg')) {
-        showToast(`"${file.name}" is an SVG. Use the SVG overlay in the Effects panel.`, 'danger');
-        continue;
-      }
+
       if (file.size > 25 * 1024 * 1024) {
         showToast(`"${file.name}" is over 25 MB.`, 'danger');
         continue;
@@ -452,32 +339,6 @@ export function EditorPage() {
     if (!activeId) return;
     setImages(prev => prev.map(i => i.id === activeId ? { ...i, bg: { ...i.bg, ...patch } } : i));
   }, [activeId]);
-
-  // ============================================
-  // CUSTOM SVG UPLOAD
-  // ============================================
-  const handleCustomSvg = useCallback(async (file: File) => {
-    if (!file.type.includes('svg') && !file.name.toLowerCase().endsWith('.svg')) {
-      showToast('Please upload an SVG file.', 'danger');
-      return;
-    }
-    if (file.size > 1024 * 1024) {
-      showToast('SVG file too large (max 1 MB).', 'danger');
-      return;
-    }
-    try {
-      const text = await file.text();
-      const path = parseSvgPath(text);
-      if (!path) {
-        showToast('Could not parse SVG. Try a simpler file.', 'danger');
-        return;
-      }
-      updateActive({ shapeId: 'custom', customSvgPath: path });
-      showToast('Custom shape applied', 'success');
-    } catch (e) {
-      showToast('Failed to read SVG', 'danger');
-    }
-  }, [updateActive]);
 
   // ============================================
   // RENDER LOOPS
@@ -720,38 +581,6 @@ export function EditorPage() {
   // ============================================
   // RANDOM BLOB
   // ============================================
-  // ============================================
-  // SVG OVERLAY
-  // ============================================
-  const handleSvgOverlay = useCallback(async (file: File) => {
-    if (!active) { showToast('Add an image first', 'info'); return; }
-    if (!file.type.includes('svg') && !file.name.toLowerCase().endsWith('.svg')) {
-      showToast('Please upload an SVG file.', 'danger');
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    try {
-      const img = await loadImage(url);
-      updateActive({ svgOverlay: { src: url, img, scale: 100, offsetX: 0, offsetY: 0, rotation: 0 } });
-      showToast('SVG overlay applied', 'success');
-    } catch {
-      URL.revokeObjectURL(url);
-      showToast('Failed to load SVG', 'danger');
-    }
-  }, [active, updateActive]);
-
-  const removeSvgOverlay = useCallback(() => {
-    if (!active?.svgOverlay) return;
-    URL.revokeObjectURL(active.svgOverlay.src);
-    updateActive({ svgOverlay: undefined });
-    showToast('SVG overlay removed', 'success');
-  }, [active, updateActive]);
-
-  const updateSvgOverlay = useCallback((patch: Partial<SvgOverlay>) => {
-    if (!active?.svgOverlay) return;
-    updateActive({ svgOverlay: { ...active.svgOverlay, ...patch } });
-  }, [active, updateActive]);
-
   const randomBlob = useCallback(() => {
     if (!active) { showToast('Add an image first', 'info'); return; }
     const path = generateBlobPath(Math.floor(Math.random() * 1e6));
@@ -814,9 +643,6 @@ export function EditorPage() {
         🎲 Random Blob
       </button>
 
-      <hr className="divider" />
-      <div className="panel-section-title">Custom SVG</div>
-      <SvgDropzone onFile={handleCustomSvg} label="Upload Shape SVG" />
     </div>
   );
 
@@ -864,25 +690,6 @@ export function EditorPage() {
           <SliderRow label="Size" value={active.effects.glowSize} min={0} max={80} unit="px" onChange={(v) => updateEffects({ glowSize: v })} />
           <ColorRow label="Color" value={active.effects.glowColor} onChange={(v) => updateEffects({ glowColor: v })} />
         </>
-      )}
-      <hr className="divider" />
-      <div className="panel-section-title">SVG Overlay</div>
-      <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginBottom: 10, lineHeight: 1.5 }}>
-        Upload an SVG to place on top of your image. Position it freely.
-      </div>
-      {active.svgOverlay ? (
-        <>
-          <SliderRow label="Scale" value={active.svgOverlay.scale} min={10} max={300} unit="%" onChange={(v) => updateSvgOverlay({ scale: v })} />
-          <SliderRow label="Offset X" value={active.svgOverlay.offsetX} min={-100} max={100} unit="%" onChange={(v) => updateSvgOverlay({ offsetX: v })} />
-          <SliderRow label="Offset Y" value={active.svgOverlay.offsetY} min={-100} max={100} unit="%" onChange={(v) => updateSvgOverlay({ offsetY: v })} />
-          <SliderRow label="Rotation" value={active.svgOverlay.rotation} min={-180} max={180} unit="°" onChange={(v) => updateSvgOverlay({ rotation: v })} />
-          <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-            <SvgDropzone onFile={handleSvgOverlay} label="Replace" />
-            <button className="btn btn-secondary btn-sm" onClick={removeSvgOverlay} style={{ flex: 1 }}>Remove</button>
-          </div>
-        </>
-      ) : (
-        <SvgDropzone onFile={handleSvgOverlay} label="Upload SVG Overlay" />
       )}
     </div>
   ) : <EmptyState />;
@@ -1219,7 +1026,7 @@ function EmptyState() {
   );
 }
 
-function SvgDropzone({ onFile, label }: { onFile: (f: File) => void; label?: string }) {
+function SvgDropzone({ onFile }: { onFile: (f: File) => void }) {
   const [hover, setHover] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   return (
@@ -1234,7 +1041,7 @@ function SvgDropzone({ onFile, label }: { onFile: (f: File) => void; label?: str
         tabIndex={0}
         onKeyDown={(e) => e.key === 'Enter' && ref.current?.click()}
       >
-        {label || 'Drop SVG file'}<br /><span style={{ fontSize: 11, color: 'var(--color-text-subtle)' }}>or click to upload</span>
+        Drop SVG file<br /><span style={{ fontSize: 11, color: 'var(--color-text-subtle)' }}>or click to upload (max 1 MB)</span>
       </div>
       <input ref={ref} type="file" accept=".svg,image/svg+xml" style={{ display: 'none' }} onChange={(e) => { if (e.target.files?.[0]) onFile(e.target.files[0]); e.target.value = ''; }} />
     </>
