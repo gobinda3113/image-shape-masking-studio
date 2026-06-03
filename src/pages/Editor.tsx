@@ -386,7 +386,30 @@ export function EditorPage() {
     // Estimate size
     const fullSize = CANVAS_SIZE * exportMultiplier;
     if (exportFormat === 'svg') {
-      setExportSizeEstimate('~2 KB');
+      const stmp = document.createElement('canvas');
+      stmp.width = Math.min(fullSize, 400);
+      stmp.height = Math.min(fullSize, 400);
+      const sctx = stmp.getContext('2d');
+      if (sctx) {
+        renderItem(active, sctx, stmp.width);
+        const dataUrl = stmp.toDataURL('image/png');
+        let pathD = '';
+        if (active.shapeId === 'custom' && active.customSvgPath) {
+          try {
+            const parsed = JSON.parse(active.customSvgPath);
+            pathD = parsed._svgMeta ? parsed.d : active.customSvgPath;
+          } catch { pathD = active.customSvgPath; }
+        } else {
+          const s = getShapeById(active.shapeId);
+          pathD = s?.path || '';
+        }
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${stmp.width} ${stmp.height}">` +
+          `<clipPath id="m"><path d="${pathD}" transform="scale(${stmp.width / 100})"/></clipPath>` +
+          `<image href="${dataUrl}" width="${stmp.width}" height="${stmp.height}" clip-path="url(#m)"/></svg>`;
+        const ratio = (fullSize / stmp.width) ** 2;
+        const estBytes = new Blob([svg]).size * ratio;
+        setExportSizeEstimate(formatBytes(estBytes));
+      }
     } else {
       const tmp = document.createElement('canvas');
       tmp.width = Math.min(fullSize, 800);
