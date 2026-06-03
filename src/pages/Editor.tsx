@@ -353,6 +353,10 @@ export function EditorPage() {
         showToast(`"${file.name}" is not an image.`, 'danger');
         continue;
       }
+      if (file.type.includes('svg') || file.name.toLowerCase().endsWith('.svg')) {
+        showToast(`"${file.name}" is an SVG. Use the Custom SVG dropzone in the Shapes panel.`, 'danger');
+        continue;
+      }
       if (file.size > 25 * 1024 * 1024) {
         showToast(`"${file.name}" is over 25 MB.`, 'danger');
         continue;
