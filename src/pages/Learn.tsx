@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowRightIcon } from '../Icons';
 import { useNavigate } from 'react-router-dom';
 
@@ -15,6 +16,30 @@ const TUTORIALS = [
 
 export function LearnPage() {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const existing = document.getElementById('howto-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'howto-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Crop Images into Shapes",
+        "description": "Step-by-step guide to crop photos into circles, hearts, stars, and custom shapes using Image Shape Changer",
+        "tool": { "@type": "HowToTool", "name": "Image Shape Changer" },
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Upload your image", "text": "Click the upload button or drag and drop a JPG, PNG, or WebP file onto the canvas." },
+          { "@type": "HowToStep", "position": 2, "name": "Choose a shape", "text": "Select from 45+ preset shapes — circles, hearts, stars, polygons, and more — or upload a custom SVG." },
+          { "@type": "HowToStep", "position": 3, "name": "Adjust position and effects", "text": "Drag to reposition, use sliders to scale and rotate, and add borders, shadows, or glow." },
+          { "@type": "HowToStep", "position": 4, "name": "Export your image", "text": "Download as PNG, WebP, JPEG, or SVG. Export all images at once as a ZIP archive." }
+        ]
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
+
   return (
     <main>
       <section className="page-section">
