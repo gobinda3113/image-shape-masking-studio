@@ -77,6 +77,12 @@ export function CircleShapePage() {
           </ul>
 
           <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
+            <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
+            <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
+              <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
+              <li><a href="/blog/transparent-background">How to Make a Background Transparent</a></li>
+              <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
+            </ul>
             <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
               <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>

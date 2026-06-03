@@ -8,6 +8,7 @@ export function FreeImageShapeEditor() {
       desc="Compare the top free tools for cropping images into shapes. Circle, heart, star, hexagon, and custom SVG support compared."
       date="June 3, 2026"
       readTime="4 min read"
+      slug="free-image-shape-editor"
     >
       <p>
         Need to crop a photo into a specific shape? Whether it's a circle for a profile picture, a heart for 

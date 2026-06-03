@@ -37,6 +37,7 @@
     <!-- Preconnect fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="https://imageshapechanger.com/og-image.png" as="image" type="image/png" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 
     <!-- JSON-LD Structured Data -->
@@ -50,6 +51,19 @@
       "operatingSystem": "Any",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "image": "https://imageshapechanger.com/og-image.png"
+    }
+    </script>
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Image Shape Changer",
+      "url": "https://imageshapechanger.com",
+      "logo": "https://imageshapechanger.com/og-image.png",
+      "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy.",
+      "sameAs": []
     }
     </script>
 

@@ -61,12 +61,64 @@ export function BlogIndex() {
   );
 }
 
-export function BlogPostLayout({ title, desc, date, readTime, children }: { title: string; desc: string; date: string; readTime: string; children: React.ReactNode }) {
+export function BlogPostLayout({ title, desc, date, readTime, slug, children }: { title: string; desc: string; date: string; readTime: string; slug?: string; children: React.ReactNode }) {
   useEffect(() => {
     document.title = `${title} — Image Shape Changer`;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', desc);
-  }, [title, desc]);
+
+    // Inject BlogPosting + BreadcrumbList schemas
+    const existing = document.getElementById('blog-schema');
+    if (existing) existing.remove();
+
+    const script = document.createElement('script');
+    script.id = 'blog-schema';
+    script.type = 'application/ld+json';
+    const url = slug
+      ? `https://imageshapechanger.com/blog/${slug}`
+      : 'https://imageshapechanger.com/blog';
+    script.textContent = JSON.stringify([
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": title,
+        "description": desc,
+        "datePublished": new Date(date).toISOString(),
+        "dateModified": new Date(date).toISOString(),
+        "author": {
+          "@type": "Organization",
+          "name": "Image Shape Changer",
+          "url": "https://imageshapechanger.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Image Shape Changer",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://imageshapechanger.com/og-image.png"
+          }
+        },
+        "image": "https://imageshapechanger.com/og-image.png",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": url },
+        "url": url
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://imageshapechanger.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://imageshapechanger.com/blog" },
+          { "@type": "ListItem", "position": 3, "name": title, "item": url }
+        ]
+      }
+    ]);
+    document.head.appendChild(script);
+
+    return () => {
+      const el = document.getElementById('blog-schema');
+      if (el) el.remove();
+    };
+  }, [title, desc, date, slug]);
 
   return (
     <main>

@@ -8,6 +8,7 @@ export function CropImageToCircle() {
       desc="Learn how to crop any photo into a perfect circle using our free browser-based tool. No uploads, no signups, completely private."
       date="June 3, 2026"
       readTime="3 min read"
+      slug="crop-image-to-circle"
     >
       <p>
         Cropping an image into a perfect circle is one of the most common photo editing tasks. Whether you need a circular 

@@ -8,6 +8,7 @@ export function TransparentBackground() {
       desc="A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Image Shape Changer."
       date="June 3, 2026"
       readTime="4 min read"
+      slug="transparent-background"
     >
       <p>
         Transparent backgrounds are essential for logos, product photos, stickers, and design assets. 
