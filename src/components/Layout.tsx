@@ -39,10 +39,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
         <div className="nav-container">
           <a href="/" className="nav-logo" onClick={(e) => navigate(e, '/')} aria-label="Image Shape Changer Home">
             <span className="nav-logo-mark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
-                <path opacity="0.6" d="M2 15.5l10 6.5 10-6.5L12 9z" />
-              </svg>
+              <img src="/icon.jpg" alt="" width="18" height="18" style={{ borderRadius: 4, objectFit: 'cover' }} aria-hidden="true" />
             </span>
             <span>Image Shape Changer</span>
           </a>
@@ -155,10 +152,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         <div className="footer-brand">
           <span className="nav-logo">
             <span className="nav-logo-mark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
-                <path opacity="0.6" d="M2 15.5l10 6.5 10-6.5L12 9z" />
-              </svg>
+              <img src="/icon.jpg" alt="" width="18" height="18" style={{ borderRadius: 4, objectFit: 'cover' }} aria-hidden="true" />
             </span>
             <span>Image Shape Changer</span>
           </span>
