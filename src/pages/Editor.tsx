@@ -418,10 +418,10 @@ export function EditorPage() {
       if (tctx) {
         renderItem(active, tctx, tmp.width);
         const q = exportQuality / 100;
-        const dataUrl = tmp.toDataURL(`image/${exportFormat}`, q);
-        // base64 to bytes
+        // For PNG with quality < 100, simulate via JPEG re-encode
+        const fmt = exportFormat === 'png' && exportQuality < 100 ? 'jpeg' : exportFormat;
+        const dataUrl = tmp.toDataURL(`image/${fmt}`, fmt === 'jpeg' ? q : undefined);
         const bytes = Math.round((dataUrl.length - 22) * 0.75);
-        // Scale to full
         const ratio = (fullSize / tmp.width) ** 2;
         const estBytes = bytes * ratio;
         setExportSizeEstimate(formatBytes(estBytes));
@@ -533,14 +533,34 @@ export function EditorPage() {
     if (!tctx) return;
     renderItem(active, tctx, size);
 
-    const mime = `image/${exportFormat}`;
-    const q = exportFormat === 'jpeg' || exportFormat === 'webp' ? exportQuality / 100 : undefined;
-    tmp.toBlob((blob) => {
-      if (!blob) { showToast('Export failed', 'danger'); return; }
-      const ext = exportFormat === 'jpeg' ? 'jpg' : exportFormat;
-      triggerDownload(blob, `${active.name.replace(/\.[^.]+$/, '')}-mask.${ext}`);
-      showToast(`${exportFormat.toUpperCase()} exported`, 'success');
-    }, mime, q);
+    const doExport = (canvas: HTMLCanvasElement, ext: string) => {
+      canvas.toBlob((blob) => {
+        if (!blob) { showToast('Export failed', 'danger'); return; }
+        triggerDownload(blob, `${active.name.replace(/\.[^.]+$/, '')}-mask.${ext}`);
+        showToast(`${exportFormat.toUpperCase()} exported`, 'success');
+      }, `image/${exportFormat === 'jpeg' ? 'jpeg' : exportFormat}`);
+    };
+
+    if (exportFormat === 'png' && exportQuality < 100) {
+      const q = exportQuality / 100;
+      tmp.toBlob((jpegBlob) => {
+        if (!jpegBlob) { showToast('Export failed', 'danger'); return; }
+        const img = new Image();
+        const url = URL.createObjectURL(jpegBlob);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const pngCanvas = document.createElement('canvas');
+          pngCanvas.width = size; pngCanvas.height = size;
+          const pctx = pngCanvas.getContext('2d');
+          if (!pctx) return;
+          pctx.drawImage(img, 0, 0);
+          doExport(pngCanvas, 'png');
+        };
+        img.src = url;
+      }, 'image/jpeg', q);
+    } else {
+      doExport(tmp, exportFormat === 'jpeg' ? 'jpg' : exportFormat);
+    }
   }, [active, exportFormat, exportQuality, exportMultiplier]);
 
   const downloadAllAsZip = useCallback(async () => {
@@ -767,7 +787,7 @@ export function EditorPage() {
         ))}
       </div>
 
-      {(exportFormat === 'jpeg' || exportFormat === 'webp') && (
+      {(exportFormat === 'jpeg' || exportFormat === 'webp' || exportFormat === 'png') && (
         <>
           <div className="panel-section-title" style={{ marginTop: 16 }}>Quality</div>
           <SliderRow label="Quality" value={exportQuality} min={20} max={100} unit="%" onChange={setExportQuality} />
