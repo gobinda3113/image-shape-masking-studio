@@ -126,6 +126,15 @@ export function HomePage({ onNavigate }: Props) {
               </div>
             ))}
           </div>
+
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginTop: 32 }}>
+            <a href="/shapes/circle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/circle')}>Circle Crop</a>
+            <a href="/shapes/heart" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/heart')}>Heart Shape</a>
+            <a href="/shapes/star" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/star')}>Star Shape</a>
+            <a href="/shapes/hexagon" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/hexagon')}>Hexagon</a>
+            <a href="/shapes/triangle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/triangle')}>Triangle</a>
+            <a href="/shapes/diamond" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/diamond')}>Diamond</a>
+          </div>
         </div>
       </section>
 

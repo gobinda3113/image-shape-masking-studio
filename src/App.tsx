@@ -12,6 +12,13 @@ import { NotFoundPage } from './pages/NotFound';
 import { CircleShapePage } from './pages/shapes/Circle';
 import { HeartShapePage } from './pages/shapes/Heart';
 import { StarShapePage } from './pages/shapes/Star';
+import { HexagonShapePage } from './pages/shapes/Hexagon';
+import { TriangleShapePage } from './pages/shapes/Triangle';
+import { DiamondShapePage } from './pages/shapes/Diamond';
+import { BlogIndex } from './pages/blog/Index';
+import { CropImageToCircle } from './pages/blog/CropImageToCircle';
+import { TransparentBackground } from './pages/blog/TransparentBackground';
+import { FreeImageShapeEditor } from './pages/blog/FreeImageShapeEditor';
 
 // Map route → metadata for SEO and titles
 const ROUTE_META: Record<string, { title: string; desc: string }> = {
@@ -51,6 +58,34 @@ const ROUTE_META: Record<string, { title: string; desc: string }> = {
     title: 'Star Shape Image Editor — Crop Photos into Stars Free',
     desc: 'Free online star shape photo editor. Crop your images into star shapes for Instagram, thumbnails, stickers, and more.',
   },
+  '/shapes/hexagon': {
+    title: 'Hexagon Image Cropper — Crop Photos into Hexagons Free',
+    desc: 'Free online hexagon image cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, no watermarks.',
+  },
+  '/shapes/triangle': {
+    title: 'Triangle Image Cropper — Crop Photos into Triangles Free',
+    desc: 'Free online triangle image cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup needed.',
+  },
+  '/shapes/diamond': {
+    title: 'Diamond Image Cropper — Crop Photos into Diamonds Free',
+    desc: 'Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks.',
+  },
+  '/blog': {
+    title: 'Blog — Image Shape Changer',
+    desc: 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.',
+  },
+  '/blog/crop-image-to-circle': {
+    title: 'How to Crop an Image into a Circle — Free Online Tool',
+    desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. No uploads, no signups, completely private.',
+  },
+  '/blog/transparent-background': {
+    title: 'How to Make an Image Background Transparent — Free Guide',
+    desc: 'A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Image Shape Changer.',
+  },
+  '/blog/free-image-shape-editor': {
+    title: 'Best Free Image Shape Editors — A Complete Comparison',
+    desc: 'Compare the top free tools for cropping images into shapes. Circle, heart, star, hexagon, and custom SVG support compared.',
+  },
 };
 
 export default function App() {
@@ -85,6 +120,13 @@ export default function App() {
         {route === '/shapes/circle' && <CircleShapePage />}
         {route === '/shapes/heart' && <HeartShapePage />}
         {route === '/shapes/star' && <StarShapePage />}
+        {route === '/shapes/hexagon' && <HexagonShapePage />}
+        {route === '/shapes/triangle' && <TriangleShapePage />}
+        {route === '/shapes/diamond' && <DiamondShapePage />}
+        {route === '/blog' && <BlogIndex />}
+        {route === '/blog/crop-image-to-circle' && <CropImageToCircle />}
+        {route === '/blog/transparent-background' && <TransparentBackground />}
+        {route === '/blog/free-image-shape-editor' && <FreeImageShapeEditor />}
         {!ROUTE_META[route] && <NotFoundPage onNavigate={navigate} />}
       </div>
       {!isEditor && <Footer onNavigate={navigate} />}

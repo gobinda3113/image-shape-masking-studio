@@ -39,12 +39,31 @@ npm run preview
 
 ```
 src/
-├── components/   — Layout, ErrorBoundary
-├── pages/        — Home, Editor, Templates, Learn, Faq, About, NotFound
-├── hooks.ts      — Theme, media query, toast, debounce
-├── shapes.ts     — 100+ SVG shape path definitions
+├── components/    — Layout, ErrorBoundary
+├── pages/
+│   ├── Home.tsx   — Landing page
+│   ├── Editor.tsx — Full image masking editor
+│   ├── Templates.tsx — 24 pre-built templates
+│   ├── Learn.tsx  — 9 tutorials
+│   ├── Faq.tsx    — 35 FAQ questions
+│   ├── About.tsx  — Mission & tech stack
+│   ├── NotFound.tsx — 404 page
+│   ├── shapes/    — SEO landing pages for individual shapes
+│   │   ├── Circle.tsx
+│   │   ├── Heart.tsx
+│   │   ├── Star.tsx
+│   │   ├── Hexagon.tsx
+│   │   ├── Triangle.tsx
+│   │   └── Diamond.tsx
+│   └── blog/      — SEO blog posts
+│       ├── Index.tsx
+│       ├── CropImageToCircle.tsx
+│       ├── TransparentBackground.tsx
+│       └── FreeImageShapeEditor.tsx
+├── hooks.ts       — Theme, media query, toast, debounce
+├── shapes.ts      — 100+ SVG shape path definitions
 ├── Icons.tsx      — SVG icon components
-└── main.tsx      — Entry point
+└── main.tsx       — Entry point
 public/
 ├── robots.txt
 ├── sitemap.xml

@@ -85,6 +85,17 @@ export function StarShapePage() {
             <li>Borders, shadows, and glow effects supported</li>
             <li>Works on desktop and mobile</li>
           </ul>
+
+          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
+            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+              <a href="/shapes/circle" className="btn btn-ghost btn-sm">Circle</a>
+              <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>
+              <a href="/shapes/hexagon" className="btn btn-ghost btn-sm">Hexagon</a>
+              <a href="/shapes/triangle" className="btn btn-ghost btn-sm">Triangle</a>
+              <a href="/shapes/diamond" className="btn btn-ghost btn-sm">Diamond</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

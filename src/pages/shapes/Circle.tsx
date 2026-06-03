@@ -75,6 +75,17 @@ export function CircleShapePage() {
             <li>Transparent background support</li>
             <li>Add borders, shadows, and glow effects</li>
           </ul>
+
+          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
+            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+              <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>
+              <a href="/shapes/star" className="btn btn-ghost btn-sm">Star</a>
+              <a href="/shapes/hexagon" className="btn btn-ghost btn-sm">Hexagon</a>
+              <a href="/shapes/triangle" className="btn btn-ghost btn-sm">Triangle</a>
+              <a href="/shapes/diamond" className="btn btn-ghost btn-sm">Diamond</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
