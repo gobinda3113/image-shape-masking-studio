@@ -211,7 +211,7 @@ input:focus:not(:focus-visible) {
 .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
 .nav-logo-mark {
   width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
-  background: var(--color-accent); border-radius: 8px;
+  background: #000; border-radius: 8px;
 }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-link {
