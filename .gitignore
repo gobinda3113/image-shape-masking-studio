@@ -10,3 +10,6 @@ dist/
 
 .DS_Store
 Thumbs.db
+
+# Project documentation (not source code)
+all.md

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { PlusIcon, SearchIcon } from '../Icons';
 
 const FAQS = [
@@ -52,6 +52,25 @@ export function FaqPage() {
       return true;
     });
   }, [search, cat]);
+
+  useEffect(() => {
+    const existing = document.getElementById('faq-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'faq-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
 
   return (
     <main>

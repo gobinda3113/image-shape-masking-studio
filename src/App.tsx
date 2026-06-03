@@ -9,6 +9,9 @@ import { LearnPage } from './pages/Learn';
 import { FaqPage } from './pages/Faq';
 import { AboutPage } from './pages/About';
 import { NotFoundPage } from './pages/NotFound';
+import { CircleShapePage } from './pages/shapes/Circle';
+import { HeartShapePage } from './pages/shapes/Heart';
+import { StarShapePage } from './pages/shapes/Star';
 
 // Map route → metadata for SEO and titles
 const ROUTE_META: Record<string, { title: string; desc: string }> = {
@@ -35,6 +38,18 @@ const ROUTE_META: Record<string, { title: string; desc: string }> = {
   '/about': {
     title: 'About — Image Shape Changer',
     desc: 'About Image Shape Changer — a local-first image editor. Your photos never leave your device.',
+  },
+  '/shapes/circle': {
+    title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
+    desc: 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
+  },
+  '/shapes/heart': {
+    title: 'Heart Shape Image Editor — Crop Photos into Hearts Free',
+    desc: 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media.',
+  },
+  '/shapes/star': {
+    title: 'Star Shape Image Editor — Crop Photos into Stars Free',
+    desc: 'Free online star shape photo editor. Crop your images into star shapes for Instagram, thumbnails, stickers, and more.',
   },
 };
 
@@ -67,6 +82,9 @@ export default function App() {
         {route === '/learn' && <LearnPage />}
         {route === '/faq' && <FaqPage />}
         {route === '/about' && <AboutPage />}
+        {route === '/shapes/circle' && <CircleShapePage />}
+        {route === '/shapes/heart' && <HeartShapePage />}
+        {route === '/shapes/star' && <StarShapePage />}
         {!ROUTE_META[route] && <NotFoundPage onNavigate={navigate} />}
       </div>
       {!isEditor && <Footer onNavigate={navigate} />}
