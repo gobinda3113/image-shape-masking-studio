@@ -374,13 +374,15 @@ export function EditorPage() {
   }, [activeId, pendingShapeId]);
 
   const removeImage = useCallback((id: string) => {
+    let nextActive: string | null = null;
     setImages(prev => {
       const item = prev.find(i => i.id === id);
       if (item) URL.revokeObjectURL(item.src);
       const next = prev.filter(i => i.id !== id);
-      if (activeId === id) setActiveId(next[0]?.id || null);
+      if (activeId === id) nextActive = next[0]?.id || null;
       return next;
     });
+    if (nextActive !== null) setActiveId(nextActive);
   }, [activeId]);
 
   // Load sample image
@@ -404,13 +406,15 @@ export function EditorPage() {
 
   // Remove sample image
   const removeSample = useCallback(() => {
+    let nextActive: string | null = null;
     setImages(prev => {
       const next = prev.filter(i => i.src !== SAMPLE_IMAGE_SRC);
       if (next.length !== prev.length && activeId && prev.find(i => i.id === activeId)?.src === SAMPLE_IMAGE_SRC) {
-        setActiveId(next[0]?.id || null);
+        nextActive = next[0]?.id || null;
       }
       return next;
     });
+    if (nextActive !== null) setActiveId(nextActive);
   }, [activeId]);
 
   // Cleanup blob URLs on unmount — track via ref so cleanup sees current images

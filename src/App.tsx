@@ -136,7 +136,7 @@ export default function App() {
       <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div className="page-wrap" key={route}>
           {route === '/' && <HomePage onNavigate={navigate} />}
-          {route === '/editor' && <Suspense fallback={null}><EditorPage /></Suspense>}
+          {route === '/editor' && <Suspense fallback={<div className="loading-spinner">Loading editor</div>}><EditorPage /></Suspense>}
           {route === '/templates' && <TemplatesPage onNavigate={navigate} />}
           {route === '/learn' && <LearnPage />}
           {route === '/faq' && <FaqPage />}
