@@ -40,7 +40,7 @@ export function HomePage({ onNavigate }: Props) {
               <span>100% Client-side · No uploads required</span>
             </div>
             <h1 className="hero-title">
-              Change Image <span className="accent">Shape</span>
+              Shape your<br />images <span className="accent">infinitely.</span>
             </h1>
             <p className="hero-sub">
               The easiest way to crop a picture into a circle, heart, star, or any shape mask — right in your browser.
