@@ -9,6 +9,26 @@ export function HomePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  // BreadcrumbList schema
+  useEffect(() => {
+    const existing = document.getElementById('home-breadcrumb-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'home-breadcrumb-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Editor", "item": "https://changeimageshape.com/editor" },
+        ]
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
+
+  // FAQ schema
   useEffect(() => {
     const existing = document.getElementById('home-faq-schema');
     if (!existing) {
@@ -199,6 +219,39 @@ export function HomePage({ onNavigate }: Props) {
             <a href="/editor?shape=hexagon" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=hexagon')}>Hexagon</a>
             <a href="/editor?shape=triangle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=triangle')}>Triangle</a>
             <a href="/editor?shape=diamond" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=diamond')}>Diamond</a>
+          </div>
+        </div>
+      </section>
+
+      {/* USE CASES */}
+      <section className="page-section" style={{ borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <div className="eyebrow" style={{ marginBottom: 12 }}>Use Cases</div>
+            <h2 className="display-md" style={{ marginBottom: 12 }}>Shape Your Photos for Any Platform</h2>
+            <p className="text-muted" style={{ fontSize: 17 }}>
+              Every social network has its own avatar and banner dimensions. Crop your images into perfect shapes at the right size.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 20 }}>
+            {[
+              { platform: 'Instagram', sizes: 'Profile: 320×320, Post: 1080×1080', shape: 'Circle' },
+              { platform: 'LinkedIn', sizes: 'Profile: 400×400, Banner: 1584×396', shape: 'Circle' },
+              { platform: 'Twitter / X', sizes: 'Profile: 400×400, Header: 1500×500', shape: 'Circle' },
+              { platform: 'Facebook', sizes: 'Profile: 180×180, Cover: 820×312', shape: 'Circle' },
+              { platform: 'Discord', sizes: 'Avatar: 128×128, Server: 512×512', shape: 'Circle' },
+              { platform: 'TikTok', sizes: 'Profile: 200×200, Video: 1080×1920', shape: 'Heart' },
+              { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', shape: 'Circle' },
+              { platform: 'WhatsApp', sizes: 'Profile: 500×500', shape: 'Circle' },
+              { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', shape: 'Square' },
+              { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Custom SVG' },
+            ].map(u => (
+              <div key={u.platform} style={{ background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, padding: 20 }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-accent)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{u.platform}</div>
+                <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginBottom: 8, lineHeight: 1.5 }}>{u.sizes}</div>
+                <div style={{ fontSize: 12, color: 'var(--color-text-subtle)' }}>Best shape: <strong>{u.shape}</strong></div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -21,7 +21,7 @@ import { CropImageToCircle } from './pages/blog/CropImageToCircle';
 import { TransparentBackground } from './pages/blog/TransparentBackground';
 import { FreeImageShapeEditor } from './pages/blog/FreeImageShapeEditor';
 
-const EditorPage = lazy(() => import('./pages/Editor'));
+const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.EditorPage })));
 
 // Map route → metadata for SEO and titles
 const ROUTE_META: Record<string, { title: string; desc: string }> = {

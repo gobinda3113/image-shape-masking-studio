@@ -1318,14 +1318,7 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
   );
 }
 
-function EmptyState() {
-  return (
-    <div style={{ textAlign: 'center', padding: 40, color: 'var(--color-text-muted)' }}>
-      <ImageIcon size={32} />
-      <p style={{ marginTop: 12, fontSize: 13 }}>Add an image to edit.</p>
-    </div>
-  );
-}
+
 
 // ============================================
 // BOTTOM SHEET
