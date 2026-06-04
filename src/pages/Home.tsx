@@ -44,7 +44,7 @@ export function HomePage({ onNavigate }: Props) {
             </h1>
             <p className="hero-sub">
               The easiest way to crop a picture into a circle, heart, star, or any shape mask — right in your browser.
-              No uploads, no signups, 100% private.
+              No signups, 100% private.
             </p>
             <div className="hero-cta">
               <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
