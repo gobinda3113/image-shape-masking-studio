@@ -277,7 +277,7 @@ input:focus:not(:focus-visible) {
 .hero-grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--color-border); border-radius: 20px; font-size: 12px; font-weight: 500; color: var(--color-text-muted); margin-bottom: 24px; }
 .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-success); }
-.hero-title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; margin-bottom: 24px; }
+.hero-title { font-size: clamp(2.2rem, 5.5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 20px; }
 .hero-title .accent { color: var(--color-accent); font-style: italic; font-weight: 400; font-family: 'Inter', serif; }
 .hero-sub { font-size: 18px; line-height: 1.6; color: var(--color-text-muted); margin-bottom: 32px; max-width: 540px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
