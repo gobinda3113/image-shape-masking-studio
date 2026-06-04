@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function HomePage({ onNavigate }: Props) {
   const featured = SHAPES.filter(s => s.popular).slice(0, 6);
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // BreadcrumbList schema
   useEffect(() => {

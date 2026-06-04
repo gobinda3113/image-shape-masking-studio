@@ -204,7 +204,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Change Image Shape. Built with care.</span>
+        <span>© {new Date().getFullYear()} Change Image Shape. Created by Gobinda.</span>
         <span>100% Client-side · Privacy First</span>
       </div>
     </footer>
