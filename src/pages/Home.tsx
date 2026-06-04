@@ -43,6 +43,8 @@ export function HomePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG." } },
           { "@type": "Question", "name": "What formats can I export my shape image to?", "acceptedAnswer": { "@type": "Answer", "text": "You can export your shape image as PNG (lossless with transparency), WebP (best compression), JPEG (smallest file), or SVG (vector mask). Each format supports a resolution multiplier up to 3x for crisp retina-quality results." } },
           { "@type": "Question", "name": "Does this work on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, crop a pic in circle, and share directly. Works in Chrome, Safari, Firefox, and Edge on any screen size." } },
+          { "@type": "Question", "name": "Is my data safe when I upload images?", "acceptedAnswer": { "@type": "Answer", "text": "Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos." } },
+          { "@type": "Question", "name": "Can I use the exported images for commercial projects?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You own your images and can use them for any purpose including personal projects, social media content, e-commerce product photos, print materials, or commercial branding. No watermarks, no attribution required, no usage limits." } },
         ]
       });
       document.head.appendChild(script);
@@ -233,25 +235,36 @@ export function HomePage({ onNavigate }: Props) {
               Every social network has its own avatar and banner dimensions. Crop your images into perfect shapes at the right size.
             </p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 20 }}>
-            {[
-              { platform: 'Instagram', sizes: 'Profile: 320×320, Post: 1080×1080', shape: 'Circle' },
-              { platform: 'LinkedIn', sizes: 'Profile: 400×400, Banner: 1584×396', shape: 'Circle' },
-              { platform: 'Twitter / X', sizes: 'Profile: 400×400, Header: 1500×500', shape: 'Circle' },
-              { platform: 'Facebook', sizes: 'Profile: 180×180, Cover: 820×312', shape: 'Circle' },
-              { platform: 'Discord', sizes: 'Avatar: 128×128, Server: 512×512', shape: 'Circle' },
-              { platform: 'TikTok', sizes: 'Profile: 200×200, Video: 1080×1920', shape: 'Heart' },
-              { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', shape: 'Circle' },
-              { platform: 'WhatsApp', sizes: 'Profile: 500×500', shape: 'Circle' },
-              { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', shape: 'Square' },
-              { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Custom SVG' },
-            ].map(u => (
-              <div key={u.platform} style={{ background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, padding: 20 }}>
-                <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-accent)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{u.platform}</div>
-                <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginBottom: 8, lineHeight: 1.5 }}>{u.sizes}</div>
-                <div style={{ fontSize: 12, color: 'var(--color-text-subtle)' }}>Best shape: <strong>{u.shape}</strong></div>
-              </div>
-            ))}
+          <div className="table-wrap">
+            <table className="platform-table">
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Recommended Sizes</th>
+                  <th>Best Shape</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { platform: 'Instagram', sizes: 'Profile: 320×320, Post: 1080×1080', shape: 'Circle' },
+                  { platform: 'LinkedIn', sizes: 'Profile: 400×400, Banner: 1584×396', shape: 'Circle' },
+                  { platform: 'Twitter / X', sizes: 'Profile: 400×400, Header: 1500×500', shape: 'Circle' },
+                  { platform: 'Facebook', sizes: 'Profile: 180×180, Cover: 820×312', shape: 'Circle' },
+                  { platform: 'Discord', sizes: 'Avatar: 128×128, Server: 512×512', shape: 'Circle' },
+                  { platform: 'TikTok', sizes: 'Profile: 200×200, Video: 1080×1920', shape: 'Heart' },
+                  { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', shape: 'Circle' },
+                  { platform: 'WhatsApp', sizes: 'Profile: 500×500', shape: 'Circle' },
+                  { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', shape: 'Square' },
+                  { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Custom SVG' },
+                ].map(u => (
+                  <tr key={u.platform}>
+                    <td data-label="Platform">{u.platform}</td>
+                    <td data-label="Recommended Sizes">{u.sizes}</td>
+                    <td data-label="Best Shape">{u.shape}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -270,6 +283,8 @@ export function HomePage({ onNavigate }: Props) {
               { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG for a custom cut out shape from image.' },
               { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as <a href="/blog/transparent-background">PNG</a> (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Each format supports a resolution multiplier up to 3× for crisp retina-quality results.' },
               { q: 'Does this work on mobile?', a: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.' },
+              { q: 'Is my data safe when I upload images?', a: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos. Your privacy is guaranteed by the architecture of the tool itself.' },
+              { q: 'Can I use the exported images for commercial projects?', a: 'Yes. You own your images and can use them for any purpose — personal projects, social media content, <a href="/learn">e-commerce product photos</a>, print materials, or commercial branding. There are no watermarks, no attribution requirements, and no usage limits.' },
             ].map((faq, i) => (
               <div key={i} className={`faq-item ${openFaq === i ? 'open' : ''}`}>
                 <button className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>

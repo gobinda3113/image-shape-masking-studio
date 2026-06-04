@@ -775,6 +775,36 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 .faq-a { padding: 0 20px 20px; color: var(--color-text-muted); font-size: 14px; line-height: 1.65; display: none; }
 .faq-item.open .faq-a { display: block; }
 
+/* Platform table */
+.table-wrap { overflow-x: auto; }
+.platform-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.platform-table thead { display: none; }
+.platform-table tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.platform-table tr {
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 12px; padding: 20px;
+}
+.platform-table td { font-size: 13px; color: var(--color-text-muted); line-height: 1.5; }
+.platform-table td:first-child {
+  font-size: 13px; font-weight: 600; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.platform-table td:last-child { font-size: 12px; color: var(--color-text-subtle); }
+.platform-table td:last-child::before { content: 'Best shape: '; }
+.platform-table td:last-child { font-weight: 600; }
+@media (min-width: 768px) {
+  .platform-table thead { display: table-header-group; }
+  .platform-table tbody { display: table-row-group; }
+  .platform-table tr { display: table-row; background: none; border: none; border-radius: 0; padding: 0; }
+  .platform-table td, .platform-table th {
+    padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--color-border);
+  }
+  .platform-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-weight: 600; }
+  .platform-table td:first-child { text-transform: none; letter-spacing: normal; font-weight: 600; color: var(--color-text); font-size: 14px; }
+  .platform-table td:last-child { font-weight: 400; font-size: 13px; color: var(--color-text-muted); }
+  .platform-table td:last-child::before { content: none; }
+  .platform-table tbody tr:hover { background: var(--color-bg-muted); }
+}
+
 /* ============================================
    LEARN PAGE
 ============================================ */
