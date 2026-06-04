@@ -565,6 +565,27 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
+.ratio-presets {
+  display: flex;
+  gap: 4px;
+}
+.ratio-presets .filter-preset {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 2px;
+  border-radius: 6px;
+}
+.ratio-presets .filter-preset-swatch {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 1px solid var(--color-border);
+}
 .filter-preset {
   display: flex;
   flex-direction: column;

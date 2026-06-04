@@ -70,7 +70,7 @@ export function HomePage({ onNavigate }: Props) {
             </p>
             <div className="hero-cta">
               <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
-                Launch Editor
+                Open Shape Editor
                 <ArrowRightIcon size={16} />
               </a>
               <a href="/templates" className="btn btn-secondary" onClick={(e) => nav(e, '/templates')}>
@@ -164,7 +164,7 @@ export function HomePage({ onNavigate }: Props) {
               <div>
                 <h3 style={{ fontSize: 18, marginBottom: 4 }}>Upload Your Photo</h3>
                 <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
-                  Click "Launch Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP — up to 5 images at once. <a href="/learn">Need help? See the guide →</a>
+                  Click "Open Shape Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP — up to 5 images at once. <a href="/learn">Need help? See the guide →</a>
                 </p>
               </div>
             </div>
@@ -313,7 +313,7 @@ export function HomePage({ onNavigate }: Props) {
             onClick={(e) => nav(e, '/editor')}
             style={{ padding: '16px 28px', fontSize: 16 }}
           >
-            Launch Editor <ArrowRightIcon size={18} />
+            Open Shape Editor <ArrowRightIcon size={18} />
           </a>
         </div>
       </section>

@@ -346,6 +346,11 @@ export function EditorPage() {
   const [exportQuality, setExportQuality] = useState(0);
   const [exportWidth, setExportWidth] = useState(1000);
   const [exportHeight, setExportHeight] = useState(1000);
+  const [widthInput, setWidthInput] = useState('1000');
+  const [heightInput, setHeightInput] = useState('1000');
+
+  const setWidth = (v: number) => { setExportWidth(v); setWidthInput(String(v)); };
+  const setHeight = (v: number) => { setExportHeight(v); setHeightInput(String(v)); };
   const [lockAspect, setLockAspect] = useState(false);
   const [exportSizeEstimate, setExportSizeEstimate] = useState<string>('—');
   const [showExportSection, setShowExportSection] = useState<'compress' | 'resize' | null>(null);
@@ -387,8 +392,8 @@ export function EditorPage() {
   // Default export size to original image dimensions on first load
   useEffect(() => {
     if (active?.img && !initialSizeSet.current) {
-      setExportWidth(active.img.naturalWidth);
-      setExportHeight(active.img.naturalHeight);
+      setWidth(active.img.naturalWidth);
+      setHeight(active.img.naturalHeight);
       initialSizeSet.current = true;
     }
   }, [active?.id]);
@@ -1002,14 +1007,17 @@ export function EditorPage() {
   );
 
   const exportPreviewTile = active ? (
-    <div className="preview-tile" style={{ margin: '0 16px 16px', flexShrink: 0 }}>
-      <div className="thumb">
-        <canvas ref={exportPreviewRef} aria-label="Export preview" />
+    <div style={{ margin: '0 16px 16px', flexShrink: 0 }}>
+      <div className="preview-tile">
+        <div className="thumb">
+          <canvas ref={exportPreviewRef} aria-label="Export preview" />
+        </div>
+        <div className="meta">
+          <span>{exportWidth}×{exportHeight} · {exportFormat.toUpperCase()}</span>
+          <strong>{exportSizeEstimate}</strong>
+        </div>
       </div>
-      <div className="meta">
-        <span>{exportWidth}×{exportHeight} · {exportFormat.toUpperCase()}</span>
-        <strong>{exportSizeEstimate}</strong>
-      </div>
+      <button onClick={() => { setExportFormat('png'); setExportQuality(0); setShowExportSection(null); setLockAspect(true); if (active?.img) { setWidth(active.img.naturalWidth); setHeight(active.img.naturalHeight); } else { setWidth(1000); setHeight(1000); } }} aria-label="Reset export settings" className="btn btn-secondary btn-block" style={{ marginTop: 8 }}>↺ Reset</button>
     </div>
   ) : null;
 
@@ -1051,15 +1059,46 @@ export function EditorPage() {
       </button>
       {showExportSection === 'resize' && (
         <div style={{ marginTop: 4 }}>
-          <div className="filter-presets">
+           <div className="ratio-presets">
             <button
               type="button"
               className={`filter-preset ${exportWidth === 1080 && exportHeight === 1080 ? 'active' : ''}`}
-              onClick={() => { setExportWidth(1080); setExportHeight(1080); }}
+              onClick={() => { setWidth(1080); setHeight(1080); }}
               aria-pressed={exportWidth === 1080 && exportHeight === 1080}
             >
-              <span className="filter-preset-swatch" style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)', fontSize: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }} aria-hidden="true">1:1</span>
-              <span className="filter-preset-label">1:1</span>
+              <span className="filter-preset-swatch" style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)' }} aria-hidden="true">1:1</span>
+            </button>
+            <button
+              type="button"
+              className={`filter-preset ${exportWidth === 1920 && exportHeight === 1080 ? 'active' : ''}`}
+              onClick={() => { setWidth(1920); setHeight(1080); }}
+              aria-pressed={exportWidth === 1920 && exportHeight === 1080}
+            >
+              <span className="filter-preset-swatch" style={{ background: 'linear-gradient(135deg, #34d399, #10b981)' }} aria-hidden="true">16:9</span>
+            </button>
+            <button
+              type="button"
+              className={`filter-preset ${exportWidth === 1200 && exportHeight === 900 ? 'active' : ''}`}
+              onClick={() => { setWidth(1200); setHeight(900); }}
+              aria-pressed={exportWidth === 1200 && exportHeight === 900}
+            >
+              <span className="filter-preset-swatch" style={{ background: 'linear-gradient(135deg, #60a5fa, #3b82f6)' }} aria-hidden="true">4:3</span>
+            </button>
+            <button
+              type="button"
+              className={`filter-preset ${exportWidth === 1800 && exportHeight === 1200 ? 'active' : ''}`}
+              onClick={() => { setWidth(1800); setHeight(1200); }}
+              aria-pressed={exportWidth === 1800 && exportHeight === 1200}
+            >
+              <span className="filter-preset-swatch" style={{ background: 'linear-gradient(135deg, #a78bfa, #7c3aed)' }} aria-hidden="true">3:2</span>
+            </button>
+            <button
+              type="button"
+              className={`filter-preset ${exportWidth === 1080 && exportHeight === 1920 ? 'active' : ''}`}
+              onClick={() => { setWidth(1080); setHeight(1920); }}
+              aria-pressed={exportWidth === 1080 && exportHeight === 1920}
+            >
+              <span className="filter-preset-swatch" style={{ background: 'linear-gradient(135deg, #f472b6, #ec4899)' }} aria-hidden="true">9:16</span>
             </button>
           </div>
           <div className="slider-row" style={{ marginTop: 8 }}>
@@ -1067,12 +1106,9 @@ export function EditorPage() {
               <label>Width</label>
               <span className="val mono">{exportWidth}px</span>
             </div>
-            <input type="number" min={1} max={4000} value={exportWidth} onChange={(e) => { const v = Number(e.target.value); if (v > 0 && v <= 4000) { setExportWidth(v); if (lockAspect) setExportHeight(Math.round(v * (exportHeight / exportWidth))); } }} aria-label="Export width" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
+            <input type="number" value={widthInput} onChange={(e) => { const raw = e.target.value; setWidthInput(raw); const n = Number(raw); if (!isNaN(n) && n >= 1) { setExportWidth(n); if (lockAspect) { const ratio = exportHeight / exportWidth; setExportHeight(Math.round(n * ratio)); } } }} aria-label="Export width" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
             {exportWidth > 0 && exportWidth < 50 && (
-              <div style={{ fontSize: 12, color: 'var(--color-warning)', marginTop: 4 }}>⚠ Very small — image will be highly compressed</div>
-            )}
-            {exportWidth <= 0 && (
-              <div style={{ fontSize: 12, color: 'var(--color-danger)', marginTop: 4 }}>✗ Invalid: must be a positive number</div>
+              <div style={{ fontSize: 12, color: 'var(--color-warning)', marginTop: 4 }}>⚠ Too small</div>
             )}
           </div>
           <div className="slider-row">
@@ -1090,12 +1126,9 @@ export function EditorPage() {
               </div>
               <span className="val mono">{exportHeight}px</span>
             </div>
-            <input type="number" min={1} max={4000} value={exportHeight} onChange={(e) => { const v = Number(e.target.value); if (v > 0 && v <= 4000) { setExportHeight(v); if (lockAspect) setExportWidth(Math.round(v * (exportWidth / exportHeight))); } }} aria-label="Export height" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
+            <input type="number" value={heightInput} onChange={(e) => { const raw = e.target.value; setHeightInput(raw); const n = Number(raw); if (!isNaN(n) && n >= 1) { setExportHeight(n); if (lockAspect) { const ratio = exportWidth / exportHeight; setExportWidth(Math.round(n * ratio)); } } }} aria-label="Export height" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
             {exportHeight > 0 && exportHeight < 50 && (
-              <div style={{ fontSize: 12, color: 'var(--color-warning)', marginTop: 4 }}>⚠ Very small — image will be highly compressed</div>
-            )}
-            {exportHeight <= 0 && (
-              <div style={{ fontSize: 12, color: 'var(--color-danger)', marginTop: 4 }}>✗ Invalid: must be a positive number</div>
+              <div style={{ fontSize: 12, color: 'var(--color-warning)', marginTop: 4 }}>⚠ Too small</div>
             )}
           </div>
         </div>

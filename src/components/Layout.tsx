@@ -81,7 +81,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
                 className="btn btn-dark btn-sm desktop-only"
                 onClick={(e) => navigate(e, '/editor')}
               >
-                Launch Editor
+                Open Shape Editor
               </a>
             )}
 
@@ -123,7 +123,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
               </a>
             ))}
             <a href="/editor" onClick={(e) => navigate(e, '/editor')} className={route === '/editor' ? 'active' : ''}>
-              Launch Editor →
+              Open Shape Editor →
             </a>
 
             <div className="mobile-theme-row">
