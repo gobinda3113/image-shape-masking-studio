@@ -234,7 +234,7 @@ export function HomePage({ onNavigate }: Props) {
       <section className="page-section" style={{ background: 'var(--color-text)', color: 'var(--color-bg)' }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: 720 }}>
           <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--color-bg)', marginBottom: 16, letterSpacing: '-0.03em' }}>
-            Ready to shape your story?
+            Ready to shape your photo for free?
           </h2>
           <p style={{ fontSize: 18, color: 'var(--color-text-subtle)', marginBottom: 32 }}>
             Open the editor and start creating in seconds. No account required.

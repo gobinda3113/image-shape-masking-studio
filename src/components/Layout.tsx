@@ -180,6 +180,12 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:gobinda3113@gmail.com">gobinda3113@gmail.com</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
           <h4>Popular Shapes</h4>
           <ul>
             <li><a href="/shapes/circle" onClick={(e) => nav(e, '/shapes/circle')}>Circle Crop</a></li>

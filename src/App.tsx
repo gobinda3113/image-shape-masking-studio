@@ -1,9 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from './hooks';
 import { Header, Footer, ToastHost } from './components/Layout';
 import { HomePage } from './pages/Home';
-import { EditorPage } from './pages/Editor';
 import { TemplatesPage } from './pages/Templates';
 import { LearnPage } from './pages/Learn';
 import { FaqPage } from './pages/Faq';
@@ -21,6 +20,8 @@ import { BlogIndex } from './pages/blog/Index';
 import { CropImageToCircle } from './pages/blog/CropImageToCircle';
 import { TransparentBackground } from './pages/blog/TransparentBackground';
 import { FreeImageShapeEditor } from './pages/blog/FreeImageShapeEditor';
+
+const EditorPage = lazy(() => import('./pages/Editor'));
 
 // Map route → metadata for SEO and titles
 const ROUTE_META: Record<string, { title: string; desc: string }> = {
@@ -133,25 +134,27 @@ export default function App() {
     <>
       <Header route={route} onNavigate={navigate} minimal={isEditor} />
       <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        {route === '/' && <HomePage onNavigate={navigate} />}
-        {route === '/editor' && <EditorPage />}
-        {route === '/templates' && <TemplatesPage onNavigate={navigate} />}
-        {route === '/learn' && <LearnPage />}
-        {route === '/faq' && <FaqPage />}
-        {route === '/about' && <AboutPage />}
-        {route === '/privacy' && <PrivacyPage />}
-        {route === '/terms' && <TermsPage />}
-        {route === '/shapes/circle' && <CircleShapePage />}
-        {route === '/shapes/heart' && <HeartShapePage />}
-        {route === '/shapes/star' && <StarShapePage />}
-        {route === '/shapes/hexagon' && <HexagonShapePage />}
-        {route === '/shapes/triangle' && <TriangleShapePage />}
-        {route === '/shapes/diamond' && <DiamondShapePage />}
-        {route === '/blog' && <BlogIndex />}
-        {route === '/blog/crop-image-to-circle' && <CropImageToCircle />}
-        {route === '/blog/transparent-background' && <TransparentBackground />}
-        {route === '/blog/free-image-shape-editor' && <FreeImageShapeEditor />}
-        {!ROUTE_META[route] && <NotFoundPage onNavigate={navigate} />}
+        <div className="page-wrap" key={route}>
+          {route === '/' && <HomePage onNavigate={navigate} />}
+          {route === '/editor' && <Suspense fallback={null}><EditorPage /></Suspense>}
+          {route === '/templates' && <TemplatesPage onNavigate={navigate} />}
+          {route === '/learn' && <LearnPage />}
+          {route === '/faq' && <FaqPage />}
+          {route === '/about' && <AboutPage />}
+          {route === '/privacy' && <PrivacyPage />}
+          {route === '/terms' && <TermsPage />}
+          {route === '/shapes/circle' && <CircleShapePage />}
+          {route === '/shapes/heart' && <HeartShapePage />}
+          {route === '/shapes/star' && <StarShapePage />}
+          {route === '/shapes/hexagon' && <HexagonShapePage />}
+          {route === '/shapes/triangle' && <TriangleShapePage />}
+          {route === '/shapes/diamond' && <DiamondShapePage />}
+          {route === '/blog' && <BlogIndex />}
+          {route === '/blog/crop-image-to-circle' && <CropImageToCircle />}
+          {route === '/blog/transparent-background' && <TransparentBackground />}
+          {route === '/blog/free-image-shape-editor' && <FreeImageShapeEditor />}
+          {!ROUTE_META[route] && <NotFoundPage onNavigate={navigate} />}
+        </div>
       </div>
       {!isEditor && <Footer onNavigate={navigate} />}
       <ToastHost />

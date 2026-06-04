@@ -1,10 +1,12 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { SHAPES, SHAPE_CATEGORIES, getShapeById, generateBlobPath, type CategoryName } from '../shapes';
 import { showToast, useMediaQuery, useDebouncedCallback } from '../hooks';
 import {
   UploadIcon, DownloadIcon, PlusIcon, ZoomInIcon, ZoomOutIcon, FitIcon,
   ShapesIcon, SlidersIcon, SparklesIcon, ImageIcon, CloseIcon, CheckIcon,
 } from '../Icons';
+
+const SAMPLE_IMAGE_SRC = '/1780558576781-019e918f-8328-78da-943b-08cf63f194b9.jpeg';
 
 // ============================================
 // TYPES
@@ -93,8 +95,18 @@ const DEFAULT_BG: BgConfig = {
   type: 'transparent', color: '#ffffff', color2: '#fa5d29', angle: 135,
 };
 
+const EMPTY_ACTIVE: ImageItem = {
+  id: '', name: '', src: '', img: null,
+  shapeId: 'circle',
+  adjust: { ...DEFAULT_ADJUST },
+  effects: { ...DEFAULT_EFFECTS },
+  bg: { ...DEFAULT_BG },
+};
+
 const CANVAS_SIZE = 1000; // logical px (output)
 const MAX_IMAGES = 5;
+
+
 
 // ============================================
 // HELPERS
@@ -138,30 +150,37 @@ function applyCustomSvgPath(rawPath: string, _ctx: CanvasRenderingContext2D, siz
 }
 
 // Override renderer to use custom svg path when needed
-function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number) {
-  ctx.save();
-  ctx.clearRect(0, 0, size, size);
+function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, w: number, h?: number) {
+  const size = h ?? w;
+  const useH = h ?? w;
+  const ox = (w - size) / 2;
+  const oy = (useH - size) / 2;
 
-  // BG
+  ctx.save();
+  ctx.clearRect(0, 0, w, useH);
+
+  // BG fills entire canvas
   if (item.bg.type === 'solid') {
     ctx.fillStyle = item.bg.color;
-    ctx.fillRect(0, 0, size, size);
+    ctx.fillRect(0, 0, w, useH);
   } else if (item.bg.type === 'gradient') {
     const rad = (item.bg.angle * Math.PI) / 180;
-    const x1 = size / 2 - Math.cos(rad) * size / 2;
-    const y1 = size / 2 - Math.sin(rad) * size / 2;
-    const x2 = size / 2 + Math.cos(rad) * size / 2;
-    const y2 = size / 2 + Math.sin(rad) * size / 2;
+    const diag = Math.sqrt(w * w + useH * useH) / 2;
+    const cx = w / 2, cy = useH / 2;
+    const x1 = cx - Math.cos(rad) * diag;
+    const y1 = cy - Math.sin(rad) * diag;
+    const x2 = cx + Math.cos(rad) * diag;
+    const y2 = cy + Math.sin(rad) * diag;
     const grad = ctx.createLinearGradient(x1, y1, x2, y2);
     grad.addColorStop(0, item.bg.color);
     grad.addColorStop(1, item.bg.color2);
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
+    ctx.fillRect(0, 0, w, useH);
   }
 
   if (!item.img) { ctx.restore(); return; }
 
-  // Build path
+  // Build path (scaled to size)
   let path: Path2D;
   if (item.shapeId === 'custom' && item.customSvgPath) {
     path = applyCustomSvgPath(item.customSvgPath, ctx, size);
@@ -170,6 +189,10 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number
     if (!shape) { ctx.restore(); return; }
     path = applyCustomSvgPath(shape.path, ctx, size);
   }
+
+  // Translate to center square
+  ctx.save();
+  ctx.translate(ox, oy);
 
   // Shadow
   if (item.effects.shadow) {
@@ -223,7 +246,7 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number
   ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
   ctx.restore();
 
-  // Color overlay for warm/cool tints (paints only over existing pixels in clipped area)
+  // Color overlay for warm/cool tints
   if (preset.overlay) {
     ctx.filter = 'none';
     ctx.globalCompositeOperation = preset.overlay.mode;
@@ -245,12 +268,13 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number
   }
 
   ctx.restore();
+  ctx.restore();
 }
 
 // ============================================
 // EDITOR COMPONENT
 // ============================================
-type MobileTab = 'shapes' | 'adjust' | 'effects' | 'bg' | 'export';
+type MobileTab = 'shapes' | 'adjust' | 'design' | 'export';
 
 export function EditorPage() {
   const [images, setImages] = useState<ImageItem[]>([]);
@@ -260,11 +284,18 @@ export function EditorPage() {
   const [exportFormat, setExportFormat] = useState<'png' | 'webp' | 'jpeg' | 'svg'>('png');
   const [exportQuality, setExportQuality] = useState(92);
   const [exportMultiplier, setExportMultiplier] = useState(1);
+  const [exportWidth, setExportWidth] = useState(1000);
+  const [exportHeight, setExportHeight] = useState(1000);
+  const [lockAspect, setLockAspect] = useState(false);
   const [exportSizeEstimate, setExportSizeEstimate] = useState<string>('—');
+  const [showExportModal, setShowExportModal] = useState(false);
+  const [exportPreviewDataUrl, setExportPreviewDataUrl] = useState<string | null>(null);
+  const [exportPreviewFilename, setExportPreviewFilename] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [imgDragging, setImgDragging] = useState(false);
   const [mobileTab, setMobileTab] = useState<MobileTab | null>(null);
   const [sheetCompact, setSheetCompact] = useState(false);
+  const [pendingShapeId, setPendingShapeId] = useState<string>('square');
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -290,6 +321,7 @@ export function EditorPage() {
 
   // Active image
   const active = images.find(i => i.id === activeId) || null;
+  const hasSample = useMemo(() => images.some(i => i.src === SAMPLE_IMAGE_SRC), [images]);
 
   // ============================================
   // FILE HANDLING
@@ -322,7 +354,7 @@ export function EditorPage() {
           name: file.name,
           src: url,
           img,
-          shapeId: 'circle',
+          shapeId: pendingShapeId,
           adjust: { ...DEFAULT_ADJUST },
           effects: { ...DEFAULT_EFFECTS },
           bg: { ...DEFAULT_BG },
@@ -339,7 +371,7 @@ export function EditorPage() {
       }
     }
     if (added > 0) showToast(`Added ${added} image${added === 1 ? '' : 's'}`, 'success');
-  }, [activeId]);
+  }, [activeId, pendingShapeId]);
 
   const removeImage = useCallback((id: string) => {
     setImages(prev => {
@@ -347,6 +379,36 @@ export function EditorPage() {
       if (item) URL.revokeObjectURL(item.src);
       const next = prev.filter(i => i.id !== id);
       if (activeId === id) setActiveId(next[0]?.id || null);
+      return next;
+    });
+  }, [activeId]);
+
+  // Load sample image
+  const loadSample = useCallback(async () => {
+    try {
+      const img = await loadImage(SAMPLE_IMAGE_SRC);
+      const item: ImageItem = {
+        id: `img-${Date.now()}-sample`,
+        name: 'sample-image.jpeg',
+        src: SAMPLE_IMAGE_SRC,
+        img,
+        shapeId: 'square',
+        adjust: { ...DEFAULT_ADJUST },
+        effects: { ...DEFAULT_EFFECTS },
+        bg: { ...DEFAULT_BG },
+      };
+      setImages([item]);
+      setActiveId(item.id);
+    } catch { /* silent */ }
+  }, []);
+
+  // Remove sample image
+  const removeSample = useCallback(() => {
+    setImages(prev => {
+      const next = prev.filter(i => i.src !== SAMPLE_IMAGE_SRC);
+      if (next.length !== prev.length && activeId && prev.find(i => i.id === activeId)?.src === SAMPLE_IMAGE_SRC) {
+        setActiveId(next[0]?.id || null);
+      }
       return next;
     });
   }, [activeId]);
@@ -393,7 +455,35 @@ export function EditorPage() {
     canvas.width = CANVAS_SIZE;
     canvas.height = CANVAS_SIZE;
     if (active) {
+      const shapeDef = active.shapeId === 'custom' && active.customSvgPath
+        ? { path: active.customSvgPath }
+        : getShapeById(active.shapeId);
+
+      // Subtle shape interior highlight
+      if (shapeDef) {
+        ctx.save();
+        const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fill(p);
+        ctx.restore();
+      }
+
       renderItem(active, ctx, CANVAS_SIZE);
+
+      // Shape boundary guide
+      if (shapeDef) {
+        ctx.save();
+        const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+        ctx.stroke(p);
+        ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([]);
+        ctx.stroke(p);
+        ctx.restore();
+      }
     } else {
       ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
     }
@@ -414,8 +504,8 @@ export function EditorPage() {
     updatePreview();
   }, [active, updatePreview]);
 
-  // Export preview
-  const debouncedUpdateExportPreview = useDebouncedCallback(() => {
+  // Export preview thumbnail (immediate, non-debounced)
+  const updateExportPreview = useCallback(() => {
     const c = exportPreviewRef.current;
     if (!c || !active) return;
     c.width = 240;
@@ -423,56 +513,53 @@ export function EditorPage() {
     const ctx = c.getContext('2d');
     if (!ctx) return;
     renderItem(active, ctx, 240);
-
-    // Estimate size
-    const fullSize = CANVAS_SIZE * exportMultiplier;
-    if (exportFormat === 'svg') {
-      const stmp = document.createElement('canvas');
-      stmp.width = Math.min(fullSize, 400);
-      stmp.height = Math.min(fullSize, 400);
-      const sctx = stmp.getContext('2d');
-      if (sctx) {
-        renderItem(active, sctx, stmp.width);
-        const dataUrl = stmp.toDataURL('image/png');
-        let pathD = '';
-        if (active.shapeId === 'custom' && active.customSvgPath) {
-          try {
-            const parsed = JSON.parse(active.customSvgPath);
-            pathD = parsed._svgMeta ? parsed.d : active.customSvgPath;
-          } catch { pathD = active.customSvgPath; }
-        } else {
-          const s = getShapeById(active.shapeId);
-          pathD = s?.path || '';
-        }
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${stmp.width} ${stmp.height}">` +
-          `<clipPath id="m"><path d="${pathD}" transform="scale(${stmp.width / 100})"/></clipPath>` +
-          `<image href="${dataUrl}" width="${stmp.width}" height="${stmp.height}" clip-path="url(#m)"/></svg>`;
-        const ratio = (fullSize / stmp.width) ** 2;
-        const estBytes = new Blob([svg]).size * ratio;
-        setExportSizeEstimate(formatBytes(estBytes));
-      }
-    } else {
-      const tmp = document.createElement('canvas');
-      tmp.width = Math.min(fullSize, 800);
-      tmp.height = Math.min(fullSize, 800);
-      const tctx = tmp.getContext('2d');
-      if (tctx) {
-        renderItem(active, tctx, tmp.width);
-        const q = exportQuality / 100;
-        // For PNG with quality < 100, simulate via JPEG re-encode
-        const fmt = exportFormat === 'png' && exportQuality < 100 ? 'jpeg' : exportFormat;
-        const dataUrl = tmp.toDataURL(`image/${fmt}`, fmt === 'jpeg' ? q : undefined);
-        const bytes = Math.round((dataUrl.length - 22) * 0.75);
-        const ratio = (fullSize / tmp.width) ** 2;
-        const estBytes = bytes * ratio;
-        setExportSizeEstimate(formatBytes(estBytes));
-      }
-    }
-  }, 150);
+  }, [active]);
 
   useEffect(() => {
-    debouncedUpdateExportPreview();
-  }, [active, exportFormat, exportQuality, exportMultiplier, debouncedUpdateExportPreview]);
+    updateExportPreview();
+  }, [updateExportPreview]);
+
+  // Size estimate (debounced, renders at full output size)
+  const debouncedSizeEstimate = useDebouncedCallback(() => {
+    if (!active) return;
+    const outW = exportWidth * exportMultiplier;
+    const outH = exportHeight * exportMultiplier;
+    const full = document.createElement('canvas');
+    full.width = outW; full.height = outH;
+    const fctx = full.getContext('2d');
+    if (!fctx) return;
+
+    if (exportFormat === 'svg') {
+      renderItem(active, fctx, outW, outH);
+      const dataUrl = full.toDataURL('image/png');
+      let pathD = '';
+      if (active.shapeId === 'custom' && active.customSvgPath) {
+        try {
+          const parsed = JSON.parse(active.customSvgPath);
+          pathD = parsed._svgMeta ? parsed.d : active.customSvgPath;
+        } catch { pathD = active.customSvgPath; }
+      } else {
+        const s = getShapeById(active.shapeId);
+        pathD = s?.path || '';
+      }
+      const borderPx = Math.min(outW, outH);
+      const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${outW} ${outH}">` +
+        `<clipPath id="m"><path d="${pathD}" transform="scale(${borderPx / 100})"/></clipPath>` +
+        `<image href="${dataUrl}" width="${outW}" height="${outH}" clip-path="url(#m)"/></svg>`;
+      setExportSizeEstimate(formatBytes(new Blob([svgStr]).size));
+    } else {
+      renderItem(active, fctx, outW, outH);
+      const mime = exportFormat === 'jpeg' ? 'image/jpeg' : `image/${exportFormat}`;
+      const q = exportFormat === 'jpeg' || exportFormat === 'webp' ? exportQuality / 100 : undefined;
+      full.toBlob((blob) => {
+        if (blob) setExportSizeEstimate(formatBytes(blob.size));
+      }, mime, q);
+    }
+  }, 300);
+
+  useEffect(() => {
+    debouncedSizeEstimate();
+  }, [active, exportFormat, exportQuality, exportMultiplier, exportWidth, exportHeight, debouncedSizeEstimate]);
 
   // ============================================
   // CANVAS INTERACTION (drag image)
@@ -507,15 +594,22 @@ export function EditorPage() {
     (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
   }, []);
 
-  // Canvas zoom (wheel + pinch) — preventDefault so page doesn't zoom
+  // Scroll over canvas adjusts image scale
+  const updateAdjustRef = useRef(updateAdjust);
+  updateAdjustRef.current = updateAdjust;
+  const activeRef = useRef(active);
+  activeRef.current = active;
   useEffect(() => {
     const wrap = canvasWrapRef.current;
     if (!wrap) return;
 
     const onWheel = (e: WheelEvent) => {
+      if (!activeRef.current) return;
       e.preventDefault();
-      const delta = -e.deltaY * 0.001;
-      setZoom(z => Math.max(0.2, Math.min(3, z + delta)));
+      const delta = -e.deltaY * 0.05;
+      const cur = activeRef.current.adjust.scale;
+      const next = Math.max(10, Math.min(300, cur + delta));
+      updateAdjustRef.current({ scale: Math.round(next * 10) / 10 });
     };
 
     wrap.addEventListener('wheel', onWheel, { passive: false });
@@ -532,84 +626,106 @@ export function EditorPage() {
   // ============================================
   // EXPORT
   // ============================================
-  const downloadCurrent = useCallback(async () => {
-    if (!active) return;
-    const size = CANVAS_SIZE * exportMultiplier;
+  const renderForExport = useCallback(async (item: ImageItem) => {
+    const outW = exportWidth * exportMultiplier;
+    const outH = exportHeight * exportMultiplier;
 
     if (exportFormat === 'svg') {
-      // Build an SVG that embeds the rendered raster
       const tmp = document.createElement('canvas');
-      tmp.width = size; tmp.height = size;
+      tmp.width = outW; tmp.height = outH;
       const tctx = tmp.getContext('2d');
-      if (!tctx) return;
-      renderItem(active, tctx, size);
+      if (!tctx) return null;
+      renderItem(item, tctx, outW, outH);
       const dataUrl = tmp.toDataURL('image/png');
-      // Get path
       let pathD = '';
-      if (active.shapeId === 'custom' && active.customSvgPath) {
+      if (item.shapeId === 'custom' && item.customSvgPath) {
         try {
-          const parsed = JSON.parse(active.customSvgPath);
-          if (parsed._svgMeta) { pathD = parsed.d; }
-          else { pathD = active.customSvgPath; }
-        } catch {
-          pathD = active.customSvgPath;
-        }
+          const parsed = JSON.parse(item.customSvgPath);
+          pathD = parsed._svgMeta ? parsed.d : item.customSvgPath;
+        } catch { pathD = item.customSvgPath; }
       } else {
-        const s = getShapeById(active.shapeId);
+        const s = getShapeById(item.shapeId);
         pathD = s?.path || '';
       }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-  <defs><clipPath id="m"><path d="${pathD}" transform="scale(${size / 100})"/></clipPath></defs>
-  <image href="${dataUrl}" width="${size}" height="${size}" clip-path="url(#m)"/>
+      const borderPx = Math.min(outW, outH);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${outW} ${outH}" width="${outW}" height="${outH}">
+  <defs><clipPath id="m"><path d="${pathD}" transform="scale(${borderPx / 100})"/></clipPath></defs>
+  <image href="${dataUrl}" width="${outW}" height="${outH}" clip-path="url(#m)"/>
 </svg>`;
       const blob = new Blob([svg], { type: 'image/svg+xml' });
-      triggerDownload(blob, `${active.name.replace(/\.[^.]+$/, '')}-mask.svg`);
-      showToast('SVG exported', 'success');
-      return;
+      return { blob, ext: 'svg', mime: 'image/svg+xml', previewUrl: dataUrl };
     }
 
     const tmp = document.createElement('canvas');
-    tmp.width = size; tmp.height = size;
+    tmp.width = outW; tmp.height = outH;
     const tctx = tmp.getContext('2d');
-    if (!tctx) return;
-    renderItem(active, tctx, size);
+    if (!tctx) return null;
+    renderItem(item, tctx, outW, outH);
 
-    const doExport = (canvas: HTMLCanvasElement, ext: string) => {
-      canvas.toBlob((blob) => {
-        if (!blob) { showToast('Export failed', 'danger'); return; }
-        triggerDownload(blob, `${active.name.replace(/\.[^.]+$/, '')}-mask.${ext}`);
-        showToast(`${exportFormat.toUpperCase()} exported`, 'success');
-      }, `image/${exportFormat === 'jpeg' ? 'jpeg' : exportFormat}`);
-    };
+    return new Promise<{ blob: Blob; ext: string; mime: string; previewUrl: string } | null>(resolve => {
+      const mime = exportFormat === 'jpeg' ? 'image/jpeg' : `image/${exportFormat}`;
+      const ext = exportFormat === 'jpeg' ? 'jpg' : exportFormat;
+      const q = exportFormat === 'jpeg' || exportFormat === 'webp' ? exportQuality / 100 : undefined;
 
-    if (exportFormat === 'png' && exportQuality < 100) {
-      const q = exportQuality / 100;
-      tmp.toBlob((jpegBlob) => {
-        if (!jpegBlob) { showToast('Export failed', 'danger'); return; }
-        const img = new Image();
-        const url = URL.createObjectURL(jpegBlob);
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          const pngCanvas = document.createElement('canvas');
-          pngCanvas.width = size; pngCanvas.height = size;
-          const pctx = pngCanvas.getContext('2d');
-          if (!pctx) return;
-          pctx.drawImage(img, 0, 0);
-          doExport(pngCanvas, 'png');
-        };
-        img.src = url;
-      }, 'image/jpeg', q);
-    } else {
-      doExport(tmp, exportFormat === 'jpeg' ? 'jpg' : exportFormat);
-    }
-  }, [active, exportFormat, exportQuality, exportMultiplier]);
+      const finalize = (canvas: HTMLCanvasElement) => {
+        canvas.toBlob((blob) => {
+          if (!blob) { resolve(null); return; }
+          const previewUrl = canvas.toDataURL(mime === 'image/jpeg' ? 'image/jpeg' : 'image/png');
+          resolve({ blob, ext, mime, previewUrl });
+        }, mime, q);
+      };
+
+      if (exportFormat === 'png' && exportQuality < 100) {
+        tmp.toBlob((jpegBlob) => {
+          if (!jpegBlob) { finalize(tmp); return; }
+          const img = new Image();
+          const url = URL.createObjectURL(jpegBlob);
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            const pngCanvas = document.createElement('canvas');
+            pngCanvas.width = outW; pngCanvas.height = outH;
+            const pctx = pngCanvas.getContext('2d');
+            if (!pctx) { resolve(null); return; }
+            pctx.drawImage(img, 0, 0);
+            finalize(pngCanvas);
+          };
+          img.src = url;
+        }, 'image/jpeg', exportQuality / 100);
+      } else {
+        finalize(tmp);
+      }
+    });
+  }, [exportFormat, exportQuality, exportMultiplier, exportWidth, exportHeight]);
+
+  const handleExportClick = useCallback(async () => {
+    if (!active) return;
+    const result = await renderForExport(active);
+    if (!result) { showToast('Export failed', 'danger'); return; }
+    setExportPreviewDataUrl(result.previewUrl);
+    setExportPreviewFilename(active.name.replace(/\.[^.]+$/, ''));
+    setShowExportModal(true);
+    // Store blob for download
+    (window as any).__exportBlob = result.blob;
+    (window as any).__exportExt = result.ext;
+  }, [active, renderForExport]);
+
+  const handleExportDownload = useCallback(() => {
+    const blob = (window as any).__exportBlob;
+    const ext = (window as any).__exportExt;
+    if (!blob) return;
+    triggerDownload(blob, `${exportPreviewFilename}-mask.${ext}`);
+    setShowExportModal(false);
+    setExportPreviewDataUrl(null);
+    showToast(`${ext.toUpperCase()} exported`, 'success');
+  }, [exportPreviewFilename]);
 
   const downloadAllAsZip = useCallback(async () => {
     if (images.length === 0) return;
     try {
       const JSZip = (await import('jszip')).default;
       const zip = new JSZip();
-      const size = CANVAS_SIZE * exportMultiplier;
+      const outW = exportWidth * exportMultiplier;
+      const outH = exportHeight * exportMultiplier;
       const actualFormat = exportFormat === 'svg' ? 'png' : exportFormat;
       const mime = `image/${actualFormat}`;
       const q = exportFormat === 'jpeg' || exportFormat === 'webp' ? exportQuality / 100 : undefined;
@@ -618,10 +734,10 @@ export function EditorPage() {
       for (let i = 0; i < images.length; i++) {
         const item = images[i];
         const tmp = document.createElement('canvas');
-        tmp.width = size; tmp.height = size;
+        tmp.width = outW; tmp.height = outH;
         const tctx = tmp.getContext('2d');
         if (!tctx) continue;
-        renderItem(item, tctx, size);
+        renderItem(item, tctx, outW, outH);
         const blob: Blob | null = await new Promise(res => tmp.toBlob(b => res(b), mime, q));
         if (blob) {
           const safeName = item.name.replace(/\.[^.]+$/, '').replace(/[^\w\-]+/g, '_') || `image-${i + 1}`;
@@ -635,7 +751,7 @@ export function EditorPage() {
       console.error(e);
       showToast('ZIP export failed', 'danger');
     }
-  }, [images, exportFormat, exportQuality, exportMultiplier]);
+  }, [images, exportFormat, exportQuality, exportMultiplier, exportWidth, exportHeight]);
 
   // ============================================
   // TEMPLATE LOADING (from URL hash query, once)
@@ -676,11 +792,15 @@ export function EditorPage() {
   // Auto-close mobile sheet on shape select
   // ============================================
   const applyShape = useCallback((shapeId: string) => {
-    updateActive({ shapeId, customSvgPath: undefined });
+    if (activeId) {
+      updateActive({ shapeId, customSvgPath: undefined });
+    } else {
+      setPendingShapeId(shapeId);
+    }
     if (isMobile) {
       setTimeout(() => setMobileTab(null), 300);
     }
-  }, [updateActive, isMobile]);
+  }, [updateActive, activeId, isMobile]);
 
   // ============================================
   // RESET
@@ -711,7 +831,7 @@ export function EditorPage() {
         {SHAPES.filter(s => s.category === shapeCat).map(s => (
           <button
             key={s.id}
-            className={`shape-item ${active?.shapeId === s.id ? 'active' : ''}`}
+            className={`shape-item ${(active?.shapeId || (!activeId && pendingShapeId)) === s.id ? 'active' : ''}`}
             onClick={() => applyShape(s.id)}
             title={s.name}
             aria-label={`Apply ${s.name} shape`}
@@ -730,12 +850,15 @@ export function EditorPage() {
     </div>
   );
 
-  const adjustPanel = active ? (
-    <div>
-      <SliderRow label="Scale" value={active.adjust.scale} min={10} max={300} unit="%" onChange={(v) => updateAdjust({ scale: v })} />
-      <SliderRow label="Rotation" value={active.adjust.rotation} min={-180} max={180} unit="°" onChange={(v) => updateAdjust({ rotation: v })} />
-      <SliderRow label="Offset X" value={active.adjust.offsetX} min={-100} max={100} unit="%" onChange={(v) => updateAdjust({ offsetX: v })} />
-      <SliderRow label="Offset Y" value={active.adjust.offsetY} min={-100} max={100} unit="%" onChange={(v) => updateAdjust({ offsetY: v })} />
+  const panelActive = active || EMPTY_ACTIVE;
+  const disabledClass = !active ? 'panel-disabled' : '';
+
+  const adjustPanel = (
+    <div className={disabledClass}>
+      <SliderRow label="Scale" value={panelActive.adjust.scale} min={10} max={300} unit="%" onChange={(v) => updateAdjust({ scale: v })} />
+      <SliderRow label="Rotation" value={panelActive.adjust.rotation} min={-180} max={180} unit="°" onChange={(v) => updateAdjust({ rotation: v })} />
+      <SliderRow label="Offset X" value={panelActive.adjust.offsetX} min={-100} max={100} unit="%" onChange={(v) => updateAdjust({ offsetX: v })} />
+      <SliderRow label="Offset Y" value={panelActive.adjust.offsetY} min={-100} max={100} unit="%" onChange={(v) => updateAdjust({ offsetY: v })} />
       <hr className="divider" />
       <div className="panel-section-title">Filter presets</div>
       <div className="filter-presets">
@@ -743,9 +866,9 @@ export function EditorPage() {
           <button
             key={p.id}
             type="button"
-            className={`filter-preset ${active.adjust.filter === p.id ? 'active' : ''}`}
+            className={`filter-preset ${panelActive.adjust.filter === p.id ? 'active' : ''}`}
             onClick={() => updateAdjust({ filter: p.id })}
-            aria-pressed={active.adjust.filter === p.id}
+            aria-pressed={panelActive.adjust.filter === p.id}
             aria-label={`Apply ${p.label} filter`}
             title={p.label}
           >
@@ -756,53 +879,24 @@ export function EditorPage() {
       </div>
       <hr className="divider" />
       <div className="panel-section-title">Image filters</div>
-      <SliderRow label="Brightness" value={active.adjust.brightness} min={0} max={200} unit="%" onChange={(v) => updateAdjust({ brightness: v })} />
-      <SliderRow label="Contrast" value={active.adjust.contrast} min={0} max={200} unit="%" onChange={(v) => updateAdjust({ contrast: v })} />
-      <SliderRow label="Saturation" value={active.adjust.saturation} min={0} max={200} unit="%" onChange={(v) => updateAdjust({ saturation: v })} />
-      <SliderRow label="Blur" value={active.adjust.blur} min={0} max={20} step={0.5} unit="px" onChange={(v) => updateAdjust({ blur: v })} />
+      <SliderRow label="Brightness" value={panelActive.adjust.brightness} min={0} max={200} unit="%" onChange={(v) => updateAdjust({ brightness: v })} />
+      <SliderRow label="Contrast" value={panelActive.adjust.contrast} min={0} max={200} unit="%" onChange={(v) => updateAdjust({ contrast: v })} />
+      <SliderRow label="Saturation" value={panelActive.adjust.saturation} min={0} max={200} unit="%" onChange={(v) => updateAdjust({ saturation: v })} />
+      <SliderRow label="Blur" value={panelActive.adjust.blur} min={0} max={20} step={0.5} unit="px" onChange={(v) => updateAdjust({ blur: v })} />
 
       <hr className="divider" />
       <button className="btn btn-secondary btn-block btn-sm" onClick={resetActive}>Reset all</button>
     </div>
-  ) : <EmptyState />;
+  );
 
-  const effectsPanel = active ? (
-    <div>
-      <ToggleRow label="Border" checked={active.effects.border} onChange={(v) => updateEffects({ border: v })} />
-      {active.effects.border && (
-        <>
-          <SliderRow label="Width" value={active.effects.borderSize} min={1} max={30} unit="px" onChange={(v) => updateEffects({ borderSize: v })} />
-          <ColorRow label="Color" value={active.effects.borderColor} onChange={(v) => updateEffects({ borderColor: v })} />
-        </>
-      )}
-      <hr className="divider" />
-      <ToggleRow label="Shadow" checked={active.effects.shadow} onChange={(v) => updateEffects({ shadow: v })} />
-      {active.effects.shadow && (
-        <>
-          <SliderRow label="Blur" value={active.effects.shadowBlur} min={0} max={80} unit="px" onChange={(v) => updateEffects({ shadowBlur: v })} />
-          <SliderRow label="Offset X" value={active.effects.shadowOffsetX} min={-40} max={40} unit="px" onChange={(v) => updateEffects({ shadowOffsetX: v })} />
-          <SliderRow label="Offset Y" value={active.effects.shadowOffsetY} min={-40} max={40} unit="px" onChange={(v) => updateEffects({ shadowOffsetY: v })} />
-          <ColorRow label="Color" value={active.effects.shadowColor} onChange={(v) => updateEffects({ shadowColor: v })} />
-        </>
-      )}
-      <hr className="divider" />
-      <ToggleRow label="Glow" checked={active.effects.glow} onChange={(v) => updateEffects({ glow: v })} />
-      {active.effects.glow && (
-        <>
-          <SliderRow label="Size" value={active.effects.glowSize} min={0} max={80} unit="px" onChange={(v) => updateEffects({ glowSize: v })} />
-          <ColorRow label="Color" value={active.effects.glowColor} onChange={(v) => updateEffects({ glowColor: v })} />
-        </>
-      )}
-    </div>
-  ) : <EmptyState />;
-
-  const bgPanel = active ? (
-    <div>
+  const designPanel = (
+    <div className={disabledClass}>
+      <div className="panel-section-title">Background</div>
       <div className="format-grid">
         {(['transparent', 'solid', 'gradient'] as const).map(t => (
           <button
             key={t}
-            className={`format-pill ${active.bg.type === t ? 'active' : ''}`}
+            className={`format-pill ${panelActive.bg.type === t ? 'active' : ''}`}
             onClick={() => updateBg({ type: t })}
             style={{ gridColumn: 'span 4', width: 'auto' }}
           >
@@ -810,32 +904,67 @@ export function EditorPage() {
           </button>
         ))}
       </div>
-      {active.bg.type !== 'transparent' && (
+      {panelActive.bg.type !== 'transparent' && (
         <>
-          <hr className="divider" />
-          <ColorRow label="Color" value={active.bg.color} onChange={(v) => updateBg({ color: v })} />
-          {active.bg.type === 'gradient' && (
-            <>
-              <ColorRow label="To" value={active.bg.color2} onChange={(v) => updateBg({ color2: v })} />
-              <SliderRow label="Angle" value={active.bg.angle} min={0} max={360} unit="°" onChange={(v) => updateBg({ angle: v })} />
-            </>
+          <div className="slider-row" style={{ marginTop: 8 }}>
+            <ColorRow label="Color" value={panelActive.bg.color} onChange={(v) => updateBg({ color: v })} />
+          </div>
+          {panelActive.bg.type === 'gradient' && (
+            <div className="slider-row">
+              <ColorRow label="To" value={panelActive.bg.color2} onChange={(v) => updateBg({ color2: v })} />
+              <SliderRow label="Angle" value={panelActive.bg.angle} min={0} max={360} unit="°" onChange={(v) => updateBg({ angle: v })} />
+            </div>
           )}
         </>
       )}
-    </div>
-  ) : <EmptyState />;
 
-  const exportPanel = active ? (
+      <hr className="divider" />
+      <div className="panel-section-title">Border</div>
+      <ToggleRow label="Border" checked={panelActive.effects.border} onChange={(v) => updateEffects({ border: v })} />
+      {panelActive.effects.border && (
+        <>
+          <SliderRow label="Width" value={panelActive.effects.borderSize} min={1} max={30} unit="px" onChange={(v) => updateEffects({ borderSize: v })} />
+          <ColorRow label="Color" value={panelActive.effects.borderColor} onChange={(v) => updateEffects({ borderColor: v })} />
+        </>
+      )}
+
+      <hr className="divider" />
+      <div className="panel-section-title">Shadow</div>
+      <ToggleRow label="Shadow" checked={panelActive.effects.shadow} onChange={(v) => updateEffects({ shadow: v })} />
+      {panelActive.effects.shadow && (
+        <>
+          <SliderRow label="Blur" value={panelActive.effects.shadowBlur} min={0} max={80} unit="px" onChange={(v) => updateEffects({ shadowBlur: v })} />
+          <SliderRow label="Offset X" value={panelActive.effects.shadowOffsetX} min={-40} max={40} unit="px" onChange={(v) => updateEffects({ shadowOffsetX: v })} />
+          <SliderRow label="Offset Y" value={panelActive.effects.shadowOffsetY} min={-40} max={40} unit="px" onChange={(v) => updateEffects({ shadowOffsetY: v })} />
+          <ColorRow label="Color" value={panelActive.effects.shadowColor} onChange={(v) => updateEffects({ shadowColor: v })} />
+        </>
+      )}
+
+      <hr className="divider" />
+      <div className="panel-section-title">Glow</div>
+      <ToggleRow label="Glow" checked={panelActive.effects.glow} onChange={(v) => updateEffects({ glow: v })} />
+      {panelActive.effects.glow && (
+        <>
+          <SliderRow label="Size" value={panelActive.effects.glowSize} min={0} max={80} unit="px" onChange={(v) => updateEffects({ glowSize: v })} />
+          <ColorRow label="Color" value={panelActive.effects.glowColor} onChange={(v) => updateEffects({ glowColor: v })} />
+        </>
+      )}
+    </div>
+  );
+
+  const exportPanel = (
     <div>
-      <div className="preview-tile" style={{ marginBottom: 16 }}>
-        <div className="thumb">
-          <canvas ref={exportPreviewRef} aria-label="Export preview" />
+      {active && (
+        <div className="preview-tile" style={{ marginBottom: 16 }}>
+          <div className="thumb">
+            <canvas ref={exportPreviewRef} aria-label="Export preview" />
+          </div>
+          <div className="meta">
+            <span>{exportWidth * exportMultiplier}×{exportHeight * exportMultiplier} · {exportFormat.toUpperCase()}</span>
+            <strong>{exportSizeEstimate}</strong>
+          </div>
         </div>
-        <div className="meta">
-          <span>{CANVAS_SIZE * exportMultiplier}×{CANVAS_SIZE * exportMultiplier} · {exportFormat.toUpperCase()}</span>
-          <strong>{exportSizeEstimate}</strong>
-        </div>
-      </div>
+      )}
 
       <div className="panel-section-title">Format</div>
       <div className="format-grid">
@@ -848,12 +977,53 @@ export function EditorPage() {
 
       {(exportFormat === 'jpeg' || exportFormat === 'webp' || exportFormat === 'png') && (
         <>
-          <div className="panel-section-title" style={{ marginTop: 16 }}>Quality</div>
-          <SliderRow label="Quality" value={exportQuality} min={20} max={100} unit="%" onChange={setExportQuality} />
+          <div className="panel-section-title" style={{ marginTop: 16 }}>Compress Quality</div>
+          <SliderRow label="Compress" value={exportQuality} min={20} max={100} unit="%" onChange={setExportQuality} />
         </>
       )}
 
-      <div className="panel-section-title" style={{ marginTop: 16 }}>Resolution</div>
+      <div className="panel-section-title" style={{ marginTop: 16 }}>Size
+        <button onClick={() => { setExportWidth(1000); setExportHeight(1000); setExportMultiplier(1); }} style={{ float: 'right', fontSize: 11, color: 'var(--color-text-muted)', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>Reset</button>
+      </div>
+      <div className="format-grid">
+        {[500, 1000, 2000, 3000].map(s => (
+          <button key={s} className={`format-pill ${exportWidth === s && exportHeight === s ? 'active' : ''}`} onClick={() => { setExportWidth(s); setExportHeight(s); }} style={{ gridColumn: 'span 1' }}>
+            {s < 1000 ? `${s}px` : `${s / 1000}K`}
+          </button>
+        ))}
+      </div>
+      <div className="format-grid" style={{ marginTop: 6 }}>
+        <button className={`format-pill ${exportWidth === 1080 && exportHeight === 1080 ? 'active' : ''}`} onClick={() => { setExportWidth(1080); setExportHeight(1080); }}>IG 1:1</button>
+        <button className={`format-pill ${exportWidth === 1200 && exportHeight === 675 ? 'active' : ''}`} onClick={() => { setExportWidth(1200); setExportHeight(675); }}>Tw 16:9</button>
+        <button className={`format-pill ${exportWidth === 1000 && exportHeight === 1500 ? 'active' : ''}`} onClick={() => { setExportWidth(1000); setExportHeight(1500); }}>Pin 2:3</button>
+        <button className={`format-pill ${exportWidth === 1920 && exportHeight === 1080 ? 'active' : ''}`} onClick={() => { setExportWidth(1920); setExportHeight(1080); }}>HD</button>
+      </div>
+      <div className="slider-row" style={{ marginTop: 8 }}>
+        <div className="slider-head">
+          <label>Width</label>
+          <span className="val mono">{exportWidth}px</span>
+        </div>
+        <input type="range" min={100} max={4000} step={10} value={exportWidth} onChange={(e) => { const v = Number(e.target.value); setExportWidth(v); if (lockAspect) setExportHeight(Math.round(v * (exportHeight / exportWidth))); }} aria-label="Export width" />
+      </div>
+      <div className="slider-row">
+        <div className="slider-head">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <label>Height</label>
+            <button
+              onClick={() => setLockAspect(c => !c)}
+              style={{ fontSize: 14, lineHeight: 1, opacity: lockAspect ? 1 : 0.4, color: lockAspect ? 'var(--color-accent)' : 'var(--color-text-muted)', transition: 'opacity 0.15s', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+              aria-label={lockAspect ? 'Unlock aspect ratio' : 'Lock aspect ratio'}
+              title={lockAspect ? 'Aspect ratio locked' : 'Aspect ratio unlocked'}
+            >
+              {lockAspect ? '🔗' : '⛓️‍💥'}
+            </button>
+          </div>
+          <span className="val mono">{exportHeight}px</span>
+        </div>
+        <input type="range" min={100} max={4000} step={10} value={exportHeight} onChange={(e) => { const v = Number(e.target.value); setExportHeight(v); if (lockAspect) setExportWidth(Math.round(v * (exportWidth / exportHeight))); }} aria-label="Export height" />
+      </div>
+
+      <div className="panel-section-title" style={{ marginTop: 12 }}>Multiplier</div>
       <div className="format-grid">
         {[1, 2, 3].map(m => (
           <button key={m} className={`format-pill ${exportMultiplier === m ? 'active' : ''}`} onClick={() => setExportMultiplier(m)} style={{ gridColumn: 'span 1' }}>
@@ -861,12 +1031,12 @@ export function EditorPage() {
           </button>
         ))}
         <div className="format-pill" style={{ background: 'transparent', border: 0, fontSize: 11, color: 'var(--color-text-muted)', textAlign: 'left', padding: '10px 0' }}>
-          {CANVAS_SIZE * exportMultiplier}px
+          {exportWidth * exportMultiplier}×{exportHeight * exportMultiplier}px
         </div>
       </div>
 
       <hr className="divider" />
-      <button className="btn btn-dark btn-block" onClick={downloadCurrent}>
+      <button className="btn btn-dark btn-block" onClick={handleExportClick} style={{ opacity: active ? 1 : 0.4 }} disabled={!active}>
         <DownloadIcon size={16} /> Export current
       </button>
       {images.length > 1 && (
@@ -875,7 +1045,7 @@ export function EditorPage() {
         </button>
       )}
     </div>
-  ) : <EmptyState />;
+  );
 
   // ============================================
   // RENDER
@@ -886,6 +1056,9 @@ export function EditorPage() {
       <aside className="editor-panel" aria-label="Shapes panel">
         <div className="panel-header">
           <h2>Shapes</h2>
+          <button className="btn btn-sm btn-secondary" onClick={() => fileInputRef.current?.click()} style={{ fontSize: 11, gap: 4 }}>
+            <UploadIcon size={12} /> Upload
+          </button>
         </div>
         <div className="panel-content scrollbar-thin">
           {shapesPanel}
@@ -900,12 +1073,22 @@ export function EditorPage() {
         onDragLeave={() => setIsDragging(false)}
         onDrop={onDropFiles}
       >
+        {/* Sample image toggle */}
         {images.length === 0 ? (
-          <div className="canvas-empty-state">
+          <div className="sample-image-toggle" onClick={loadSample} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadSample(); } }}>
+            Try with sample image →
+          </div>
+        ) : hasSample ? (
+          <div className="sample-image-toggle loaded" onClick={removeSample} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); removeSample(); } }}>
+            ✕ Remove sample image
+          </div>
+        ) : null}
+        {images.length === 0 ? (
+          <div className="canvas-empty-state" onClick={() => fileInputRef.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}>
             <ImageIcon size={64} />
             <h2>Drop an image to begin</h2>
-            <p>Or click upload. PNG, JPG, WebP, GIF — up to 25 MB. Process up to 5 at once.</p>
-            <button className="btn btn-dark" onClick={() => fileInputRef.current?.click()}>
+            <p>Or click anywhere. PNG, JPG, WebP, GIF — up to 25 MB. Process up to 5 at once.</p>
+            <button className="btn btn-dark" onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>
               <UploadIcon size={16} /> Upload Image
             </button>
           </div>
@@ -981,7 +1164,7 @@ export function EditorPage() {
       {/* RIGHT PANEL: Adjust / Effects / BG / Export (desktop only — accordion via tabs) */}
       <aside className="editor-panel right" aria-label="Properties panel">
         <RightPanelTabs
-          adjustPanel={adjustPanel} effectsPanel={effectsPanel} bgPanel={bgPanel} exportPanel={exportPanel} />
+          adjustPanel={adjustPanel} designPanel={designPanel} exportPanel={exportPanel} hasImage={active !== null} />
       </aside>
 
       {/* Mobile bottom tabbar */}
@@ -993,11 +1176,8 @@ export function EditorPage() {
           <button className={`mobile-tab ${mobileTab === 'adjust' ? 'active' : ''}`} onClick={() => setMobileTab('adjust')}>
             <SlidersIcon size={22} /><span>Adjust</span>
           </button>
-          <button className={`mobile-tab ${mobileTab === 'effects' ? 'active' : ''}`} onClick={() => setMobileTab('effects')}>
-            <SparklesIcon size={22} /><span>Effects</span>
-          </button>
-          <button className={`mobile-tab ${mobileTab === 'bg' ? 'active' : ''}`} onClick={() => setMobileTab('bg')}>
-            <ImageIcon size={22} /><span>BG</span>
+          <button className={`mobile-tab ${mobileTab === 'design' ? 'active' : ''}`} onClick={() => setMobileTab('design')}>
+            <SparklesIcon size={22} /><span>Design</span>
           </button>
           <button className={`mobile-tab ${mobileTab === 'export' ? 'active' : ''}`} onClick={() => setMobileTab('export')}>
             <DownloadIcon size={22} /><span>Export</span>
@@ -1017,10 +1197,30 @@ export function EditorPage() {
       >
         {mobileTab === 'shapes' && shapesPanel}
         {mobileTab === 'adjust' && adjustPanel}
-        {mobileTab === 'effects' && effectsPanel}
-        {mobileTab === 'bg' && bgPanel}
+        {mobileTab === 'design' && designPanel}
         {mobileTab === 'export' && exportPanel}
       </BottomSheet>
+
+      {/* Export preview modal */}
+      {showExportModal && exportPreviewDataUrl && (
+        <div className="export-modal-overlay" onClick={() => { setShowExportModal(false); setExportPreviewDataUrl(null); }}>
+          <div className="export-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="export-modal-close" onClick={() => { setShowExportModal(false); setExportPreviewDataUrl(null); }} aria-label="Close preview">
+              <CloseIcon />
+            </button>
+            <div className="export-modal-preview">
+              <img src={exportPreviewDataUrl} alt="Export preview" />
+            </div>
+            <div className="export-modal-meta">
+              <span>{exportWidth * exportMultiplier}×{exportHeight * exportMultiplier}</span>
+              <span className="export-modal-estimate">{exportSizeEstimate}</span>
+            </div>
+            <button className="btn btn-dark btn-block" onClick={handleExportDownload}>
+              <DownloadIcon size={16} /> Download {exportFormat.toUpperCase()}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Hidden file input */}
       <input
@@ -1041,18 +1241,18 @@ export function EditorPage() {
 
 interface RightPanelProps {
   adjustPanel: React.ReactNode;
-  effectsPanel: React.ReactNode;
-  bgPanel: React.ReactNode;
+  designPanel: React.ReactNode;
   exportPanel: React.ReactNode;
+  hasImage: boolean;
 }
 
-function RightPanelTabs({ adjustPanel, effectsPanel, bgPanel, exportPanel }: RightPanelProps) {
-  const [tab, setTab] = useState<'adjust' | 'effects' | 'bg' | 'export'>('adjust');
+function RightPanelTabs({ adjustPanel, designPanel, exportPanel, hasImage }: RightPanelProps) {
+  const [tab, setTab] = useState<'adjust' | 'design' | 'export'>('adjust');
   return (
     <>
       <div className="panel-header" style={{ padding: 0, borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ display: 'flex', width: '100%' }}>
-          {(['adjust', 'effects', 'bg', 'export'] as const).map(t => (
+          {(['adjust', 'design', 'export'] as const).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -1060,19 +1260,18 @@ function RightPanelTabs({ adjustPanel, effectsPanel, bgPanel, exportPanel }: Rig
                 flex: 1, padding: '14px 8px', fontSize: 12, fontWeight: 600,
                 color: tab === t ? 'var(--color-text)' : 'var(--color-text-muted)',
                 background: tab === t ? 'var(--color-bg-muted)' : 'transparent',
-                borderBottom: tab === t ? '2px solid var(--color-accent)' : '2px solid transparent',
+                borderBottom: tab === t ? `2px solid ${hasImage ? 'var(--color-accent)' : 'var(--color-border-strong)'}` : '2px solid transparent',
                 textTransform: 'uppercase', letterSpacing: '0.06em',
               }}
             >
-              {t === 'bg' ? 'BG' : t}
+              {t}
             </button>
           ))}
         </div>
       </div>
       <div className="panel-content scrollbar-thin">
         {tab === 'adjust' && adjustPanel}
-        {tab === 'effects' && effectsPanel}
-        {tab === 'bg' && bgPanel}
+        {tab === 'design' && designPanel}
         {tab === 'export' && exportPanel}
       </div>
     </>
