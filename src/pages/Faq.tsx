@@ -3,13 +3,13 @@ import { PlusIcon, SearchIcon } from '../Icons';
 
 const FAQS = [
   { cat: 'Getting Started', q: 'How do I upload an image?', a: 'Click the Upload button or drag-and-drop an image file directly onto the canvas. We support JPG, PNG, WebP, and GIF up to 25 MB per file.' },
-  { cat: 'Getting Started', q: 'Do I need an account?', a: 'No. Image Shape Changer works entirely in your browser with no signup required. Your work stays on your device.' },
-  { cat: 'Getting Started', q: 'Is Image Shape Changer free?', a: 'Yes, the full editor is free to use. There are no paid tiers or hidden features.' },
+  { cat: 'Getting Started', q: 'Do I need an account?', a: 'No. Change Image Shape works entirely in your browser with no signup required. Your work stays on your device.' },
+  { cat: 'Getting Started', q: 'Is Change Image Shape free?', a: 'Yes, the full editor is free to use. There are no paid tiers or hidden features.' },
   { cat: 'Getting Started', q: 'Which browsers are supported?', a: 'The latest versions of Chrome, Firefox, Safari, and Edge — on desktop, tablet, and mobile.' },
 
   { cat: 'Privacy', q: 'Where are my images stored?', a: 'Nowhere except your own device. All processing happens in your browser via Canvas APIs. We never see, store, or transmit your images.' },
   { cat: 'Privacy', q: 'Do you use analytics or tracking?', a: 'No third-party tracking, no analytics scripts, no cookies — by design.' },
-  { cat: 'Privacy', q: 'Can I use Image Shape Changer offline?', a: 'Once the page is loaded, most features work without an internet connection. Fonts may degrade gracefully to system defaults.' },
+  { cat: 'Privacy', q: 'Can I use Change Image Shape offline?', a: 'Once the page is loaded, most features work without an internet connection. Fonts may degrade gracefully to system defaults.' },
 
   { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 45 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic. Plus unlimited custom SVG uploads.' },
   { cat: 'Shapes', q: 'Can I upload my own SVG?', a: 'Yes. Use the "Custom SVG" dropzone in the Shapes panel. We support paths, circles, rectangles, polygons, and ellipses.' },
@@ -26,7 +26,7 @@ const FAQS = [
   { cat: 'Export', q: 'Can I export all images at once?', a: 'Yes — click "Export All as ZIP" to bundle every loaded image into a single archive.' },
   { cat: 'Export', q: 'How do I get a transparent background?', a: 'In the Background panel, select "Transparent" and export as PNG, WebP, or SVG (JPEG does not support transparency).' },
 
-  { cat: 'Mobile', q: 'Does Image Shape Changer work on phones?', a: 'Yes — the editor is fully responsive. On mobile, the controls appear in bottom-sheet modals with live preview thumbnails.' },
+  { cat: 'Mobile', q: 'Does Change Image Shape work on phones?', a: 'Yes — the editor is fully responsive. On mobile, the controls appear in bottom-sheet modals with live preview thumbnails.' },
   { cat: 'Mobile', q: 'Why does the modal cover my image on mobile?', a: 'Drag the modal handle down to enter compact mode (25% height), revealing your canvas. A live preview thumbnail also remains visible in the modal at all times.' },
   { cat: 'Mobile', q: 'Can I use my phone camera?', a: 'Yes — tap upload and your browser will offer the camera as a source.' },
 

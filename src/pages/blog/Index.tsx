@@ -11,7 +11,7 @@ const POSTS = [
   {
     slug: 'transparent-background',
     title: 'How to Make an Image Background Transparent — Free Guide',
-    desc: 'A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Image Shape Changer.',
+    desc: 'A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Change Image Shape.',
     date: 'June 3, 2026',
     readTime: '4 min read',
   },
@@ -26,7 +26,7 @@ const POSTS = [
 
 export function BlogIndex() {
   useEffect(() => {
-    document.title = 'Blog — Image Shape Changer';
+    document.title = 'Blog — Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.');
   }, []);
@@ -63,7 +63,7 @@ export function BlogIndex() {
 
 export function BlogPostLayout({ title, desc, date, readTime, slug, children }: { title: string; desc: string; date: string; readTime: string; slug?: string; children: React.ReactNode }) {
   useEffect(() => {
-    document.title = `${title} — Image Shape Changer`;
+    document.title = `${title} — Change Image Shape`;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', desc);
 
@@ -87,12 +87,12 @@ export function BlogPostLayout({ title, desc, date, readTime, slug, children }: 
         "dateModified": new Date(date).toISOString(),
         "author": {
           "@type": "Organization",
-          "name": "Image Shape Changer",
+          "name": "Change Image Shape",
           "url": "https://imageshapechanger.com"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Image Shape Changer",
+          "name": "Change Image Shape",
           "logo": {
             "@type": "ImageObject",
             "url": "https://imageshapechanger.com/og-image.png"

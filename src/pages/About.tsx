@@ -1,12 +1,3 @@
-const STACK = [
-  { name: 'React 19', desc: 'UI framework' },
-  { name: 'TypeScript', desc: 'Type safety' },
-  { name: 'Canvas 2D API', desc: 'Rendering' },
-  { name: 'Canvas API', desc: 'Downloads' },
-  { name: 'JSZip', desc: 'Batch exports' },
-  { name: 'Tailwind CSS', desc: 'Styling' },
-];
-
 export function AboutPage() {
   return (
     <main>
@@ -23,7 +14,7 @@ export function AboutPage() {
             <div>
               <h2>Mission</h2>
               <p>
-                Image Shape Changer exists because powerful image editing shouldn't require uploading your photos
+                Change Image Shape exists because powerful image editing shouldn't require uploading your photos
                 to a stranger's server. We believe in <strong>local-first software</strong> — the kind that
                 works fast, works offline, and works without watching you.
               </p>
@@ -37,26 +28,6 @@ export function AboutPage() {
                 We collect no data. There is no backend. There is no analytics endpoint. The application
                 is a static bundle of HTML, CSS, and JavaScript that runs in your browser. Once loaded,
                 you could turn off your internet and most features would still work.
-              </p>
-            </div>
-
-            <div>
-              <h2>Built with</h2>
-              <p>An intentionally minimal stack — favoring web standards over heavy abstractions.</p>
-              <div className="stack-grid">
-                {STACK.map(s => (
-                  <div key={s.name} className="stack-item">
-                    <div className="name">{s.name}</div>
-                    <div className="desc">{s.desc}</div>
-                  </div>
-                ))}
-              </div>
-
-              <h2 style={{ marginTop: 32 }}>Design</h2>
-              <p>
-                The visual language draws from editorial publishing and Awwwards-honored portfolios:
-                generous whitespace, restrained color, confident typography. Every element should feel
-                deliberate — never decorative.
               </p>
             </div>
           </div>

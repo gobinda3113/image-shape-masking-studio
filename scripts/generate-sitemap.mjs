@@ -38,7 +38,7 @@ function urlEntry({ path, priority, freq }) {
     <priority>${priority}</priority>
     <image:image>
       <image:loc>${ogImage}</image:loc>
-      <image:title>Image Shape Changer</image:title>
+      <image:title>Change Image Shape</image:title>
     </image:image>
   </url>`;
 }

@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 
 export function NotFoundPage({ onNavigate }: { onNavigate: (r: string) => void }) {
   useEffect(() => {
-    document.title = '404 — Image Shape Changer';
+    document.title = '404 — Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Page not found. Image Shape Changer is a free image shape changer and masking studio that runs 100% in your browser.');
+    if (descEl) descEl.setAttribute('content', 'Page not found. Change Image Shape is a free image shape changer and masking studio that runs 100% in your browser.');
   }, []);
 
   return (

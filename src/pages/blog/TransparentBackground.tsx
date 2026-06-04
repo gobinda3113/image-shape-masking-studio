@@ -5,14 +5,14 @@ export function TransparentBackground() {
   return (
     <BlogPostLayout
       title="How to Make an Image Background Transparent — Free Guide"
-      desc="A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Image Shape Changer."
+      desc="A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Change Image Shape."
       date="June 3, 2026"
       readTime="4 min read"
       slug="transparent-background"
     >
       <p>
         Transparent backgrounds are essential for logos, product photos, stickers, and design assets. 
-        With Image Shape Changer, you can export masked images with transparent backgrounds — completely free, 
+        With Change Image Shape, you can export masked images with transparent backgrounds — completely free, 
         directly in your browser.
       </p>
 
@@ -27,7 +27,7 @@ export function TransparentBackground() {
 
       <h3>Step 1: Upload to the Editor</h3>
       <p>
-        Open the <a href="/editor">Image Shape Changer editor</a> and upload your image. 
+        Open the <a href="/editor">Change Image Shape editor</a> and upload your image. 
         Any standard format works — JPG, PNG, or WebP.
       </p>
 

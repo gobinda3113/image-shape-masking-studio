@@ -16,9 +16,9 @@ export function FreeImageShapeEditor() {
         how they compare.
       </p>
 
-      <h2>1. Image Shape Changer — Best Overall</h2>
+      <h2>1. Change Image Shape — Best Overall</h2>
       <p>
-        <strong>Our tool</strong> (<a href="/">Image Shape Changer</a>) offers 45+ built-in shapes including 
+        <strong>Our tool</strong> (<a href="/">Change Image Shape</a>) offers 45+ built-in shapes including 
         circle, heart, star, hexagon, triangle, diamond, and organic blobs. Key advantages:
       </p>
       <ul>
@@ -49,9 +49,9 @@ export function FreeImageShapeEditor() {
         Premium features require payment.
       </p>
 
-      <h2>Why Choose Image Shape Changer?</h2>
+      <h2>Why Choose Change Image Shape?</h2>
       <p>
-        For a dedicated shape masking tool, Image Shape Changer wins on <strong>privacy</strong> (no uploads), 
+        For a dedicated shape masking tool, Change Image Shape wins on <strong>privacy</strong> (no uploads), 
         <strong>variety</strong> (45+ shapes plus custom SVGs), and <strong>price</strong> (completely free with 
         no hidden tiers). If you need full graphic design with templates, Canva is a better fit. But for pure 
         shape masking — especially with privacy in mind — our tool is unmatched.
@@ -59,7 +59,7 @@ export function FreeImageShapeEditor() {
 
       <p style={{ marginTop: 24, textAlign: 'center' }}>
         <a href="/editor" className="btn btn-dark">
-          Try Image Shape Changer Free <ArrowRightIcon size={16} />
+          Try Change Image Shape Free <ArrowRightIcon size={16} />
         </a>
       </p>
 

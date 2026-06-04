@@ -27,7 +27,7 @@ export function CropImageToCircle() {
 
       <h3>Step 1: Upload Your Image</h3>
       <p>
-        Go to the <a href="/editor">Image Shape Changer editor</a>. Click the upload button or drag and drop your 
+        Go to the <a href="/editor">Change Image Shape editor</a>. Click the upload button or drag and drop your 
         image directly onto the canvas. We support JPG, PNG, WebP, and GIF files up to 25 MB.
       </p>
 

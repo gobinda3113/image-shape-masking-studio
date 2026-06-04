@@ -37,14 +37,14 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
     <>
       <header className="site-header">
         <div className="nav-container">
-          <a href="/" className="nav-logo" onClick={(e) => navigate(e, '/')} aria-label="Image Shape Changer Home">
+          <a href="/" className="nav-logo" onClick={(e) => navigate(e, '/')} aria-label="Change Image Shape Home">
             <span className="nav-logo-mark">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa5d29" aria-hidden="true">
                 <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
                 <path opacity="0.6" d="M2 15.5l10 6.5 10-6.5L12 9z" />
               </svg>
             </span>
-            <span>Image Shape Changer</span>
+            <span>Change Image Shape</span>
           </a>
 
           {!minimal && (
@@ -108,7 +108,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
                   <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
                 </svg>
               </span>
-              <span>Image Shape Changer</span>
+              <span>Change Image Shape</span>
             </span>
             <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="btn btn-icon btn-ghost">
               <CloseIcon />
@@ -160,7 +160,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
                 <path opacity="0.6" d="M2 15.5l10 6.5 10-6.5L12 9z" />
               </svg>
             </span>
-            <span>Image Shape Changer</span>
+            <span>Change Image Shape</span>
           </span>
           <p>Transform photos with shape masks. Free, private, browser-based — no uploads, no signups.</p>
         </div>
@@ -188,7 +188,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Image Shape Changer. Built with care.</span>
+        <span>© {new Date().getFullYear()} Change Image Shape. Built with care.</span>
         <span>100% Client-side · Privacy First</span>
       </div>
     </footer>

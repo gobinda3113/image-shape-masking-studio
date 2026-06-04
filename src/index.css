@@ -519,6 +519,45 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 .format-pill { padding: 10px 8px; font-size: 12px; font-weight: 600; border-radius: 8px; background: var(--color-bg); border: 1px solid var(--color-border); }
 .format-pill.active { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
 
+/* Filter presets */
+.filter-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.filter-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+.filter-preset:hover { border-color: var(--color-text-muted); }
+.filter-preset:active { transform: scale(0.97); }
+.filter-preset.active {
+  border-color: var(--color-accent, var(--color-text));
+  background: var(--color-bg-muted);
+  box-shadow: 0 0 0 1px var(--color-accent, var(--color-text)) inset;
+}
+.filter-preset-swatch {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+}
+.filter-preset-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
 /* Preview tile (export preview) */
 .preview-tile {
   background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 12px; padding: 12px;

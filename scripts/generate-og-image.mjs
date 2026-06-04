@@ -69,7 +69,7 @@ const HTML = `<!DOCTYPE html>
   <div class="decor d2"></div>
   <div class="container">
     <div class="icon"><div class="icon-inner"></div></div>
-    <h1>Image Shape Changer</h1>
+    <h1>Change Image Shape</h1>
     <p>Crop photos into beautiful shapes — circles, hearts, stars, polygons, and custom SVGs. 100% free, private, client-side.</p>
     <div class="badge">No signup &bull; No uploads &bull; No watermarks</div>
   </div>

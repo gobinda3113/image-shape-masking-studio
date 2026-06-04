@@ -1,4 +1,4 @@
-# Image Shape Changer
+# Change Image Shape
 
 Transform photos into 100+ geometric and organic shapes. Real-time editing, custom SVG uploads, batch export — all in your browser, no uploads required.
 

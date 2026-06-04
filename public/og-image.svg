@@ -20,7 +20,7 @@
   <path d="M400 300 L500 360 L500 420 L400 360 Z" fill="url(#acc)" opacity="0.6"/>
   <path d="M600 300 L500 360 L500 420 L600 360 Z" fill="url(#acc)" opacity="0.4"/>
   <!-- Text -->
-  <text x="600" y="460" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-1">Image Shape Changer</text>
+  <text x="600" y="460" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-1">Change Image Shape</text>
   <text x="600" y="510" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="500" fill="#94a3b8" text-anchor="middle" letter-spacing="0.5">Free Online Photo Shape Masking Tool</text>
   <text x="600" y="560" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="400" fill="#64748b" text-anchor="middle">100+ shapes · Real-time editing · 100% client-side</text>
 </svg>

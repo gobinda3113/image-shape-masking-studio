@@ -23,28 +23,28 @@ import { FreeImageShapeEditor } from './pages/blog/FreeImageShapeEditor';
 // Map route → metadata for SEO and titles
 const ROUTE_META: Record<string, { title: string; desc: string }> = {
   '/': {
-    title: 'Image Shape Changer',
+    title: 'Change Image Shape',
     desc: 'Transform photos with 100+ shape masks. Real-time editing, custom SVG support, batch export. 100% client-side processing.',
   },
   '/editor': {
-    title: 'Editor — Image Shape Changer',
-    desc: 'The Image Shape Changer editor: real-time photo masking with 45+ shapes, custom SVGs, adjustments, effects, and export.',
+    title: 'Editor — Change Image Shape',
+    desc: 'The Change Image Shape editor: real-time photo masking with 45+ shapes, custom SVGs, adjustments, effects, and export.',
   },
   '/templates': {
-    title: 'Templates — Image Shape Changer',
+    title: 'Templates — Change Image Shape',
     desc: 'Browse 24+ professionally designed templates for social media, branding, print, and web.',
   },
   '/learn': {
-    title: 'Learn — Image Shape Changer',
-    desc: 'Tutorials and guides for getting the most out of Image Shape Changer: shapes, effects, exports.',
+    title: 'Learn — Change Image Shape',
+    desc: 'Tutorials and guides for getting the most out of Change Image Shape: shapes, effects, exports.',
   },
   '/faq': {
-    title: 'FAQ — Image Shape Changer',
-    desc: 'Common questions about Image Shape Changer: privacy, exports, browser support, custom SVGs and more.',
+    title: 'FAQ — Change Image Shape',
+    desc: 'Common questions about Change Image Shape: privacy, exports, browser support, custom SVGs and more.',
   },
   '/about': {
-    title: 'About — Image Shape Changer',
-    desc: 'About Image Shape Changer — a local-first image editor. Your photos never leave your device.',
+    title: 'About — Change Image Shape',
+    desc: 'About Change Image Shape — a local-first image editor. Your photos never leave your device.',
   },
   '/shapes/circle': {
     title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
@@ -71,7 +71,7 @@ const ROUTE_META: Record<string, { title: string; desc: string }> = {
     desc: 'Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks.',
   },
   '/blog': {
-    title: 'Blog — Image Shape Changer',
+    title: 'Blog — Change Image Shape',
     desc: 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.',
   },
   '/blog/crop-image-to-circle': {
@@ -80,7 +80,7 @@ const ROUTE_META: Record<string, { title: string; desc: string }> = {
   },
   '/blog/transparent-background': {
     title: 'How to Make an Image Background Transparent — Free Guide',
-    desc: 'A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Image Shape Changer.',
+    desc: 'A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Change Image Shape.',
   },
   '/blog/free-image-shape-editor': {
     title: 'Best Free Image Shape Editors — A Complete Comparison',

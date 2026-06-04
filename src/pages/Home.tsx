@@ -65,7 +65,7 @@ export function HomePage({ onNavigate }: Props) {
       <section className="page-section" style={{ background: 'var(--color-bg-elevated)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container">
           <div style={{ marginBottom: 48, textAlign: 'center', maxWidth: 640, marginInline: 'auto' }}>
-            <div className="eyebrow" style={{ marginBottom: 12 }}>Why Image Shape Changer</div>
+            <div className="eyebrow" style={{ marginBottom: 12 }}>Why Change Image Shape</div>
             <h2 className="display-md">Designed for clarity, built for speed.</h2>
           </div>
 

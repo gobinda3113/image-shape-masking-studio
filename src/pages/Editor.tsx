@@ -30,6 +30,8 @@ interface EffectConfig {
   glowColor: string;
 }
 
+type FilterPresetId = 'none' | 'grayscale' | 'sepia' | 'vintage' | 'cool' | 'warm';
+
 interface AdjustConfig {
   scale: number;       // 10-300 (percent)
   rotation: number;    // -180 to 180
@@ -39,6 +41,30 @@ interface AdjustConfig {
   contrast: number;    // 0-200
   saturation: number;  // 0-200
   blur: number;        // 0-20
+  filter: FilterPresetId;
+}
+
+interface FilterPreset {
+  id: FilterPresetId;
+  label: string;
+  filter: string;
+  overlay?: { color: string; alpha: number; mode: GlobalCompositeOperation };
+  swatch: string;
+}
+
+const FILTER_PRESETS: FilterPreset[] = [
+  { id: 'none',      label: 'Original',  filter: '',                                                                  swatch: 'linear-gradient(135deg, #d1d5db, #6b7280)' },
+  { id: 'grayscale', label: 'B&W',       filter: 'grayscale(100%)',                                                   swatch: 'linear-gradient(135deg, #e5e7eb, #1f2937)' },
+  { id: 'sepia',     label: 'Sepia',     filter: 'sepia(100%) contrast(95%) brightness(105%)',                        swatch: 'linear-gradient(135deg, #d6b178, #6b4423)' },
+  { id: 'vintage',   label: 'Vintage',   filter: 'sepia(45%) contrast(85%) brightness(108%) saturate(80%)',           swatch: 'linear-gradient(135deg, #e8c39e, #8b6f47)' },
+  { id: 'cool',      label: 'Cool',      filter: 'saturate(110%) brightness(98%)',
+    overlay: { color: '#4a90e2', alpha: 0.28, mode: 'source-atop' as GlobalCompositeOperation },                      swatch: 'linear-gradient(135deg, #93c5fd, #1e40af)' },
+  { id: 'warm',      label: 'Warm',      filter: 'saturate(110%) brightness(102%)',
+    overlay: { color: '#ff7a3d', alpha: 0.28, mode: 'source-atop' as GlobalCompositeOperation },                      swatch: 'linear-gradient(135deg, #fdba74, #c2410c)' },
+];
+
+function getFilterPreset(id: FilterPresetId): FilterPreset {
+  return FILTER_PRESETS.find(p => p.id === id) || FILTER_PRESETS[0];
 }
 
 interface ImageItem {
@@ -56,6 +82,7 @@ interface ImageItem {
 const DEFAULT_ADJUST: AdjustConfig = {
   scale: 100, rotation: 0, offsetX: 0, offsetY: 0,
   brightness: 100, contrast: 100, saturation: 100, blur: 0,
+  filter: 'none',
 };
 const DEFAULT_EFFECTS: EffectConfig = {
   border: false, borderSize: 4, borderColor: '#ffffff',
@@ -172,11 +199,13 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number
   ctx.save();
   ctx.clip(path);
 
+  const preset = getFilterPreset(item.adjust.filter);
   const filters: string[] = [];
   if (item.adjust.brightness !== 100) filters.push(`brightness(${item.adjust.brightness}%)`);
   if (item.adjust.contrast !== 100) filters.push(`contrast(${item.adjust.contrast}%)`);
   if (item.adjust.saturation !== 100) filters.push(`saturate(${item.adjust.saturation}%)`);
   if (item.adjust.blur > 0) filters.push(`blur(${item.adjust.blur}px)`);
+  if (preset.filter) filters.push(preset.filter);
   ctx.filter = filters.length ? filters.join(' ') : 'none';
 
   const img = item.img;
@@ -188,9 +217,21 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, size: number
   const cx = size / 2 + (item.adjust.offsetX / 100) * (size / 2);
   const cy = size / 2 + (item.adjust.offsetY / 100) * (size / 2);
 
+  ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate((item.adjust.rotation * Math.PI) / 180);
   ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
+
+  // Color overlay for warm/cool tints (paints only over existing pixels in clipped area)
+  if (preset.overlay) {
+    ctx.filter = 'none';
+    ctx.globalCompositeOperation = preset.overlay.mode;
+    ctx.globalAlpha = preset.overlay.alpha;
+    ctx.fillStyle = preset.overlay.color;
+    ctx.fillRect(0, 0, size, size);
+  }
+
   ctx.restore();
 
   // Border
@@ -695,6 +736,24 @@ export function EditorPage() {
       <SliderRow label="Rotation" value={active.adjust.rotation} min={-180} max={180} unit="°" onChange={(v) => updateAdjust({ rotation: v })} />
       <SliderRow label="Offset X" value={active.adjust.offsetX} min={-100} max={100} unit="%" onChange={(v) => updateAdjust({ offsetX: v })} />
       <SliderRow label="Offset Y" value={active.adjust.offsetY} min={-100} max={100} unit="%" onChange={(v) => updateAdjust({ offsetY: v })} />
+      <hr className="divider" />
+      <div className="panel-section-title">Filter presets</div>
+      <div className="filter-presets">
+        {FILTER_PRESETS.map(p => (
+          <button
+            key={p.id}
+            type="button"
+            className={`filter-preset ${active.adjust.filter === p.id ? 'active' : ''}`}
+            onClick={() => updateAdjust({ filter: p.id })}
+            aria-pressed={active.adjust.filter === p.id}
+            aria-label={`Apply ${p.label} filter`}
+            title={p.label}
+          >
+            <span className="filter-preset-swatch" style={{ background: p.swatch }} aria-hidden="true" />
+            <span className="filter-preset-label">{p.label}</span>
+          </button>
+        ))}
+      </div>
       <hr className="divider" />
       <div className="panel-section-title">Image filters</div>
       <SliderRow label="Brightness" value={active.adjust.brightness} min={0} max={200} unit="%" onChange={(v) => updateAdjust({ brightness: v })} />
