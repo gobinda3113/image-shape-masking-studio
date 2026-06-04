@@ -40,7 +40,7 @@ export function HomePage({ onNavigate }: Props) {
               <span>100% Client-side · No signup needed</span>
             </div>
             <h1 className="hero-title">
-              Crop Into <span className="accent">Any Shape</span>
+              Crop a Circle Image or Choose from <span className="accent">50+ Custom Shapes</span>
             </h1>
             <p className="hero-sub">
               The easiest way to crop a picture into a circle, heart, star, or any shape mask — right in your browser.
