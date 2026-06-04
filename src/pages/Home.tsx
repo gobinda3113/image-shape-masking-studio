@@ -117,7 +117,7 @@ export function HomePage({ onNavigate }: Props) {
             <FeatureCard
               icon={<ShapesIcon size={22} />}
               title="50+ Premium Shapes"
-              desc="Circles, polygons, stars, organic blobs, symbols, and filter presets for endless creative possibilities."
+               desc="Circles, polygons, stars, organic shapes, symbols, and filter presets for endless creative possibilities."
             />
             <FeatureCard
               icon={<LockIcon size={22} />}

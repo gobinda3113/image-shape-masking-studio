@@ -58,6 +58,11 @@ function effectiveQuality(q: number): number {
   return Math.max(0, 200 - q) / 2;
 }
 
+// Quality threshold: at 80 on the slider, we're at 60% quality (visible loss)
+// At 100+, we're below 50% quality (significant loss)
+const QUALITY_LOSS_THRESHOLD = 80; // slider value where quality loss becomes noticeable
+const MAX_SAFE_COMPRESSION = 120; // slider value - absolute max to prevent extreme loss
+
 const FILTER_PRESETS: FilterPreset[] = [
   { id: 'none',      label: 'Original',  filter: '',                                                                  swatch: 'linear-gradient(135deg, #d1d5db, #6b7280)' },
   { id: 'grayscale', label: 'B&W',       filter: 'grayscale(100%)',                                                   swatch: 'linear-gradient(135deg, #e5e7eb, #1f2937)' },
@@ -139,10 +144,10 @@ function loadImageBlob(blob: Blob): Promise<HTMLImageElement> {
  * Compress a canvas as PNG by re-encoding through WebP at the given quality.
  * The browser's toBlob('image/png') ignores the quality param, so we round-trip
  * through a lossy format to actually reduce file size.
- * When quality is 100, returns the lossless PNG directly (no re-encoding).
+ * Quality is 0-100 where 100 is lossless and 0 is maximum compression.
  */
 async function compressPng(canvas: HTMLCanvasElement, quality: number, preserveAlpha = false): Promise<Blob | null> {
-  if (quality >= 100 || preserveAlpha) {
+  if (quality >= 99 || preserveAlpha) {
     return new Promise(res => canvas.toBlob(b => res(b), 'image/png'));
   }
   // Encode to WebP at the desired quality to introduce lossy compression
@@ -631,7 +636,9 @@ export function EditorPage() {
     } else {
       renderItem(active, fctx, outW, outH);
       if (exportFormat === 'png') {
-        compressPng(full, effectiveQuality(exportQuality)).then((blob) => {
+        // For PNG, convert slider value (0-120) to quality (100-0)
+        const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
+        compressPng(full, pngQuality).then((blob) => {
           if (blob) setExportSizeEstimate(formatBytes(blob.size));
         });
       } else {
@@ -670,14 +677,17 @@ export function EditorPage() {
       mime = exportFormat === 'jpeg' ? 'image/jpeg' : `image/${exportFormat}`;
       ext = exportFormat === 'jpeg' ? 'jpg' : exportFormat;
       if (exportFormat === 'png') {
-        blob = await compressPng(canvas, effectiveQuality(exportQuality), item.bg.type === 'transparent');
+        // For PNG, convert slider value (0-120) to quality (100-0)
+        const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
+        blob = await compressPng(canvas, pngQuality, item.bg.type === 'transparent');
       } else {
         const q = (exportFormat === 'jpeg' || exportFormat === 'webp') ? effectiveQuality(exportQuality) / 100 : undefined;
         blob = await new Promise(res => canvas.toBlob(b => res(b), mime, q));
       }
     }
     if (!blob) return null;
-    const previewUrl = canvas.toDataURL('image/png');
+    // Generate preview from the actual blob (shows compression if applied)
+    const previewUrl = URL.createObjectURL(blob);
     return { blob, ext, mime, previewUrl };
   }, [exportFormat, exportQuality, exportWidth, exportHeight]);
 
@@ -739,6 +749,20 @@ export function EditorPage() {
     return () => wrap.removeEventListener('wheel', onWheel);
   }, []);
 
+  // Cleanup blob URL when modal closes
+  useEffect(() => {
+    return () => {
+      if (exportPreviewDataUrl) URL.revokeObjectURL(exportPreviewDataUrl);
+    };
+  }, []);
+
+  // Also cleanup when closing the modal
+  const closeExportModal = useCallback(() => {
+    if (exportPreviewDataUrl) URL.revokeObjectURL(exportPreviewDataUrl);
+    setShowExportModal(false);
+    setExportPreviewDataUrl(null);
+  }, [exportPreviewDataUrl]);
+
   // Handle export button click
   const handleExportClick = useCallback(async () => {
     if (!active) return;
@@ -780,10 +804,12 @@ export function EditorPage() {
         } else {
           const mime = `image/${exportFormat}`;
           ext = exportFormat === 'jpeg' ? 'jpg' : exportFormat;
-          const q = exportFormat === 'jpeg' || exportFormat === 'webp' ? effectiveQuality(exportQuality) / 100 : undefined;
           if (exportFormat === 'png') {
-            blob = await compressPng(tmp, effectiveQuality(exportQuality), item.bg.type === 'transparent');
+            // For PNG, convert slider value (0-120) to quality (100-0)
+            const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
+            blob = await compressPng(tmp, pngQuality, item.bg.type === 'transparent');
           } else {
+            const q = exportFormat === 'jpeg' || exportFormat === 'webp' ? effectiveQuality(exportQuality) / 100 : undefined;
             blob = await new Promise(res => tmp.toBlob(b => res(b), mime, q));
           }
         }
@@ -898,7 +924,7 @@ export function EditorPage() {
         <hr className="divider" />
         <div className="panel-section-title">Generate</div>
         <button className="btn btn-secondary btn-block btn-sm" onClick={randomBlob}>
-          🎲 Random Blob
+          🎲 Random Shape
         </button>
       </div>
     </div>
@@ -1043,8 +1069,13 @@ export function EditorPage() {
           </button>
           {showExportSection === 'compress' && (
             <div style={{ marginTop: 8 }}>
-              <SliderRow label="Best" value={exportQuality} min={0} max={200} unit="" onChange={setExportQuality} />
-              </div>
+              <SliderRow label="Best" value={exportQuality} min={0} max={MAX_SAFE_COMPRESSION} unit="" onChange={setExportQuality} />
+              {exportQuality > QUALITY_LOSS_THRESHOLD && (
+                <div style={{ marginTop: 8, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '12px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
+                  ⚠️ <strong>Quality loss detected:</strong> High compression may reduce image quality noticeably. Consider using lower compression or exporting in WebP format for better results.
+                </div>
+              )}
+            </div>
           )}
         </>
       )}
@@ -1301,9 +1332,9 @@ export function EditorPage() {
 
       {/* Export preview modal */}
       {showExportModal && exportPreviewDataUrl && (
-        <div className="export-modal-overlay" onClick={() => { setShowExportModal(false); setExportPreviewDataUrl(null); }}>
+        <div className="export-modal-overlay" onClick={closeExportModal}>
           <div className="export-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="export-modal-close" onClick={() => { setShowExportModal(false); setExportPreviewDataUrl(null); }} aria-label="Close preview">
+            <button className="export-modal-close" onClick={closeExportModal} aria-label="Close preview">
               <CloseIcon />
             </button>
             <div className="export-modal-preview">
@@ -1313,6 +1344,11 @@ export function EditorPage() {
               <span>{exportWidth}×{exportHeight}</span>
               <span className="export-modal-estimate">{exportSizeEstimate}</span>
             </div>
+            {exportQuality > QUALITY_LOSS_THRESHOLD && exportFormat !== 'svg' && (
+              <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
+                ⚠️ <strong>Quality loss:</strong> High compression applied. Image may show artifacts.
+              </div>
+            )}
             <button className="btn btn-dark btn-block" onClick={handleExportDownload}>
               <DownloadIcon size={16} /> Download {exportFormat.toUpperCase()}
             </button>
