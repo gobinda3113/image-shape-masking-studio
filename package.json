@@ -1,12 +1,14 @@
 {
   "name": "change-image-shape",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "homepage": "https://changeimageshape.com",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "postbuild": "node scripts/generate-sitemap.mjs && node scripts/generate-og-image.mjs && node scripts/prerender.mjs",
+    "postbuild:fail": "echo \"Build step failed\" && exit 1",
     "preview": "vite preview"
   },
   "dependencies": {
