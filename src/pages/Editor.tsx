@@ -953,7 +953,7 @@ export function EditorPage() {
                   onClick={() => setActiveId(img.id)}
                   title={img.name}
                 >
-                  <img src={img.src} alt={img.name} loading="lazy" width={64} height={64} />
+                  <img src={img.src} alt={`${img.name} — preview in shape mask editor`} loading="lazy" width={64} height={64} />
                   <button
                     className="close-btn"
                     onClick={(e) => { e.stopPropagation(); removeImage(img.id); }}

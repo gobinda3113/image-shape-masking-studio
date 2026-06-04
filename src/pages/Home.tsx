@@ -40,7 +40,7 @@ export function HomePage({ onNavigate }: Props) {
               <span>100% Client-side · No uploads required</span>
             </div>
             <h1 className="hero-title">
-              Shape your<br />images <span className="accent">infinitely.</span>
+              Crop Into <span className="accent">Any Shape</span>
             </h1>
             <p className="hero-sub">
               The easiest way to crop a picture into a circle, heart, star, or any shape mask — right in your browser.
@@ -142,7 +142,7 @@ export function HomePage({ onNavigate }: Props) {
               <div>
                 <h3 style={{ fontSize: 18, marginBottom: 4 }}>Upload Your Photo</h3>
                 <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
-                  Click "Launch Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP — up to 5 images at once.
+                  Click "Launch Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP — up to 5 images at once. <a href="/learn">Need help? See the guide →</a>
                 </p>
               </div>
             </div>
@@ -213,17 +213,17 @@ export function HomePage({ onNavigate }: Props) {
           </div>
           <div className="faq-list" style={{ maxWidth: 640, marginInline: 'auto' }}>
             {[
-              { q: 'How can I turn a picture into a circle without downloading software?', a: 'Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. No software or signup needed.' },
-              { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG for a custom cut out shape from image.' },
-              { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as PNG (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Each format supports a resolution multiplier up to 3× for crisp retina-quality results.' },
-              { q: 'Does this work on mobile?', a: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, crop a pic in circle for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.' },
+              { q: 'How can I turn a picture into a circle without downloading software?', a: 'Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. No software or signup needed. <a href="/learn">View the full tutorial →</a>' },
+              { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG for a custom cut out shape from image.' },
+              { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as <a href="/blog/transparent-background">PNG</a> (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Each format supports a resolution multiplier up to 3× for crisp retina-quality results.' },
+              { q: 'Does this work on mobile?', a: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.' },
             ].map((faq, i) => (
               <div key={i} className={`faq-item ${openFaq === i ? 'open' : ''}`}>
                 <button className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>
                   <span style={{ flex: 1 }}>{faq.q}</span>
                   <PlusIcon size={18} className="faq-icon" />
                 </button>
-                <div className="faq-a">{faq.a}</div>
+                <div className="faq-a" dangerouslySetInnerHTML={{ __html: faq.a }} />
               </div>
             ))}
           </div>
