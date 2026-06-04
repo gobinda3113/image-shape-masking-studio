@@ -37,7 +37,7 @@ export function HomePage({ onNavigate }: Props) {
           <div>
             <div className="hero-eyebrow">
               <span className="dot"></span>
-              <span>100% Client-side · No uploads required</span>
+              <span>100% Client-side · No signup needed</span>
             </div>
             <h1 className="hero-title">
               Crop Into <span className="accent">Any Shape</span>
