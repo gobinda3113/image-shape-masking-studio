@@ -11,10 +11,9 @@ const FAQS = [
   { cat: 'Privacy', q: 'Do you use analytics or tracking?', a: 'No third-party tracking, no analytics scripts, no cookies — by design.' },
   { cat: 'Privacy', q: 'Can I use Change Image Shape offline?', a: 'Once the page is loaded, most features work without an internet connection. Fonts may degrade gracefully to system defaults.' },
 
-  { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 45 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic. Plus unlimited custom SVG uploads.' },
-  { cat: 'Shapes', q: 'Can I upload my own SVG?', a: 'Yes. Use the "Custom SVG" dropzone in the Shapes panel. We support paths, circles, rectangles, polygons, and ellipses.' },
-  { cat: 'Shapes', q: 'What if my SVG is invalid?', a: 'If the SVG contains no supported elements (path, circle, rect, ellipse, polygon), the editor shows "Could not parse SVG. Try a simpler file." Unsupported elements like transforms and strokes are silently ignored. For best results, flatten your SVG to a single merged path.' },
-  { cat: 'Shapes', q: 'Can I generate random blob shapes?', a: 'Yes. The Organic category includes preset blobs, and the editor exposes a "Random Blob" generator under the Shapes panel.' },
+  { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 45 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic.' },
+  { cat: 'Shapes', q: 'Can I generate random blob shapes?', a: 'Yes. The Organic category includes preset blobs, and the editor has a "Random Blob" generator that creates unique organic shapes with a deterministic seed.' },
+  { cat: 'Shapes', q: 'What filter presets are available?', a: 'Six one-tap presets: Original, B&W, Sepia, Vintage, Cool, and Warm. Each applies a combination of CSS filters and stacks with your manual adjustments.' },
 
   { cat: 'Editing', q: 'How many images can I load at once?', a: 'Up to 5 images simultaneously. Each retains its own shape, adjustments, and effects.' },
   { cat: 'Editing', q: 'Can I drag the image inside the mask?', a: 'Yes — click and drag (or single-finger drag on touch). Use the Position controls for pixel-perfect placement.' },
@@ -22,7 +21,7 @@ const FAQS = [
   { cat: 'Editing', q: 'Can I undo my changes?', a: 'Use the Reset button to restore default adjustments. Multi-step undo is on the roadmap.' },
 
   { cat: 'Export', q: 'Which export formats are supported?', a: 'PNG (lossless with transparency), WebP (best compression), JPEG (smallest, no transparency), and SVG (vector mask).' },
-  { cat: 'Export', q: 'How do I export at higher resolution?', a: 'In the Export panel, use the resolution multiplier (1×, 2×, 3×) to render at higher pixel densities.' },
+  { cat: 'Export', q: 'How do I export at higher resolution?', a: 'In the Export panel, set a custom Width and Height (up to 4000 px) or use a preset like HD (1920×1080) for larger output.' },
   { cat: 'Export', q: 'Can I export all images at once?', a: 'Yes — click "Export All as ZIP" to bundle every loaded image into a single archive.' },
   { cat: 'Export', q: 'How do I get a transparent background?', a: 'In the Background panel, select "Transparent" and export as PNG, WebP, or SVG (JPEG does not support transparency).' },
 

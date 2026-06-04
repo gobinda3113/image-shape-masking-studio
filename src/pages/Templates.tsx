@@ -19,7 +19,7 @@ const TEMPLATES: Template[] = [
   { id: 't4', name: 'Hexagon Badge', category: 'Branding', shape: 'hexagon', bgType: 'solid', bgColor: '#10b981' },
   { id: 't5', name: 'Heart Card', category: 'Social', shape: 'heart', bgType: 'gradient', bgColor: '#ef4444', bgColor2: '#fff083' },
   { id: 't6', name: 'Star Highlight', category: 'Social', shape: 'star', bgType: 'solid', bgColor: '#f59e0b' },
-  { id: 't7', name: 'Polaroid Print', category: 'Print', shape: 'square', bgType: 'solid', bgColor: '#ffffff' },
+  { id: 't7', name: 'Polaroid Print', category: 'Print', shape: 'roundedSquare', bgType: 'gradient', bgColor: '#2a2a2a', bgColor2: '#1a1a1a' },
   { id: 't8', name: 'Shield Crest', category: 'Branding', shape: 'shield', bgType: 'gradient', bgColor: '#3b82f6', bgColor2: '#1a1a1a' },
   { id: 't9', name: 'Pill Banner', category: 'Web', shape: 'pill', bgType: 'gradient', bgColor: '#fa5d29', bgColor2: '#ef4444' },
   { id: 't10', name: 'Diamond Frame', category: 'Branding', shape: 'diamond', bgType: 'solid', bgColor: '#1a1a1a' },

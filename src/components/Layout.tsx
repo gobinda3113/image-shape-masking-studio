@@ -29,6 +29,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
   const links = [
     { href: '/templates', label: 'Templates' },
     { href: '/learn', label: 'Learn' },
+    { href: '/blog', label: 'Blog' },
     { href: '/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
   ];
@@ -162,7 +163,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
             </span>
             <span>Change Image Shape</span>
           </span>
-          <p>Transform photos with shape masks. Free, private, browser-based — no uploads, no signups.</p>
+          <p>Transform photos with Change Image Shape. Free, private, browser-based — no uploads, no signups.</p>
         </div>
         <div className="footer-col">
           <h4>Product</h4>
@@ -180,9 +181,10 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
-          <h4>Contact</h4>
+          <h4>Reach Us</h4>
           <ul>
             <li><a href="mailto:gobinda3113@gmail.com">gobinda3113@gmail.com</a></li>
+            <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -198,8 +200,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         <div className="footer-col">
           <h4>Legal</h4>
           <ul>
-            <li><a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy</a></li>
-            <li><a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms</a></li>
+            <li><a href="/legal" onClick={(e) => nav(e, '/legal')}>Privacy & Terms</a></li>
           </ul>
         </div>
       </div>

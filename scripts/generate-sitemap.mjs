@@ -25,9 +25,7 @@ const ROUTES = [
   { path: '/shapes/triangle', priority: '0.7', freq: 'monthly' },
   { path: '/shapes/diamond', priority: '0.7', freq: 'monthly' },
   { path: '/blog', priority: '0.8', freq: 'weekly' },
-  { path: '/blog/crop-image-to-circle', priority: '0.6', freq: 'monthly' },
-  { path: '/blog/transparent-background', priority: '0.6', freq: 'monthly' },
-  { path: '/blog/free-image-shape-editor', priority: '0.6', freq: 'monthly' },
+  { path: '/legal', priority: '0.6', freq: 'monthly' },
 ];
 
 function urlEntry({ path, priority, freq }) {

@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { CloseIcon, ArrowRightIcon } from '../Icons';
-import { useNavigate } from 'react-router-dom';
+import { CloseIcon } from '../Icons';
 
 interface TutorialStep {
   heading: string;
@@ -33,8 +32,8 @@ const TUTORIALS: Tutorial[] = [
     content: [
       { heading: 'Shape categories', text: 'The library is organized into Popular, Basic, Geometric, Stars, Symbols, and Organic. Each category groups related shapes for quick browsing.' },
       { heading: 'Popular shapes', text: 'Circle, Square, Heart, Star, Hexagon, Triangle, and Squircle — the most-used shapes are always visible first.' },
-      { heading: 'Geometric polygons', text: 'Pentagon through dodecagon, plus Diamond, Parallelogram, Trapezoid, Kite, Chevron, and Rhombus for precise geometric masking.' },
-      { heading: 'Stars & symbols', text: '4-point through 16-point starbursts, Plus, Cross, Arrow, Shield, and Ring for icon-like cutouts.' },
+      { heading: 'Geometric polygons', text: 'Pentagon, Hexagon, Heptagon, Octagon, Nonagon, Decagon, Dodecagon, plus Diamond, Parallelogram, Trapezoid, Kite, Chevron, and Rhombus for precise geometric masking.' },
+      { heading: 'Stars & symbols', text: '4 through 16-point stars, Plus, Cross, Arrow, Shield, and Ring for icon-like cutouts.' },
       { heading: 'Organic & blobs', text: 'Cloud, Droplet, Bean, Leaf, Speech Bubble, and the Random Blob generator — algorithmically generated organic shapes with a deterministic seed.' },
     ],
     tip: 'The Random Blob generator creates unique shapes every time. Great for modern, organic frame designs.',
@@ -45,7 +44,7 @@ const TUTORIALS: Tutorial[] = [
       { heading: 'Scale', text: 'The Scale slider ranges from 10% to 300%. Drag right to zoom in on a detail, left to show the full image within the shape.' },
       { heading: 'Rotation', text: 'Rotate from -180° to 180° in 1° increments. Useful for straightening horizon lines or creating dynamic angled compositions.' },
       { heading: 'Position (X/Y)', text: 'Use the X and Y offset sliders to shift the image horizontally and vertically. Fine-tune the framing inside your shape mask.' },
-      { heading: 'Brightness & Contrast', text: 'Brightness adjusts the overall lightness (-100 to +100). Contrast controls the difference between light and dark areas.' },
+      { heading: 'Brightness & Contrast', text: 'Brightness adjusts the overall lightness (0–200%, 100 is neutral). Contrast controls the difference between light and dark areas.' },
       { heading: 'Saturation', text: 'Saturation controls color intensity. Push it up for vibrant looks or reduce to 0 for a grayscale effect.' },
     ],
     tip: 'Hold Shift while adjusting sliders for finer control. Use Reset to quickly revert all adjustments.',
@@ -53,9 +52,9 @@ const TUTORIALS: Tutorial[] = [
   {
     num: '04', title: 'Effects: Borders, Glows, Shadows', desc: 'Add depth and emphasis with layered effects. Combine borders with drop shadows for impact.', time: '5 min read', level: 'Intermediate',
     content: [
-      { heading: 'Border', text: 'Toggle the border on, then adjust width (1—20px) and pick a color. A thin white border works well on dark images; dark borders pop on light backgrounds.' },
-      { heading: 'Drop Shadow', text: 'Enable shadow to add depth. Control blur (0—60px), offset X/Y for the light direction, and choose a shadow color. Soft black shadows at 30° offset look most natural.' },
-      { heading: 'Glow', text: 'The glow effect renders as dual shadow layers for a soft neon-like halo. Adjust size (0—60px) and color. Use bright accent colors like cyan or orange for maximum impact.' },
+      { heading: 'Border', text: 'Toggle the border on, then adjust width (1—30px) and pick a color. A thin white border works well on dark images; dark borders pop on light backgrounds.' },
+      { heading: 'Drop Shadow', text: 'Enable shadow to add depth. Control blur (0—80px), offset X/Y for the light direction, and choose a shadow color. Soft black shadows at 30° offset look most natural.' },
+      { heading: 'Glow', text: 'The glow effect renders as dual shadow layers for a soft neon-like halo. Adjust size (0—80px) and color. Use bright accent colors like cyan or orange for maximum impact.' },
     ],
     tip: 'Combine a thin border with a subtle drop shadow for a polished social media profile picture look.',
   },
@@ -69,14 +68,14 @@ const TUTORIALS: Tutorial[] = [
     tip: 'Gradients with complementary colors (blue→purple, orange→yellow) create the most visually pleasing backgrounds.',
   },
   {
-    num: '06', title: 'Custom SVG Upload', desc: 'Upload any SVG and use it as a clip path. Perfect for branding and bespoke shapes.', time: '4 min read', level: 'Advanced',
+    num: '06', title: 'Creative Filters', desc: 'Apply one-tap filter presets — B&W, Sepia, Vintage, Cool, Warm — to style your masked image instantly.', time: '3 min read', level: 'Beginner',
     content: [
-      { heading: 'Upload your SVG', text: 'In the Shapes panel, use the "Custom SVG" dropzone. Drag an SVG file or click to browse. The editor parses it on the fly.' },
-      { heading: 'Supported elements', text: 'The parser extracts paths from <path d="...">, <circle>, <rect>, <ellipse>, <polygon>, and <polyline> elements. All other elements are ignored.' },
-      { heading: 'ViewBox handling', text: 'SVGs with a viewBox attribute are automatically scaled to the 100×100 coordinate system used by the shape library. SVGs without a viewBox are sized proportionally.' },
-      { heading: 'Error handling', text: 'If the SVG contains no supported elements at all, the editor shows "Could not parse SVG. Try a simpler file." Unsupported elements like transforms, strokes, and embedded images are silently ignored — only path, circle, rect, ellipse, and polygon data is extracted.' },
+      { heading: 'Opening filters', text: 'In the Adjust panel, scroll to the "Filter presets" section. Six presets are available: Original, B&W, Sepia, Vintage, Cool, and Warm.' },
+      { heading: 'How presets work', text: 'Each preset applies a combination of CSS filters (grayscale, sepia, contrast, brightness, saturation) to transform the look of your image in one click. The preset runs on top of your manual adjustments.' },
+      { heading: 'Stacking with adjustments', text: 'Filter presets combine with your Scale, Brightness, Contrast, and Saturation sliders. Adjust the image first, then pick a preset to finish the look — or vice versa.' },
+      { heading: 'Resetting', text: 'Click "Original" in the filter presets to remove all filter effects. Your manual slider adjustments (brightness, contrast, etc.) are preserved separately.' },
     ],
-    tip: 'For best results, export your SVG from Illustrator or Figma as a single merged path with no strokes — only fills.',
+    tip: 'Vintage and Warm presets work well with portrait photos. B&W is great for high-contrast architectural shots.',
   },
   {
     num: '07', title: 'Multi-Image Workflow', desc: 'Edit up to 5 images simultaneously. Each retains its own state — switch and compare instantly.', time: '3 min read', level: 'Intermediate',
@@ -95,7 +94,7 @@ const TUTORIALS: Tutorial[] = [
       { heading: 'WebP export', text: 'Best compression-to-quality ratio. Supports transparency. Use for web assets where you want smaller files than PNG without quality loss.' },
       { heading: 'JPEG export', text: 'Smallest file size, but no transparency. Quality slider (0—100) lets you trade size for quality. Best for social media posts.' },
       { heading: 'SVG export', text: 'Exports as a vector container with the raster image embedded as a base64 PNG inside an SVG mask. Useful for design tools that accept SVG.' },
-      { heading: 'Resolution multiplier', text: 'Choose 1× (1000×1000), 2× (2000×2000), or 3× (3000×3000). Higher multipliers produce sharper prints but larger files.' },
+      { heading: 'Custom dimensions', text: 'Set custom Width and Height (100—4000 px) in the Resize section. Presets include IG 1:1 (1080×1080), Tw 16:9 (1200×675), Pin 2:3 (1000×1500), and HD (1920×1080).' },
     ],
     tip: 'For social media, use JPEG at 80% quality — good visual quality with small file size. For stickers and branding, always use PNG.',
   },
@@ -104,7 +103,7 @@ const TUTORIALS: Tutorial[] = [
     content: [
       { heading: 'Batch export', text: 'In the Export panel, click "Export All as ZIP". All loaded images are processed with their current settings and bundled together.' },
       { heading: 'Format selection', text: 'Choose a format (PNG, WebP, JPEG) for the batch export. Every image in the ZIP uses the same format and quality settings.' },
-      { heading: 'Resolution control', text: 'Set the resolution multiplier before batch export. All images export at the chosen resolution for consistent asset sizing.' },
+      { heading: 'Resolution control', text: 'Set custom Width and Height before batch export. All images export at the chosen dimensions for consistent asset sizing.' },
     ],
     tip: 'Use batch ZIP export when creating social media asset packs or sticker sets — all files come out at the same resolution and format.',
   },
@@ -139,9 +138,9 @@ const STEPS_BY_TUTORIAL: Record<string, { name: string; text: string }[]> = {
     { name: 'Create a gradient', text: 'Two color stops with adjustable angle (0—360°).' },
   ],
   '06': [
-    { name: 'Upload your SVG', text: 'Drop or browse for an SVG file in the Custom SVG dropzone.' },
-    { name: 'Choose supported elements', text: 'Use path, circle, rect, ellipse, or polygon in your SVG.' },
-    { name: 'Apply as mask', text: 'The editor parses and scales your SVG to fit the canvas.' },
+    { name: 'Open filter presets', text: 'Find the Filter presets section in the Adjust panel.' },
+    { name: 'Choose a preset', text: 'Click B&W, Sepia, Vintage, Cool, or Warm to apply instantly.' },
+    { name: 'Combine with adjustments', text: 'Filter presets stack on top of your manual slider settings.' },
   ],
   '07': [
     { name: 'Upload multiple images', text: 'Add up to 5 images simultaneously.' },
@@ -153,7 +152,7 @@ const STEPS_BY_TUTORIAL: Record<string, { name: string; text: string }[]> = {
     { name: 'Choose PNG', text: 'Lossless format with transparency — best quality.' },
     { name: 'Choose WebP', text: 'Best compression-to-quality ratio with transparency.' },
     { name: 'Choose JPEG', text: 'Smallest file size — quality slider from 0 to 100.' },
-    { name: 'Set resolution', text: '1x, 2x, or 3x multiplier for high-resolution output.' },
+    { name: 'Set resolution', text: 'Custom width and height (100—4000 px) for high-resolution output.' },
   ],
   '09': [
     { name: 'Open batch export', text: 'Click "Export All as ZIP" in the Export panel.' },
@@ -164,7 +163,6 @@ const STEPS_BY_TUTORIAL: Record<string, { name: string; text: string }[]> = {
 };
 
 export function LearnPage() {
-  const navigate = useNavigate();
   const [activeTutorial, setActiveTutorial] = useState<Tutorial | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -177,17 +175,19 @@ export function LearnPage() {
   }, []);
 
   useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-    };
     if (activeTutorial) {
-      document.addEventListener('keydown', handleKey);
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      const handleKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') close();
+      };
+      document.addEventListener('keydown', handleKey);
+      return () => {
+        document.removeEventListener('keydown', handleKey);
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+      };
     }
-    return () => {
-      document.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = '';
-    };
   }, [activeTutorial, close]);
 
   useEffect(() => {
@@ -242,16 +242,6 @@ export function LearnPage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="page-section" style={{ background: 'var(--color-bg-elevated)', borderTop: '1px solid var(--color-border)' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: 640 }}>
-          <h2 className="display-md" style={{ marginBottom: 16 }}>Ready to practice?</h2>
-          <p className="text-muted" style={{ marginBottom: 24 }}>Jump into the editor and try any tutorial.</p>
-          <a href="/editor" className="btn btn-dark" onClick={(e) => { e.preventDefault(); navigate('/editor'); }}>
-            Open the Editor <ArrowRightIcon size={16} />
-          </a>
         </div>
       </section>
 

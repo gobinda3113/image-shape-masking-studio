@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export function AboutPage() {
   return (
     <main>
@@ -14,7 +16,7 @@ export function AboutPage() {
             <div>
               <h2>Mission</h2>
               <p>
-                Change Image Shape exists because powerful image editing shouldn't require uploading your photos
+                Change Image Shape exists because powerful <Link to="/editor">image editing</Link> shouldn't require uploading your photos
                 to a stranger's server. We believe in <strong>local-first software</strong> — the kind that
                 works fast, works offline, and works without watching you.
               </p>

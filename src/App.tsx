@@ -7,8 +7,7 @@ import { TemplatesPage } from './pages/Templates';
 import { LearnPage } from './pages/Learn';
 import { FaqPage } from './pages/Faq';
 import { AboutPage } from './pages/About';
-import { PrivacyPage } from './pages/Privacy';
-import { TermsPage } from './pages/Terms';
+import { LegalPage } from './pages/Legal';
 import { NotFoundPage } from './pages/NotFound';
 import { CircleShapePage } from './pages/shapes/Circle';
 import { HeartShapePage } from './pages/shapes/Heart';
@@ -17,9 +16,6 @@ import { HexagonShapePage } from './pages/shapes/Hexagon';
 import { TriangleShapePage } from './pages/shapes/Triangle';
 import { DiamondShapePage } from './pages/shapes/Diamond';
 import { BlogIndex } from './pages/blog/Index';
-import { CropImageToCircle } from './pages/blog/CropImageToCircle';
-import { TransparentBackground } from './pages/blog/TransparentBackground';
-import { FreeImageShapeEditor } from './pages/blog/FreeImageShapeEditor';
 
 const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.EditorPage })));
 
@@ -27,11 +23,11 @@ const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.E
 const ROUTE_META: Record<string, { title: string; desc: string }> = {
   '/': {
     title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape',
-    desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or custom SVG mask online. 100% private, client-side, no uploads required.',
+    desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or star mask online. 100% private, client-side, no uploads required.',
   },
   '/editor': {
     title: 'Editor — Change Image Shape',
-    desc: 'The Change Image Shape editor: real-time photo masking with 45+ shapes, custom SVGs, adjustments, effects, and export.',
+    desc: 'The Change Image Shape editor: real-time photo masking with 45+ shapes, adjustments, effects, and export.',
   },
   '/templates': {
     title: 'Templates — Change Image Shape',
@@ -43,19 +39,15 @@ const ROUTE_META: Record<string, { title: string; desc: string }> = {
   },
   '/faq': {
     title: 'FAQ — Change Image Shape',
-    desc: 'Common questions about Change Image Shape: privacy, exports, browser support, custom SVGs and more.',
+    desc: 'Common questions about Change Image Shape: privacy, exports, browser support, shapes and more.',
   },
   '/about': {
     title: 'About — Change Image Shape',
-    desc: 'About Change Image Shape — a local-first image editor. Your photos never leave your device.',
+    desc: 'Change Image Shape is a private, local-first image editor. Edit, crop, and transform photos in your browser without uploads, accounts, or tracking.',
   },
-  '/privacy': {
-    title: 'Privacy — Change Image Shape',
-    desc: 'Your data stays yours. Change Image Shape processes everything in your browser — no uploads, no tracking.',
-  },
-  '/terms': {
-    title: 'Terms — Change Image Shape',
-    desc: 'Simple terms for a simple tool. Change Image Shape is free to use for personal and commercial purposes.',
+  '/legal': {
+    title: 'Privacy & Terms — Change Image Shape',
+    desc: 'Your data stays yours. Change Image Shape processes everything in your browser — no uploads, no tracking, no accounts needed.',
   },
   '/shapes/circle': {
     title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
@@ -84,18 +76,6 @@ const ROUTE_META: Record<string, { title: string; desc: string }> = {
   '/blog': {
     title: 'Blog — Change Image Shape',
     desc: 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.',
-  },
-  '/blog/crop-image-to-circle': {
-    title: 'How to Crop an Image into a Circle — Free Online Tool',
-    desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. No uploads, no signups, completely private.',
-  },
-  '/blog/transparent-background': {
-    title: 'How to Make an Image Background Transparent — Free Guide',
-    desc: 'A complete guide to creating transparent background images. Export PNG and WebP with alpha channels using Change Image Shape.',
-  },
-  '/blog/free-image-shape-editor': {
-    title: 'Best Free Image Shape Editors — A Complete Comparison',
-    desc: 'Compare the top free tools for cropping images into shapes. Circle, heart, star, hexagon, and custom SVG support compared.',
   },
 };
 
@@ -141,8 +121,7 @@ export default function App() {
           {route === '/learn' && <LearnPage />}
           {route === '/faq' && <FaqPage />}
           {route === '/about' && <AboutPage />}
-          {route === '/privacy' && <PrivacyPage />}
-          {route === '/terms' && <TermsPage />}
+          {route === '/legal' && <LegalPage />}
           {route === '/shapes/circle' && <CircleShapePage />}
           {route === '/shapes/heart' && <HeartShapePage />}
           {route === '/shapes/star' && <StarShapePage />}
@@ -150,9 +129,6 @@ export default function App() {
           {route === '/shapes/triangle' && <TriangleShapePage />}
           {route === '/shapes/diamond' && <DiamondShapePage />}
           {route === '/blog' && <BlogIndex />}
-          {route === '/blog/crop-image-to-circle' && <CropImageToCircle />}
-          {route === '/blog/transparent-background' && <TransparentBackground />}
-          {route === '/blog/free-image-shape-editor' && <FreeImageShapeEditor />}
           {!ROUTE_META[route] && <NotFoundPage onNavigate={navigate} />}
         </div>
       </div>

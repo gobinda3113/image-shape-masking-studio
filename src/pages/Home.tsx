@@ -40,8 +40,8 @@ export function HomePage({ onNavigate }: Props) {
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "How can I turn a picture into a circle without downloading software?", "acceptedAnswer": { "@type": "Answer", "text": "Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures, round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. No software or signup needed." } },
-          { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG." } },
-          { "@type": "Question", "name": "What formats can I export my shape image to?", "acceptedAnswer": { "@type": "Answer", "text": "You can export your shape image as PNG (lossless with transparency), WebP (best compression), JPEG (smallest file), or SVG (vector mask). Each format supports a resolution multiplier up to 3x for crisp retina-quality results." } },
+          { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 45+ preset shapes." } },
+          { "@type": "Question", "name": "What formats can I export my shape image to?", "acceptedAnswer": { "@type": "Answer", "text": "You can export your shape image as PNG (lossless with transparency), WebP (best compression), JPEG (smallest file), or SVG (vector mask). Set custom dimensions up to 4000 px for crisp retina-quality results." } },
           { "@type": "Question", "name": "Does this work on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, crop a pic in circle, and share directly. Works in Chrome, Safari, Firefox, and Edge on any screen size." } },
           { "@type": "Question", "name": "Is my data safe when I upload images?", "acceptedAnswer": { "@type": "Answer", "text": "Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos." } },
           { "@type": "Question", "name": "Can I use the exported images for commercial projects?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You own your images and can use them for any purpose including personal projects, social media content, e-commerce product photos, print materials, or commercial branding. No watermarks, no attribution required, no usage limits." } },
@@ -80,7 +80,7 @@ export function HomePage({ onNavigate }: Props) {
             <div className="hero-meta">
               <div className="hero-meta-item">
                 <div className="label">Shapes</div>
-                <div className="value">{SHAPES.length}+</div>
+                <div className="value">50+</div>
               </div>
               <div className="hero-meta-item">
                 <div className="label">Formats</div>
@@ -117,7 +117,7 @@ export function HomePage({ onNavigate }: Props) {
             <FeatureCard
               icon={<ShapesIcon size={22} />}
               title="50+ Premium Shapes"
-              desc="Circles, polygons, stars, organic blobs, symbols — plus custom SVG upload for unlimited possibilities."
+              desc="Circles, polygons, stars, organic blobs, symbols, and filter presets for endless creative possibilities."
             />
             <FeatureCard
               icon={<LockIcon size={22} />}
@@ -173,7 +173,7 @@ export function HomePage({ onNavigate }: Props) {
               <div>
                 <h3 style={{ fontSize: 18, marginBottom: 4 }}>Choose Your Shape</h3>
                 <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
-                  Select a circle image mask, heart, star, or any of 45+ shapes. You can also upload a custom SVG for a unique cut out shape from image.
+                  Select a circle image mask, heart, star, or any of 45+ shapes. Apply filter presets and effects for a unique look.
                 </p>
               </div>
             </div>
@@ -255,7 +255,7 @@ export function HomePage({ onNavigate }: Props) {
                   { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', shape: 'Circle' },
                   { platform: 'WhatsApp', sizes: 'Profile: 500×500', shape: 'Circle' },
                   { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', shape: 'Square' },
-                  { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Custom SVG' },
+                  { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Square' },
                 ].map(u => (
                   <tr key={u.platform}>
                     <td data-label="Platform">{u.platform}</td>
@@ -280,8 +280,8 @@ export function HomePage({ onNavigate }: Props) {
           <div className="faq-list" style={{ maxWidth: 640, marginInline: 'auto' }}>
             {[
               { q: 'How can I turn a picture into a circle without downloading software?', a: 'Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. No software or signup needed. <a href="/learn">View the full tutorial →</a>' },
-              { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG for a custom cut out shape from image.' },
-              { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as <a href="/blog/transparent-background">PNG</a> (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Each format supports a resolution multiplier up to 3× for crisp retina-quality results.' },
+              { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.' },
+              { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as <a href="/blog/transparent-background">PNG</a> (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Set custom dimensions up to 4000 px for crisp retina-quality results.' },
               { q: 'Does this work on mobile?', a: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.' },
               { q: 'Is my data safe when I upload images?', a: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos. Your privacy is guaranteed by the architecture of the tool itself.' },
               { q: 'Can I use the exported images for commercial projects?', a: 'Yes. You own your images and can use them for any purpose — personal projects, social media content, <a href="/learn">e-commerce product photos</a>, print materials, or commercial branding. There are no watermarks, no attribution requirements, and no usage limits.' },
@@ -299,7 +299,7 @@ export function HomePage({ onNavigate }: Props) {
       </section>
 
       {/* CTA */}
-      <section className="page-section" style={{ background: 'var(--color-text)', color: 'var(--color-bg)' }}>
+      <section className="page-section" style={{ background: 'var(--color-text)', color: 'var(--color-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 320 }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: 720 }}>
           <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--color-bg)', marginBottom: 16, letterSpacing: '-0.03em' }}>
             Ready to shape your photo for free?
