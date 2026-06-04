@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://imageshapechanger.com/sitemap.xml
+Sitemap: https://changeimageshape.com/sitemap.xml

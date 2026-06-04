@@ -31,8 +31,8 @@ export function StarShapePage() {
         "name": "Star Shape Image Editor",
         "description": "Free tool to crop images into star shapes",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://imageshapechanger.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://imageshapechanger.com/shapes/star" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/star" }
         ]}
       });
       document.head.appendChild(script);

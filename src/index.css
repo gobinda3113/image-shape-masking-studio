@@ -325,10 +325,14 @@ input:focus:not(:focus-visible) {
 }
 .showcase-item {
   aspect-ratio: 1; background: var(--color-bg-muted); border-radius: 16px;
-  display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; text-decoration: none; color: inherit;
+  transition: border-color 0.15s, transform 0.15s;
+  border: 1px solid transparent;
 }
-.showcase-item svg { width: 60%; height: 60%; color: var(--color-accent); }
+.showcase-item:hover { border-color: var(--color-accent); transform: scale(1.02); }
+.showcase-item svg { width: 50%; height: 50%; color: var(--color-accent); }
+.showcase-label { font-size: 13px; font-weight: 600; margin-top: 8px; color: var(--color-text); }
 
 /* ============================================
    FOOTER

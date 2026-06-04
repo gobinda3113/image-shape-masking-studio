@@ -75,8 +75,8 @@ export function BlogPostLayout({ title, desc, date, readTime, slug, children }: 
     script.id = 'blog-schema';
     script.type = 'application/ld+json';
     const url = slug
-      ? `https://imageshapechanger.com/blog/${slug}`
-      : 'https://imageshapechanger.com/blog';
+      ? `https://changeimageshape.com/blog/${slug}`
+      : 'https://changeimageshape.com/blog';
     script.textContent = JSON.stringify([
       {
         "@context": "https://schema.org",
@@ -88,17 +88,17 @@ export function BlogPostLayout({ title, desc, date, readTime, slug, children }: 
         "author": {
           "@type": "Organization",
           "name": "Change Image Shape",
-          "url": "https://imageshapechanger.com"
+          "url": "https://changeimageshape.com"
         },
         "publisher": {
           "@type": "Organization",
           "name": "Change Image Shape",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://imageshapechanger.com/og-image.png"
+            "url": "https://changeimageshape.com/og-image.png"
           }
         },
-        "image": "https://imageshapechanger.com/og-image.png",
+        "image": "https://changeimageshape.com/og-image.png",
         "mainEntityOfPage": { "@type": "WebPage", "@id": url },
         "url": url
       },
@@ -106,8 +106,8 @@ export function BlogPostLayout({ title, desc, date, readTime, slug, children }: 
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://imageshapechanger.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://imageshapechanger.com/blog" },
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://changeimageshape.com/blog" },
           { "@type": "ListItem", "position": 3, "name": title, "item": url }
         ]
       }

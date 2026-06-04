@@ -1,11 +1,33 @@
+import { useState, useEffect } from 'react';
 import { SHAPES } from '../shapes';
-import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon } from '../Icons';
+import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon } from '../Icons';
 
 interface Props { onNavigate: (r: string) => void; }
 
 export function HomePage({ onNavigate }: Props) {
-  const featured = SHAPES.filter(s => s.popular).slice(0, 6); // 1 featured (4 cells) + 5 = 9 cells
+  const featured = SHAPES.filter(s => s.popular).slice(0, 6);
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  useEffect(() => {
+    const existing = document.getElementById('home-faq-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'home-faq-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How can I turn a picture into a circle without downloading software?", "acceptedAnswer": { "@type": "Answer", "text": "Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures, round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. No software or signup needed." } },
+          { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG." } },
+          { "@type": "Question", "name": "What formats can I export my shape image to?", "acceptedAnswer": { "@type": "Answer", "text": "You can export your shape image as PNG (lossless with transparency), WebP (best compression), JPEG (smallest file), or SVG (vector mask). Each format supports a resolution multiplier up to 3x for crisp retina-quality results." } },
+          { "@type": "Question", "name": "Does this work on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, crop a pic in circle, and share directly. Works in Chrome, Safari, Firefox, and Edge on any screen size." } },
+        ]
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
 
   return (
     <main>
@@ -18,11 +40,11 @@ export function HomePage({ onNavigate }: Props) {
               <span>100% Client-side · No uploads required</span>
             </div>
             <h1 className="hero-title">
-              Shape your<br />images <span className="accent">infinitely.</span>
+              Cut Out Shapes from<br />Images <span className="accent">Instantly & Free</span>
             </h1>
             <p className="hero-sub">
-              A precise, beautiful editor for cutting photos into geometric, organic, and custom shapes.
-              Real-time editing, multiple exports, complete privacy.
+              The easiest way to crop a picture into a circle, heart, star, or any shape mask — right in your browser.
+              No uploads, no signups, 100% private.
             </p>
             <div className="hero-cta">
               <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
@@ -104,13 +126,55 @@ export function HomePage({ onNavigate }: Props) {
         </div>
       </section>
 
+      {/* HOW-TO */}
+      <section className="page-section" style={{ borderTop: '1px solid var(--color-border)' }}>
+        <div className="container" style={{ maxWidth: 720 }}>
+          <div style={{ textAlign: 'center', marginBottom: 40 }}>
+            <div className="eyebrow" style={{ marginBottom: 12 }}>How It Works</div>
+            <h2 className="display-md" style={{ marginBottom: 12 }}>How to Crop a Picture into a Circle Free</h2>
+            <p className="text-muted" style={{ fontSize: 17 }}>
+              Turn any photo into a circle cropped image in three simple steps. No software to download.
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: 'var(--color-bg-elevated)', padding: 24, borderRadius: 12, border: '1px solid var(--color-border)' }}>
+              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)', lineHeight: 1, minWidth: 40 }}>1</div>
+              <div>
+                <h3 style={{ fontSize: 18, marginBottom: 4 }}>Upload Your Photo</h3>
+                <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
+                  Click "Launch Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP — up to 5 images at once.
+                </p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: 'var(--color-bg-elevated)', padding: 24, borderRadius: 12, border: '1px solid var(--color-border)' }}>
+              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)', lineHeight: 1, minWidth: 40 }}>2</div>
+              <div>
+                <h3 style={{ fontSize: 18, marginBottom: 4 }}>Choose Your Shape</h3>
+                <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
+                  Select a circle image mask, heart, star, or any of 45+ shapes. You can also upload a custom SVG for a unique cut out shape from image.
+                </p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: 'var(--color-bg-elevated)', padding: 24, borderRadius: 12, border: '1px solid var(--color-border)' }}>
+              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)', lineHeight: 1, minWidth: 40 }}>3</div>
+              <div>
+                <h3 style={{ fontSize: 18, marginBottom: 4 }}>Download Your Circle Cropped Image</h3>
+                <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
+                  Adjust positioning, add effects, and export your photo into circle as a transparent PNG, WebP, JPEG, or SVG. All done in your browser.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SHOWCASE */}
       <section className="page-section">
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32, flexWrap: 'wrap', gap: 16 }}>
             <div>
               <div className="eyebrow" style={{ marginBottom: 12 }}>Shape Library</div>
-              <h2 className="display-md">A vocabulary of <span style={{ color: 'var(--color-accent)', fontStyle: 'italic', fontWeight: 400 }}>form.</span></h2>
+              <h2 className="display-md">Popular Photo <span style={{ color: 'var(--color-accent)', fontStyle: 'italic', fontWeight: 400 }}>Shapes & Cutouts</span></h2>
             </div>
             <a href="/editor" className="btn btn-ghost" onClick={(e) => nav(e, '/editor')}>
               Explore all shapes <ArrowRightIcon size={14} />
@@ -119,21 +183,49 @@ export function HomePage({ onNavigate }: Props) {
 
           <div className="showcase-strip">
             {SHAPES.slice(0, 12).map((s) => (
-              <div key={s.id} className="showcase-item">
+              <a key={s.id} href={`/editor?shape=${s.id}`} className="showcase-item" onClick={(e) => nav(e, `/editor?shape=${s.id}`)}>
                 <svg viewBox="0 0 100 100" aria-hidden="true">
                   <path d={s.path} fill="var(--color-accent)" />
                 </svg>
-              </div>
+                <span className="showcase-label">{s.name}</span>
+              </a>
             ))}
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginTop: 32 }}>
-            <a href="/shapes/circle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/circle')}>Circle Crop</a>
-            <a href="/shapes/heart" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/heart')}>Heart Shape</a>
-            <a href="/shapes/star" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/star')}>Star Shape</a>
-            <a href="/shapes/hexagon" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/hexagon')}>Hexagon</a>
-            <a href="/shapes/triangle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/triangle')}>Triangle</a>
-            <a href="/shapes/diamond" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/shapes/diamond')}>Diamond</a>
+            <a href="/editor?shape=circle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=circle')}>Circle Crop</a>
+            <a href="/editor?shape=heart" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=heart')}>Heart Shape</a>
+            <a href="/editor?shape=star" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=star')}>Star Shape</a>
+            <a href="/editor?shape=hexagon" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=hexagon')}>Hexagon</a>
+            <a href="/editor?shape=triangle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=triangle')}>Triangle</a>
+            <a href="/editor?shape=diamond" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=diamond')}>Diamond</a>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="page-section" style={{ background: 'var(--color-bg-elevated)', borderTop: '1px solid var(--color-border)' }}>
+        <div className="container-narrow">
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <div className="eyebrow" style={{ marginBottom: 12 }}>FAQ</div>
+            <h2 className="display-md" style={{ marginBottom: 12 }}>Common Questions</h2>
+            <p className="text-muted" style={{ fontSize: 17 }}>Quick answers to the most common questions.</p>
+          </div>
+          <div className="faq-list" style={{ maxWidth: 640, marginInline: 'auto' }}>
+            {[
+              { q: 'How can I turn a picture into a circle without downloading software?', a: 'Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. No software or signup needed.' },
+              { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes or upload your own SVG for a custom cut out shape from image.' },
+              { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as PNG (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Each format supports a resolution multiplier up to 3× for crisp retina-quality results.' },
+              { q: 'Does this work on mobile?', a: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, crop a pic in circle for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.' },
+            ].map((faq, i) => (
+              <div key={i} className={`faq-item ${openFaq === i ? 'open' : ''}`}>
+                <button className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>
+                  <span style={{ flex: 1 }}>{faq.q}</span>
+                  <PlusIcon size={18} className="faq-icon" />
+                </button>
+                <div className="faq-a">{faq.a}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

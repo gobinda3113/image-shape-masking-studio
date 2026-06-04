@@ -20,8 +20,8 @@ export function CircleShapePage() {
         "name": "Circle Image Cropper",
         "description": "Free online tool to crop images into perfect circles",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://imageshapechanger.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://imageshapechanger.com/shapes/circle" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/circle" }
         ]}
       });
       document.head.appendChild(script);

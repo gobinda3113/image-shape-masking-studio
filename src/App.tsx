@@ -8,6 +8,8 @@ import { TemplatesPage } from './pages/Templates';
 import { LearnPage } from './pages/Learn';
 import { FaqPage } from './pages/Faq';
 import { AboutPage } from './pages/About';
+import { PrivacyPage } from './pages/Privacy';
+import { TermsPage } from './pages/Terms';
 import { NotFoundPage } from './pages/NotFound';
 import { CircleShapePage } from './pages/shapes/Circle';
 import { HeartShapePage } from './pages/shapes/Heart';
@@ -23,8 +25,8 @@ import { FreeImageShapeEditor } from './pages/blog/FreeImageShapeEditor';
 // Map route → metadata for SEO and titles
 const ROUTE_META: Record<string, { title: string; desc: string }> = {
   '/': {
-    title: 'Change Image Shape',
-    desc: 'Transform photos with 100+ shape masks. Real-time editing, custom SVG support, batch export. 100% client-side processing.',
+    title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape',
+    desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or custom SVG mask online. 100% private, client-side, no uploads required.',
   },
   '/editor': {
     title: 'Editor — Change Image Shape',
@@ -45,6 +47,14 @@ const ROUTE_META: Record<string, { title: string; desc: string }> = {
   '/about': {
     title: 'About — Change Image Shape',
     desc: 'About Change Image Shape — a local-first image editor. Your photos never leave your device.',
+  },
+  '/privacy': {
+    title: 'Privacy — Change Image Shape',
+    desc: 'Your data stays yours. Change Image Shape processes everything in your browser — no uploads, no tracking.',
+  },
+  '/terms': {
+    title: 'Terms — Change Image Shape',
+    desc: 'Simple terms for a simple tool. Change Image Shape is free to use for personal and commercial purposes.',
   },
   '/shapes/circle': {
     title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
@@ -100,7 +110,7 @@ export default function App() {
   // Update document title + meta on route change
   useEffect(() => {
     const meta = ROUTE_META[route] || ROUTE_META['/'];
-    const url = `https://imageshapechanger.com${route}`;
+    const url = `https://changeimageshape.com${route}`;
     document.title = meta.title;
 
     const setAttr = (sel: string, attr: string, val: string) => {
@@ -129,6 +139,8 @@ export default function App() {
         {route === '/learn' && <LearnPage />}
         {route === '/faq' && <FaqPage />}
         {route === '/about' && <AboutPage />}
+        {route === '/privacy' && <PrivacyPage />}
+        {route === '/terms' && <TermsPage />}
         {route === '/shapes/circle' && <CircleShapePage />}
         {route === '/shapes/heart' && <HeartShapePage />}
         {route === '/shapes/star' && <StarShapePage />}
