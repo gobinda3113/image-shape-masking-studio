@@ -74,9 +74,9 @@ export function AboutPage() {
           <div style={{ marginTop: 60, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
             <h2 style={{ fontSize: 20, marginBottom: 12 }}>Built by Gobinda</h2>
             <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-              Change Image Shape was built by <strong>Gobinda</strong>, a frontend developer focused on
-              privacy-first web applications. With years of experience in frontend engineering and a passion for
-              accessible design, Gobinda created this tool to solve a common problem — cropping images into shapes
+              Change Image Shape was built by <strong>Gobinda</strong>, a fullstack developer with expertise in
+              frontend, backend, authentication, SEO, API integration, and API creation. Passionate about building
+              complete, privacy-first web applications from the ground up. This tool solves a common problem — cropping images into shapes
               without compromising user privacy. The entire application is open source and available on
               <a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a>.
               Contributions, bug reports, and feature suggestions are always welcome. Check out more of Gobinda's work at
