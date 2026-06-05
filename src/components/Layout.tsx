@@ -40,8 +40,8 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
     { href: '/templates', label: 'Templates' },
     { href: '/learn', label: 'Learn' },
     { href: '/blog', label: 'Blog' },
-    { href: '/faq', label: 'FAQ' },
     { href: '/about', label: 'About Us' },
+    { href: '/contact', label: 'Contact Us' },
   ];
 
   return (
@@ -88,10 +88,10 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
             {!minimal && (
               <a
                 href="/editor"
-                className="btn btn-dark btn-sm desktop-only"
+                className="btn btn-primary btn-sm desktop-only"
                 onClick={(e) => navigate(e, '/editor')}
               >
-                Open Free Shape Editor (No Signup)
+                Open Shape Editor
               </a>
             )}
 
@@ -187,13 +187,8 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           <h4>Company</h4>
           <ul>
             <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
+            <li><a href="/contact" onClick={(e) => nav(e, '/contact')}>Contact Us</a></li>
             <li><a href="/faq" onClick={(e) => nav(e, '/faq')}>FAQ</a></li>
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>Reach Us</h4>
-          <ul>
-            <li><a href="mailto:gobinda3113@gmail.com">gobinda3113@gmail.com</a></li>
             <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </div>
@@ -207,15 +202,9 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
             <li><a href="/shapes/triangle" onClick={(e) => nav(e, '/shapes/triangle')}>Triangle Crop</a></li>
           </ul>
         </div>
-        <div className="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/legal" onClick={(e) => nav(e, '/legal')}>Privacy & Terms</a></li>
-          </ul>
-        </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Change Image Shape. Created by Gobinda.</span>
+        <span>© {new Date().getFullYear()} Change Image Shape · <a href="/legal" onClick={(e) => nav(e, '/legal')}>Privacy & Terms</a> · Created by Gobinda</span>
         <span>100% Client-side · Privacy First</span>
       </div>
     </footer>

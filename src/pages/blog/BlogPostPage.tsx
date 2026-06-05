@@ -72,7 +72,7 @@ export function BlogPostPage({ slug }: Props) {
             <span style={{ margin: '0 8px' }}>·</span>
             <span>{post.readTime}</span>
           </div>
-          <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', marginBottom: 40 }}>
+          <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 40 }}>
             <div style={{ flex: 1, minWidth: 0 }}>
               <h1 className="display-lg">{post.title}</h1>
               <p className="text-muted" style={{ fontSize: 17, marginTop: 12 }}>{post.desc}</p>

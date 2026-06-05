@@ -18,6 +18,7 @@ const ROUTES = [
   { path: '/learn', priority: '0.7', freq: 'monthly' },
   { path: '/faq', priority: '0.6', freq: 'monthly' },
   { path: '/about', priority: '0.5', freq: 'monthly' },
+  { path: '/contact', priority: '0.5', freq: 'monthly' },
   { path: '/shapes/circle', priority: '0.7', freq: 'monthly' },
   { path: '/shapes/heart', priority: '0.7', freq: 'monthly' },
   { path: '/shapes/star', priority: '0.7', freq: 'monthly' },

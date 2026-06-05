@@ -7,6 +7,7 @@ import { TemplatesPage } from './pages/Templates';
 import { LearnPage } from './pages/Learn';
 import { FaqPage } from './pages/Faq';
 import { AboutPage } from './pages/About';
+import { ContactPage } from './pages/Contact';
 import { LegalPage } from './pages/Legal';
 import { NotFoundPage } from './pages/NotFound';
 import { CircleShapePage } from './pages/shapes/Circle';
@@ -47,6 +48,10 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     '/about': {
       title: 'About — Change Image Shape',
       desc: 'Change Image Shape is a private, local-first image editor. Edit, crop, and transform photos in your browser without uploads, accounts, or tracking.',
+    },
+    '/contact': {
+      title: 'Contact — Change Image Shape',
+      desc: 'Get in touch with the Change Image Shape team. Have a question, suggestion, or bug report? Email or open a GitHub issue.',
     },
     '/legal': {
       title: 'Privacy & Terms — Change Image Shape',
@@ -100,8 +105,9 @@ export default function App() {
 
   const navigate = (r: string) => navigateFn(r);
 
-  // Update document title + meta on route change
+  // Scroll to top + update document title + meta on route change
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     const meta = ROUTE_META[route] || ROUTE_META['/'];
     const url = `https://changeimageshape.com${route}`;
     document.title = meta.title;
@@ -133,6 +139,7 @@ export default function App() {
           {route === '/learn' && <LearnPage />}
           {route === '/faq' && <FaqPage />}
           {route === '/about' && <AboutPage />}
+          {route === '/contact' && <ContactPage />}
           {route === '/legal' && <LegalPage />}
           {route === '/shapes/circle' && <CircleShapePage />}
           {route === '/shapes/heart' && <HeartShapePage />}

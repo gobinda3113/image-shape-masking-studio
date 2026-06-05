@@ -278,29 +278,25 @@ export function HomePage({ onNavigate }: Props) {
                 <tr>
                   <th>Platform</th>
                   <th>Recommended Sizes</th>
-                  <th>Best Shape</th>
+                  <th>Use</th>
                 </tr>
               </thead>
               <tbody>
-                {([{ platform: 'Instagram', sizes: 'Profile: 320×320, Post: 1080×1080', shape: 'Circle', link: '/shapes/circle' },
-                  { platform: 'LinkedIn', sizes: 'Profile: 400×400, Banner: 1584×396', shape: 'Circle', link: '/shapes/circle' },
-                  { platform: 'Twitter / X', sizes: 'Profile: 400×400, Header: 1500×500', shape: 'Circle', link: '/shapes/circle' },
-                  { platform: 'Facebook', sizes: 'Profile: 180×180, Cover: 820×312', shape: 'Circle', link: '/shapes/circle' },
-                  { platform: 'Discord', sizes: 'Avatar: 128×128, Server: 512×512', shape: 'Circle', link: '/shapes/circle' },
-                  { platform: 'TikTok', sizes: 'Profile: 200×200, Video: 1080×1920', shape: 'Heart', link: '/shapes/heart' },
-                  { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', shape: 'Circle', link: '/shapes/circle' },
-                  { platform: 'WhatsApp', sizes: 'Profile: 500×500', shape: 'Circle', link: '/shapes/circle' },
-                  { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', shape: 'Square', link: '/editor' },
-                  { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Square', link: '/editor' },
-                ] as const).map(u => (
+                {([{ platform: 'Instagram', sizes: 'Profile: 320×320, Post: 1080×1080', use: 'Profile Picture' },
+                  { platform: 'LinkedIn', sizes: 'Profile: 400×400, Banner: 1584×396', use: 'Profile Photo' },
+                  { platform: 'Twitter / X', sizes: 'Profile: 400×400, Header: 1500×500', use: 'Avatar' },
+                  { platform: 'Facebook', sizes: 'Profile: 180×180, Cover: 820×312', use: 'Profile Photo' },
+                  { platform: 'Discord', sizes: 'Avatar: 128×128, Server: 512×512', use: 'Avatar' },
+                  { platform: 'TikTok', sizes: 'Profile: 200×200, Video: 1080×1920', use: 'Profile Video' },
+                  { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', use: 'Channel Icon' },
+                  { platform: 'WhatsApp', sizes: 'Profile: 500×500', use: 'Profile Photo' },
+                  { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', use: 'Product Icon' },
+                  { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', use: 'Cut File' },
+                ]).map(u => (
                   <tr key={u.platform}>
                     <td data-label="Platform">{u.platform}</td>
                     <td data-label="Recommended Sizes">{u.sizes}</td>
-                    <td data-label="Best Shape">
-                      <a href={u.link} className="table-shape-link" onClick={(e) => { e.preventDefault(); onNavigate(u.link); }} style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: 2 }}>
-                        {u.shape}
-                      </a>
-                    </td>
+                    <td data-label="Use">{u.use}</td>
                   </tr>
                 ))}
               </tbody>
