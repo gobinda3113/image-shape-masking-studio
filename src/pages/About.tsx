@@ -72,38 +72,43 @@ export function AboutPage() {
           </div>
 
           <div style={{ marginTop: 60, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
-            <h2 style={{ fontSize: 20, marginBottom: 12 }}>Built by Gobinda</h2>
-            <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+            <h2 style={{ fontSize: 22, marginBottom: 12 }}>Built by Gobinda</h2>
+            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
               Change Image Shape was built by <strong>Gobinda</strong>, a fullstack developer with expertise in
-              frontend, backend, authentication, SEO, API integration, and API creation. Passionate about building
-              complete, privacy-first web applications from the ground up. This tool solves a common problem — cropping images into shapes
-              without compromising user privacy. The entire application is open source and available on
-              <a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a>.
-              Contributions, bug reports, and feature suggestions are always welcome. Check out more of Gobinda's work at
-              <a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer">gobindaadhikari.com.np</a>.
+              frontend, backend, authentication, SEO, API integration, and API creation. He is passionate about building
+              complete, privacy-first web applications from the ground up.
+            </p>
+            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
+              This tool solves a common problem — cropping images into shapes without compromising user privacy.
+              The entire application is open source and available on
+              <a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer"> GitHub</a>.
+              Contributions, bug reports, and feature suggestions are always welcome.
+            </p>
+            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
+              Check out more of Gobinda's work at
+              <a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer"> gobindaadhikari.com.np</a>.
             </p>
           </div>
 
           <div style={{ marginTop: 32, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, maxWidth: 720 }}>
             <div style={{ padding: 24, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, textAlign: 'center' }}>
-              <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--color-accent)' }}>50+</div>
-              <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Built-in Shapes</div>
+              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)' }}>50+</div>
+              <div style={{ fontSize: 14, color: 'var(--color-text-muted)', marginTop: 4 }}>Built-in Shapes</div>
             </div>
             <div style={{ padding: 24, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, textAlign: 'center' }}>
-              <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--color-accent)' }}>100%</div>
-              <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Client-Side Processing</div>
+              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)' }}>100%</div>
+              <div style={{ fontSize: 14, color: 'var(--color-text-muted)', marginTop: 4 }}>Client-Side Processing</div>
             </div>
             <div style={{ padding: 24, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, textAlign: 'center' }}>
-              <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--color-accent)' }}>0</div>
-              <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Servers, Trackers, Ads</div>
+              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)' }}>0</div>
+              <div style={{ fontSize: 14, color: 'var(--color-text-muted)', marginTop: 4 }}>Servers, Trackers, Ads</div>
             </div>
           </div>
 
           <div style={{ marginTop: 32, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
-            <h2 style={{ fontSize: 20, marginBottom: 12 }}>Open & honest</h2>
-            <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-              If you spot a bug, have an idea, or want to suggest a shape — feedback shapes (pun intended)
-              the roadmap. This is a tool built for makers, by makers.
+            <h2 style={{ fontSize: 22, marginBottom: 12 }}>Open & honest</h2>
+            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+              Spotted a bug? Have an idea? Want to suggest a new shape? Feedback shapes the roadmap — this is a tool built for makers, by makers.
             </p>
           </div>
         </div>
