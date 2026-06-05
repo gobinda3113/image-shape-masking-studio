@@ -65,7 +65,7 @@ export function HomePage({ onNavigate }: Props) {
     }
   }, []);
 
-  // FAQ schema
+  // FAQ schema + SoftwareApplication
   useEffect(() => {
     const existing = document.getElementById('home-faq-schema');
     if (!existing) {
@@ -74,7 +74,23 @@ export function HomePage({ onNavigate }: Props) {
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "FAQPage",
+        "@type": ["FAQPage", "SoftwareApplication"],
+        "name": "Change Image Shape",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "featureList": [
+          "45+ shape masks (circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle)",
+          "Real-time canvas preview with zoom and pan",
+          "Adjustment controls: scale, rotation, offset X/Y",
+          "Filter presets: B&W, Sepia, Vintage, Cool, Warm",
+          "Effects: borders, drop shadows, glow effects",
+          "Background: solid colors, gradients, transparent",
+          "Multi-image workflow (up to 5 images)",
+          "Batch export as ZIP archive",
+          "Export formats: PNG, WebP, JPEG, SVG",
+          "Custom export dimensions up to 4000 px",
+          "100% client-side, no uploads, no tracking"
+        ],
         "mainEntity": [
           { "@type": "Question", "name": "How can I turn a picture into a circle without downloading software?", "acceptedAnswer": { "@type": "Answer", "text": "Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures, round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. No software or signup needed." } },
           { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 45+ preset shapes." } },

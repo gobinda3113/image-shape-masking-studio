@@ -13,6 +13,36 @@ export function TutorialPage({ slug }: Props) {
       document.title = `${tutorial.title} — Change Image Shape`;
       const descEl = document.querySelector('meta[name="description"]');
       if (descEl) descEl.setAttribute('content', tutorial.desc);
+
+      const existing = document.getElementById('tutorial-schema');
+      if (!existing) {
+        const script = document.createElement('script');
+        script.id = 'tutorial-schema';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          "headline": tutorial.title,
+          "description": tutorial.desc,
+          "proficiencyLevel": tutorial.level,
+          "timeRequired": tutorial.time,
+          "author": {
+            "@type": "Person",
+            "name": "Gobinda",
+            "url": "https://changeimageshape.com/about"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Change Image Shape",
+            "url": "https://changeimageshape.com"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://changeimageshape.com/learn/${slug}`
+          }
+        });
+        document.head.appendChild(script);
+      }
     }
   }, [tutorial]);
 

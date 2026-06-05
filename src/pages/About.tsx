@@ -1,6 +1,42 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 export function AboutPage() {
+  useEffect(() => {
+    const existing = document.getElementById('about-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'about-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "name": "About — Change Image Shape",
+            "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy.",
+            "mainEntity": {
+              "@type": "SoftwareApplication",
+              "name": "Change Image Shape",
+              "url": "https://changeimageshape.com",
+              "applicationCategory": "DesignApplication",
+              "author": {
+                "@type": "Person",
+                "name": "Gobinda",
+                "url": "https://changeimageshape.com/about",
+                "sameAs": [
+                  "https://github.com/anomalyco"
+                ]
+              },
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          }
+        ]
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
+
   return (
     <main>
       <section className="page-section">
