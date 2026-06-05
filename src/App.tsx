@@ -176,7 +176,7 @@ export default function App() {
   return (
     <>
       <Header route={route} onNavigate={navigate} minimal={isEditor} />
-      <Breadcrumbs route={route} onNavigate={navigate} />
+      {!isEditor && <Breadcrumbs route={route} onNavigate={navigate} />}
       <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Suspense fallback={fallback}>
           <div className="page-wrap" key={route}>
