@@ -99,10 +99,6 @@ export function AboutPage() {
               <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)' }}>100%</div>
               <div style={{ fontSize: 14, color: 'var(--color-text-muted)', marginTop: 4 }}>Client-Side Processing</div>
             </div>
-            <div style={{ padding: 24, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, textAlign: 'center' }}>
-              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)' }}>0</div>
-              <div style={{ fontSize: 14, color: 'var(--color-text-muted)', marginTop: 4 }}>Servers, Trackers, Ads</div>
-            </div>
           </div>
 
           <div style={{ marginTop: 32, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
