@@ -1,25 +1,29 @@
 import { useEffect, lazy, Suspense } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from './hooks';
-import { Header, Footer, ToastHost } from './components/Layout';
-import { HomePage } from './pages/Home';
-import { TemplatesPage } from './pages/Templates';
-import { LearnPage } from './pages/Learn';
-import { FaqPage } from './pages/Faq';
-import { AboutPage } from './pages/About';
-import { ContactPage } from './pages/Contact';
-import { LegalPage } from './pages/Legal';
-import { NotFoundPage } from './pages/NotFound';
-import { CircleShapePage } from './pages/shapes/Circle';
-import { HeartShapePage } from './pages/shapes/Heart';
-import { StarShapePage } from './pages/shapes/Star';
-import { HexagonShapePage } from './pages/shapes/Hexagon';
-import { TriangleShapePage } from './pages/shapes/Triangle';
-import { DiamondShapePage } from './pages/shapes/Diamond';
-import { BlogIndex } from './pages/blog/Index';
-import { BlogPostPage } from './pages/blog/BlogPostPage';
+import { Header, Footer, ToastHost, Breadcrumbs } from './components/Layout';
 import { POSTS } from './pages/blog/data';
 
+const HomePage = lazy(() => import('./pages/Home').then(m => ({ default: m.HomePage })));
+const TemplatesPage = lazy(() => import('./pages/Templates').then(m => ({ default: m.TemplatesPage })));
+const LearnPage = lazy(() => import('./pages/Learn').then(m => ({ default: m.LearnPage })));
+const FaqPage = lazy(() => import('./pages/Faq').then(m => ({ default: m.FaqPage })));
+const AboutPage = lazy(() => import('./pages/About').then(m => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/Contact').then(m => ({ default: m.ContactPage })));
+const LegalPage = lazy(() => import('./pages/Legal').then(m => ({ default: m.LegalPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFoundPage })));
+const TutorialPage = lazy(() => import('./pages/TutorialPage').then(m => ({ default: m.TutorialPage })));
+const CircleShapePage = lazy(() => import('./pages/shapes/Circle').then(m => ({ default: m.CircleShapePage })));
+const HeartShapePage = lazy(() => import('./pages/shapes/Heart').then(m => ({ default: m.HeartShapePage })));
+const StarShapePage = lazy(() => import('./pages/shapes/Star').then(m => ({ default: m.StarShapePage })));
+const HexagonShapePage = lazy(() => import('./pages/shapes/Hexagon').then(m => ({ default: m.HexagonShapePage })));
+const TriangleShapePage = lazy(() => import('./pages/shapes/Triangle').then(m => ({ default: m.TriangleShapePage })));
+const DiamondShapePage = lazy(() => import('./pages/shapes/Diamond').then(m => ({ default: m.DiamondShapePage })));
+const SquareShapePage = lazy(() => import('./pages/shapes/Square').then(m => ({ default: m.SquareShapePage })));
+const RoundedSquareShapePage = lazy(() => import('./pages/shapes/RoundedSquare').then(m => ({ default: m.RoundedSquareShapePage })));
+const SquircleShapePage = lazy(() => import('./pages/shapes/Squircle').then(m => ({ default: m.SquircleShapePage })));
+const BlogIndex = lazy(() => import('./pages/blog/Index').then(m => ({ default: m.BlogIndex })));
+const BlogPostPage = lazy(() => import('./pages/blog/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
 const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.EditorPage })));
 
 // Build ROUTE_META entries for blog posts
@@ -81,6 +85,18 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       title: 'Diamond Image Cropper — Crop Photos into Diamonds Free',
       desc: 'Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks.',
     },
+    '/shapes/square': {
+      title: 'Square Image Cropper — Crop Photos into Squares Free',
+      desc: 'Free online square image cropper. Create perfect square profile pictures, product photos, and social media images. No signup, no watermarks.',
+    },
+    '/shapes/rounded-square': {
+      title: 'Rounded Square Image Cropper — Soft Edge Photos Free',
+      desc: 'Free online rounded square image cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, no watermarks.',
+    },
+    '/shapes/squircle': {
+      title: 'Squircle Image Cropper — Crop Photos into Squircle Shapes Free',
+      desc: 'Free online squircle image cropper. Create modern squircle-shaped profile pictures, app icons, and badges. No signup, no watermarks.',
+    },
     '/blog': {
       title: 'Free Image Cropping & Shape Masking Tutorials | Change Image Shape',
       desc: 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.',
@@ -88,6 +104,32 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   };
   for (const p of POSTS) {
     base[`/blog/${p.slug}`] = { title: `${p.title} — Change Image Shape`, desc: p.desc };
+  }
+  const TUTORIAL_SLUGS = ['getting-started', 'mastering-shapes', 'adjustments-fine-tuning', 'effects-borders-glows-shadows', 'backgrounds-solid-gradient-transparent', 'creative-filters', 'multi-image-workflow', 'export-quality', 'batch-export-zip'];
+  const TUTORIAL_TITLES: Record<string, string> = {
+    'getting-started': 'Getting Started with Image Shape Masking',
+    'mastering-shapes': 'Mastering the Shape Library',
+    'adjustments-fine-tuning': 'Adjustments & Fine-Tuning Guide',
+    'effects-borders-glows-shadows': 'Effects: Borders, Glows, Shadows',
+    'backgrounds-solid-gradient-transparent': 'Backgrounds: Solid, Gradient, Transparent',
+    'creative-filters': 'Creative Filter Presets Guide',
+    'multi-image-workflow': 'Multi-Image Workflow Tutorial',
+    'export-quality': 'Export & Quality Control Guide',
+    'batch-export-zip': 'Batch Export with ZIP Tutorial',
+  };
+  const TUTORIAL_DESCS: Record<string, string> = {
+    'getting-started': 'Upload your first image and apply a shape mask in under 60 seconds. Learn the core workflow step by step.',
+    'mastering-shapes': 'Browse 45+ presets across 6 categories. Find the perfect cutout shape for any project with our detailed guide.',
+    'adjustments-fine-tuning': 'Scale, rotate, position, brightness, contrast, saturation — every dial you need explained in detail.',
+    'effects-borders-glows-shadows': 'Add depth and emphasis with layered effects. Combine borders with drop shadows for maximum impact.',
+    'backgrounds-solid-gradient-transparent': 'Make your masked image pop with the right background. Mix gradients for hero images.',
+    'creative-filters': 'Apply one-tap filter presets — B&W, Sepia, Vintage, Cool, Warm — to style your masked image instantly.',
+    'multi-image-workflow': 'Edit up to 5 images simultaneously. Each retains its own state — switch and compare instantly.',
+    'export-quality': 'PNG, WebP, JPEG, SVG — choose the right format. Use the preview to estimate file size before exporting.',
+    'batch-export-zip': 'Export all 5 images at once into a single ZIP archive. Great for asset packs and consistent sizing.',
+  };
+  for (const s of TUTORIAL_SLUGS) {
+    base[`/learn/${s}`] = { title: `${TUTORIAL_TITLES[s]} — Change Image Shape`, desc: TUTORIAL_DESCS[s] };
   }
   return base;
 }
@@ -109,7 +151,8 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const meta = ROUTE_META[route] || ROUTE_META['/'];
-    const url = `https://changeimageshape.com${route}`;
+    const cleanRoute = route.split('?')[0];
+    const url = `https://changeimageshape.com${cleanRoute}`;
     document.title = meta.title;
 
     const setAttr = (sel: string, attr: string, val: string) => {
@@ -128,29 +171,38 @@ export default function App() {
 
   const isEditor = route === '/editor';
 
+  const fallback = <div className="loading-spinner" />;
+
   return (
     <>
       <Header route={route} onNavigate={navigate} minimal={isEditor} />
+      <Breadcrumbs route={route} onNavigate={navigate} />
       <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <div className="page-wrap" key={route}>
-          {route === '/' && <HomePage onNavigate={navigate} />}
-          {route === '/editor' && <Suspense fallback={<div className="loading-spinner">Loading editor</div>}><EditorPage /></Suspense>}
-          {route === '/templates' && <TemplatesPage onNavigate={navigate} />}
-          {route === '/learn' && <LearnPage />}
-          {route === '/faq' && <FaqPage />}
-          {route === '/about' && <AboutPage />}
-          {route === '/contact' && <ContactPage />}
-          {route === '/legal' && <LegalPage />}
-          {route === '/shapes/circle' && <CircleShapePage />}
-          {route === '/shapes/heart' && <HeartShapePage />}
-          {route === '/shapes/star' && <StarShapePage />}
-          {route === '/shapes/hexagon' && <HexagonShapePage />}
-          {route === '/shapes/triangle' && <TriangleShapePage />}
-          {route === '/shapes/diamond' && <DiamondShapePage />}
-          {route === '/blog' && <BlogIndex />}
-          {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
-          {!ROUTE_META[route] && !route.startsWith('/blog/') && <NotFoundPage onNavigate={navigate} />}
-        </div>
+        <Suspense fallback={fallback}>
+          <div className="page-wrap" key={route}>
+            {route === '/' && <HomePage onNavigate={navigate} />}
+            {route === '/editor' && <EditorPage />}
+            {route === '/templates' && <TemplatesPage onNavigate={navigate} />}
+            {route === '/learn' && <LearnPage />}
+            {route.startsWith('/learn/') && <TutorialPage slug={route.slice(7)} />}
+            {route === '/faq' && <FaqPage />}
+            {route === '/about' && <AboutPage />}
+            {route === '/contact' && <ContactPage />}
+            {route === '/legal' && <LegalPage />}
+            {route === '/shapes/circle' && <CircleShapePage />}
+            {route === '/shapes/heart' && <HeartShapePage />}
+            {route === '/shapes/star' && <StarShapePage />}
+            {route === '/shapes/hexagon' && <HexagonShapePage />}
+            {route === '/shapes/triangle' && <TriangleShapePage />}
+            {route === '/shapes/diamond' && <DiamondShapePage />}
+            {route === '/shapes/square' && <SquareShapePage />}
+            {route === '/shapes/rounded-square' && <RoundedSquareShapePage />}
+            {route === '/shapes/squircle' && <SquircleShapePage />}
+            {route === '/blog' && <BlogIndex />}
+            {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
+            {!ROUTE_META[route] && !route.startsWith('/blog/') && !route.startsWith('/learn/') && <NotFoundPage onNavigate={navigate} />}
+          </div>
+        </Suspense>
       </div>
       {!isEditor && <Footer onNavigate={navigate} />}
       <ToastHost />

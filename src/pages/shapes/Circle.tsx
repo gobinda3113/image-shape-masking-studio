@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
 
 const SHAPE_PATH = 'M50,2 A48,48 0 1,1 49.99,2 Z';
 
@@ -41,7 +42,7 @@ export function CircleShapePage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="80%" height="80%">
+              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
                 <path d={SHAPE_PATH} fill="white" opacity="0.9" />
               </svg>
             </div>
@@ -67,6 +68,35 @@ export function CircleShapePage() {
             <li><strong>Thumbnails</strong> — circular YouTube and social media thumbnails</li>
           </ul>
 
+          <h2>Tips for Perfect Circle Crops</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            For the best circular crop results, start with a square source image — it fills the circle mask naturally
+            without awkward empty spaces. Center your subject's face or focal point in the middle of the frame,
+            since the circle draws the eye inward. Export with a transparent PNG background if you plan to overlay
+            the circular image on colored backgrounds or social media banners. For print projects, set the export
+            resolution to at least 300 DPI by using a high source image and the custom dimensions up to 4000 px.
+            A thin white or dark border around the circle edge gives a polished, finished look that works well
+            for profile avatars and brand icons.
+          </p>
+
+          <h2>Best Export Formats for Circle Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            <strong>PNG</strong> is the best choice for circular profile pictures and logos — it preserves full transparency
+            around the circle edge and delivers lossless quality. <strong>WebP</strong> offers the same transparency support
+            with significantly smaller file sizes for web use. <strong>JPEG</strong> works for solid-background circle images
+            where file size matters most. <strong>SVG</strong> export creates a vector container with the circular mask,
+            ideal for importing into design tools like Figma, Illustrator, or Photoshop for further editing.
+          </p>
+
+          <h2>Platform-Size Guide for Circular Profile Photos</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Different platforms display circular avatars at different resolutions. Instagram and Twitter display
+            profile photos at 320×320 px and 400×400 px respectively — exporting at 400×400 px covers both.
+            LinkedIn uses 400×400 px for profile photos. Discord avatars display at 128×128 px but uploading
+            at 512×512 px ensures crisp rendering on Retina displays. For YouTube channel icons, export at
+            800×800 px for the best quality across all devices.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>100% free, no watermarks, no signups</li>
@@ -76,22 +106,7 @@ export function CircleShapePage() {
             <li>Add borders, shadows, and glow effects</li>
           </ul>
 
-          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
-            <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
-              <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-              <li><a href="/blog/transparent-background">How to Make a Background Transparent</a></li>
-              <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
-            </ul>
-            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>
-              <a href="/shapes/star" className="btn btn-ghost btn-sm">Star</a>
-              <a href="/shapes/hexagon" className="btn btn-ghost btn-sm">Hexagon</a>
-              <a href="/shapes/triangle" className="btn btn-ghost btn-sm">Triangle</a>
-              <a href="/shapes/diamond" className="btn btn-ghost btn-sm">Diamond</a>
-            </div>
-          </div>
+          <ShapeLinks exclude="/shapes/circle" />
         </div>
       </section>
     </main>

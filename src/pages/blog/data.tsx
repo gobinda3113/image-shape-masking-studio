@@ -15,7 +15,7 @@ export const POSTS: BlogPost[] = [
     slug: 'crop-image-to-circle',
     title: 'How to Crop an Image into a Circle — Free Online Tool',
     desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. No uploads, no signups, completely private.',
-    date: 'June 5, 2026',
+    date: 'June 15, 2026',
     readTime: '3 min read',
     shapeId: 'circle',
     content: (
@@ -169,8 +169,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-star',
     title: 'How to Crop an Image into a Star — Free Online Tool',
-    desc: 'Learn how to crop any photo into a star shape. Perfect for celebrations, achievements, and standout social media graphics.',
-    date: 'June 4, 2026',
+    desc: 'Learn how to crop any photo into a star shape. Great for thumbnails, holiday content, and eye-catching social media graphics.',
+    date: 'May 28, 2026',
     readTime: '3 min read',
     shapeId: 'star',
     content: (
@@ -246,8 +246,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-hexagon',
     title: 'How to Crop an Image into a Hexagon — Free Online Tool',
-    desc: 'Learn how to crop any photo into a hexagon shape. Ideal for badges, geometric designs, and modern web layouts.',
-    date: 'June 4, 2026',
+    desc: 'Learn how to crop any photo into a hexagonal shape. Perfect for badges, geometric designs, and modern profile pictures.',
+    date: 'May 20, 2026',
     readTime: '3 min read',
     shapeId: 'hexagon',
     content: (
@@ -323,8 +323,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-triangle',
     title: 'How to Crop an Image into a Triangle — Free Online Tool',
-    desc: 'Learn how to crop any photo into a triangle shape. Great for geometric art, pyramid designs, and modern branding.',
-    date: 'June 3, 2026',
+    desc: 'Learn how to crop any photo into a triangle. Great for geometric art, pyramid designs, and creative social media posts.',
+    date: 'May 12, 2026',
     readTime: '3 min read',
     shapeId: 'triangle',
     content: (
@@ -399,8 +399,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-diamond',
     title: 'How to Crop an Image into a Diamond — Free Online Tool',
-    desc: 'Learn how to crop any photo into a diamond shape. Perfect for elegant profiles, jewelry branding, and sophisticated designs.',
-    date: 'June 3, 2026',
+    desc: 'Learn how to crop any photo into a diamond shape. Perfect for elegant designs, jewelry logos, and sophisticated branding.',
+    date: 'May 5, 2026',
     readTime: '3 min read',
     shapeId: 'diamond',
     content: (
@@ -475,9 +475,9 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'geometric-shapes',
-    title: 'Creative Uses for Geometric Image Shapes — Beyond Basic Crops',
-    desc: 'Explore how pentagon, octagon, parallelogram, and other polygon masks can transform your photography and design work.',
-    date: 'June 2, 2026',
+    title: 'Geometric Shape Designs — 15 Creative Image Cropping Ideas',
+    desc: 'Explore 15 creative ways to use geometric shape masks for your photos. From hexagons to diamonds, find inspiration for your next design.',
+    date: 'April 25, 2026',
     readTime: '5 min read',
     shapeId: 'octagon',
     content: (
@@ -575,7 +575,7 @@ export const POSTS: BlogPost[] = [
     slug: 'free-image-shape-editor',
     title: 'Best Free Image Shape Editors — A Complete Comparison',
     desc: 'Compare the top free tools for cropping images into shapes. Circle, heart, star, hexagon, and more compared.',
-    date: 'June 1, 2026',
+    date: 'June 10, 2026',
     readTime: '4 min read',
     shapeId: 'star5',
     content: (

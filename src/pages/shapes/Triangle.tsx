@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
 
 function polygonPath(sides: number, cx = 50, cy = 50, r = 48, rotation = -Math.PI / 2): string {
   const points: string[] = [];
@@ -49,7 +50,7 @@ export function TriangleShapePage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-success)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="80%" height="80%">
+              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
                 <path d={SHAPE_PATH} fill="white" opacity="0.9" />
               </svg>
             </div>
@@ -75,6 +76,36 @@ export function TriangleShapePage() {
             <li><strong>Stickers</strong> — unique triangular sticker shapes</li>
           </ul>
 
+          <h2>Tips for Bold Triangular Crops</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            The triangle is the most directional geometric shape — its upward point naturally draws the eye
+            upward, creating a sense of aspiration and progress. For portrait photos, position faces in the
+            upper-center area where the triangle is widest, keeping the subject comfortably within the shape.
+            Landscape photos work well when the horizon aligns with the triangle's flat base. For abstract
+            geometric art, try off-centering the subject so the triangle creates dynamic negative space.
+            A bold, thick border emphasizes the triangular silhouette, while a gradient background in brand
+            colors creates modern, presentation-ready compositions.
+          </p>
+
+          <h2>Design Principles for Triangle Compositions</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Triangles convey direction, energy, and stability — they're one of the most powerful shapes in
+            visual design. Upward-pointing triangles suggest growth and optimism, making them ideal for
+            business branding and inspirational content. In photo collages, alternating upward and downward
+            triangles creates dynamic, tessellating patterns. For music festival and event graphics, combining
+            triangle crops with bold typography creates striking poster designs. The geometric precision of
+            the triangular mask pairs well with high-contrast black and white filter presets.
+          </p>
+
+          <h2>Best Export Formats for Triangle Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            <strong>PNG</strong> with transparency is recommended for most triangle crop use cases — the
+            transparent background outside the triangle is essential for clean integration into layouts.
+            <strong>WebP</strong> provides excellent web optimization. <strong>SVG</strong> export captures
+            the exact triangular mask as a vector for professional design software. For printed materials
+            like posters and stickers, export as high-resolution PNG at 300 DPI equivalent dimensions.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>100% free with no watermarks</li>
@@ -84,22 +115,7 @@ export function TriangleShapePage() {
             <li>Works on desktop and mobile</li>
           </ul>
 
-          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
-            <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
-              <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-              <li><a href="/blog/transparent-background">How to Make a Background Transparent</a></li>
-              <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
-            </ul>
-            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <a href="/shapes/circle" className="btn btn-ghost btn-sm">Circle</a>
-              <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>
-              <a href="/shapes/star" className="btn btn-ghost btn-sm">Star</a>
-              <a href="/shapes/hexagon" className="btn btn-ghost btn-sm">Hexagon</a>
-              <a href="/shapes/diamond" className="btn btn-ghost btn-sm">Diamond</a>
-            </div>
-          </div>
+          <ShapeLinks exclude="/shapes/triangle" />
         </div>
       </section>
     </main>

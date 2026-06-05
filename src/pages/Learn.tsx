@@ -162,6 +162,38 @@ const STEPS_BY_TUTORIAL: Record<string, { name: string; text: string }[]> = {
   ],
 };
 
+const TUTORIAL_SLUGS: Record<string, Tutorial> = {
+  'getting-started': TUTORIALS[0],
+  'mastering-shapes': TUTORIALS[1],
+  'adjustments-fine-tuning': TUTORIALS[2],
+  'effects-borders-glows-shadows': TUTORIALS[3],
+  'backgrounds-solid-gradient-transparent': TUTORIALS[4],
+  'creative-filters': TUTORIALS[5],
+  'multi-image-workflow': TUTORIALS[6],
+  'export-quality': TUTORIALS[7],
+  'batch-export-zip': TUTORIALS[8],
+};
+
+export function getTutorialBySlug(slug: string): Tutorial | undefined {
+  return TUTORIAL_SLUGS[slug];
+}
+
+export function TutorialContent({ tutorial }: { tutorial: Tutorial }) {
+  return (
+    <div className="blog-content">
+      {tutorial.content.map((step, i) => (
+        <div key={i}>
+          <h4>{step.heading}</h4>
+          <p>{step.text}</p>
+        </div>
+      ))}
+      {tutorial.tip && (
+        <div className="tip">{tutorial.tip}</div>
+      )}
+    </div>
+  );
+}
+
 export function LearnPage() {
   const [activeTutorial, setActiveTutorial] = useState<Tutorial | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);

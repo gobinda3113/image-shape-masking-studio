@@ -133,9 +133,12 @@ export function TemplatesPage({ onNavigate }: Props) {
                   <div key={t.id} className="template-card" onClick={() => useTemplate(t)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && useTemplate(t)}>
                     <div className="template-thumb" style={{ background: bg }}>
                       {shape && (
-                        <svg viewBox="0 0 100 100" aria-hidden="true">
-                          <path d={shape.path} fill="white" opacity="0.92" />
-                        </svg>
+                        <>
+                          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.08)', borderRadius: 'inherit' }} />
+                          <svg viewBox="0 0 100 100" aria-hidden="true" style={{ position: 'relative', zIndex: 1, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}>
+                            <path d={shape.path} fill="white" opacity="0.95" />
+                          </svg>
+                        </>
                       )}
                     </div>
                     <div className="template-info">

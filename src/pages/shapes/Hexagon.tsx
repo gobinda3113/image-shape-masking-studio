@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
 
 function polygonPath(sides: number, cx = 50, cy = 50, r = 48, rotation = -Math.PI / 2): string {
   const points: string[] = [];
@@ -49,7 +50,7 @@ export function HexagonShapePage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-info)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="80%" height="80%">
+              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
                 <path d={SHAPE_PATH} fill="white" opacity="0.9" />
               </svg>
             </div>
@@ -75,6 +76,34 @@ export function HexagonShapePage() {
             <li><strong>Branding</strong> — unique brand marks and icons</li>
           </ul>
 
+          <h2>Tips for Perfect Hexagon Crops</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Hexagon crops have a distinctly modern, tech-oriented feel. The flat-top orientation of the hexagon
+            works well with landscape photos where the horizon aligns with the top edge. For team member badges
+            and avatar grids, hexagons tile together beautifully — their six-sided shape creates honeycomb
+            patterns that fill space without the gaps you get with circles. Center your subject carefully within
+            the hexagon, as the angled edges can crop the corners of wider images. A thin border (2-3 px) helps
+            define the hexagonal edge clearly, especially in badge designs where distinct shape boundaries matter.
+          </p>
+
+          <h2>Geometric Polygons Available</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Beyond the hexagon, the editor offers a full range of geometric polygon masks: pentagon (5 sides),
+            heptagon (7 sides), octagon (8 sides), nonagon (9 sides), decagon (10 sides), and dodecagon (12 sides).
+            More sides create shapes that increasingly resemble circles while maintaining distinct polygonal edges.
+            Pentagons are popular for achievement badges, octagons for authority-signaling content, and
+            dodecagons for near-circular geometric frames with subtle faceted edges.
+          </p>
+
+          <h2>Best Export Formats for Hexagon Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            For hexagonal badges and avatars, <strong>PNG</strong> with transparency is essential — it keeps the
+            area outside the hexagon invisible so the shape floats cleanly on any background. <strong>WebP</strong>
+            is ideal for web-based gaming avatars and social media badges. <strong>SVG</strong> export preserves the
+            exact hexagonal mask for design software precision. For print applications like physical badges or
+            merchandise, export as PNG at maximum resolution.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Completely free with no watermarks or limits</li>
@@ -84,22 +113,7 @@ export function HexagonShapePage() {
             <li>Works on desktop and mobile</li>
           </ul>
 
-          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
-            <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
-              <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-              <li><a href="/blog/transparent-background">How to Make a Background Transparent</a></li>
-              <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
-            </ul>
-            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <a href="/shapes/circle" className="btn btn-ghost btn-sm">Circle</a>
-              <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>
-              <a href="/shapes/star" className="btn btn-ghost btn-sm">Star</a>
-              <a href="/shapes/triangle" className="btn btn-ghost btn-sm">Triangle</a>
-              <a href="/shapes/diamond" className="btn btn-ghost btn-sm">Diamond</a>
-            </div>
-          </div>
+          <ShapeLinks exclude="/shapes/hexagon" />
         </div>
       </section>
     </main>

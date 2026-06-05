@@ -130,13 +130,19 @@ export function HomePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <div className="hero-visual" aria-hidden="true">
+          <div className="hero-visual">
             {featured.map((s, i) => (
-              <div key={s.id} className={`hero-tile ${i === 0 ? 'featured' : ''}`}>
+              <a
+                key={s.id}
+                href={`/shapes/${s.id}`}
+                className={`hero-tile ${i === 0 ? 'featured' : ''}`}
+                onClick={(e) => nav(e, `/shapes/${s.id}`)}
+                aria-label={`${s.name} shape`}
+              >
                 <svg viewBox="0 0 100 100" width="60%" height="60%">
                   <path d={s.path} fill="currentColor" />
                 </svg>
-              </div>
+              </a>
             ))}
           </div>
         </div>

@@ -704,29 +704,25 @@ export function EditorPage() {
     e.preventDefault();
     setImgDragging(true);
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    (e.target as HTMLElement).setPointerCapture(e.pointerId);
   }, [active]);
 
   const handleCanvasPointerMove = useCallback((e: React.PointerEvent) => {
-    if (!imgDragging || !active) return;
-    e.preventDefault();
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const last = lastPointerRef.current;
-    if (!last) return;
-    const dx = ((e.clientX - last.x) / rect.width) * 100 * 2;
-    const dy = ((e.clientY - last.y) / rect.height) * 100 * 2;
+    if (!imgDragging || !lastPointerRef.current) return;
+    const dx = e.clientX - lastPointerRef.current.x;
+    const dy = e.clientY - lastPointerRef.current.y;
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
-    updateAdjust({
-      offsetX: Math.max(-100, Math.min(100, active.adjust.offsetX + dx)),
-      offsetY: Math.max(-100, Math.min(100, active.adjust.offsetY + dy)),
-    });
-  }, [imgDragging, active, updateAdjust]);
+    const activeImg = images.find(i => i.id === activeId);
+    if (!activeImg) return;
+    const scale = activeImg.adjust.scale / 100;
+    const sensitivity = 0.5 / scale;
+    updateAdjustRef.current({ offsetX: activeImg.adjust.offsetX + dx * sensitivity, offsetY: activeImg.adjust.offsetY + dy * sensitivity });
+  }, [imgDragging, activeId, images]);
 
   const handleCanvasPointerUp = useCallback((e: React.PointerEvent) => {
+    if (!imgDragging) return;
     setImgDragging(false);
-    (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
+    (e.target as HTMLElement).releasePointerCapture(e.pointerId);
   }, []);
 
   // Scroll wheel on canvas adjusts scale
@@ -822,7 +818,6 @@ export function EditorPage() {
       triggerDownload(out, `shape-export-${Date.now()}.zip`);
       showToast(`Exported ${images.length} images as ZIP`, 'success');
     } catch (e) {
-      console.error(e);
       showToast('ZIP export failed', 'danger');
     }
   }, [images, exportFormat, exportQuality, exportWidth, exportHeight]);
@@ -1291,6 +1286,11 @@ export function EditorPage() {
           adjustPanel={adjustPanel} designPanel={designPanel} exportPanel={exportPanel} exportPreview={exportPreviewTile} hasImage={active !== null} />
       </aside>
 
+      {/* Editor info text */}
+      <div className="editor-info-text" style={{ display: images.length > 0 ? 'none' : 'block' }}>
+        Upload an image to start. Choose from 50+ shape masks, adjust position and scale, add effects, and export as PNG, WebP, JPEG, or SVG. All processing stays on your device — nothing is uploaded to any server.
+      </div>
+
       {/* Mobile bottom tabbar */}
       <nav className="mobile-tabbar" aria-label="Mobile controls">
         <div className="mobile-tabbar-row">
@@ -1338,7 +1338,7 @@ export function EditorPage() {
               <CloseIcon />
             </button>
             <div className="export-modal-preview">
-              <img src={exportPreviewDataUrl} alt="Export preview" />
+              <img src={exportPreviewDataUrl} alt="Export preview" loading="lazy" />
             </div>
             <div className="export-modal-meta">
               <span>{exportWidth}×{exportHeight}</span>

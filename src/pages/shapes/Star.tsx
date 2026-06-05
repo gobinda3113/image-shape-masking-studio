@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
 
 function starPath(points: number): string {
   const coords: string[] = [];
@@ -51,7 +52,7 @@ export function StarShapePage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-warning)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="80%" height="80%">
+              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
                 <path d={SHAPE_PATH} fill="white" opacity="0.9" />
               </svg>
             </div>
@@ -77,6 +78,35 @@ export function StarShapePage() {
             <li><strong>Stickers & Embellishments</strong> — digital stickers for messaging and design</li>
           </ul>
 
+          <h2>Tips for Stunning Star Crop Results</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Star crops are naturally attention-grabbing, making them ideal for highlight reels, achievement badges,
+            and celebratory content. Center your subject within the star — the points radiate outward and naturally
+            frame the subject. For a more subtle look, try the 4-point or 6-point star variants which have softer
+            silhouettes. The classic 5-point star works best for award badges and holiday content.
+            A gold or yellow border enhances the star aesthetic, while a glow effect makes the star shape pop
+            against dark backgrounds. For Instagram story highlights, export at 180×180 px with a transparent
+            background for seamless icon integration.
+          </p>
+
+          <h2>Star Variations Available in the Editor</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            The editor includes 8 star variations beyond the classic 5-point star. Choose from 4-point, 6-point,
+            7-point, 8-point, 10-point, 12-point, and 16-point starburst options. More points create a more
+            intricate, detailed star silhouette — 4-point stars have a clean, diamond-like appearance while
+            12-point stars resemble decorative compass shapes. The starburst variant with 16 points creates
+            a dramatic, explosive frame effect ideal for awards and celebratory graphics.
+          </p>
+
+          <h2>Best Export Formats for Star Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            <strong>PNG</strong> with transparency is the top choice for star-shaped images — the transparent
+            areas around the star points are essential for clean overlays. <strong>WebP</strong> offers the
+            same transparency with smaller file sizes for web use. <strong>SVG</strong> export gives you a
+            vector star mask for use in design software. For printed badges and stickers, export at maximum
+            resolution (4000 px) as PNG for crisp, professional results.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Free to use with no limits or watermarks</li>
@@ -86,22 +116,7 @@ export function StarShapePage() {
             <li>Works on desktop and mobile</li>
           </ul>
 
-          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
-            <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
-              <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-              <li><a href="/blog/transparent-background">How to Make a Background Transparent</a></li>
-              <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
-            </ul>
-            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <a href="/shapes/circle" className="btn btn-ghost btn-sm">Circle</a>
-              <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>
-              <a href="/shapes/hexagon" className="btn btn-ghost btn-sm">Hexagon</a>
-              <a href="/shapes/triangle" className="btn btn-ghost btn-sm">Triangle</a>
-              <a href="/shapes/diamond" className="btn btn-ghost btn-sm">Diamond</a>
-            </div>
-          </div>
+          <ShapeLinks exclude="/shapes/star" />
         </div>
       </section>
     </main>

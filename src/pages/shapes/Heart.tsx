@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
 
 const SHAPE_PATH = 'M50,85 C50,85 10,55 10,30 C10,15 22,8 32,8 C40,8 47,12 50,20 C53,12 60,8 68,8 C78,8 90,15 90,30 C90,55 50,85 50,85 Z';
 
@@ -40,7 +41,7 @@ export function HeartShapePage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-danger)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="80%" height="80%">
+              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
                 <path d={SHAPE_PATH} fill="white" opacity="0.9" />
               </svg>
             </div>
@@ -66,6 +67,35 @@ export function HeartShapePage() {
             <li><strong>Photography</strong> — artistic heart-shaped prints and albums</li>
           </ul>
 
+          <h2>Tips for Beautiful Heart Crop Results</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Heart-shaped crops work best with close-up portraits and centered subjects. Position the face in the
+            upper-center area of the heart where the shape is widest — the two upper lobes naturally frame eyes
+            and facial features. Use a pink, red, or rose-gold border around the heart edge to enhance the
+            romantic aesthetic. For Valentine's or wedding content, try pairing the heart mask with a warm
+            filter preset and a soft glow effect. Export as PNG with transparency to float the heart image
+            over colored card backgrounds for printable greeting cards or digital invitations.
+          </p>
+
+          <h2>Best Export Formats for Heart Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            <strong>PNG</strong> is ideal for heart-shaped images — the transparent background around the heart
+            lets it sit naturally on any colored surface. <strong>WebP</strong> delivers excellent quality at
+            smaller file sizes for web and social media use. <strong>SVG</strong> export preserves the heart
+            mask as a vector, useful for professional design software. For printed materials like cards and
+            invitations, always use PNG at the highest resolution setting (up to 4000 px).
+          </p>
+
+          <h2>Occasion-Based Design Ideas</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            For <strong>Valentine's Day</strong>, use a red gradient background with a thin gold border and warm
+            filter preset. For <strong>weddings</strong>, a white border with soft glow creates elegant save-the-date
+            imagery. For <strong>Mother's Day</strong>, pastel pink backgrounds with flower-toned borders work
+            beautifully. For <strong>anniversary posts</strong>, combine the heart mask with the vintage filter
+            preset for a timeless, nostalgic feel. Each occasion benefits from different background and border
+            color combinations that you can preview in real time before exporting.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Completely free with no watermarks</li>
@@ -75,22 +105,7 @@ export function HeartShapePage() {
             <li>Batch process multiple images</li>
           </ul>
 
-          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
-            <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
-              <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-              <li><a href="/blog/transparent-background">How to Make a Background Transparent</a></li>
-              <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
-            </ul>
-            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <a href="/shapes/circle" className="btn btn-ghost btn-sm">Circle</a>
-              <a href="/shapes/star" className="btn btn-ghost btn-sm">Star</a>
-              <a href="/shapes/hexagon" className="btn btn-ghost btn-sm">Hexagon</a>
-              <a href="/shapes/triangle" className="btn btn-ghost btn-sm">Triangle</a>
-              <a href="/shapes/diamond" className="btn btn-ghost btn-sm">Diamond</a>
-            </div>
-          </div>
+          <ShapeLinks exclude="/shapes/heart" />
         </div>
       </section>
     </main>

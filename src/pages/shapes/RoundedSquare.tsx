@@ -1,0 +1,114 @@
+import { useEffect } from 'react';
+import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
+
+const SHAPE_PATH = 'M20,5 H80 Q95,5 95,20 V80 Q95,95 80,95 H20 Q5,95 5,80 V20 Q5,5 20,5 Z';
+
+export function RoundedSquareShapePage() {
+  useEffect(() => {
+    document.title = 'Rounded Square Image Cropper — Soft Edge Photos Free';
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', 'Free online rounded square image cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, no watermarks, 100% private.');
+
+    const existing = document.getElementById('shape-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'shape-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Rounded Square Image Cropper",
+        "description": "Free online tool to crop images into rounded squares",
+        "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/rounded-square" }
+        ]}
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
+
+  return (
+    <main>
+      <section className="page-section">
+        <div className="container">
+          <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Rounded Square Image Cropper</h1>
+          <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
+            Create soft-corner rounded square images for app icons, profile photos, and modern social media graphics.
+            Free, private, no uploads required.
+          </p>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
+            <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
+                <path d={SHAPE_PATH} fill="white" opacity="0.9" />
+              </svg>
+            </div>
+            <div>
+              <a href="/editor?shape=roundedSquare" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+                Crop to Rounded Square <ArrowRightIcon size={16} />
+              </a>
+            </div>
+          </div>
+
+          <h2>How to Crop an Image into a Rounded Square</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+            <li><strong>Upload your image</strong> — click the upload button or drag & drop onto the canvas</li>
+            <li><strong>Position within the frame</strong> — drag to adjust placement and zoom for precision</li>
+            <li><strong>Download</strong> — export as PNG with transparent background, WebP, or JPEG</li>
+          </ol>
+
+          <h2>Use Cases for Rounded Square Images</h2>
+          <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
+            <li><strong>App Icons</strong> — iOS and Android app icon shapes</li>
+            <li><strong>Profile Photos</strong> — modern rounded avatars for websites and apps</li>
+            <li><strong>Social Media Graphics</strong> — soft-corner story highlights and thumbnails</li>
+            <li><strong>UI Elements</strong> — rounded cards, badges, and buttons for web design</li>
+          </ul>
+
+          <h2>Why Rounded Squares Work in Modern Design</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Rounded squares are the dominant shape in modern UI design. iOS uses rounded squares for app icons,
+            Android uses rounded squares for adaptive icons, and most modern web frameworks default to rounded
+            corners on cards and buttons. The rounded square combines the structural clarity of a square with
+            the approachability of a circle, creating a shape that feels both professional and friendly.
+            For app icon design, the rounded square mask ensures your image will display correctly within
+            the platform's icon container guidelines. Export at 1024×1024 px for iOS App Store and 512×512 px
+            for Google Play Store requirements.
+          </p>
+
+          <h2>Corner Radius Details</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            The rounded square mask uses a 20% corner radius relative to the shape size, closely matching
+            Apple's iOS app icon guidelines. This creates soft, approachable corners that still maintain
+            the square's structural integrity. For a more rounded look, try the Squircle shape which uses
+            continuous curves. For a sharper appearance, the standard Square mask has perfect 90-degree corners.
+            The rounded square offers the best middle ground for most modern design applications.
+          </p>
+
+          <h2>Best Export Formats for Rounded Square Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            For app icons and UI elements, <strong>PNG</strong> with transparency is the standard format —
+            the rounded corners need transparency to blend seamlessly with different backgrounds.
+            <strong>WebP</strong> is increasingly supported across platforms and offers better compression.
+            For iOS and Android app store submissions, upload PNG files at the platform's specified
+            dimensions to avoid rejection during review.
+          </p>
+
+          <h2>Features</h2>
+          <ul style={{ lineHeight: 1.8 }}>
+            <li>100% free, no watermarks, no signups</li>
+            <li>All processing in your browser — your images stay private</li>
+            <li>High-quality PNG / WebP / JPEG export</li>
+            <li>Transparent background support</li>
+            <li>Add borders, shadows, and glow effects</li>
+          </ul>
+
+          <ShapeLinks exclude="/shapes/rounded-square" />
+        </div>
+      </section>
+    </main>
+  );
+}

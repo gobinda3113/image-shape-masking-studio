@@ -48,7 +48,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
     <>
       <header className="site-header">
         <div className="nav-container">
-          <a href="/" className="nav-logo" onClick={(e) => navigate(e, '/')} aria-label="Change Image Shape Home">
+          <a href="/" className="nav-logo" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => onNavigate('/'), 100); }} aria-label="Change Image Shape Home">
             <span className="nav-logo-mark">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa5d29" aria-hidden="true">
                 <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
@@ -208,6 +208,42 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         <span>100% Client-side · Privacy First</span>
       </div>
     </footer>
+  );
+}
+
+const BREADCRUMB_MAP: Record<string, { label: string; parent?: string; parentLabel?: string }> = {
+  '/': { label: 'Home' },
+  '/editor': { label: 'Editor', parent: '/', parentLabel: 'Home' },
+  '/templates': { label: 'Templates', parent: '/', parentLabel: 'Home' },
+  '/learn': { label: 'Learn', parent: '/', parentLabel: 'Home' },
+  '/faq': { label: 'FAQ', parent: '/', parentLabel: 'Home' },
+  '/about': { label: 'About Us', parent: '/', parentLabel: 'Home' },
+  '/contact': { label: 'Contact Us', parent: '/', parentLabel: 'Home' },
+  '/legal': { label: 'Privacy & Terms', parent: '/', parentLabel: 'Home' },
+  '/blog': { label: 'Blog', parent: '/', parentLabel: 'Home' },
+  '/shapes/circle': { label: 'Circle Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes/heart': { label: 'Heart Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes/star': { label: 'Star Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes/hexagon': { label: 'Hexagon Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes/triangle': { label: 'Triangle Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes/diamond': { label: 'Diamond Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes/square': { label: 'Square Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes/rounded-square': { label: 'Rounded Square', parent: '/', parentLabel: 'Home' },
+  '/shapes/squircle': { label: 'Squircle Crop', parent: '/', parentLabel: 'Home' },
+};
+
+export function Breadcrumbs({ route, onNavigate }: { route: string; onNavigate: (r: string) => void }) {
+  if (route === '/') return null;
+  const info = BREADCRUMB_MAP[route];
+  if (!info) return null;
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
+  return (
+    <nav aria-label="Breadcrumb" className="breadcrumbs">
+      <ol>
+        <li><a href="/" onClick={(e) => nav(e, '/')}>Home</a></li>
+        <li aria-current="page">{info.label}</li>
+      </ol>
+    </nav>
   );
 }
 

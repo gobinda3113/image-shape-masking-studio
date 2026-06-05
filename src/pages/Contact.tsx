@@ -75,11 +75,11 @@ export function ContactPage() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
                 <div style={{ flex: '1 1 200px', minWidth: 0 }}>
                   <label htmlFor="contact-name" style={{ display: 'block', fontSize: 14, fontWeight: 500, marginBottom: 6, color: 'var(--color-text)' }}>Your Name <span style={{ color: 'var(--color-accent)' }}>*</span></label>
-                  <input id="contact-name" name="name" type="text" required placeholder="John Doe" style={inputStyle} />
+                  <input id="contact-name" name="name" type="text" required placeholder="Your Name" style={inputStyle} />
                 </div>
                 <div style={{ flex: '1 1 200px', minWidth: 0 }}>
                   <label htmlFor="contact-email" style={{ display: 'block', fontSize: 14, fontWeight: 500, marginBottom: 6, color: 'var(--color-text)' }}>Email Address <span style={{ color: 'var(--color-accent)' }}>*</span></label>
-                  <input id="contact-email" name="email" type="email" required placeholder="john@email.com" style={inputStyle} />
+                  <input id="contact-email" name="email" type="email" required placeholder="your@email.com" style={inputStyle} />
                 </div>
               </div>
 

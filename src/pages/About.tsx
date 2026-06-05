@@ -35,6 +35,33 @@ export function AboutPage() {
           </div>
 
           <div style={{ marginTop: 60, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
+            <h2 style={{ fontSize: 20, marginBottom: 12 }}>Built by Gobinda</h2>
+            <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+              Change Image Shape was created by <strong>Gobinda</strong>, an independent developer focused on
+              privacy-first web applications. With years of experience in frontend engineering and a passion for
+              accessible design, Gobinda built this tool to solve a common problem — cropping images into shapes
+              without compromising user privacy. The entire application is open source and available on
+              <a href="https://github.com/anomalyco/change-image-shape" target="_blank" rel="noopener noreferrer"> GitHub</a>.
+              Contributions, bug reports, and feature suggestions are always welcome.
+            </p>
+          </div>
+
+          <div style={{ marginTop: 32, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, maxWidth: 720 }}>
+            <div style={{ padding: 24, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, textAlign: 'center' }}>
+              <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--color-accent)' }}>50+</div>
+              <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Built-in Shapes</div>
+            </div>
+            <div style={{ padding: 24, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, textAlign: 'center' }}>
+              <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--color-accent)' }}>100%</div>
+              <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Client-Side Processing</div>
+            </div>
+            <div style={{ padding: 24, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, textAlign: 'center' }}>
+              <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--color-accent)' }}>0</div>
+              <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Servers, Trackers, Ads</div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: 32, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
             <h2 style={{ fontSize: 20, marginBottom: 12 }}>Open & honest</h2>
             <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
               If you spot a bug, have an idea, or want to suggest a shape — feedback shapes (pun intended)

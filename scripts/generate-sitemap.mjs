@@ -25,6 +25,9 @@ const ROUTES = [
   { path: '/shapes/hexagon', priority: '0.7', freq: 'monthly' },
   { path: '/shapes/triangle', priority: '0.7', freq: 'monthly' },
   { path: '/shapes/diamond', priority: '0.7', freq: 'monthly' },
+  { path: '/shapes/square', priority: '0.7', freq: 'monthly' },
+  { path: '/shapes/rounded-square', priority: '0.7', freq: 'monthly' },
+  { path: '/shapes/squircle', priority: '0.7', freq: 'monthly' },
   { path: '/blog', priority: '0.8', freq: 'weekly' },
   { path: '/blog/crop-image-to-circle', priority: '0.7', freq: 'monthly' },
   { path: '/blog/crop-image-to-heart', priority: '0.7', freq: 'monthly' },
@@ -35,6 +38,15 @@ const ROUTES = [
   { path: '/blog/geometric-shapes', priority: '0.7', freq: 'monthly' },
   { path: '/blog/free-image-shape-editor', priority: '0.7', freq: 'monthly' },
   { path: '/legal', priority: '0.6', freq: 'monthly' },
+  { path: '/learn/getting-started', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/mastering-shapes', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/adjustments-fine-tuning', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/effects-borders-glows-shadows', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/backgrounds-solid-gradient-transparent', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/creative-filters', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/multi-image-workflow', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/export-quality', priority: '0.7', freq: 'monthly' },
+  { path: '/learn/batch-export-zip', priority: '0.7', freq: 'monthly' },
 ];
 
 function urlEntry({ path, priority, freq }) {

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
 
 const SHAPE_PATH = 'M50,5 L95,50 L50,95 L5,50 Z';
 
@@ -40,7 +41,7 @@ export function DiamondShapePage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="80%" height="80%">
+              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
                 <path d={SHAPE_PATH} fill="white" opacity="0.9" />
               </svg>
             </div>
@@ -66,6 +67,35 @@ export function DiamondShapePage() {
             <li><strong>Fashion</strong> — stylish diamond crop for lookbooks and portfolios</li>
           </ul>
 
+          <h2>Tips for Elegant Diamond Crops</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            The diamond shape conveys luxury, precision, and elegance. Center your subject carefully — the diamond
+            is narrow at the top and bottom points, so key elements like faces should sit in the wider middle
+            section. For jewelry and luxury product photography, pair the diamond mask with a thin gold or silver
+            border and a subtle drop shadow for a premium, gem-like presentation. The diamond shape works
+            exceptionally well for engagement announcements and wedding content. For brand logos, the diamond
+            crop creates a distinctive, memorable silhouette that stands out from common circle and square icons.
+          </p>
+
+          <h2>Diamond Shape Variations</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Beyond the classic diamond (rotated square), the editor offers related geometric variations in the
+            Geometric category. The <strong>Rhombus</strong> is a diamond with sharper angles and perfect symmetry,
+            ideal for modern, edgy designs. The <strong>Kite</strong> shape has one longer axis, creating an
+            elegant, flowing silhouette that works well for premium product displays. The <strong>Parallelogram</strong>
+            offers a slanted diamond-like shape that conveys motion and direction. Each variation gives you
+            a slightly different diamond aesthetic while maintaining the same premium feel.
+          </p>
+
+          <h2>Best Export Formats for Diamond Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            For luxury branding and wedding content, <strong>PNG</strong> with transparency is essential — the
+            diamond shape needs to float cleanly on any background without visible bounding boxes.
+            <strong>WebP</strong> offers excellent compression for web-based portfolios and social media.
+            <strong>SVG</strong> export preserves the diamond mask as a precise vector for print and
+            professional design use. For high-end print materials, always use PNG at maximum resolution.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Free to use with no hidden costs or watermarks</li>
@@ -75,22 +105,7 @@ export function DiamondShapePage() {
             <li>Add borders, shadows, and glow effects</li>
           </ul>
 
-          <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
-            <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
-              <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-              <li><a href="/blog/transparent-background">How to Make a Background Transparent</a></li>
-              <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
-            </ul>
-            <p className="text-muted" style={{ marginBottom: 12 }}>More shapes:</p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <a href="/shapes/circle" className="btn btn-ghost btn-sm">Circle</a>
-              <a href="/shapes/heart" className="btn btn-ghost btn-sm">Heart</a>
-              <a href="/shapes/star" className="btn btn-ghost btn-sm">Star</a>
-              <a href="/shapes/hexagon" className="btn btn-ghost btn-sm">Hexagon</a>
-              <a href="/shapes/triangle" className="btn btn-ghost btn-sm">Triangle</a>
-            </div>
-          </div>
+          <ShapeLinks exclude="/shapes/diamond" />
         </div>
       </section>
     </main>

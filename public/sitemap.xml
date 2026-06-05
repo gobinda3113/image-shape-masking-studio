@@ -132,6 +132,36 @@
     </image:image>
   </url>
   <url>
+    <loc>https://changeimageshape.com/shapes/square</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/shapes/rounded-square</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/shapes/squircle</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://changeimageshape.com/blog</loc>
     <lastmod>2026-06-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -226,6 +256,96 @@
     <lastmod>2026-06-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/getting-started</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/mastering-shapes</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/adjustments-fine-tuning</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/effects-borders-glows-shadows</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/backgrounds-solid-gradient-transparent</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/creative-filters</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/multi-image-workflow</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/export-quality</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/learn/batch-export-zip</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://changeimageshape.com/og-image.png</image:loc>
       <image:title>Change Image Shape</image:title>

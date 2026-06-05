@@ -249,6 +249,43 @@ input:focus:not(:focus-visible) {
   border-top: 1px solid var(--color-border);
 }
 
+/* Breadcrumbs */
+.breadcrumbs {
+  padding: 12px 24px 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.breadcrumbs li:not(:last-child)::after {
+  content: '/';
+  color: var(--color-text-subtle);
+  font-size: 12px;
+}
+.breadcrumbs a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.breadcrumbs a:hover {
+  color: var(--color-accent);
+}
+.breadcrumbs li[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
 /* ============================================
    LAYOUT
 ============================================ */
@@ -765,12 +802,14 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 }
 .template-card {
   background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 16px;
-  overflow: hidden; cursor: pointer; transition: border 200ms, transform 200ms;
+  overflow: hidden; cursor: pointer; transition: border 200ms, transform 200ms, box-shadow 200ms;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
-.template-card:hover { border-color: var(--color-text); transform: translateY(-2px); }
+.template-card:hover { border-color: var(--color-text); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
 .template-thumb {
   aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
   position: relative; overflow: hidden;
+  border-radius: 16px 16px 0 0;
 }
 .template-thumb svg { width: 65%; height: 65%; }
 .template-info { padding: 16px; }
@@ -848,6 +887,8 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 .blog-content {
   line-height: 1.8;
   color: var(--color-text);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .blog-content h2 {
   font-size: 24px;
@@ -1061,3 +1102,121 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
   animation: spin 800ms linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================
+   MOBILE RESPONSIVENESS ENHANCEMENTS
+============================================ */
+
+/* Extra small devices (<480px) */
+@media (max-width: 480px) {
+  .nav-container { padding: 0 16px; }
+  .breadcrumbs { padding: 10px 16px 0; }
+  .breadcrumbs ol { font-size: 12px; gap: 6px; }
+  .hero { padding: 40px 16px 32px; }
+  .hero-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .hero-sub { font-size: 15px; margin-bottom: 24px; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+  .hero-meta { grid-template-columns: 1fr; gap: 8px; }
+  .hero-meta-item { padding: 12px; }
+  .hero-meta-item .value { font-size: 17px; }
+  .hero-visual { gap: 8px; }
+  .showcase-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .page-section { padding: 36px 16px; }
+  .display-lg { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .display-md { font-size: clamp(1.2rem, 4vw, 1.5rem); }
+  .container { padding: 0; }
+  .feature-grid { gap: 16px; }
+  .feature-card { padding: 20px; }
+  .feature-card .icon { width: 36px; height: 36px; }
+  .feature-card h3 { font-size: 14px; }
+  .feature-card p { font-size: 13px; }
+  .site-footer { padding: 40px 16px 24px; }
+  .footer-grid { gap: 20px; }
+  .template-info { padding: 12px; }
+  .template-info h4 { font-size: 14px; }
+  .tutorial-card { padding: 20px; }
+  .tutorial-card h3 { font-size: 17px; }
+  .about-content { margin-top: 32px; }
+  .about-content h2 { font-size: 20px; }
+  .about-hero h1 { font-size: clamp(1.5rem, 5vw, 2rem); }
+  .blog-content { padding: 0; }
+  .blog-content h2 { font-size: 20px; margin: 28px 0 12px; }
+  .blog-content p, .blog-content ul li { font-size: 14px; }
+  .faq-q { padding: 14px 16px; font-size: 14px; }
+  .faq-a { padding: 0 16px 16px; font-size: 13px; }
+  .export-modal { padding: 24px 20px; margin: 0 12px; }
+  .tutorial-modal { padding: 20px 16px; }
+  .tutorial-modal-header h2 { font-size: 20px; }
+  .canvas-empty-state { padding: 24px; }
+  .canvas-empty-state h2 { font-size: 18px; }
+  .canvas-empty-state p { font-size: 13px; }
+  .canvas-empty-state svg { width: 48px; height: 48px; }
+  .mobile-menu-content { padding: 16px; }
+  .mobile-menu-content a { padding: 14px 12px; font-size: 18px; }
+}
+
+/* Small to medium (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .nav-container { padding: 0 20px; }
+  .hero { padding: 60px 20px 48px; }
+  .hero-title { font-size: clamp(1.8rem, 5vw, 2.5rem); }
+  .hero-sub { font-size: 16px; }
+  .hero-cta .btn { padding: 10px 16px; font-size: 13px; }
+  .page-section { padding: 48px 20px; }
+  .display-lg { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+  .site-footer { padding: 48px 20px 28px; }
+  .tutorial-modal { padding: 24px 20px; }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-grid { gap: 40px; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Fix shape page visual on mobile */
+@media (max-width: 560px) {
+  .hero-visual { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Ensure consistent card spacing on small screens */
+@media (max-width: 400px) {
+  .hero-meta-item .value { font-size: 15px; }
+  .btn { min-height: 40px; padding: 10px 16px; font-size: 13px; }
+  .btn-sm { min-height: 32px; padding: 6px 10px; font-size: 12px; }
+}
+
+/* Prevent horizontal scroll on any element */
+img, svg, video, canvas, audio, iframe, embed, object {
+  max-width: 100%;
+}
+
+/* Word breaking for long content */
+.blog-content, .hero-sub, .shape-page-text, .feature-card p, .faq-a, .tutorial-card p, .about-text p, .footer-text {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Fix template thumb aspect ratio consistency */
+.template-thumb svg { width: 65%; height: 65%; }
+
+/* Improve button touch targets on mobile */
+@media (pointer: coarse) {
+  .nav-link { padding: 10px 14px; }
+  .mobile-menu-btn { width: 44px; height: 44px; }
+  .theme-toggle-btn { width: 44px; height: 44px; }
+  .btn-icon { width: 44px; height: 44px; min-height: 44px; }
+}
+
+/* Ensure editor text info is responsive */
+.editor-info-text {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 1;
+  background: var(--color-bg-elevated); border: 1px solid var(--color-border);
+  border-radius: 8px; padding: 10px 16px; font-size: 12px;
+  color: var(--color-text-muted); text-align: center;
+  max-width: 480px; line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .editor-info-text { max-width: calc(100% - 32px); font-size: 11px; padding: 8px 12px; }
+}
