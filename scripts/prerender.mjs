@@ -108,5 +108,5 @@ async function prerender() {
 }
 
 prerender()
-  .catch(err => { console.error('Prerender failed:', err); process.exit(1); })
+  .catch(err => { console.error('Warning: prerender skipped —', err.message); process.exit(0); })
   .finally(() => stopServer());

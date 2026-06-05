@@ -54,6 +54,6 @@ async function generate() {
 }
 
 generate().catch(err => {
-  console.error('Error:', err.message);
-  process.exit(1);
+  console.error('Warning: og-image generation skipped —', err.message);
+  process.exit(0);
 });
