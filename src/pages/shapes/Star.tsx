@@ -1,30 +1,23 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
+import { starPath } from '../../shapes';
 
-function starPath(points: number): string {
-  const coords: string[] = [];
-  const step = Math.PI / points;
-  for (let i = 0; i < points * 2; i++) {
-    const r = i % 2 === 0 ? 48 : 22;
-    const a = -Math.PI / 2 + i * step;
-    coords.push(`${(50 + Math.cos(a) * r).toFixed(2)},${(50 + Math.sin(a) * r).toFixed(2)}`);
-  }
-  return `M${coords[0]}L${coords.slice(1).join('L')}Z`;
-}
+interface Props { onNavigate: (r: string) => void; }
 
 const SHAPE_PATH = starPath(5);
 
-export function StarShapePage() {
+export function StarShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Star Shape Image Editor — Crop Photos into Stars Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online star shape photo editor. Crop your images into star shapes for Instagram, thumbnails, stickers, and more. 100% free and private.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('star-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'star-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -57,7 +50,7 @@ export function StarShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=star" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=star" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=star')}>
                 Crop to Star <ArrowRightIcon size={16} />
               </a>
             </div>

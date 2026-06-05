@@ -1,28 +1,23 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
+import { polygonPath } from '../../shapes';
 
-function polygonPath(sides: number, cx = 50, cy = 50, r = 48, rotation = -Math.PI / 2): string {
-  const points: string[] = [];
-  for (let i = 0; i < sides; i++) {
-    const a = rotation + (i / sides) * Math.PI * 2;
-    points.push(`${(cx + Math.cos(a) * r).toFixed(2)},${(cy + Math.sin(a) * r).toFixed(2)}`);
-  }
-  return `M${points[0]}L${points.slice(1).join('L')}Z`;
-}
+interface Props { onNavigate: (r: string) => void; }
 
 const SHAPE_PATH = polygonPath(3);
 
-export function TriangleShapePage() {
+export function TriangleShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Triangle Image Cropper — Crop Photos into Triangles Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online triangle image cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup needed.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('triangle-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'triangle-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -55,7 +50,7 @@ export function TriangleShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=triangle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=triangle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=triangle')}>
                 Crop to Triangle <ArrowRightIcon size={16} />
               </a>
             </div>

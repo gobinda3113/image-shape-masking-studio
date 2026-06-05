@@ -337,19 +337,19 @@ export function HomePage({ onNavigate }: Props) {
           </div>
           <div className="faq-list" style={{ maxWidth: 640, marginInline: 'auto' }}>
             {[
-              { q: 'How can I turn a picture into a circle without downloading software?', a: 'Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. No software or signup needed. <a href="/learn">View the full tutorial →</a>' },
-              { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.' },
+              { q: 'How can I turn a picture into a circle without downloading software?', a: <>Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. No software or signup needed. <a href="/learn">View the full tutorial →</a></> },
+              { q: 'Can I cut out a shape from an image for free?', a: <>Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.</> },
               { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as PNG (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Set custom dimensions up to 4000 px for crisp retina-quality results.' },
-              { q: 'Does this work on mobile?', a: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.' },
+              { q: 'Does this work on mobile?', a: <>Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.</> },
               { q: 'Is my data safe when I upload images?', a: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos. Your privacy is guaranteed by the architecture of the tool itself.' },
-              { q: 'Can I use the exported images for commercial projects?', a: 'Yes. You own your images and can use them for any purpose — personal projects, social media content, <a href="/learn">e-commerce product photos</a>, print materials, or commercial branding. There are no watermarks, no attribution requirements, and no usage limits.' },
+              { q: 'Can I use the exported images for commercial projects?', a: <>Yes. You own your images and can use them for any purpose — personal projects, social media content, <a href="/learn">e-commerce product photos</a>, print materials, or commercial branding. There are no watermarks, no attribution requirements, and no usage limits.</> },
             ].map((faq, i) => (
               <div key={i} className={`faq-item ${openFaq === i ? 'open' : ''}`}>
                 <button className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>
                   <span style={{ flex: 1 }}>{faq.q}</span>
                   <PlusIcon size={18} className="faq-icon" />
                 </button>
-                <div className="faq-a" dangerouslySetInnerHTML={{ __html: faq.a }} />
+                <div className="faq-a">{faq.a}</div>
               </div>
             ))}
           </div>

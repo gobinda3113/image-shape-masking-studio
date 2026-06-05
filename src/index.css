@@ -188,6 +188,7 @@ input:focus:not(:focus-visible) {
 .btn-dark { background: var(--color-text); color: var(--color-bg); }
 .btn-dark:hover { transform: translateY(-1px); }
 .btn-sm { padding: 8px 14px; font-size: 13px; min-height: 36px; border-radius: 8px; }
+.btn-lg { padding: 14px 24px; font-size: 16px; }
 .btn-icon { width: 40px; height: 40px; padding: 0; min-height: 40px; }
 .btn-block { width: 100%; }
 
@@ -1105,7 +1106,6 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
   border-top-color: var(--color-accent); border-radius: 50%;
   animation: spin 800ms linear infinite;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ============================================
    MOBILE RESPONSIVENESS ENHANCEMENTS
@@ -1201,9 +1201,6 @@ img, svg, video, canvas, audio, iframe, embed, object {
   overflow-wrap: break-word;
   word-break: break-word;
 }
-
-/* Fix template thumb aspect ratio consistency */
-.template-thumb svg { width: 65%; height: 65%; }
 
 /* Improve button touch targets on mobile */
 @media (pointer: coarse) {

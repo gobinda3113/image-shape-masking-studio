@@ -13,7 +13,7 @@ export interface ShapeDef {
 }
 
 // Helper: generate regular polygon path
-function polygonPath(sides: number, cx = 50, cy = 50, r = 48, rotation = -Math.PI / 2): string {
+export function polygonPath(sides: number, cx = 50, cy = 50, r = 48, rotation = -Math.PI / 2): string {
   const points: string[] = [];
   for (let i = 0; i < sides; i++) {
     const a = rotation + (i / sides) * Math.PI * 2;
@@ -23,7 +23,7 @@ function polygonPath(sides: number, cx = 50, cy = 50, r = 48, rotation = -Math.P
 }
 
 // Helper: star path
-function starPath(points: number, cx = 50, cy = 50, outerR = 48, innerR = 22): string {
+export function starPath(points: number, cx = 50, cy = 50, outerR = 48, innerR = 22): string {
   const coords: string[] = [];
   const step = Math.PI / points;
   for (let i = 0; i < points * 2; i++) {

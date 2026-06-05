@@ -2,18 +2,21 @@ import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
 
+interface Props { onNavigate: (r: string) => void; }
+
 const SHAPE_PATH = 'M20,5 H80 Q95,5 95,20 V80 Q95,95 80,95 H20 Q5,95 5,80 V20 Q5,5 20,5 Z';
 
-export function RoundedSquareShapePage() {
+export function RoundedSquareShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Rounded Square Image Cropper — Soft Edge Photos Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online rounded square image cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, no watermarks, 100% private.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('rounded-square-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'rounded-square-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -47,7 +50,7 @@ export function RoundedSquareShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=roundedSquare" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=roundedSquare" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=roundedSquare')}>
                 Crop to Rounded Square <ArrowRightIcon size={16} />
               </a>
             </div>

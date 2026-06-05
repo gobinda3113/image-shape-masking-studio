@@ -2,6 +2,7 @@ import { useEffect, lazy, Suspense } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from './hooks';
 import { Header, Footer, ToastHost, Breadcrumbs } from './components/Layout';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { POSTS } from './pages/blog/data';
 
 const HomePage = lazy(() => import('./pages/Home').then(m => ({ default: m.HomePage })));
@@ -178,6 +179,7 @@ export default function App() {
       <Header route={route} onNavigate={navigate} minimal={isEditor} />
       {!isEditor && <Breadcrumbs route={route} onNavigate={navigate} />}
       <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <ErrorBoundary>
         <Suspense fallback={fallback}>
           <div className="page-wrap" key={route}>
             {route === '/' && <HomePage onNavigate={navigate} />}
@@ -189,20 +191,21 @@ export default function App() {
             {route === '/about' && <AboutPage />}
             {route === '/contact' && <ContactPage />}
             {route === '/legal' && <LegalPage />}
-            {route === '/shapes/circle' && <CircleShapePage />}
-            {route === '/shapes/heart' && <HeartShapePage />}
-            {route === '/shapes/star' && <StarShapePage />}
-            {route === '/shapes/hexagon' && <HexagonShapePage />}
-            {route === '/shapes/triangle' && <TriangleShapePage />}
-            {route === '/shapes/diamond' && <DiamondShapePage />}
-            {route === '/shapes/square' && <SquareShapePage />}
-            {route === '/shapes/rounded-square' && <RoundedSquareShapePage />}
-            {route === '/shapes/squircle' && <SquircleShapePage />}
+            {route === '/shapes/circle' && <CircleShapePage onNavigate={navigate} />}
+            {route === '/shapes/heart' && <HeartShapePage onNavigate={navigate} />}
+            {route === '/shapes/star' && <StarShapePage onNavigate={navigate} />}
+            {route === '/shapes/hexagon' && <HexagonShapePage onNavigate={navigate} />}
+            {route === '/shapes/triangle' && <TriangleShapePage onNavigate={navigate} />}
+            {route === '/shapes/diamond' && <DiamondShapePage onNavigate={navigate} />}
+            {route === '/shapes/square' && <SquareShapePage onNavigate={navigate} />}
+            {route === '/shapes/rounded-square' && <RoundedSquareShapePage onNavigate={navigate} />}
+            {route === '/shapes/squircle' && <SquircleShapePage onNavigate={navigate} />}
             {route === '/blog' && <BlogIndex />}
             {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
             {!ROUTE_META[route] && !route.startsWith('/blog/') && !route.startsWith('/learn/') && <NotFoundPage onNavigate={navigate} />}
           </div>
         </Suspense>
+        </ErrorBoundary>
       </div>
       {!isEditor && <Footer onNavigate={navigate} />}
       <ToastHost />

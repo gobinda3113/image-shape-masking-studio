@@ -93,9 +93,10 @@ export function FaqPage() {
                 type="text"
                 placeholder="Search questions..."
                 value={search}
-                onChange={(e) => { setSearch(e.target.value); setOpenIndex(null); }}
+                onChange={(e) => { const v = e.target.value.slice(0, 200); setSearch(v); setOpenIndex(null); }}
                 className="input-base"
                 style={{ paddingLeft: 36, height: 40, fontSize: 14 }}
+                maxLength={200}
                 aria-label="Search FAQ"
               />
             </div>

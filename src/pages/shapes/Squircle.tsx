@@ -2,18 +2,21 @@ import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
 
+interface Props { onNavigate: (r: string) => void; }
+
 const SHAPE_PATH = 'M50,5 C77,5 95,23 95,50 C95,77 77,95 50,95 C23,95 5,77 5,50 C5,23 23,5 50,5 Z';
 
-export function SquircleShapePage() {
+export function SquircleShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Squircle Image Cropper — Crop Photos into Squircle Shapes Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online squircle image cropper. Create modern squircle-shaped profile pictures, app icons, and badges. No signup, no watermarks, 100% private.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('squircle-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'squircle-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -47,7 +50,7 @@ export function SquircleShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=squircle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=squircle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=squircle')}>
                 Crop to Squircle <ArrowRightIcon size={16} />
               </a>
             </div>

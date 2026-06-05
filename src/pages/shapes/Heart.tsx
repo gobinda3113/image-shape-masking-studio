@@ -2,18 +2,21 @@ import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
 
+interface Props { onNavigate: (r: string) => void; }
+
 const SHAPE_PATH = 'M50,85 C50,85 10,55 10,30 C10,15 22,8 32,8 C40,8 47,12 50,20 C53,12 60,8 68,8 C78,8 90,15 90,30 C90,55 50,85 50,85 Z';
 
-export function HeartShapePage() {
+export function HeartShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Heart Shape Image Editor — Crop Photos into Hearts Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media. No signup needed.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('heart-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'heart-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -46,7 +49,7 @@ export function HeartShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=heart" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=heart" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=heart')}>
                 Crop to Heart <ArrowRightIcon size={16} />
               </a>
             </div>

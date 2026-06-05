@@ -1,28 +1,23 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
+import { polygonPath } from '../../shapes';
 
-function polygonPath(sides: number, cx = 50, cy = 50, r = 48, rotation = -Math.PI / 2): string {
-  const points: string[] = [];
-  for (let i = 0; i < sides; i++) {
-    const a = rotation + (i / sides) * Math.PI * 2;
-    points.push(`${(cx + Math.cos(a) * r).toFixed(2)},${(cy + Math.sin(a) * r).toFixed(2)}`);
-  }
-  return `M${points[0]}L${points.slice(1).join('L')}Z`;
-}
+interface Props { onNavigate: (r: string) => void; }
 
 const SHAPE_PATH = polygonPath(6);
 
-export function HexagonShapePage() {
+export function HexagonShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Hexagon Image Cropper — Crop Photos into Hexagons Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online hexagon image cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, no watermarks, 100% private.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('hexagon-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'hexagon-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -55,7 +50,7 @@ export function HexagonShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=hexagon" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=hexagon" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=hexagon')}>
                 Crop to Hexagon <ArrowRightIcon size={16} />
               </a>
             </div>

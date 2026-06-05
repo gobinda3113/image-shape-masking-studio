@@ -2,18 +2,21 @@ import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
 
+interface Props { onNavigate: (r: string) => void; }
+
 const SHAPE_PATH = 'M50,2 A48,48 0 1,1 49.99,2 Z';
 
-export function CircleShapePage() {
+export function CircleShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Circle Image Cropper — Crop Photos into Perfect Circles Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks, 100% private.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('circle-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'circle-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -47,7 +50,7 @@ export function CircleShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=circle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=circle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=circle')}>
                 Crop to Circle <ArrowRightIcon size={16} />
               </a>
             </div>

@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+
+const SUBMIT_COOLDOWN = 30000;
 
 function SendIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>; }
 function CheckIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>; }
@@ -20,15 +22,29 @@ const inputStyle = {
 export function ContactPage() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const lastSubmitRef = useRef(0);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const now = Date.now();
+    if (now - lastSubmitRef.current < SUBMIT_COOLDOWN) {
+      setErrorMsg(`Please wait ${Math.ceil((SUBMIT_COOLDOWN - (now - lastSubmitRef.current)) / 1000)}s before submitting again.`);
+      setStatus('error');
+      return;
+    }
+    lastSubmitRef.current = now;
     setStatus('sending');
     setErrorMsg('');
 
+    const key = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (!key) {
+      setStatus('error');
+      setErrorMsg('Contact form is not configured. Please email gobinda3113@gmail.com directly.');
+      return;
+    }
     const form = e.currentTarget;
     const formData = new FormData(form);
-    formData.append('access_key', '328f684d-ab15-4d99-ae00-37c5be1086af');
+    formData.append('access_key', key);
 
     try {
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });

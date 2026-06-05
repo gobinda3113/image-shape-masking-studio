@@ -2,18 +2,21 @@ import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
 
+interface Props { onNavigate: (r: string) => void; }
+
 const SHAPE_PATH = 'M50,5 L95,50 L50,95 L5,50 Z';
 
-export function DiamondShapePage() {
+export function DiamondShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
     document.title = 'Diamond Image Cropper — Crop Photos into Diamonds Free';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks.');
 
-    const existing = document.getElementById('shape-schema');
+    const existing = document.getElementById('diamond-shape-schema');
     if (!existing) {
       const script = document.createElement('script');
-      script.id = 'shape-schema';
+      script.id = 'diamond-shape-schema';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -46,7 +49,7 @@ export function DiamondShapePage() {
               </svg>
             </div>
             <div>
-              <a href="/editor?shape=diamond" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }}>
+              <a href="/editor?shape=diamond" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=diamond')}>
                 Crop to Diamond <ArrowRightIcon size={16} />
               </a>
             </div>
