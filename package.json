@@ -8,7 +8,6 @@
     "dev": "vite",
     "build": "vite build",
     "postbuild": "node scripts/generate-sitemap.mjs && node scripts/generate-og-image.mjs && node scripts/prerender.mjs",
-    "postbuild:fail": "echo \"Build step failed\" && exit 1",
     "preview": "vite preview"
   },
   "dependencies": {

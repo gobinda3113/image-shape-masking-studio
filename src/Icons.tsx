@@ -109,12 +109,6 @@ export const ImageIcon = ({ size = 18, className }: IconProps) => (
   </svg>
 );
 
-export const TrashIcon = ({ size = 16, className }: IconProps) => (
-  <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
-    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-  </svg>
-);
-
 export const ArrowRightIcon = ({ size = 18, className }: IconProps) => (
   <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
     <path d="M5 12h14M12 5l7 7-7 7" />
@@ -144,12 +138,6 @@ export const LockIcon = ({ size = 18, className }: IconProps) => (
 export const BoltIcon = ({ size = 18, className }: IconProps) => (
   <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-  </svg>
-);
-
-export const ChevronDownIcon = ({ size = 18, className, style }: IconProps) => (
-  <svg {...iconBase(size, className, style)} strokeWidth={2} aria-hidden="true">
-    <path d="M6 9l6 6 6-6" />
   </svg>
 );
 
