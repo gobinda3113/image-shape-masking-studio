@@ -6,7 +6,7 @@ export function AboutPage() {
       <section className="page-section">
         <div className="container">
           <div className="about-hero" style={{ maxWidth: 820 }}>
-            <div className="eyebrow" style={{ marginBottom: 12 }}>About</div>
+            <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: 12 }}>About Us</div>
             <h1 className="display-lg">
               A small tool with a <span style={{ color: 'var(--color-accent)', fontStyle: 'italic', fontWeight: 400 }}>big principle:</span> your images are yours.
             </h1>

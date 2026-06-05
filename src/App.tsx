@@ -16,68 +16,80 @@ import { HexagonShapePage } from './pages/shapes/Hexagon';
 import { TriangleShapePage } from './pages/shapes/Triangle';
 import { DiamondShapePage } from './pages/shapes/Diamond';
 import { BlogIndex } from './pages/blog/Index';
+import { BlogPostPage } from './pages/blog/BlogPostPage';
+import { POSTS } from './pages/blog/data';
 
 const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.EditorPage })));
 
-// Map route → metadata for SEO and titles
-const ROUTE_META: Record<string, { title: string; desc: string }> = {
-  '/': {
-    title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape',
-    desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or star mask online. 100% private, client-side, no uploads required.',
-  },
-  '/editor': {
-    title: 'Editor — Change Image Shape',
-    desc: 'The Change Image Shape editor: real-time photo masking with 45+ shapes, adjustments, effects, and export.',
-  },
-  '/templates': {
-    title: 'Templates — Change Image Shape',
-    desc: 'Browse 24+ professionally designed templates for social media, branding, print, and web.',
-  },
-  '/learn': {
-    title: 'Learn — Change Image Shape',
-    desc: 'Tutorials and guides for getting the most out of Change Image Shape: shapes, effects, exports.',
-  },
-  '/faq': {
-    title: 'FAQ — Change Image Shape',
-    desc: 'Common questions about Change Image Shape: privacy, exports, browser support, shapes and more.',
-  },
-  '/about': {
-    title: 'About — Change Image Shape',
-    desc: 'Change Image Shape is a private, local-first image editor. Edit, crop, and transform photos in your browser without uploads, accounts, or tracking.',
-  },
-  '/legal': {
-    title: 'Privacy & Terms — Change Image Shape',
-    desc: 'Your data stays yours. Change Image Shape processes everything in your browser — no uploads, no tracking, no accounts needed.',
-  },
-  '/shapes/circle': {
-    title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
-    desc: 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
-  },
-  '/shapes/heart': {
-    title: 'Heart Shape Image Editor — Crop Photos into Hearts Free',
-    desc: 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media.',
-  },
-  '/shapes/star': {
-    title: 'Star Shape Image Editor — Crop Photos into Stars Free',
-    desc: 'Free online star shape photo editor. Crop your images into star shapes for Instagram, thumbnails, stickers, and more.',
-  },
-  '/shapes/hexagon': {
-    title: 'Hexagon Image Cropper — Crop Photos into Hexagons Free',
-    desc: 'Free online hexagon image cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, no watermarks.',
-  },
-  '/shapes/triangle': {
-    title: 'Triangle Image Cropper — Crop Photos into Triangles Free',
-    desc: 'Free online triangle image cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup needed.',
-  },
-  '/shapes/diamond': {
-    title: 'Diamond Image Cropper — Crop Photos into Diamonds Free',
-    desc: 'Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks.',
-  },
-  '/blog': {
-    title: 'Blog — Change Image Shape',
-    desc: 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.',
-  },
-};
+// Build ROUTE_META entries for blog posts
+function buildRouteMeta(): Record<string, { title: string; desc: string }> {
+  const base: Record<string, { title: string; desc: string }> = {
+    '/': {
+      title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape',
+      desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or star mask online. 100% private, client-side, no uploads required.',
+    },
+    '/editor': {
+      title: 'Editor — Change Image Shape',
+      desc: 'The Change Image Shape editor: real-time photo masking with 45+ shapes, adjustments, effects, and export.',
+    },
+    '/templates': {
+      title: 'Templates — Change Image Shape',
+      desc: 'Browse 24+ professionally designed templates for social media, branding, print, and web.',
+    },
+    '/learn': {
+      title: 'Learn — Change Image Shape',
+      desc: 'Tutorials and guides for getting the most out of Change Image Shape: shapes, effects, exports.',
+    },
+    '/faq': {
+      title: 'FAQ — Change Image Shape',
+      desc: 'Common questions about Change Image Shape: privacy, exports, browser support, shapes and more.',
+    },
+    '/about': {
+      title: 'About — Change Image Shape',
+      desc: 'Change Image Shape is a private, local-first image editor. Edit, crop, and transform photos in your browser without uploads, accounts, or tracking.',
+    },
+    '/legal': {
+      title: 'Privacy & Terms — Change Image Shape',
+      desc: 'Your data stays yours. Change Image Shape processes everything in your browser — no uploads, no tracking, no accounts needed.',
+    },
+    '/shapes/circle': {
+      title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
+      desc: 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
+    },
+    '/shapes/heart': {
+      title: 'Heart Shape Image Editor — Crop Photos into Hearts Free',
+      desc: 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media.',
+    },
+    '/shapes/star': {
+      title: 'Star Shape Image Editor — Crop Photos into Stars Free',
+      desc: 'Free online star shape photo editor. Crop your images into star shapes for Instagram, thumbnails, stickers, and more.',
+    },
+    '/shapes/hexagon': {
+      title: 'Hexagon Image Cropper — Crop Photos into Hexagons Free',
+      desc: 'Free online hexagon image cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, no watermarks.',
+    },
+    '/shapes/triangle': {
+      title: 'Triangle Image Cropper — Crop Photos into Triangles Free',
+      desc: 'Free online triangle image cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup needed.',
+    },
+    '/shapes/diamond': {
+      title: 'Diamond Image Cropper — Crop Photos into Diamonds Free',
+      desc: 'Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks.',
+    },
+    '/blog': {
+      title: 'Free Image Cropping & Shape Masking Tutorials | Change Image Shape',
+      desc: 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.',
+    },
+  };
+  for (const p of POSTS) {
+    base[`/blog/${p.slug}`] = { title: `${p.title} — Change Image Shape`, desc: p.desc };
+  }
+  return base;
+}
+
+const ROUTE_META = buildRouteMeta();
+
+
 
 export default function App() {
   useTheme();
@@ -129,7 +141,8 @@ export default function App() {
           {route === '/shapes/triangle' && <TriangleShapePage />}
           {route === '/shapes/diamond' && <DiamondShapePage />}
           {route === '/blog' && <BlogIndex />}
-          {!ROUTE_META[route] && <NotFoundPage onNavigate={navigate} />}
+          {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
+          {!ROUTE_META[route] && !route.startsWith('/blog/') && <NotFoundPage onNavigate={navigate} />}
         </div>
       </div>
       {!isEditor && <Footer onNavigate={navigate} />}

@@ -28,6 +28,43 @@ export function HomePage({ onNavigate }: Props) {
     }
   }, []);
 
+  // HowTo schema
+  useEffect(() => {
+    const existing = document.getElementById('home-howto-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'home-howto-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Crop a Picture into a Circle Free",
+        "description": "Turn any photo into a circle cropped image in three simple steps. No software to download.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Upload Your Photo",
+            "text": "Click \"Open Shape Editor\" and select the picture you want to shape. Works with JPG, PNG, and WebP — up to 5 images at once."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Choose Your Shape",
+            "text": "Select a circle image mask, heart, star, or any of 45+ shapes. Apply filter presets and effects for a unique look."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Download Your Circle Cropped Image",
+            "text": "Adjust positioning, add effects, and export your photo into circle as a transparent PNG, WebP, JPEG, or SVG. All done in your browser."
+          }
+        ]
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
+
   // FAQ schema
   useEffect(() => {
     const existing = document.getElementById('home-faq-schema');
@@ -245,22 +282,25 @@ export function HomePage({ onNavigate }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  { platform: 'Instagram', sizes: 'Profile: 320×320, Post: 1080×1080', shape: 'Circle' },
-                  { platform: 'LinkedIn', sizes: 'Profile: 400×400, Banner: 1584×396', shape: 'Circle' },
-                  { platform: 'Twitter / X', sizes: 'Profile: 400×400, Header: 1500×500', shape: 'Circle' },
-                  { platform: 'Facebook', sizes: 'Profile: 180×180, Cover: 820×312', shape: 'Circle' },
-                  { platform: 'Discord', sizes: 'Avatar: 128×128, Server: 512×512', shape: 'Circle' },
-                  { platform: 'TikTok', sizes: 'Profile: 200×200, Video: 1080×1920', shape: 'Heart' },
-                  { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', shape: 'Circle' },
-                  { platform: 'WhatsApp', sizes: 'Profile: 500×500', shape: 'Circle' },
-                  { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', shape: 'Square' },
-                  { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Square' },
-                ].map(u => (
+                {([{ platform: 'Instagram', sizes: 'Profile: 320×320, Post: 1080×1080', shape: 'Circle', link: '/shapes/circle' },
+                  { platform: 'LinkedIn', sizes: 'Profile: 400×400, Banner: 1584×396', shape: 'Circle', link: '/shapes/circle' },
+                  { platform: 'Twitter / X', sizes: 'Profile: 400×400, Header: 1500×500', shape: 'Circle', link: '/shapes/circle' },
+                  { platform: 'Facebook', sizes: 'Profile: 180×180, Cover: 820×312', shape: 'Circle', link: '/shapes/circle' },
+                  { platform: 'Discord', sizes: 'Avatar: 128×128, Server: 512×512', shape: 'Circle', link: '/shapes/circle' },
+                  { platform: 'TikTok', sizes: 'Profile: 200×200, Video: 1080×1920', shape: 'Heart', link: '/shapes/heart' },
+                  { platform: 'YouTube', sizes: 'Profile: 800×800, Banner: 2560×1440', shape: 'Circle', link: '/shapes/circle' },
+                  { platform: 'WhatsApp', sizes: 'Profile: 500×500', shape: 'Circle', link: '/shapes/circle' },
+                  { platform: 'Etsy', sizes: 'Listing: 3000×3000, Icon: 400×400', shape: 'Square', link: '/editor' },
+                  { platform: 'Cricut / Vinyl', sizes: 'Any size — export PNG with transparency', shape: 'Square', link: '/editor' },
+                ] as const).map(u => (
                   <tr key={u.platform}>
                     <td data-label="Platform">{u.platform}</td>
                     <td data-label="Recommended Sizes">{u.sizes}</td>
-                    <td data-label="Best Shape">{u.shape}</td>
+                    <td data-label="Best Shape">
+                      <a href={u.link} className="table-shape-link" onClick={(e) => { e.preventDefault(); onNavigate(u.link); }} style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: 2 }}>
+                        {u.shape}
+                      </a>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -281,7 +321,7 @@ export function HomePage({ onNavigate }: Props) {
             {[
               { q: 'How can I turn a picture into a circle without downloading software?', a: 'Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. No software or signup needed. <a href="/learn">View the full tutorial →</a>' },
               { q: 'Can I cut out a shape from an image for free?', a: 'Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.' },
-              { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as <a href="/blog/transparent-background">PNG</a> (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Set custom dimensions up to 4000 px for crisp retina-quality results.' },
+              { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as PNG (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Set custom dimensions up to 4000 px for crisp retina-quality results.' },
               { q: 'Does this work on mobile?', a: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.' },
               { q: 'Is my data safe when I upload images?', a: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos. Your privacy is guaranteed by the architecture of the tool itself.' },
               { q: 'Can I use the exported images for commercial projects?', a: 'Yes. You own your images and can use them for any purpose — personal projects, social media content, <a href="/learn">e-commerce product photos</a>, print materials, or commercial branding. There are no watermarks, no attribution requirements, and no usage limits.' },

@@ -31,7 +31,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
     { href: '/learn', label: 'Learn' },
     { href: '/blog', label: 'Blog' },
     { href: '/faq', label: 'FAQ' },
-    { href: '/about', label: 'About' },
+    { href: '/about', label: 'About Us' },
   ];
 
   return (
@@ -81,7 +81,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
                 className="btn btn-dark btn-sm desktop-only"
                 onClick={(e) => navigate(e, '/editor')}
               >
-                Open Shape Editor
+                Open Free Shape Editor (No Signup)
               </a>
             )}
 
@@ -176,7 +176,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         <div className="footer-col">
           <h4>Company</h4>
           <ul>
-            <li><a href="/about" onClick={(e) => nav(e, '/about')}>About</a></li>
+            <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
             <li><a href="/faq" onClick={(e) => nav(e, '/faq')}>FAQ</a></li>
           </ul>
         </div>

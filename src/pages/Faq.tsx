@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { PlusIcon, SearchIcon } from '../Icons';
+import { PlusIcon, SearchIcon, FilterIcon } from '../Icons';
 
 const FAQS = [
   { cat: 'Getting Started', q: 'How do I upload an image?', a: 'Click the Upload button or drag-and-drop an image file directly onto the canvas. We support JPG, PNG, WebP, and GIF up to 25 MB per file.' },
@@ -12,7 +12,7 @@ const FAQS = [
   { cat: 'Privacy', q: 'Can I use Change Image Shape offline?', a: 'Once the page is loaded, most features work without an internet connection. Fonts may degrade gracefully to system defaults.' },
 
   { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 45 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic.' },
-  { cat: 'Shapes', q: 'Can I generate random blob shapes?', a: 'Yes. The Organic category includes preset blobs, and the editor has a "Random Blob" generator that creates unique organic shapes with a deterministic seed.' },
+  { cat: 'Shapes', q: 'Can I generate random organic shapes?', a: 'Yes. The Organic category includes preset shapes, and the editor has a "Random Shape" generator that creates unique organic shapes with a deterministic seed.' },
   { cat: 'Shapes', q: 'What filter presets are available?', a: 'Six one-tap presets: Original, B&W, Sepia, Vintage, Cool, and Warm. Each applies a combination of CSS filters and stacks with your manual adjustments.' },
 
   { cat: 'Editing', q: 'How many images can I load at once?', a: 'Up to 5 images simultaneously. Each retains its own shape, adjustments, and effects.' },
@@ -34,12 +34,13 @@ const FAQS = [
   { cat: 'Troubleshooting', q: 'My export looks different from the preview.', a: 'Make sure the preview is fully rendered before exporting. Try refreshing if you suspect a caching issue.' },
 ];
 
-const CATS = ['All', ...Array.from(new Set(FAQS.map(f => f.cat)))];
+const CATS = ['All', 'Getting Started', 'Privacy', 'Shapes', 'Editing', 'Export', 'Mobile', 'Troubleshooting'];
 
 export function FaqPage() {
   const [search, setSearch] = useState('');
   const [cat, setCat] = useState('All');
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [showFilters, setShowFilters] = useState(false);
 
   const filtered = useMemo(() => {
     return FAQS.filter(f => {
@@ -74,7 +75,7 @@ export function FaqPage() {
   return (
     <main>
       <section className="page-section">
-        <div className="container-narrow" style={{ padding: 0 }}>
+        <div className="container" style={{ maxWidth: 860 }}>
           <div style={{ marginBottom: 40 }}>
             <div className="eyebrow" style={{ marginBottom: 12 }}>FAQ</div>
             <h1 className="display-lg" style={{ marginBottom: 16 }}>Questions, answered.</h1>
@@ -83,26 +84,47 @@ export function FaqPage() {
             </p>
           </div>
 
-          <div style={{ position: 'relative', marginBottom: 16 }}>
-            <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)', display: 'flex' }}>
-              <SearchIcon size={16} />
-            </span>
-            <input
-              type="text"
-              placeholder="Search questions..."
-              value={search}
-              onChange={(e) => { setSearch(e.target.value); setOpenIndex(null); }}
-              className="input-base"
-              style={{ paddingLeft: 42, height: 48 }}
-              aria-label="Search FAQ"
-            />
+          <div style={{ display: 'flex', gap: 8, marginBottom: 24 }}>
+            <div style={{ position: 'relative', flex: 1, maxWidth: 400 }}>
+              <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)', display: 'flex' }}>
+                <SearchIcon size={15} />
+              </span>
+              <input
+                type="text"
+                placeholder="Search questions..."
+                value={search}
+                onChange={(e) => { setSearch(e.target.value); setOpenIndex(null); }}
+                className="input-base"
+                style={{ paddingLeft: 36, height: 40, fontSize: 14 }}
+                aria-label="Search FAQ"
+              />
+            </div>
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className={`faq-filter-toggle ${showFilters ? 'active' : ''}`}
+              aria-label="Toggle filters"
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 40, height: 40, border: '1px solid var(--color-border)', borderRadius: 10, background: showFilters ? 'var(--color-accent)' : 'var(--color-bg-elevated)', color: showFilters ? '#fff' : 'var(--color-text-muted)', cursor: 'pointer', transition: 'background 150ms, color 150ms' }}
+            >
+              <FilterIcon size={16} />
+            </button>
           </div>
 
-          <div className="template-filters" style={{ marginBottom: 24 }}>
-            {CATS.map(c => (
-              <button key={c} onClick={() => setCat(c)} className={`cat-tab ${cat === c ? 'active' : ''}`}>{c}</button>
-            ))}
+          <div style={{ display: 'grid', gridTemplateRows: showFilters ? '1fr' : '0fr', transition: 'grid-template-rows 300ms', marginBottom: 16 }}>
+            <div style={{ overflow: 'hidden' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingTop: showFilters ? 4 : 0 }}>
+                {CATS.map(c => (
+                  <button
+                    key={c}
+                    onClick={() => setCat(c)}
+                    style={{ padding: '6px 14px', borderRadius: 20, fontSize: 13, border: '1px solid var(--color-border)', background: cat === c ? 'var(--color-accent)' : 'var(--color-bg-elevated)', color: cat === c ? '#fff' : 'var(--color-text-muted)', cursor: 'pointer', fontWeight: cat === c ? 600 : 400 }}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
+
 
           {filtered.length === 0 ? (
             <p style={{ textAlign: 'center', padding: 40, color: 'var(--color-text-muted)' }}>No questions match your search.</p>

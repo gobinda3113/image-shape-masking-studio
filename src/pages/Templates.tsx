@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { getShapeById } from '../shapes';
-import { SearchIcon } from '../Icons';
+import { SearchIcon, FilterIcon } from '../Icons';
 
 interface Template {
   id: string;
@@ -46,6 +46,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function TemplatesPage({ onNavigate }: Props) {
   const [search, setSearch] = useState('');
   const [cat, setCat] = useState('All');
+  const [showFilters, setShowFilters] = useState(false);
 
   const filtered = useMemo(() => {
     return TEMPLATES.filter(t => {
@@ -73,30 +74,44 @@ export function TemplatesPage({ onNavigate }: Props) {
             </p>
           </div>
 
-          <div className="template-filters">
-            <div style={{ position: 'relative', flex: '1 1 280px', maxWidth: 360 }}>
+          <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+            <div style={{ position: 'relative', flex: 1, maxWidth: 400 }}>
+              <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)', display: 'flex' }}>
+                <SearchIcon size={15} />
+              </span>
               <input
                 type="text"
                 placeholder="Search templates..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="input-base"
-                style={{ paddingLeft: 40 }}
+                style={{ paddingLeft: 36, height: 40, fontSize: 14 }}
                 aria-label="Search templates"
               />
-              <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)', display: 'flex', pointerEvents: 'none' }}>
-                <SearchIcon size={16} />
-              </span>
             </div>
-            {CATEGORIES.map(c => (
-              <button
-                key={c}
-                onClick={() => setCat(c)}
-                className={`cat-tab ${cat === c ? 'active' : ''}`}
-              >
-                {c}
-              </button>
-            ))}
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              aria-label="Toggle filters"
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 40, height: 40, border: '1px solid var(--color-border)', borderRadius: 10, background: showFilters ? 'var(--color-accent)' : 'var(--color-bg-elevated)', color: showFilters ? '#fff' : 'var(--color-text-muted)', cursor: 'pointer' }}
+            >
+              <FilterIcon size={16} />
+            </button>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateRows: showFilters ? '1fr' : '0fr', transition: 'grid-template-rows 300ms', marginBottom: 24 }}>
+            <div style={{ overflow: 'hidden' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {CATEGORIES.map(c => (
+                  <button
+                    key={c}
+                    onClick={() => setCat(c)}
+                    style={{ padding: '6px 14px', borderRadius: 20, fontSize: 13, border: '1px solid var(--color-border)', background: cat === c ? 'var(--color-accent)' : 'var(--color-bg-elevated)', color: cat === c ? '#fff' : 'var(--color-text-muted)', cursor: 'pointer', fontWeight: cat === c ? 600 : 400 }}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

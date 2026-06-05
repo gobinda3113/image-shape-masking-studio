@@ -152,3 +152,11 @@ export const ChevronDownIcon = ({ size = 18, className, style }: IconProps) => (
     <path d="M6 9l6 6 6-6" />
   </svg>
 );
+
+export const FilterIcon = ({ size = 18, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
+    <line x1="4" y1="6" x2="20" y2="6" />
+    <line x1="6" y1="12" x2="18" y2="12" />
+    <line x1="8" y1="18" x2="16" y2="18" />
+  </svg>
+);
