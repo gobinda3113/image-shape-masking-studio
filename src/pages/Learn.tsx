@@ -176,7 +176,9 @@ export function LearnPage() {
 
   useEffect(() => {
     if (activeTutorial) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = 'hidden';
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
       document.documentElement.style.overflow = 'hidden';
       const handleKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') close();
@@ -185,6 +187,7 @@ export function LearnPage() {
       return () => {
         document.removeEventListener('keydown', handleKey);
         document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
         document.documentElement.style.overflow = '';
       };
     }
