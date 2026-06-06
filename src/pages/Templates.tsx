@@ -116,7 +116,7 @@ export function TemplatesPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      <section style={{ padding: '0 24px 80px' }}>
+      <section className="page-section" style={{ paddingTop: 0 }}>
         <div className="container">
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: 60, color: 'var(--color-text-muted)' }}>

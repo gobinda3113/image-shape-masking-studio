@@ -79,15 +79,7 @@ export function ContactPage() {
           </div>
 
           <form onSubmit={handleSubmit} style={{ maxWidth: 600, margin: '0 auto' }}>
-            <div style={{
-              background: 'var(--color-bg-elevated)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 20,
-              padding: '32px 36px 36px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 20,
-            }}>
+            <div className="contact-form-card">
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
                 <div style={{ flex: '1 1 200px', minWidth: 0 }}>
                   <label htmlFor="contact-name" style={{ display: 'block', fontSize: 14, fontWeight: 500, marginBottom: 6, color: 'var(--color-text)' }}>Your Name <span style={{ color: 'var(--color-accent)' }}>*</span></label>

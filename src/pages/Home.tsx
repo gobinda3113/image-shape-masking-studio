@@ -218,29 +218,29 @@ export function HomePage({ onNavigate }: Props) {
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: 'var(--color-bg-elevated)', padding: 24, borderRadius: 12, border: '1px solid var(--color-border)' }}>
-              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)', lineHeight: 1, minWidth: 40 }}>1</div>
+            <div className="howto-card">
+              <div className="howto-num">1</div>
               <div>
-                <h3 style={{ fontSize: 18, marginBottom: 4 }}>Upload Your Photo</h3>
-                <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
+                <h3>Upload Your Photo</h3>
+                <p>
                   Click "Open Shape Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP — up to 5 images at once. <a href="/learn">Need help? See the guide →</a>
                 </p>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: 'var(--color-bg-elevated)', padding: 24, borderRadius: 12, border: '1px solid var(--color-border)' }}>
-              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)', lineHeight: 1, minWidth: 40 }}>2</div>
+            <div className="howto-card">
+              <div className="howto-num">2</div>
               <div>
-                <h3 style={{ fontSize: 18, marginBottom: 4 }}>Choose Your Shape</h3>
-                <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
+                <h3>Choose Your Shape</h3>
+                <p>
                   Select a circle image mask, heart, star, or any of 45+ shapes. Apply filter presets and effects for a unique look.
                 </p>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: 'var(--color-bg-elevated)', padding: 24, borderRadius: 12, border: '1px solid var(--color-border)' }}>
-              <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--color-accent)', lineHeight: 1, minWidth: 40 }}>3</div>
+            <div className="howto-card">
+              <div className="howto-num">3</div>
               <div>
-                <h3 style={{ fontSize: 18, marginBottom: 4 }}>Download Your Circle Cropped Image</h3>
-                <p style={{ color: 'var(--color-text-muted)', fontSize: 15, margin: 0 }}>
+                <h3>Download Your Circle Cropped Image</h3>
+                <p>
                   Adjust positioning, add effects, and export your photo into circle as a transparent PNG, WebP, JPEG, or SVG. All done in your browser.
                 </p>
               </div>

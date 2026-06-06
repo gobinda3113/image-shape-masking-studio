@@ -3,7 +3,7 @@ import { SHAPES, SHAPE_CATEGORIES, getShapeById, generateBlobPath, type Category
 import { showToast, useMediaQuery, useDebouncedCallback } from '../hooks';
 import {
   UploadIcon, DownloadIcon, PlusIcon, ZoomInIcon, ZoomOutIcon, FitIcon,
-  ShapesIcon, SlidersIcon, SparklesIcon, ImageIcon, CloseIcon, CheckIcon,
+  ShapesIcon, SlidersIcon, SparklesIcon, ImageIcon, CloseIcon,
 } from '../Icons';
 
 const SAMPLE_IMAGE_SRC = '/1780558576781-019e918f-8328-78da-943b-08cf63f194b9.jpeg';
@@ -358,17 +358,15 @@ export function EditorPage() {
   const setHeight = (v: number) => { setExportHeight(v); setHeightInput(String(v)); };
   const [lockAspect, setLockAspect] = useState(false);
   const [exportSizeEstimate, setExportSizeEstimate] = useState<string>('—');
-  const [showExportSection, setShowExportSection] = useState<'compress' | 'resize' | null>(null);
+  const [showExportSection, setShowExportSection] = useState<Set<string>>(new Set());
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportPreviewDataUrl, setExportPreviewDataUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [imgDragging, setImgDragging] = useState(false);
   const [mobileTab, setMobileTab] = useState<MobileTab | null>(null);
-  const [sheetCompact, setSheetCompact] = useState(false);
   const [pendingShapeId, setPendingShapeId] = useState<string>('square');
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const previewCanvasRef = useRef<HTMLCanvasElement>(null);
   const exportPreviewRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasWrapRef = useRef<HTMLDivElement>(null);
@@ -376,6 +374,13 @@ export function EditorPage() {
   const initialSizeSet = useRef(false);
 
   const isMobile = useMediaQuery('(max-width: 1024px)');
+
+  // On mobile, auto-open compress & resize sections in export panel
+  useEffect(() => {
+    if (isMobile) {
+      setShowExportSection(new Set(['compress', 'resize']));
+    }
+  }, [isMobile]);
 
   // Track wrap size for responsive canvas
   const [wrapSize, setWrapSize] = useState({ w: 600, h: 600 });
@@ -572,21 +577,6 @@ export function EditorPage() {
       ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
     }
   }, [active]);
-
-  // Preview thumbnail (mobile modal)
-  const updatePreview = useCallback(() => {
-    const c = previewCanvasRef.current;
-    if (!c || !active) return;
-    c.width = 200;
-    c.height = 200;
-    const ctx = c.getContext('2d');
-    if (!ctx) return;
-    renderItem(active, ctx, 200);
-  }, [active]);
-
-  useEffect(() => {
-    updatePreview();
-  }, [active, updatePreview]);
 
   // Export preview thumbnail (immediate, non-debounced)
   useEffect(() => {
@@ -866,10 +856,7 @@ export function EditorPage() {
     } else {
       setPendingShapeId(shapeId);
     }
-    if (isMobile) {
-      setTimeout(() => setMobileTab(null), 300);
-    }
-  }, [updateActive, activeId, isMobile]);
+  }, [updateActive, activeId]);
 
   // ============================================
   // RESET
@@ -888,7 +875,7 @@ export function EditorPage() {
   // RENDER PANELS (reusable)
   // ============================================
   const shapesPanel = (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: isMobile ? 'auto' : '100%', minHeight: isMobile ? 0 : undefined }}>
       <button className="btn btn-dark btn-block" onClick={() => fileInputRef.current?.click()} style={{ fontSize: 14, padding: '14px 0', marginBottom: 16, flexShrink: 0 }}>
         <UploadIcon size={18} /> Upload Image
       </button>
@@ -901,7 +888,7 @@ export function EditorPage() {
           </button>
         ))}
       </div>
-      <div className="shape-grid" style={{ flex: 1, minHeight: 0 }}>
+      <div className="shape-grid" style={{ flex: isMobile ? undefined : 1, minHeight: isMobile ? undefined : 0 }}>
         {SHAPES.filter(s => s.category === shapeCat).map(s => (
           <button
             key={s.id}
@@ -915,7 +902,7 @@ export function EditorPage() {
         ))}
       </div>
 
-      <div style={{ flexShrink: 0 }}>
+      <div style={{ flexShrink: 0, marginTop: 16 }}>
         <hr className="divider" />
         <div className="panel-section-title">Generate</div>
         <button className="btn btn-secondary btn-block btn-sm" onClick={randomBlob}>
@@ -1034,11 +1021,11 @@ export function EditorPage() {
           <canvas ref={exportPreviewRef} aria-label="Export preview" />
         </div>
         <div className="meta">
-          <span>{exportWidth}×{exportHeight} · {exportFormat.toUpperCase()}</span>
+          <span>{exportWidth}×{exportHeight} · {(() => { const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b); const d = gcd(exportWidth, exportHeight); return `${exportWidth / d}:${exportHeight / d}`; })()} · {exportFormat.toUpperCase()}</span>
           <strong>{exportSizeEstimate}</strong>
         </div>
       </div>
-      <button onClick={() => { setExportFormat('png'); setExportQuality(0); setShowExportSection(null); setLockAspect(true); if (active?.img) { setWidth(active.img.naturalWidth); setHeight(active.img.naturalHeight); } else { setWidth(1000); setHeight(1000); } }} aria-label="Reset export settings" className="btn btn-secondary btn-block" style={{ marginTop: 8 }}>↺ Reset</button>
+      <button onClick={() => { setExportFormat('png'); setExportQuality(0); setShowExportSection(new Set()); setLockAspect(true); if (active?.img) { setWidth(active.img.naturalWidth); setHeight(active.img.naturalHeight); } else { setWidth(1000); setHeight(1000); } }} aria-label="Reset export settings" className="btn btn-secondary btn-block" style={{ marginTop: 8 }}>↺ Reset</button>
     </div>
   ) : null;
 
@@ -1056,13 +1043,13 @@ export function EditorPage() {
         <>
           <hr className="divider" />
           <button
-            onClick={() => setShowExportSection(showExportSection === 'compress' ? null : 'compress')}
+            onClick={() => setShowExportSection(prev => { const next = new Set(prev); if (next.has('compress')) next.delete('compress'); else next.add('compress'); return next; })}
             style={{ width: '100%', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text)', fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}
           >
             Compress
-            <span style={{ fontSize: 14, opacity: 0.5, transition: 'transform 0.2s', transform: showExportSection === 'compress' ? 'rotate(180deg)' : '' }}>▾</span>
+            <span style={{ fontSize: 14, opacity: 0.5, transition: 'transform 0.2s', transform: showExportSection.has('compress') ? 'rotate(180deg)' : '' }}>▾</span>
           </button>
-          {showExportSection === 'compress' && (
+          {showExportSection.has('compress') && (
             <div style={{ marginTop: 8 }}>
               <SliderRow label="Best" value={exportQuality} min={0} max={MAX_SAFE_COMPRESSION} unit="" onChange={setExportQuality} />
               {exportQuality > QUALITY_LOSS_THRESHOLD && (
@@ -1077,13 +1064,13 @@ export function EditorPage() {
 
       <hr className="divider" />
       <button
-        onClick={() => setShowExportSection(showExportSection === 'resize' ? null : 'resize')}
+        onClick={() => setShowExportSection(prev => { const next = new Set(prev); if (next.has('resize')) next.delete('resize'); else next.add('resize'); return next; })}
         style={{ width: '100%', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text)', fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}
       >
         Resize
-        <span style={{ fontSize: 14, opacity: 0.5, transition: 'transform 0.2s', transform: showExportSection === 'resize' ? 'rotate(180deg)' : '' }}>▾</span>
+        <span style={{ fontSize: 14, opacity: 0.5, transition: 'transform 0.2s', transform: showExportSection.has('resize') ? 'rotate(180deg)' : '' }}>▾</span>
       </button>
-      {showExportSection === 'resize' && (
+      {showExportSection.has('resize') && (
         <div style={{ marginTop: 4 }}>
            <div className="ratio-presets">
             <button
@@ -1186,7 +1173,7 @@ export function EditorPage() {
 
       {/* CENTER: Canvas */}
       <div
-        className="editor-canvas-wrap"
+        className={`editor-canvas-wrap${isMobile && mobileTab !== null ? ' mobile-drawer-open' : ''}`}
         ref={canvasWrapRef}
         onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
         onDragLeave={() => setIsDragging(false)}
@@ -1228,10 +1215,10 @@ export function EditorPage() {
             <div
               className="canvas-stage no-select"
               style={{
-                width: Math.min(wrapSize.w - 80, wrapSize.h - 160, 600) * zoom,
-                height: Math.min(wrapSize.w - 80, wrapSize.h - 160, 600) * zoom,
-                maxWidth: 'calc(100% - 32px)',
-                maxHeight: 'calc(100% - 140px)',
+                width: Math.min(wrapSize.w - (isMobile ? 32 : 80), wrapSize.h - (isMobile ? 100 : 160), isMobile ? 500 : 600) * zoom,
+                height: Math.min(wrapSize.w - (isMobile ? 32 : 80), wrapSize.h - (isMobile ? 100 : 160), isMobile ? 500 : 600) * zoom,
+                maxWidth: 'calc(100% - 16px)',
+                maxHeight: 'calc(100% - 100px)',
                 cursor: imgDragging ? 'grabbing' : (active ? 'grab' : 'default'),
               }}
               onPointerDown={handleCanvasPointerDown}
@@ -1286,49 +1273,66 @@ export function EditorPage() {
           adjustPanel={adjustPanel} designPanel={designPanel} exportPanel={exportPanel} exportPreview={exportPreviewTile} hasImage={active !== null} />
       </aside>
 
-      {/* Editor info text */}
-      <div className="editor-info-text" style={{ display: images.length > 0 ? 'none' : 'block' }}>
+      {/* Editor info text (desktop only) */}
+      <div className="editor-info-text" style={{ display: images.length > 0 || isMobile ? 'none' : 'block' }}>
         Upload an image to start. Choose from 50+ shape masks, adjust position and scale, add effects, and export as PNG, WebP, JPEG, or SVG. All processing stays on your device — nothing is uploaded to any server.
       </div>
 
       {/* Mobile bottom tabbar */}
       <nav className="mobile-tabbar" aria-label="Mobile controls">
         <div className="mobile-tabbar-row">
-          <button className={`mobile-tab ${mobileTab === 'shapes' ? 'active' : ''}`} onClick={() => setMobileTab('shapes')}>
+          <button className={`mobile-tab ${mobileTab === 'shapes' ? 'active' : ''}`} onClick={() => { setMobileTab(mobileTab === 'shapes' ? null : 'shapes'); }}>
             <ShapesIcon size={22} /><span>Shapes</span>
           </button>
-          <button className={`mobile-tab ${mobileTab === 'adjust' ? 'active' : ''}`} onClick={() => setMobileTab('adjust')}>
+          <button className={`mobile-tab ${mobileTab === 'adjust' ? 'active' : ''}`} onClick={() => { setMobileTab(mobileTab === 'adjust' ? null : 'adjust'); }}>
             <SlidersIcon size={22} /><span>Adjust</span>
           </button>
-          <button className={`mobile-tab ${mobileTab === 'design' ? 'active' : ''}`} onClick={() => setMobileTab('design')}>
+          <button className={`mobile-tab ${mobileTab === 'design' ? 'active' : ''}`} onClick={() => { setMobileTab(mobileTab === 'design' ? null : 'design'); }}>
             <SparklesIcon size={22} /><span>Design</span>
           </button>
-          <button className={`mobile-tab ${mobileTab === 'export' ? 'active' : ''}`} onClick={() => setMobileTab('export')}>
+          <button className={`mobile-tab ${mobileTab === 'export' ? 'active' : ''}`} onClick={() => { setMobileTab(mobileTab === 'export' ? null : 'export'); }}>
             <DownloadIcon size={22} /><span>Export</span>
           </button>
         </div>
       </nav>
 
-      {/* Bottom-sheet modal (mobile) */}
-      <BottomSheet
-        open={mobileTab !== null}
-        compact={sheetCompact}
-        onClose={() => { setMobileTab(null); setSheetCompact(false); }}
-        onToggleCompact={() => setSheetCompact(c => !c)}
-        title={mobileTab ? mobileTab.charAt(0).toUpperCase() + mobileTab.slice(1) : ''}
-        active={active}
-        previewCanvasRef={previewCanvasRef}
-      >
-        {mobileTab === 'shapes' && shapesPanel}
-        {mobileTab === 'adjust' && adjustPanel}
-        {mobileTab === 'design' && designPanel}
-        {mobileTab === 'export' && (
-          <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-            {exportPreviewTile}
-            <div style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}>{exportPanel}</div>
+      {/* Mobile controls drawer — overlays bottom of canvas, canvas stays full size */}
+      {isMobile && mobileTab !== null && (
+        <div className="mobile-controls-drawer">
+          <div className="mobile-controls-drawer-header">
+            <h3>{mobileTab.charAt(0).toUpperCase() + mobileTab.slice(1)}</h3>
+            <button className="btn btn-icon btn-ghost" onClick={() => setMobileTab(null)} aria-label="Close panel">
+              <CloseIcon />
+            </button>
           </div>
-        )}
-      </BottomSheet>
+          {mobileTab === 'export' && active && (
+            <div className="mobile-export-info-bar">
+              <span className="mobile-export-info-item">
+                <strong>{exportWidth}×{exportHeight}</strong>
+              </span>
+              <span className="mobile-export-info-item">
+                {(() => {
+                  const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b);
+                  const d = gcd(exportWidth, exportHeight);
+                  return `${exportWidth / d}:${exportHeight / d}`;
+                })()}
+              </span>
+              <span className="mobile-export-info-item">
+                {exportFormat.toUpperCase()}
+              </span>
+              <span className="mobile-export-info-item mobile-export-info-size">
+                {exportSizeEstimate}
+              </span>
+            </div>
+          )}
+          <div className="mobile-controls-drawer-body scrollbar-thin">
+            {mobileTab === 'shapes' && shapesPanel}
+            {mobileTab === 'adjust' && adjustPanel}
+            {mobileTab === 'design' && designPanel}
+            {mobileTab === 'export' && exportPanel}
+          </div>
+        </div>
+      )}
 
       {/* Export preview modal */}
       {showExportModal && exportPreviewDataUrl && (
@@ -1454,130 +1458,6 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
 }
 
 
-
-// ============================================
-// BOTTOM SHEET
-// ============================================
-interface BottomSheetProps {
-  open: boolean;
-  compact: boolean;
-  onClose: () => void;
-  onToggleCompact: () => void;
-  title: string;
-  active: ImageItem | null;
-  previewCanvasRef: React.RefObject<HTMLCanvasElement | null>;
-  children: React.ReactNode;
-}
-
-function BottomSheet({ open, compact, onClose, onToggleCompact, title, active, previewCanvasRef, children }: BottomSheetProps) {
-  const startYRef = useRef<number | null>(null);
-  const heightStartRef = useRef<number>(0);
-  const sheetRef = useRef<HTMLDivElement>(null);
-
-  // Re-render preview when sheet opens
-  useEffect(() => {
-    if (!open || !active) return;
-    const c = previewCanvasRef.current;
-    if (!c) return;
-    c.width = 200; c.height = 200;
-    const ctx = c.getContext('2d');
-    if (ctx) renderItem(active, ctx, 200);
-  }, [open, active, previewCanvasRef]);
-
-  // Drag handle
-  const onHandleStart = (e: React.PointerEvent) => {
-    startYRef.current = e.clientY;
-    heightStartRef.current = sheetRef.current?.getBoundingClientRect().height || 0;
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
-  };
-  const onHandleMove = (e: React.PointerEvent) => {
-    if (startYRef.current === null) return;
-    const dy = e.clientY - startYRef.current;
-    const newH = heightStartRef.current - dy;
-    if (sheetRef.current) {
-      const vh = window.innerHeight;
-      const h = Math.max(vh * 0.1, Math.min(vh * 0.85, newH));
-      sheetRef.current.style.height = `${h}px`;
-      sheetRef.current.style.maxHeight = `${h}px`;
-    }
-  };
-  const onHandleEnd = (e: React.PointerEvent) => {
-    if (startYRef.current === null) return;
-    const dy = e.clientY - startYRef.current;
-    startYRef.current = null;
-    (e.target as HTMLElement).releasePointerCapture(e.pointerId);
-
-    if (sheetRef.current) {
-      const vh = window.innerHeight;
-      const h = sheetRef.current.getBoundingClientRect().height;
-      // Reset inline styles
-      sheetRef.current.style.height = '';
-      sheetRef.current.style.maxHeight = '';
-
-      if (dy > 200 || h < vh * 0.2) {
-        onClose();
-      } else if (dy > 80 || h < vh * 0.45) {
-        if (!compact) onToggleCompact();
-      } else if (dy < -50 && compact) {
-        onToggleCompact();
-      }
-    }
-  };
-
-  return (
-    <>
-      <div className={`bottom-sheet-overlay ${open ? 'open' : ''}`} onClick={onClose} aria-hidden="true" />
-      <div
-        ref={sheetRef}
-        className={`bottom-sheet ${open ? 'open' : ''} ${compact ? 'compact' : ''}`}
-        role="dialog"
-        aria-label={`${title} panel`}
-        aria-modal="false"
-      >
-        <div
-          className="bottom-sheet-handle"
-          onPointerDown={onHandleStart}
-          onPointerMove={onHandleMove}
-          onPointerUp={onHandleEnd}
-          onPointerCancel={onHandleEnd}
-          role="button"
-          aria-label="Drag to resize panel"
-        >
-          <span className="bar"></span>
-        </div>
-        <div className="bottom-sheet-header">
-          <h3>{title}</h3>
-          <div style={{ display: 'flex', gap: 6 }}>
-            <button className="btn btn-icon btn-ghost" onClick={onToggleCompact} aria-label={compact ? 'Expand panel' : 'Minimize panel'} title={compact ? 'Expand' : 'Minimize'}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                {compact ? <path d="M7 14l5-5 5 5" /> : <path d="M7 10l5 5 5-5" />}
-              </svg>
-            </button>
-            <button className="btn btn-icon btn-ghost" onClick={onClose} aria-label="Close panel">
-              <CloseIcon />
-            </button>
-          </div>
-        </div>
-        <div className="bottom-sheet-body scrollbar-thin">
-          {/* LIVE PREVIEW */}
-          {active && (
-            <div className="live-preview">
-              <div className="live-preview-canvas">
-                <canvas ref={previewCanvasRef} aria-label="Live preview" />
-              </div>
-              <div className="live-preview-info">
-                <div className="label">Live Preview</div>
-                <div className="name">{active.name}</div>
-              </div>
-              <CheckIcon className="text-accent" />
-            </div>
-          )}
-          {children}
-        </div>
-      </div>
-    </>
-  );
-}
 
 // ============================================
 // UTILITIES
