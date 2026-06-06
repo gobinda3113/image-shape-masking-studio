@@ -154,7 +154,7 @@ export default function App() {
 
   const location = useLocation();
   const navigateFn = useNavigate();
-  const route = location.pathname || '/';
+  const route = location.pathname.replace(/\/+$/, '') || '/';
 
   const navigate = (r: string) => navigateFn(r);
 
