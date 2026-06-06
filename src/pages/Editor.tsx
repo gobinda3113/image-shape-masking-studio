@@ -820,7 +820,7 @@ export function EditorPage() {
     if (!active) return;
     const result = await renderForExport(active);
     if (!result) { showToast('Download failed', 'danger'); return; }
-    const filename = `shape-${active.name.replace(/\.[^.]+$/, '')}-${exportWidth}x${exportHeight}.${result.ext}`;
+    const filename = `changeimageshape.com-${active.name.replace(/\.[^.]+$/, '')}-${exportWidth}x${exportHeight}.${result.ext}`;
     triggerDownload(result.blob, filename);
   }, [active, renderForExport, exportWidth, exportHeight]);
 
@@ -862,7 +862,7 @@ export function EditorPage() {
         }
       }
       const out = await zip.generateAsync({ type: 'blob' });
-      triggerDownload(out, `shape-export-${Date.now()}.zip`);
+      triggerDownload(out, `changeimageshape.com-${new Date().toISOString().slice(0, 10)}.zip`);
       showToast(`Exported ${images.length} images as ZIP`, 'success');
     } catch (e) {
       showToast('ZIP export failed', 'danger');
