@@ -181,6 +181,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
             <li><a href="/editor" onClick={(e) => nav(e, '/editor')}>Editor</a></li>
             <li><a href="/templates" onClick={(e) => nav(e, '/templates')}>Templates</a></li>
             <li><a href="/learn" onClick={(e) => nav(e, '/learn')}>Learn</a></li>
+            <li><a href="/blog" onClick={(e) => nav(e, '/blog')}>Blog</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -193,13 +194,13 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
-          <h4>Popular Shapes</h4>
+          <h4>Quick Links</h4>
           <ul>
             <li><a href="/shapes/circle" onClick={(e) => nav(e, '/shapes/circle')}>Circle Crop</a></li>
             <li><a href="/shapes/heart" onClick={(e) => nav(e, '/shapes/heart')}>Heart Cutout</a></li>
             <li><a href="/shapes/star" onClick={(e) => nav(e, '/shapes/star')}>Star Shape</a></li>
+            <li><a href="/shapes/square" onClick={(e) => nav(e, '/shapes/square')}>Square Crop</a></li>
             <li><a href="/shapes/hexagon" onClick={(e) => nav(e, '/shapes/hexagon')}>Hexagon Crop</a></li>
-            <li><a href="/shapes/triangle" onClick={(e) => nav(e, '/shapes/triangle')}>Triangle Crop</a></li>
           </ul>
         </div>
       </div>

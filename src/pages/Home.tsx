@@ -1,13 +1,88 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { SHAPES } from '../shapes';
+import { useMediaQuery } from '../hooks';
 import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon } from '../Icons';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FEATURE_CARDS = [
+  { icon: <ShapesIcon size={22} />, title: '50+ Premium Shapes', desc: 'Circles, polygons, stars, organic shapes, symbols, and filter presets for endless creative possibilities.' },
+  { icon: <LockIcon size={22} />, title: '100% Private', desc: 'Every pixel is processed in your browser. No servers, no uploads, no tracking — ever.' },
+  { icon: <BoltIcon size={22} />, title: 'Real-time Editing', desc: 'Adjust shape, scale, rotation, position, effects — see every change instantly on a high-DPI canvas.' },
+  { icon: <LayersIcon size={22} />, title: 'Multi-image Workflow', desc: 'Load up to 5 images. Each remembers its own shape, effects, and adjustments independently.' },
+  { icon: <SparklesIcon size={22} />, title: 'Effects & Backgrounds', desc: 'Borders, glows, drop shadows, gradients, solid colors, or transparent — full creative control.' },
+  { icon: <DownloadIcon size={22} />, title: 'Export Anywhere', desc: 'Export PNG, WebP, JPEG, SVG individually — or batch all images into a ZIP archive.' },
+];
+
 export function HomePage({ onNavigate }: Props) {
+  const isMobile = useMediaQuery('(max-width: 560px)');
   const featured = SHAPES.filter(s => s.popular).slice(0, 6);
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const carouselIdx = useRef(0);
+  const realTotal = FEATURE_CARDS.length;
+
+  const getCardStep = useCallback(() => {
+    const track = trackRef.current;
+    if (!track || !track.children.length) return 300;
+    return (track.children[0] as HTMLElement).offsetWidth + 16;
+  }, []);
+
+  const goToCard = useCallback((realIdx: number, smooth = true) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const displayIdx = realIdx + 1;
+    track.style.transition = smooth ? 'transform 300ms ease' : 'none';
+    track.style.transform = `translateX(-${displayIdx * getCardStep()}px)`;
+    carouselIdx.current = realIdx;
+  }, [getCardStep]);
+
+  const nextCard = useCallback(() => {
+    const next = carouselIdx.current + 1;
+    if (next >= realTotal) {
+      goToCard(next, true);
+      setTimeout(() => goToCard(0, false), 320);
+    } else {
+      goToCard(next, true);
+    }
+  }, [goToCard, realTotal]);
+
+  const stopAutoPlay = useCallback(() => {
+    setAutoPlay(false);
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => setAutoPlay(true), 2300);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || !autoPlay) return;
+    const id = setInterval(nextCard, 3000);
+    return () => clearInterval(id);
+  }, [isMobile, autoPlay, nextCard]);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent | React.MouseEvent) => {
+    if ('touches' in e) touchStartX.current = e.touches[0].clientX;
+    else touchStartX.current = e.clientX;
+    stopAutoPlay();
+  }, [stopAutoPlay]);
+
+  const handleTouchEnd = useCallback((e: React.TouchEvent | React.MouseEvent) => {
+    const endX = 'changedTouches' in e ? e.changedTouches[0].clientX : e.clientX;
+    const delta = touchStartX.current - endX;
+    if (Math.abs(delta) > 40) {
+      stopAutoPlay();
+      nextCard();
+    }
+  }, [nextCard, stopAutoPlay]);
+
+  // Initialize carousel position on mount / mobile switch
+  useEffect(() => {
+    if (!isMobile) return;
+    goToCard(0, false);
+  }, [isMobile, goToCard]);
 
   // BreadcrumbList schema
   useEffect(() => {
@@ -172,38 +247,22 @@ export function HomePage({ onNavigate }: Props) {
             <h2 className="display-md">Designed for clarity, built for speed.</h2>
           </div>
 
-          <div className="feature-grid">
-            <FeatureCard
-              icon={<ShapesIcon size={22} />}
-              title="50+ Premium Shapes"
-               desc="Circles, polygons, stars, organic shapes, symbols, and filter presets for endless creative possibilities."
-            />
-            <FeatureCard
-              icon={<LockIcon size={22} />}
-              title="100% Private"
-              desc="Every pixel is processed in your browser. No servers, no uploads, no tracking — ever."
-            />
-            <FeatureCard
-              icon={<BoltIcon size={22} />}
-              title="Real-time Editing"
-              desc="Adjust shape, scale, rotation, position, effects — see every change instantly on a high-DPI canvas."
-            />
-            <FeatureCard
-              icon={<LayersIcon size={22} />}
-              title="Multi-image Workflow"
-              desc="Load up to 5 images. Each remembers its own shape, effects, and adjustments independently."
-            />
-            <FeatureCard
-              icon={<SparklesIcon size={22} />}
-              title="Effects & Backgrounds"
-              desc="Borders, glows, drop shadows, gradients, solid colors, or transparent — full creative control."
-            />
-            <FeatureCard
-              icon={<DownloadIcon size={22} />}
-              title="Export Anywhere"
-              desc="Export PNG, WebP, JPEG, SVG individually — or batch all images into a ZIP archive."
-            />
-          </div>
+          {isMobile ? (
+            <div style={{ overflow: 'hidden' }}>
+              <div className="feature-carousel-track" ref={trackRef}
+                onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}
+                onMouseDown={handleTouchStart} onMouseUp={handleTouchEnd}
+              >
+                <FeatureCard {...FEATURE_CARDS[realTotal - 1]} />
+                {FEATURE_CARDS.map((c, i) => <FeatureCard key={i} {...c} />)}
+                <FeatureCard {...FEATURE_CARDS[0]} />
+              </div>
+            </div>
+          ) : (
+            <div className="feature-grid">
+              {FEATURE_CARDS.map((c, i) => <FeatureCard key={i} {...c} />)}
+            </div>
+          )}
         </div>
       </section>
 
@@ -255,7 +314,7 @@ export function HomePage({ onNavigate }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32, flexWrap: 'wrap', gap: 16 }}>
             <div>
               <div className="eyebrow" style={{ marginBottom: 12 }}>Shape Library</div>
-              <h2 className="display-md">Popular Photo <span style={{ color: 'var(--color-accent)', fontStyle: 'italic', fontWeight: 400 }}>Shapes & Cutouts</span></h2>
+              <h2 className="display-md"><span style={{ color: 'var(--color-accent)', fontStyle: 'italic', fontWeight: 400 }}>Shapes & Cutouts</span></h2>
             </div>
             <a href="/editor" className="btn btn-ghost" onClick={(e) => nav(e, '/editor')}>
               Explore all shapes <ArrowRightIcon size={14} />
@@ -263,7 +322,7 @@ export function HomePage({ onNavigate }: Props) {
           </div>
 
           <div className="showcase-strip">
-            {SHAPES.slice(0, 12).map((s) => (
+            {SHAPES.slice(0, isMobile ? 6 : 12).map((s) => (
               <a key={s.id} href={`/editor?shape=${s.id}`} className="showcase-item" onClick={(e) => nav(e, `/editor?shape=${s.id}`)}>
                 <svg viewBox="0 0 100 100" aria-hidden="true">
                   <path d={s.path} fill="var(--color-accent)" />
@@ -271,15 +330,6 @@ export function HomePage({ onNavigate }: Props) {
                 <span className="showcase-label">{s.name}</span>
               </a>
             ))}
-          </div>
-
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginTop: 32 }}>
-            <a href="/editor?shape=circle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=circle')}>Circle Crop</a>
-            <a href="/editor?shape=heart" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=heart')}>Heart Shape</a>
-            <a href="/editor?shape=star" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=star')}>Star Shape</a>
-            <a href="/editor?shape=hexagon" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=hexagon')}>Hexagon</a>
-            <a href="/editor?shape=triangle" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=triangle')}>Triangle</a>
-            <a href="/editor?shape=diamond" className="btn btn-ghost btn-sm" onClick={(e) => nav(e, '/editor?shape=diamond')}>Diamond</a>
           </div>
         </div>
       </section>

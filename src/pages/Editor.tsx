@@ -370,7 +370,13 @@ export function EditorPage() {
   const exportPreviewRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasWrapRef = useRef<HTMLDivElement>(null);
+  const drawerStageRef = useRef<HTMLDivElement>(null);
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const initialPinchDistRef = useRef(0);
+  const initialPinchZoomRef = useRef(1);
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
   const initialSizeSet = useRef(false);
 
   const isMobile = useMediaQuery('(max-width: 1024px)');
@@ -446,9 +452,9 @@ export function EditorPage() {
         };
         setImages(prev => {
           const next = [...prev, item];
-          if (!activeId) setActiveId(item.id);
           return next;
         });
+        setActiveId(item.id);
         added++;
       } catch (e) {
         URL.revokeObjectURL(url);
@@ -576,7 +582,7 @@ export function EditorPage() {
     } else {
       ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
     }
-  }, [active]);
+  }, [active, mobileTab]);
 
   // Export preview thumbnail (immediate, non-debounced)
   useEffect(() => {
@@ -692,12 +698,32 @@ export function EditorPage() {
   const handleCanvasPointerDown = useCallback((e: React.PointerEvent) => {
     if (!active) return;
     e.preventDefault();
-    setImgDragging(true);
-    lastPointerRef.current = { x: e.clientX, y: e.clientY };
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    if (pointersRef.current.size === 2) {
+      const pts = [...pointersRef.current.values()];
+      initialPinchDistRef.current = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      initialPinchZoomRef.current = zoomRef.current;
+    }
+    setImgDragging(pointersRef.current.size === 1);
+    if (pointersRef.current.size === 1) {
+      lastPointerRef.current = { x: e.clientX, y: e.clientY };
+    }
   }, [active]);
 
   const handleCanvasPointerMove = useCallback((e: React.PointerEvent) => {
+    if (!active) return;
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointersRef.current.size >= 2) {
+      const pts = [...pointersRef.current.values()];
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (initialPinchDistRef.current > 0) {
+        const ratio = dist / initialPinchDistRef.current;
+        const next = Math.max(0.2, Math.min(3, initialPinchZoomRef.current * ratio));
+        setZoom(next);
+      }
+      return;
+    }
     if (!imgDragging || !lastPointerRef.current) return;
     const dx = e.clientX - lastPointerRef.current.x;
     const dy = e.clientY - lastPointerRef.current.y;
@@ -707,12 +733,18 @@ export function EditorPage() {
     const scale = activeImg.adjust.scale / 100;
     const sensitivity = 0.5 / scale;
     updateAdjustRef.current({ offsetX: activeImg.adjust.offsetX + dx * sensitivity, offsetY: activeImg.adjust.offsetY + dy * sensitivity });
-  }, [imgDragging, activeId, images]);
+  }, [active, imgDragging, activeId, images]);
 
   const handleCanvasPointerUp = useCallback((e: React.PointerEvent) => {
-    if (!imgDragging) return;
-    setImgDragging(false);
+    pointersRef.current.delete(e.pointerId);
     (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+    if (pointersRef.current.size === 0) {
+      setImgDragging(false);
+    }
+    if (pointersRef.current.size === 1) {
+      const pt = [...pointersRef.current.values()][0];
+      lastPointerRef.current = { x: pt.x, y: pt.y };
+    }
   }, []);
 
   // Scroll wheel on canvas adjusts scale
@@ -734,6 +766,31 @@ export function EditorPage() {
     wrap.addEventListener('wheel', onWheel, { passive: false });
     return () => wrap.removeEventListener('wheel', onWheel);
   }, []);
+
+  // Prevent browser pinch-zoom on drawer canvas via passive:false touch listener
+  useEffect(() => {
+    const el = drawerStageRef.current;
+    if (!el) return;
+    const onTouch = (e: TouchEvent) => { if (e.touches.length >= 2) e.preventDefault(); };
+    el.addEventListener('touchmove', onTouch, { passive: false });
+    return () => el.removeEventListener('touchmove', onTouch);
+  }, [active, mobileTab]);
+
+  // Mouse wheel on drawer canvas adjusts image scale
+  useEffect(() => {
+    const el = drawerStageRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!activeRef.current) return;
+      e.preventDefault();
+      const delta = -e.deltaY * 0.05;
+      const cur = activeRef.current.adjust.scale;
+      const next = Math.max(10, Math.min(300, cur + delta));
+      updateAdjustRef.current({ scale: Math.round(next * 10) / 10 });
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [active, mobileTab]);
 
   // Cleanup blob URL when modal closes
   useEffect(() => {
@@ -1038,6 +1095,11 @@ export function EditorPage() {
           </button>
         ))}
       </div>
+      {panelActive.bg.type === 'transparent' && exportFormat === 'jpeg' && (
+        <div style={{ marginTop: 8, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '12px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
+          ⚠️ <strong>JPEG doesn't support transparency.</strong> Transparent areas will appear black. Switch to <strong>PNG</strong> or <strong>WebP</strong> to keep transparency.
+        </div>
+      )}
 
       {(exportFormat === 'jpeg' || exportFormat === 'webp' || exportFormat === 'png') && (
         <>
@@ -1173,7 +1235,7 @@ export function EditorPage() {
 
       {/* CENTER: Canvas */}
       <div
-        className={`editor-canvas-wrap${isMobile && mobileTab !== null ? ' mobile-drawer-open' : ''}`}
+        className="editor-canvas-wrap"
         ref={canvasWrapRef}
         onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
         onDragLeave={() => setIsDragging(false)}
@@ -1189,6 +1251,67 @@ export function EditorPage() {
             ✕ Remove sample image
           </div>
         ) : null}
+        {!isMobile || !mobileTab ? (
+          <>
+            {active && (
+              <>
+                <div className="canvas-toolbar" role="toolbar" aria-label="Canvas controls">
+                  <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} aria-label="Zoom out"><ZoomOutIcon /></button>
+                  <span className="zoom-val">{Math.round(zoom * 100)}%</span>
+                  <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} aria-label="Zoom in"><ZoomInIcon /></button>
+                  <span className="divider" />
+                  <button onClick={() => setZoom(1)} aria-label="Fit to screen"><FitIcon /></button>
+                  <span className="divider" />
+                  <button onClick={() => fileInputRef.current?.click()} aria-label="Upload more"><UploadIcon size={16} /></button>
+                </div>
+                <div
+                  className="canvas-stage no-select"
+                  style={{
+                    width: Math.min(wrapSize.w - (isMobile ? 32 : 80), wrapSize.h - (isMobile ? 100 : 160), isMobile ? 500 : 600) * zoom,
+                    height: Math.min(wrapSize.w - (isMobile ? 32 : 80), wrapSize.h - (isMobile ? 100 : 160), isMobile ? 500 : 600) * zoom,
+                    maxWidth: 'calc(100% - 16px)',
+                    maxHeight: 'calc(100% - 100px)',
+                    cursor: imgDragging ? 'grabbing' : (active ? 'grab' : 'default'),
+                  }}
+                  onPointerDown={handleCanvasPointerDown}
+                  onPointerMove={handleCanvasPointerMove}
+                  onPointerUp={handleCanvasPointerUp}
+                  onPointerCancel={handleCanvasPointerUp}
+                >
+                  <canvas
+                    ref={canvasRef}
+                    style={{ width: '100%', height: '100%', display: 'block' }}
+                    aria-label="Image canvas"
+                  />
+                </div>
+                <div className="image-strip">
+                  {images.map(img => (
+                    <div
+                      key={img.id}
+                      className={`image-strip-thumb ${activeId === img.id ? 'active' : ''}`}
+                      onClick={() => setActiveId(img.id)}
+                      title={img.name}
+                    >
+                      <img src={img.src} alt={`${img.name} — preview in shape mask editor`} loading="lazy" width={64} height={64} />
+                      <button
+                        className="close-btn"
+                        onClick={(e) => { e.stopPropagation(); removeImage(img.id); }}
+                        aria-label={`Remove ${img.name}`}
+                      >
+                        <CloseIcon size={10} />
+                      </button>
+                    </div>
+                  ))}
+                  {images.length < MAX_IMAGES && (
+                    <button className="image-strip-add" onClick={() => fileInputRef.current?.click()} aria-label="Add more images">
+                      <PlusIcon size={20} />
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+          </>
+        ) : null}
         {images.length === 0 ? (
           <div className="canvas-empty-state" onClick={() => fileInputRef.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}>
             <ImageIcon size={64} />
@@ -1198,68 +1321,7 @@ export function EditorPage() {
               <UploadIcon size={16} /> Upload Image
             </button>
           </div>
-        ) : (
-          <>
-            {/* Canvas toolbar */}
-            <div className="canvas-toolbar" role="toolbar" aria-label="Canvas controls">
-              <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} aria-label="Zoom out"><ZoomOutIcon /></button>
-              <span className="zoom-val">{Math.round(zoom * 100)}%</span>
-              <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} aria-label="Zoom in"><ZoomInIcon /></button>
-              <span className="divider" />
-              <button onClick={() => setZoom(1)} aria-label="Fit to screen"><FitIcon /></button>
-              <span className="divider" />
-              <button onClick={() => fileInputRef.current?.click()} aria-label="Upload more"><UploadIcon size={16} /></button>
-            </div>
-
-            {/* Canvas */}
-            <div
-              className="canvas-stage no-select"
-              style={{
-                width: Math.min(wrapSize.w - (isMobile ? 32 : 80), wrapSize.h - (isMobile ? 100 : 160), isMobile ? 500 : 600) * zoom,
-                height: Math.min(wrapSize.w - (isMobile ? 32 : 80), wrapSize.h - (isMobile ? 100 : 160), isMobile ? 500 : 600) * zoom,
-                maxWidth: 'calc(100% - 16px)',
-                maxHeight: 'calc(100% - 100px)',
-                cursor: imgDragging ? 'grabbing' : (active ? 'grab' : 'default'),
-              }}
-              onPointerDown={handleCanvasPointerDown}
-              onPointerMove={handleCanvasPointerMove}
-              onPointerUp={handleCanvasPointerUp}
-              onPointerCancel={handleCanvasPointerUp}
-            >
-              <canvas
-                ref={canvasRef}
-                style={{ width: '100%', height: '100%', display: 'block' }}
-                aria-label="Image canvas"
-              />
-            </div>
-
-            {/* Image strip */}
-            <div className="image-strip">
-              {images.map(img => (
-                <div
-                  key={img.id}
-                  className={`image-strip-thumb ${activeId === img.id ? 'active' : ''}`}
-                  onClick={() => setActiveId(img.id)}
-                  title={img.name}
-                >
-                  <img src={img.src} alt={`${img.name} — preview in shape mask editor`} loading="lazy" width={64} height={64} />
-                  <button
-                    className="close-btn"
-                    onClick={(e) => { e.stopPropagation(); removeImage(img.id); }}
-                    aria-label={`Remove ${img.name}`}
-                  >
-                    <CloseIcon size={10} />
-                  </button>
-                </div>
-              ))}
-              {images.length < MAX_IMAGES && (
-                <button className="image-strip-add" onClick={() => fileInputRef.current?.click()} aria-label="Add more images">
-                  <PlusIcon size={20} />
-                </button>
-              )}
-            </div>
-          </>
-        )}
+        ) : null}
 
         {/* Drop overlay */}
         <div className={`canvas-dropzone ${isDragging ? 'active' : ''}`}>
@@ -1296,7 +1358,7 @@ export function EditorPage() {
         </div>
       </nav>
 
-      {/* Mobile controls drawer — overlays bottom of canvas, canvas stays full size */}
+      {/* Mobile controls drawer — nearly full-screen editing panel */}
       {isMobile && mobileTab !== null && (
         <div className="mobile-controls-drawer">
           <div className="mobile-controls-drawer-header">
@@ -1305,31 +1367,110 @@ export function EditorPage() {
               <CloseIcon />
             </button>
           </div>
-          {mobileTab === 'export' && active && (
-            <div className="mobile-export-info-bar">
-              <span className="mobile-export-info-item">
-                <strong>{exportWidth}×{exportHeight}</strong>
-              </span>
-              <span className="mobile-export-info-item">
-                {(() => {
-                  const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b);
-                  const d = gcd(exportWidth, exportHeight);
-                  return `${exportWidth / d}:${exportHeight / d}`;
-                })()}
-              </span>
-              <span className="mobile-export-info-item">
-                {exportFormat.toUpperCase()}
-              </span>
-              <span className="mobile-export-info-item mobile-export-info-size">
-                {exportSizeEstimate}
-              </span>
+          {active && (
+            <div className="mobile-drawer-canvas-section">
+              <div className="canvas-toolbar" role="toolbar" aria-label="Canvas controls">
+                <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} aria-label="Zoom out"><ZoomOutIcon /></button>
+                <span className="zoom-val">{Math.round(zoom * 100)}%</span>
+                <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} aria-label="Zoom in"><ZoomInIcon /></button>
+                <span className="divider" />
+                <button onClick={() => setZoom(1)} aria-label="Fit to screen"><FitIcon /></button>
+                <span className="divider" />
+                <button onClick={() => fileInputRef.current?.click()} aria-label="Upload more"><UploadIcon size={16} /></button>
+              </div>
+              <div
+                className="mobile-drawer-stage-wrap"
+                ref={drawerStageRef}
+              >
+                <div
+                  className="canvas-stage no-select"
+                  style={{
+                    width: '100%', height: '100%',
+                    transform: `scale(${zoom})`,
+                    transformOrigin: 'center center',
+                    cursor: imgDragging ? 'grabbing' : (active ? 'grab' : 'default'),
+                  }}
+                  onPointerDown={handleCanvasPointerDown}
+                  onPointerMove={handleCanvasPointerMove}
+                  onPointerUp={handleCanvasPointerUp}
+                  onPointerCancel={handleCanvasPointerUp}
+                >
+                  <canvas
+                    ref={canvasRef}
+                    style={{ width: '100%', height: '100%', display: 'block' }}
+                    aria-label="Image canvas"
+                  />
+                </div>
+              </div>
+              <div className="image-strip">
+                {images.map(img => (
+                  <div
+                    key={img.id}
+                    className={`image-strip-thumb ${activeId === img.id ? 'active' : ''}`}
+                    onClick={() => setActiveId(img.id)}
+                    title={img.name}
+                  >
+                    <img src={img.src} alt={`${img.name} — preview in shape mask editor`} loading="lazy" width={64} height={64} />
+                    <button
+                      className="close-btn"
+                      onClick={(e) => { e.stopPropagation(); removeImage(img.id); }}
+                      aria-label={`Remove ${img.name}`}
+                    >
+                      <CloseIcon size={10} />
+                    </button>
+                  </div>
+                ))}
+                {images.length < MAX_IMAGES && (
+                  <button className="image-strip-add" onClick={() => fileInputRef.current?.click()} aria-label="Add more images">
+                    <PlusIcon size={20} />
+                  </button>
+                )}
+              </div>
             </div>
           )}
-          <div className="mobile-controls-drawer-body scrollbar-thin">
+          {!active && (
+            <div className="canvas-empty-state" style={{ padding: '40px 24px' }} onClick={() => fileInputRef.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}>
+              <ImageIcon size={48} />
+              <h2>Drop an image to begin</h2>
+              <p>PNG, JPG, WebP, GIF — up to 25 MB. Process up to 5 at once.</p>
+              <button className="btn btn-dark" onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>
+                <UploadIcon size={16} /> Upload Image
+              </button>
+            </div>
+          )}
+          <div
+            className="mobile-drawer-panels-section scrollbar-thin"
+            onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={onDropFiles}
+          >
+            {mobileTab === 'export' && active && (
+              <div className="mobile-export-info-bar">
+                <span className="mobile-export-info-item">
+                  <strong>{exportWidth}×{exportHeight}</strong>
+                </span>
+                <span className="mobile-export-info-item">
+                  {(() => {
+                    const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b);
+                    const d = gcd(exportWidth, exportHeight);
+                    return `${exportWidth / d}:${exportHeight / d}`;
+                  })()}
+                </span>
+                <span className="mobile-export-info-item">
+                  {exportFormat.toUpperCase()}
+                </span>
+                <span className="mobile-export-info-item mobile-export-info-size">
+                  {exportSizeEstimate}
+                </span>
+              </div>
+            )}
             {mobileTab === 'shapes' && shapesPanel}
             {mobileTab === 'adjust' && adjustPanel}
             {mobileTab === 'design' && designPanel}
             {mobileTab === 'export' && exportPanel}
+            <div className={`canvas-dropzone ${isDragging ? 'active' : ''}`}>
+              <strong>Drop to add</strong>
+            </div>
           </div>
         </div>
       )}
@@ -1351,6 +1492,11 @@ export function EditorPage() {
             {exportQuality > QUALITY_LOSS_THRESHOLD && exportFormat !== 'svg' && (
               <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
                 ⚠️ <strong>Quality loss:</strong> High compression applied. Image may show artifacts.
+              </div>
+            )}
+            {exportFormat === 'jpeg' && active?.bg.type === 'transparent' && (
+              <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
+                ⚠️ <strong>JPEG doesn't support transparency.</strong> Transparent areas will appear black. Use <strong>PNG</strong> or <strong>WebP</strong> instead.
               </div>
             )}
             <button className="btn btn-dark btn-block" onClick={handleExportDownload}>

@@ -98,6 +98,11 @@
 
     <!-- Hide skip-link before CSS loads -->
     <style>.skip-link { position: absolute; top: -100%; left: 8px; }</style>
+    <style>
+      .app-loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--color-bg, #fafafa); z-index: 9999; transition: opacity 300ms; }
+      .app-spinner { width: 32px; height: 32px; border: 3px solid #e0e0e0; border-top-color: #fa5d29; border-radius: 50%; animation: spin 700ms linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
 
     <!-- Prevent FOUC for theme -->
     <script>
@@ -114,7 +119,7 @@
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div id="root"></div>
+    <div id="root"><div class="app-loader"><div class="app-spinner"></div><span style="margin-top: 20px; font-size: 14px; color: #888; font-family: Inter, sans-serif;">Please wait…</span></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
