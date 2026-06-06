@@ -910,10 +910,11 @@ export function EditorPage() {
   const applyShape = useCallback((shapeId: string) => {
     if (activeId) {
       updateActive({ shapeId, customSvgPath: undefined });
+      if (shapeId !== 'square' && exportFormat === 'jpeg') setExportFormat('png');
     } else {
       setPendingShapeId(shapeId);
     }
-  }, [updateActive, activeId]);
+  }, [updateActive, activeId, exportFormat]);
 
   // ============================================
   // RESET
@@ -1089,17 +1090,12 @@ export function EditorPage() {
   const exportPanel = (
     <>
       <div className="format-grid">
-        {(['png', 'webp', 'jpeg', 'svg'] as const).map(f => (
+        {(['png', 'webp', 'jpeg', 'svg'] as const).filter(f => f !== 'jpeg' || panelActive.shapeId === 'square').map(f => (
           <button key={f} className={`format-pill ${exportFormat === f ? 'active' : ''}`} onClick={() => setExportFormat(f)}>
             {f.toUpperCase()}
           </button>
         ))}
       </div>
-      {panelActive.bg.type === 'transparent' && exportFormat === 'jpeg' && (
-        <div style={{ marginTop: 8, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '12px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
-          ⚠️ <strong>JPEG doesn't support transparency.</strong> Transparent areas will appear black. Switch to <strong>PNG</strong> or <strong>WebP</strong> to keep transparency.
-        </div>
-      )}
 
       {(exportFormat === 'jpeg' || exportFormat === 'webp' || exportFormat === 'png') && (
         <>
