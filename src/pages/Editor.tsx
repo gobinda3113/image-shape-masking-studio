@@ -381,6 +381,14 @@ export function EditorPage() {
 
   const isMobile = useMediaQuery('(max-width: 1024px)');
 
+  // Toggle body class on mobile when drawer opens/closes
+  useEffect(() => {
+    if (isMobile) {
+      document.body.classList.toggle('mobile-editor-drawer-open', mobileTab !== null);
+    }
+    return () => document.body.classList.remove('mobile-editor-drawer-open');
+  }, [isMobile, mobileTab]);
+
   // On mobile, auto-open compress & resize sections in export panel
   useEffect(() => {
     if (isMobile) {

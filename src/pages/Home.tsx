@@ -407,12 +407,12 @@ export function HomePage({ onNavigate }: Props) {
       </section>
 
       {/* CTA */}
-      <section className="page-section" style={{ background: 'var(--color-text)', color: 'var(--color-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 320 }}>
+      <section className="page-section" style={{ background: '#111', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 320 }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: 720 }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--color-bg)', marginBottom: 16, letterSpacing: '-0.03em' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', marginBottom: 16, letterSpacing: '-0.03em' }}>
             Ready to shape your photo for free?
           </h2>
-          <p style={{ fontSize: 18, color: 'var(--color-text-subtle)', marginBottom: 32 }}>
+          <p style={{ fontSize: 18, color: '#999', marginBottom: 32 }}>
             Open the editor and start creating in seconds. No account required.
           </p>
           <a

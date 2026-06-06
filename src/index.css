@@ -787,8 +787,12 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
   .editor-shell:has(.mobile-controls-drawer) > .editor-content .image-strip { display: none; }
   /* Always show close button on mobile (no hover) */
   .image-strip-thumb .close-btn { display: flex; }
-  /* Hide the site header on mobile editor */
+  /* Hide the site header on mobile editor — show when drawer is closed */
   body:has(.editor-shell) .site-header { display: none; }
+  body:has(.editor-shell):not(.mobile-editor-drawer-open) .site-header { display: block; }
+  body:has(.editor-shell):not(.mobile-editor-drawer-open) .editor-shell {
+    height: calc(100vh - 68px); height: calc(100dvh - 68px);
+  }
 }
 
 /* Mobile bottom tabs */
