@@ -1,7 +1,7 @@
 import { useEffect, lazy, Suspense } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from './hooks';
-import { Header, Footer, ToastHost, Breadcrumbs } from './components/Layout';
+import { Header, Footer, ToastHost } from './components/Layout';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { POSTS } from './pages/blog/data';
 
@@ -187,7 +187,6 @@ export default function App() {
   return (
     <>
       <Header route={route} onNavigate={navigate} minimal={isEditor} />
-      {!isEditor && <Breadcrumbs route={route} onNavigate={navigate} />}
       <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <ErrorBoundary>
         <Suspense fallback={fallback}>

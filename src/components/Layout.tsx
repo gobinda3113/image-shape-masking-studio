@@ -190,7 +190,6 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
             <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
             <li><a href="/contact" onClick={(e) => nav(e, '/contact')}>Contact Us</a></li>
             <li><a href="/faq" onClick={(e) => nav(e, '/faq')}>FAQ</a></li>
-            <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -203,9 +202,16 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
             <li><a href="/shapes/hexagon" onClick={(e) => nav(e, '/shapes/hexagon')}>Hexagon Crop</a></li>
           </ul>
         </div>
+        <div className="footer-col">
+          <h4>Developer</h4>
+          <ul>
+            <li><a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+            <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Change Image Shape · <a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy</a> · <a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms</a> · Created by Gobinda</span>
+        <span>© {new Date().getFullYear()} Change Image Shape · <a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy</a> · <a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms</a></span>
         <span>100% Client-side · Privacy First</span>
       </div>
     </footer>
