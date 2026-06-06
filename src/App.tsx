@@ -12,6 +12,8 @@ const FaqPage = lazy(() => import('./pages/Faq').then(m => ({ default: m.FaqPage
 const AboutPage = lazy(() => import('./pages/About').then(m => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/Contact').then(m => ({ default: m.ContactPage })));
 const LegalPage = lazy(() => import('./pages/Legal').then(m => ({ default: m.LegalPage })));
+const PrivacyPage = lazy(() => import('./pages/Privacy').then(m => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/Terms').then(m => ({ default: m.TermsPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFoundPage })));
 const TutorialPage = lazy(() => import('./pages/TutorialPage').then(m => ({ default: m.TutorialPage })));
 const CircleShapePage = lazy(() => import('./pages/shapes/Circle').then(m => ({ default: m.CircleShapePage })));
@@ -61,6 +63,14 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     '/legal': {
       title: 'Privacy & Terms — Change Image Shape',
       desc: 'Your data stays yours. Change Image Shape processes everything in your browser — no uploads, no tracking, no accounts needed.',
+    },
+    '/privacy': {
+      title: 'Privacy Policy — Change Image Shape',
+      desc: 'Your data stays yours. Change Image Shape is a local-first application — no uploads, no tracking, no data collection.',
+    },
+    '/terms': {
+      title: 'Terms of Service — Change Image Shape',
+      desc: 'Free to use. Yours to keep. Change Image Shape is provided as a free, browser-based tool.',
     },
     '/shapes/circle': {
       title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
@@ -191,6 +201,8 @@ export default function App() {
             {route === '/about' && <AboutPage />}
             {route === '/contact' && <ContactPage />}
             {route === '/legal' && <LegalPage />}
+            {route === '/privacy' && <PrivacyPage />}
+            {route === '/terms' && <TermsPage />}
             {route === '/shapes/circle' && <CircleShapePage onNavigate={navigate} />}
             {route === '/shapes/heart' && <HeartShapePage onNavigate={navigate} />}
             {route === '/shapes/star' && <StarShapePage onNavigate={navigate} />}

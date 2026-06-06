@@ -358,7 +358,7 @@ export function EditorPage() {
   const setHeight = (v: number) => { setExportHeight(v); setHeightInput(String(v)); };
   const [lockAspect, setLockAspect] = useState(false);
   const [exportSizeEstimate, setExportSizeEstimate] = useState<string>('—');
-  const [showExportSection, setShowExportSection] = useState<Set<string>>(new Set());
+  const [showExportSection, setShowExportSection] = useState<Set<string>>(new Set(['compress', 'resize']));
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportPreviewDataUrl, setExportPreviewDataUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -541,63 +541,69 @@ export function EditorPage() {
   // ============================================
   // RENDER LOOPS
   // ============================================
-  // Main canvas render
+  // Main canvas render (RAF-throttled to avoid lag on pointer move)
+  const renderCanvasRef = useRef(active);
+  renderCanvasRef.current = active;
+  const rafRef = useRef<number>(0);
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    canvas.width = CANVAS_SIZE;
-    canvas.height = CANVAS_SIZE;
-    if (active) {
-      const shapeDef = active.shapeId === 'custom' && active.customSvgPath
-        ? { path: active.customSvgPath }
-        : getShapeById(active.shapeId);
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      canvas.width = CANVAS_SIZE;
+      canvas.height = CANVAS_SIZE;
+      const item = renderCanvasRef.current;
+      if (item) {
+        const shapeDef = item.shapeId === 'custom' && item.customSvgPath
+          ? { path: item.customSvgPath }
+          : getShapeById(item.shapeId);
 
-      // Subtle shape interior highlight
-      if (shapeDef) {
-        ctx.save();
-        const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
-        ctx.fill(p);
-        ctx.restore();
+        if (shapeDef) {
+          ctx.save();
+          const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fill(p);
+          ctx.restore();
+        }
+
+        renderItem(item, ctx, CANVAS_SIZE);
+
+        if (shapeDef) {
+          ctx.save();
+          const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
+          ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 5]);
+          ctx.stroke(p);
+          ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([]);
+          ctx.stroke(p);
+          ctx.restore();
+        }
+      } else {
+        ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
       }
-
-      renderItem(active, ctx, CANVAS_SIZE);
-
-      // Shape boundary guide
-      if (shapeDef) {
-        ctx.save();
-        const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
-        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([5, 5]);
-        ctx.stroke(p);
-        ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([]);
-        ctx.stroke(p);
-        ctx.restore();
-      }
-    } else {
-      ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
-    }
+    });
+    return () => cancelAnimationFrame(rafRef.current);
   }, [active, mobileTab]);
 
-  // Export preview thumbnail (immediate, non-debounced)
+  // Export preview thumbnail (RAF-throttled)
+  const previewActiveRef = useRef(active);
+  previewActiveRef.current = active;
   useEffect(() => {
-    let raf: number;
-    const tryRender = () => {
-      const c = exportPreviewRef.current;
-      if (c && active) {
-        c.width = 240;
-        c.height = 240;
-        const ctx = c.getContext('2d');
-        if (ctx) { renderItem(active, ctx, 240); return; }
-      }
-      raf = requestAnimationFrame(tryRender);
-    };
-    raf = requestAnimationFrame(tryRender);
+    const c = exportPreviewRef.current;
+    if (!c) return;
+    const raf = requestAnimationFrame(() => {
+      const item = previewActiveRef.current;
+      if (!item) return;
+      c.width = 240;
+      c.height = 240;
+      const ctx = c.getContext('2d');
+      if (ctx) renderItem(item, ctx, 240);
+    });
     return () => cancelAnimationFrame(raf);
   }, [active]);
 

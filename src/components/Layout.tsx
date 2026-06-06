@@ -205,7 +205,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Change Image Shape · <a href="/legal" onClick={(e) => nav(e, '/legal')}>Privacy & Terms</a> · Created by Gobinda</span>
+        <span>© {new Date().getFullYear()} Change Image Shape · <a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy</a> · <a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms</a> · Created by Gobinda</span>
         <span>100% Client-side · Privacy First</span>
       </div>
     </footer>
@@ -221,6 +221,8 @@ const BREADCRUMB_MAP: Record<string, { label: string; parent?: string; parentLab
   '/about': { label: 'About Us', parent: '/', parentLabel: 'Home' },
   '/contact': { label: 'Contact Us', parent: '/', parentLabel: 'Home' },
   '/legal': { label: 'Privacy & Terms', parent: '/', parentLabel: 'Home' },
+  '/privacy': { label: 'Privacy Policy', parent: '/', parentLabel: 'Home' },
+  '/terms': { label: 'Terms & Conditions', parent: '/', parentLabel: 'Home' },
   '/blog': { label: 'Blog', parent: '/', parentLabel: 'Home' },
   '/shapes/circle': { label: 'Circle Crop', parent: '/', parentLabel: 'Home' },
   '/shapes/heart': { label: 'Heart Crop', parent: '/', parentLabel: 'Home' },
