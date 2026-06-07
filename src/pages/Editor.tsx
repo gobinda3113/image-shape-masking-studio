@@ -365,6 +365,7 @@ export function EditorPage() {
   const [imgDragging, setImgDragging] = useState(false);
   const [mobileTab, setMobileTab] = useState<MobileTab | null>(null);
   const [pendingShapeId, setPendingShapeId] = useState<string>('square');
+  const [rightTab, setRightTab] = useState<'adjust' | 'design' | 'export'>('adjust');
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const exportPreviewRef = useRef<HTMLCanvasElement>(null);
@@ -613,7 +614,7 @@ export function EditorPage() {
       if (ctx) renderItem(item, ctx, 240);
     });
     return () => cancelAnimationFrame(raf);
-  }, [active]);
+  }, [active, rightTab]);
 
   // Size estimate (debounced, renders at full output size)
   const debouncedSizeEstimate = useDebouncedCallback(() => {
@@ -1342,6 +1343,7 @@ export function EditorPage() {
       {/* RIGHT PANEL: Adjust / Effects / BG / Export (desktop only — accordion via tabs) */}
       <aside className="editor-panel right" aria-label="Properties panel">
         <RightPanelTabs
+          tab={rightTab} onTabChange={setRightTab}
           adjustPanel={adjustPanel} designPanel={designPanel} exportPanel={exportPanel} exportPreview={exportPreviewTile} hasImage={active !== null} />
       </aside>
 
@@ -1534,6 +1536,8 @@ export function EditorPage() {
 // ============================================
 
 interface RightPanelProps {
+  tab: 'adjust' | 'design' | 'export';
+  onTabChange: (tab: 'adjust' | 'design' | 'export') => void;
   adjustPanel: React.ReactNode;
   designPanel: React.ReactNode;
   exportPanel: React.ReactNode;
@@ -1541,8 +1545,7 @@ interface RightPanelProps {
   hasImage: boolean;
 }
 
-function RightPanelTabs({ adjustPanel, designPanel, exportPanel, exportPreview, hasImage }: RightPanelProps) {
-  const [tab, setTab] = useState<'adjust' | 'design' | 'export'>('adjust');
+function RightPanelTabs({ tab, onTabChange, adjustPanel, designPanel, exportPanel, exportPreview, hasImage }: RightPanelProps) {
   const panels: Record<string, React.ReactNode> = { adjust: adjustPanel, design: designPanel, export: exportPanel };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -1551,7 +1554,7 @@ function RightPanelTabs({ adjustPanel, designPanel, exportPanel, exportPreview, 
           {(['adjust', 'design', 'export'] as const).map(t => (
             <button
               key={t}
-              onClick={() => setTab(t)}
+              onClick={() => onTabChange(t)}
               style={{
                 flex: 1, padding: '14px 8px', fontSize: 12, fontWeight: 600,
                 color: tab === t ? 'var(--color-text)' : 'var(--color-text-muted)',
