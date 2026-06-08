@@ -9,7 +9,8 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "postbuild": "node scripts/generate-sitemap.mjs && node scripts/generate-og-image.mjs && node scripts/prerender.mjs && node scripts/validate-prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name change-image-shape"
   },
   "dependencies": {
     "@jsquash/jpeg": "^1.6.0",

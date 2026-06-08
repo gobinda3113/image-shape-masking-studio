@@ -709,7 +709,8 @@ export function EditorPage() {
     if (pointersRef.current.size === 2) {
       const pts = [...pointersRef.current.values()];
       initialPinchDistRef.current = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      initialPinchZoomRef.current = zoomRef.current;
+      // Capture current image scale (not view zoom) as the pinch baseline
+      initialPinchZoomRef.current = activeRef.current?.adjust.scale ?? 100;
     }
     setImgDragging(pointersRef.current.size === 1);
     if (pointersRef.current.size === 1) {
@@ -725,8 +726,11 @@ export function EditorPage() {
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       if (initialPinchDistRef.current > 0) {
         const ratio = dist / initialPinchDistRef.current;
-        const next = Math.max(0.2, Math.min(3, initialPinchZoomRef.current * ratio));
-        setZoom(next);
+        // Apply sensitivity: map ratio through exponent so small pinches feel responsive
+        // e.g. spreading fingers 1.5x → ratio=1.5 → scale * 1.5^1.8 ≈ scale * 2.0
+        const sensitiveRatio = Math.pow(ratio, 1.8);
+        const next = Math.max(10, Math.min(300, initialPinchZoomRef.current * sensitiveRatio));
+        updateAdjustRef.current({ scale: Math.round(next * 10) / 10 });
       }
       return;
     }
@@ -764,9 +768,14 @@ export function EditorPage() {
     const onWheel = (e: WheelEvent) => {
       if (!activeRef.current) return;
       e.preventDefault();
-      const delta = -e.deltaY * 0.05;
+      // Normalize deltaY across deltaMode (pixel, line, page)
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16;       // DOM_DELTA_LINE → pixels
+      else if (e.deltaMode === 2) dy *= 400;  // DOM_DELTA_PAGE → pixels
+      // Multiplicative zoom: each 100px of scroll = ~20% scale change
+      const factor = Math.pow(0.999, dy);
       const cur = activeRef.current.adjust.scale;
-      const next = Math.max(10, Math.min(300, cur + delta));
+      const next = Math.max(10, Math.min(300, cur * factor));
       updateAdjustRef.current({ scale: Math.round(next * 10) / 10 });
     };
     wrap.addEventListener('wheel', onWheel, { passive: false });
@@ -789,9 +798,14 @@ export function EditorPage() {
     const onWheel = (e: WheelEvent) => {
       if (!activeRef.current) return;
       e.preventDefault();
-      const delta = -e.deltaY * 0.05;
+      // Normalize deltaY across deltaMode (pixel, line, page)
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16;       // DOM_DELTA_LINE → pixels
+      else if (e.deltaMode === 2) dy *= 400;  // DOM_DELTA_PAGE → pixels
+      // Multiplicative zoom: each 100px of scroll = ~20% scale change
+      const factor = Math.pow(0.999, dy);
       const cur = activeRef.current.adjust.scale;
-      const next = Math.max(10, Math.min(300, cur + delta));
+      const next = Math.max(10, Math.min(300, cur * factor));
       updateAdjustRef.current({ scale: Math.round(next * 10) / 10 });
     };
     el.addEventListener('wheel', onWheel, { passive: false });
