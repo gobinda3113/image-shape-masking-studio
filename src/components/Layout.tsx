@@ -203,6 +203,14 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy Policy</a></li>
+            <li><a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms of Service</a></li>
+            <li><a href="/legal" onClick={(e) => nav(e, '/legal')}>Privacy & Terms</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
           <h4>Developer</h4>
           <ul>
             <li><a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
