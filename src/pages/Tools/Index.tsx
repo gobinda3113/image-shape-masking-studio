@@ -1,5 +1,4 @@
 import { CompressIcon, ResizeIcon, ArrowRightIcon } from '../../Icons';
-import { Breadcrumbs } from '../../components/Layout';
 import { USE_CASE_PAGES } from '../usecases/data';
 
 interface Props { onNavigate: (r: string) => void; }
@@ -16,7 +15,6 @@ export function ToolsIndexPage({ onNavigate }: Props) {
     <main>
       <section className="page-section">
         <div className="container" style={{ maxWidth: 900 }}>
-          <Breadcrumbs route="/tools" onNavigate={onNavigate} />
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <div className="eyebrow" style={{ marginBottom: 12 }}>Free Online Tools · 100% Private</div>
             <h1 className="display-md" style={{ marginBottom: 12 }}>Free Online Image Tools — Compress, Resize &amp; Crop Shapes</h1>

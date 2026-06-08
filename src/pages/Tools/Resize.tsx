@@ -89,9 +89,6 @@ export function ResizePage({ onNavigate }: Props) {
   const setWidth = useCallback((v: number) => { setWidthState(v); setWidthInput(String(v)); }, []);
   const setHeight = useCallback((v: number) => { setHeightState(v); setHeightInput(String(v)); }, []);
 
-  // Check if output matches original (no re-encoding needed)
-  const isUnchanged = width === naturalW && height === naturalH && format === originalFormat;
-
   // Render the resized image to a canvas
   const encode = useCallback(async (): Promise<Blob | null> => {
     if (!img || width < 1 || height < 1) return null;
