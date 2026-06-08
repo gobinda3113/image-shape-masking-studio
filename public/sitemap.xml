@@ -22,6 +22,36 @@
     </image:image>
   </url>
   <url>
+    <loc>https://changeimageshape.com/tools/compress</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/tools/resize</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/tools</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://changeimageshape.com/templates</loc>
     <lastmod>2026-06-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -166,6 +196,36 @@
     <lastmod>2026-06-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/blog/resize-image-online-free</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/blog/compress-image-to-50kb</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/blog/image-shape-changer</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://changeimageshape.com/og-image.png</image:loc>
       <image:title>Change Image Shape</image:title>

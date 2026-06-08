@@ -1,9 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { SHAPES } from '../shapes';
 import { useMediaQuery } from '../hooks';
-import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon } from '../Icons';
+import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon, CompressIcon, ResizeIcon, ConvertIcon } from '../Icons';
 
 interface Props { onNavigate: (r: string) => void; }
+
+const QUICK_TOOLS = [
+  { icon: <CompressIcon size={22} />, title: 'Compress Image', desc: 'Shrink JPEG, WebP & PNG file size with a live quality preview.', route: '/tools/compress' },
+  { icon: <ResizeIcon size={22} />, title: 'Resize Image', desc: 'Resize by exact pixels or a preset aspect ratio — no uploads.', route: '/tools/resize' },
+  { icon: <ConvertIcon size={22} />, title: 'Batch Convert', desc: 'Convert and export multiple images at once. Coming soon.', route: '/editor' },
+];
 
 const FEATURE_CARDS = [
   { icon: <ShapesIcon size={22} />, title: '50+ Premium Shapes', desc: 'Circles, polygons, stars, organic shapes, symbols, and filter presets for endless creative possibilities.' },
@@ -233,6 +239,34 @@ export function HomePage({ onNavigate }: Props) {
                 <svg viewBox="0 0 100 100" width="60%" height="60%">
                   <path d={s.path} fill="currentColor" />
                 </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* QUICK TOOLS */}
+      <section className="page-section" style={{ paddingTop: 56, paddingBottom: 56 }}>
+        <div className="container">
+          <div style={{ marginBottom: 32, textAlign: 'center', maxWidth: 640, marginInline: 'auto' }}>
+            <div className="eyebrow" style={{ marginBottom: 12 }}>Quick Tools</div>
+            <h2 className="display-md">Fast, free, and 100% private.</h2>
+            <p className="text-muted" style={{ fontSize: 16, marginTop: 8 }}>
+              One-click utilities that run entirely in your browser — no uploads, no signup.
+            </p>
+          </div>
+          <div className="feature-grid">
+            {QUICK_TOOLS.map((t) => (
+              <a
+                key={t.title}
+                href={t.route}
+                className="feature-card"
+                onClick={(e) => nav(e, t.route)}
+                style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+              >
+                <div className="icon">{t.icon}</div>
+                <h3>{t.title}</h3>
+                <p>{t.desc}</p>
               </a>
             ))}
           </div>

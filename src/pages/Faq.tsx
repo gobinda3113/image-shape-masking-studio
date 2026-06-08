@@ -32,9 +32,22 @@ const FAQS = [
   { cat: 'Troubleshooting', q: 'My image looks blurry — why?', a: 'Very small source images upscale poorly. Try uploading at a higher resolution, or reduce the canvas zoom level.' },
   { cat: 'Troubleshooting', q: 'The editor is slow with large images.', a: 'For files over 5 MB or 4000×4000 px, downscale before uploading. The browser canvas has memory limits, especially on mobile.' },
   { cat: 'Troubleshooting', q: 'My export looks different from the preview.', a: 'Make sure the preview is fully rendered before exporting. Try refreshing if you suspect a caching issue.' },
+
+  { cat: 'Resize & Compress', q: 'How do I resize an image online for free?', a: 'Open the Resize tool, drop in your image, and enter the exact Width and Height in pixels. Everything runs in your browser — no sign up, no watermark, and nothing is uploaded.' },
+  { cat: 'Resize & Compress', q: 'Can I resize an image in pixels?', a: 'Yes. The Resize tool takes exact pixel dimensions. Keep the lock icon on to preserve the aspect ratio, or unlock it for custom width and height up to 8000 px.' },
+  { cat: 'Resize & Compress', q: 'How do I resize an image to a specific size in KB?', a: 'Resize the pixel dimensions first, then open the Compress tool and drag the quality slider until the live size estimate sits under your target — 20 KB, 50 KB, 100 KB, or 200 KB.' },
+  { cat: 'Resize & Compress', q: 'Can I resize an image without losing quality?', a: 'Yes — scaling down keeps images sharp. Avoid enlarging small images, and use PNG or WebP for screenshots and graphics to prevent JPEG artifacts.' },
+  { cat: 'Resize & Compress', q: 'Do I need to sign up to resize or compress?', a: 'No. Both tools are completely free with no account, no email, and no watermark. They even work offline once the page has loaded.' },
+  { cat: 'Resize & Compress', q: 'How do I compress an image to 50KB or 100KB?', a: 'In the Compress tool, choose JPEG for the smallest files and lower the quality slider while watching the live size estimate. For very small targets, resize the image smaller first.' },
+  { cat: 'Resize & Compress', q: 'How do I compress an image without losing quality?', a: 'Resize the dimensions down before compressing — fewer pixels means more quality per KB. WebP at quality 75–85 keeps photos looking clean at a fraction of the original size.' },
+  { cat: 'Resize & Compress', q: 'Which file formats can I compress?', a: 'JPEG, WebP, and PNG. The tool does not compress PDF, SVG, or GIF files — it focuses on raster photo formats so quality control stays accurate.' },
+
+  { cat: 'Shape Changer', q: 'How do I change the shape of an image?', a: 'Open the editor, upload your photo, and pick a shape from the panel. The mask applies live — switch shapes as often as you like since the original image is never altered.' },
+  { cat: 'Shape Changer', q: 'How do I change a photo shape to a circle?', a: 'Upload your image in the editor — the Circle mask is selected by default. Drag to reposition, scale to zoom, and export as a transparent PNG so the circle floats on any background.' },
+  { cat: 'Shape Changer', q: 'Is the image shape changer free and online?', a: 'Yes — it runs entirely online in your browser, free, with no sign up and no watermark. Your images are never uploaded to a server.' },
 ];
 
-const CATS = ['All', 'Getting Started', 'Privacy', 'Shapes', 'Editing', 'Export', 'Mobile', 'Troubleshooting'];
+const CATS = ['All', 'Getting Started', 'Privacy', 'Shapes', 'Shape Changer', 'Editing', 'Export', 'Resize & Compress', 'Mobile', 'Troubleshooting'];
 
 export function FaqPage() {
   const [search, setSearch] = useState('');

@@ -148,3 +148,29 @@ export const FilterIcon = ({ size = 18, className }: IconProps) => (
     <line x1="8" y1="18" x2="16" y2="18" />
   </svg>
 );
+
+export const CompressIcon = ({ size = 22, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
+    <path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4" />
+    <path d="M8 12h8" />
+  </svg>
+);
+
+export const ResizeIcon = ({ size = 22, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
+    <rect x="3" y="3" width="13" height="13" rx="1" />
+    <path d="M16 16h5v5h-5zM21 8V3h-5M8 21H3v-5" />
+  </svg>
+);
+
+export const ConvertIcon = ({ size = 22, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
+    <path d="M4 8h13l-3-3M20 16H7l3 3" />
+  </svg>
+);
+
+export const ToolsIcon = ({ size = 22, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={2} aria-hidden="true">
+    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 1 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.3-.5-.5-2.3 2.5-2.5z" />
+  </svg>
+);

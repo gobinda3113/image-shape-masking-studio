@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { SHAPES, SHAPE_CATEGORIES, getShapeById, generateBlobPath, type CategoryName } from '../shapes';
 import { showToast, useMediaQuery, useDebouncedCallback } from '../hooks';
+import { loadImage, compressPng, triggerDownload, formatBytes } from '../image-utils';
 import {
   UploadIcon, DownloadIcon, PlusIcon, ZoomInIcon, ZoomOutIcon, FitIcon,
   ShapesIcon, SlidersIcon, SparklesIcon, ImageIcon, CloseIcon,
@@ -120,52 +121,6 @@ const MAX_IMAGES = 5;
 // ============================================
 // HELPERS
 // ============================================
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('Image failed to load'));
-    img.src = src;
-  });
-}
-
-function loadImageBlob(blob: Blob): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const url = URL.createObjectURL(blob);
-    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Blob image failed to load')); };
-    img.src = url;
-  });
-}
-
-/**
- * Compress a canvas as PNG by re-encoding through WebP at the given quality.
- * The browser's toBlob('image/png') ignores the quality param, so we round-trip
- * through a lossy format to actually reduce file size.
- * Quality is 0-100 where 100 is lossless and 0 is maximum compression.
- */
-async function compressPng(canvas: HTMLCanvasElement, quality: number, preserveAlpha = false): Promise<Blob | null> {
-  if (quality >= 99 || preserveAlpha) {
-    return new Promise(res => canvas.toBlob(b => res(b), 'image/png'));
-  }
-  // Encode to WebP at the desired quality to introduce lossy compression
-  const webpBlob: Blob | null = await new Promise(res =>
-    canvas.toBlob(b => res(b), 'image/webp', quality / 100)
-  );
-  if (!webpBlob) return new Promise(res => canvas.toBlob(b => res(b), 'image/png'));
-  // Re-draw the lossy image onto a fresh canvas and export as PNG
-  const img = await loadImageBlob(webpBlob);
-  const tmp = document.createElement('canvas');
-  tmp.width = canvas.width;
-  tmp.height = canvas.height;
-  const ctx = tmp.getContext('2d');
-  if (!ctx) return new Promise(res => canvas.toBlob(b => res(b), 'image/png'));
-  ctx.drawImage(img, 0, 0);
-  return new Promise(res => tmp.toBlob(b => res(b), 'image/png'));
-}
-
 function generateSvgBlob(canvas: HTMLCanvasElement, item: ImageItem): Blob {
   const outW = canvas.width;
   const outH = canvas.height;
@@ -1621,21 +1576,5 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
 // ============================================
 // UTILITIES
 // ============================================
-function triggerDownload(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${Math.round(bytes)} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
 
 

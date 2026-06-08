@@ -38,6 +38,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
 
   const links = [
     { href: '/templates', label: 'Templates' },
+    { href: '/tools', label: 'Tools' },
     { href: '/learn', label: 'Learn' },
     { href: '/blog', label: 'Blog' },
     { href: '/about', label: 'About Us' },
@@ -185,6 +186,13 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/tools/compress" onClick={(e) => nav(e, '/tools/compress')}>Compress Image</a></li>
+            <li><a href="/tools/resize" onClick={(e) => nav(e, '/tools/resize')}>Resize Image</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
           <h4>Company</h4>
           <ul>
             <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
@@ -229,6 +237,9 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
 const BREADCRUMB_MAP: Record<string, { label: string; parent?: string; parentLabel?: string }> = {
   '/': { label: 'Home' },
   '/editor': { label: 'Editor', parent: '/', parentLabel: 'Home' },
+  '/tools/compress': { label: 'Compress Image', parent: '/tools', parentLabel: 'Tools' },
+  '/tools/resize': { label: 'Resize Image', parent: '/tools', parentLabel: 'Tools' },
+  '/tools': { label: 'Tools', parent: '/', parentLabel: 'Home' },
   '/templates': { label: 'Templates', parent: '/', parentLabel: 'Home' },
   '/learn': { label: 'Learn', parent: '/', parentLabel: 'Home' },
   '/faq': { label: 'FAQ', parent: '/', parentLabel: 'Home' },
@@ -254,10 +265,17 @@ export function Breadcrumbs({ route, onNavigate }: { route: string; onNavigate: 
   const info = BREADCRUMB_MAP[route];
   if (!info) return null;
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
+
+  // Support two-level breadcrumbs (Home → Parent → Current)
+  const parentInfo = info.parent && info.parent !== '/' ? BREADCRUMB_MAP[info.parent] : null;
+
   return (
     <nav aria-label="Breadcrumb" className="breadcrumbs">
       <ol>
         <li><a href="/" onClick={(e) => nav(e, '/')}>Home</a></li>
+        {parentInfo && info.parent && (
+          <li><a href={info.parent} onClick={(e) => nav(e, info.parent!)}>{parentInfo.label}</a></li>
+        )}
         <li aria-current="page">{info.label}</li>
       </ol>
     </nav>

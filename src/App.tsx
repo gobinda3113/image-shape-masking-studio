@@ -28,6 +28,9 @@ const SquircleShapePage = lazy(() => import('./pages/shapes/Squircle').then(m =>
 const BlogIndex = lazy(() => import('./pages/blog/Index').then(m => ({ default: m.BlogIndex })));
 const BlogPostPage = lazy(() => import('./pages/blog/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
 const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.EditorPage })));
+const CompressPage = lazy(() => import('./pages/Tools/Compress').then(m => ({ default: m.CompressPage })));
+const ResizePage = lazy(() => import('./pages/Tools/Resize').then(m => ({ default: m.ResizePage })));
+const ToolsIndexPage = lazy(() => import('./pages/Tools/Index').then(m => ({ default: m.ToolsIndexPage })));
 
 // Build ROUTE_META entries for blog posts
 function buildRouteMeta(): Record<string, { title: string; desc: string }> {
@@ -39,6 +42,18 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     '/editor': {
       title: 'Editor — Change Image Shape',
       desc: 'The Change Image Shape editor: real-time photo masking with 45+ shapes, adjustments, effects, and export.',
+    },
+    '/tools/compress': {
+      title: 'Compress Image Online Free — JPEG, WebP & PNG | Change Image Shape',
+      desc: 'Free online image compressor. Reduce JPEG, WebP, and PNG file size in your browser with a live quality preview. 100% private — no uploads, no signup.',
+    },
+    '/tools/resize': {
+      title: 'Resize Image Online Free — Pixel & Aspect Ratio | Change Image Shape',
+      desc: 'Free online image resizer. Resize photos by exact pixel dimensions or preset aspect ratios right in your browser. 100% private — no uploads, no signup.',
+    },
+    '/tools': {
+      title: 'Free Image Tools — Compress, Resize & More | Change Image Shape',
+      desc: 'Free online image tools: compress, resize, and convert images in your browser. 100% private — no uploads, no signup, no servers.',
     },
     '/templates': {
       title: 'Templates — Change Image Shape',
@@ -193,6 +208,9 @@ export default function App() {
           <div className="page-wrap" key={route}>
             {route === '/' && <HomePage onNavigate={navigate} />}
             {route === '/editor' && <EditorPage />}
+            {route === '/tools/compress' && <CompressPage onNavigate={navigate} />}
+            {route === '/tools/resize' && <ResizePage onNavigate={navigate} />}
+            {route === '/tools' && <ToolsIndexPage onNavigate={navigate} />}
             {route === '/templates' && <TemplatesPage onNavigate={navigate} />}
             {route === '/learn' && <LearnPage />}
             {route.startsWith('/learn/') && <TutorialPage slug={route.slice(7)} />}

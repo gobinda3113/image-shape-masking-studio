@@ -12,6 +12,223 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'resize-image-online-free',
+    title: 'How to Resize an Image Online Free — in Pixels or KB',
+    desc: 'Resize any image online free, in exact pixels or to a target file size — without losing quality and with no sign up. Works entirely in your browser.',
+    date: 'June 8, 2026',
+    readTime: '4 min read',
+    content: (
+      <>
+        <p>
+          Need to resize an image online for free? Whether you have to hit an exact pixel dimension for a website,
+          shrink a photo to a specific file size in KB, or just make a picture smaller without losing quality, our
+          <a href="/tools/resize"> free image resizer</a> does it in seconds. There's no sign up, no watermark, and
+          nothing is ever uploaded — every pixel is processed right in your browser.
+        </p>
+
+        <h2>Resize an Image in Pixels</h2>
+        <p>
+          The most precise way to resize is by exact pixel width and height. Open the
+          <a href="/tools/resize"> resize tool</a>, drop in your image, then type the Width and Height you need.
+          Keep the lock icon enabled to preserve the aspect ratio so your photo never looks stretched, or unlock it
+          to set custom dimensions. Common pixel sizes:
+        </p>
+        <ul>
+          <li><strong>1080×1080</strong> — Instagram square post</li>
+          <li><strong>1200×630</strong> — Facebook / Open Graph share image</li>
+          <li><strong>1920×1080</strong> — Full HD wallpaper or YouTube thumbnail base</li>
+          <li><strong>800×600</strong> — lightweight web image</li>
+        </ul>
+
+        <h2>Resize an Image in KB (Target File Size)</h2>
+        <p>
+          If a form or upload limit asks for a maximum file size, resize the dimensions first, then use our
+          <a href="/tools/compress"> compress tool</a> to dial in the exact KB. Smaller pixel dimensions plus a
+          lower quality setting bring almost any photo under 100 KB, 50 KB, or even 20 KB. The live size estimate
+          updates as you drag the quality slider, so you can hit your target without guessing.
+        </p>
+
+        <h2>Resize Without Losing Quality</h2>
+        <p>
+          Quality loss usually comes from upscaling a small image or over-compressing. To keep images crisp:
+        </p>
+        <ul>
+          <li><strong>Scale down, not up</strong> — reducing dimensions stays sharp; enlarging adds blur</li>
+          <li><strong>Use PNG or WebP</strong> for graphics and screenshots to avoid JPEG artifacts</li>
+          <li><strong>Resize once</strong> — repeated re-saves of JPEG compound quality loss</li>
+        </ul>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/tools/resize" className="btn btn-dark">
+            Resize Your Image Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+
+        <h2>Free, Private, No Sign Up</h2>
+        <p>
+          Unlike most online resizers, our tool never sends your file to a server. There's no account to create and
+          no email to hand over — it works offline once the page has loaded. That makes it safe for personal photos,
+          ID documents, and confidential work images.
+        </p>
+
+        <h2>Related Guides</h2>
+        <ul>
+          <li><a href="/blog/compress-image-to-50kb">How to Compress an Image to 50KB, 100KB or 20KB</a></li>
+          <li><a href="/blog/image-shape-changer">Image Shape Changer — Change a Photo's Shape to Circle</a></li>
+          <li><a href="/tools/resize">Free Image Resizer Tool</a></li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: 'compress-image-to-50kb',
+    title: 'How to Compress an Image to 50KB, 100KB or 20KB Free',
+    desc: 'Compress an image to an exact file size — 20KB, 50KB, 100KB or 200KB — online and free, without losing visible quality. No uploads, no sign up.',
+    date: 'June 7, 2026',
+    readTime: '4 min read',
+    content: (
+      <>
+        <p>
+          Online forms, job portals, and government websites often cap image uploads at a strict file size like
+          20 KB, 50 KB, 100 KB, or 200 KB. Our <a href="/tools/compress">free image compressor</a> lets you hit
+          those targets exactly, with a live size preview so you know the result before you download. It runs
+          entirely in your browser — no uploads, no sign up, no quality handed off to a server.
+        </p>
+
+        <h2>How to Compress an Image to a Target Size</h2>
+
+        <h3>Step 1: Open the Compressor</h3>
+        <p>
+          Go to the <a href="/tools/compress">compress tool</a> and drag your JPG, PNG, or WebP onto the canvas.
+          You'll instantly see the original file size.
+        </p>
+
+        <h3>Step 2: Choose a Format</h3>
+        <p>
+          <strong>JPEG</strong> gives the smallest files for photos and is the safest choice for hitting tiny
+          targets like 20 KB. <strong>WebP</strong> compresses even better while keeping transparency.
+          <strong>PNG</strong> is best for logos and screenshots but produces larger files.
+        </p>
+
+        <h3>Step 3: Drag the Quality Slider</h3>
+        <p>
+          Lower the quality and watch the live "Compressed" size update. The "Saved" percentage shows how much
+          smaller your file is. Rough starting points:
+        </p>
+        <ul>
+          <li><strong>Under 20 KB</strong> — quality 30–45 on a small or resized JPEG</li>
+          <li><strong>Around 50 KB</strong> — quality 50–65 for a standard photo</li>
+          <li><strong>Around 100 KB</strong> — quality 65–80</li>
+          <li><strong>Around 200 KB</strong> — quality 80–90</li>
+        </ul>
+
+        <h3>Step 4: Download</h3>
+        <p>
+          Once the estimate sits under your limit, click Download. That's it — no account, no watermark.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/tools/compress" className="btn btn-dark">
+            Compress Your Image Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+
+        <h2>Compress Without Losing Quality</h2>
+        <p>
+          To reach a small size while keeping the image looking clean, <a href="/tools/resize">resize the
+          dimensions first</a>. A 4000 px photo squeezed to 50 KB looks rough, but the same photo resized to
+          1000 px wide compresses to 50 KB while staying sharp. Combine resize + compress for the best results.
+        </p>
+
+        <h2>Tips for Tiny File Sizes</h2>
+        <ul>
+          <li><strong>Resize before compressing</strong> — fewer pixels means more quality per KB</li>
+          <li><strong>Use JPEG for photos</strong> — it beats PNG dramatically on file size</li>
+          <li><strong>Crop out empty space</strong> — less image data to encode</li>
+        </ul>
+
+        <h2>Related Guides</h2>
+        <ul>
+          <li><a href="/blog/resize-image-online-free">How to Resize an Image Online Free</a></li>
+          <li><a href="/tools/compress">Free Image Compressor Tool</a></li>
+          <li><a href="/tools/resize">Free Image Resizer Tool</a></li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: 'image-shape-changer',
+    title: 'Image Shape Changer — Change a Photo Shape to Circle Free',
+    desc: 'Free online image shape changer. Change any photo into a circle, heart, star, or square shape online — no sign up, no watermark, 100% private.',
+    date: 'June 6, 2026',
+    readTime: '4 min read',
+    shapeId: 'circle',
+    content: (
+      <>
+        <p>
+          An image shape changer lets you transform a plain rectangular photo into a circle, heart, star, hexagon,
+          or square — perfect for profile pictures, logos, and social media graphics. Our
+          <a href="/editor"> free online shape changer</a> applies the mask instantly, with no sign up, no
+          watermark, and nothing uploaded to a server.
+        </p>
+
+        <h2>Change a Photo Shape to a Circle</h2>
+        <p>
+          The most requested change is photo-to-circle. Open the <a href="/editor">editor</a>, upload your image,
+          and the Circle mask is selected by default — your photo is clipped into a perfect circle right away. Drag
+          to reposition, scale to zoom, and export as a transparent PNG so the circle floats on any background.
+          Circular crops are the standard for Instagram, LinkedIn, and Twitter avatars.
+        </p>
+
+        <h2>Change a Photo Into Any Shape</h2>
+        <p>
+          Beyond circles, our shape changer includes 45+ masks across six categories:
+        </p>
+        <ul>
+          <li><strong>Popular</strong> — circle, heart, star, hexagon</li>
+          <li><strong>Basic</strong> — square, rounded square, squircle, triangle</li>
+          <li><strong>Geometric</strong> — diamond, pentagon, octagon, trapezoid</li>
+          <li><strong>Organic</strong> — blobs and random generated shapes</li>
+        </ul>
+        <p>
+          Just pick a shape from the panel and your image reshapes live. Switch between shapes as many times as you
+          like — the original photo is never altered.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Open the Image Shape Changer <ArrowRightIcon size={16} />
+          </a>
+        </p>
+
+        <h2>Why Use an Online Shape Changer?</h2>
+        <p>
+          Desktop editors like Photoshop can mask images, but they're slow to open, cost money, and have a learning
+          curve. An online shape changer is instant and free. Ours adds three advantages most don't:
+        </p>
+        <ul>
+          <li><strong>100% private</strong> — images are processed in your browser, never uploaded</li>
+          <li><strong>No sign up</strong> — no account, email, or watermark</li>
+          <li><strong>Effects included</strong> — borders, shadows, and glow to finish the look</li>
+        </ul>
+
+        <h2>Export Your New Shape</h2>
+        <p>
+          Export as <strong>PNG</strong> for a transparent background, <strong>WebP</strong> for the smallest file,
+          or <strong>SVG</strong> for a scalable vector mask. Set a custom width and height up to 4000 px for
+          crisp, high-resolution results.
+        </p>
+
+        <h2>Related Guides</h2>
+        <ul>
+          <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
+          <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
+          <li><a href="/blog/resize-image-online-free">How to Resize an Image Online Free</a></li>
+        </ul>
+      </>
+    ),
+  },
+  {
     slug: 'crop-image-to-circle',
     title: 'How to Crop an Image into a Circle — Free Online Tool',
     desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. No uploads, no signups, completely private.',
