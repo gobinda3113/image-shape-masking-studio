@@ -3,7 +3,7 @@ import { showToast } from '../../hooks';
 import { UploadIcon, DownloadIcon, CloseIcon } from '../../Icons';
 import { Breadcrumbs } from '../../components/Layout';
 import {
-  loadImageBlob, compressPng, triggerDownload, MAX_FILE_SIZE,
+  loadImageBlob, compressPng, encodeJpegWasm, encodeWebpWasm, triggerDownload, formatBytes, MAX_FILE_SIZE,
 } from '../../image-utils';
 
 interface Props { onNavigate: (r: string) => void; }
@@ -41,6 +41,10 @@ export function ResizePage({ onNavigate }: Props) {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [estimatedSize, setEstimatedSize] = useState<number | null>(null);
+  const [originalSize, setOriginalSize] = useState<number>(0);
+  const [originalBlob, setOriginalBlob] = useState<Blob | null>(null);
+  const [originalFormat, setOriginalFormat] = useState<OutFormat>('png');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -86,9 +90,16 @@ export function ResizePage({ onNavigate }: Props) {
   const setWidth = useCallback((v: number) => { setWidthState(v); setWidthInput(String(v)); }, []);
   const setHeight = useCallback((v: number) => { setHeightState(v); setHeightInput(String(v)); }, []);
 
+  // Check if output matches original (no re-encoding needed)
+  const isUnchanged = width === naturalW && height === naturalH && format === originalFormat;
+
   // Render the resized image to a canvas
   const encode = useCallback(async (): Promise<Blob | null> => {
     if (!img || width < 1 || height < 1) return null;
+    // If nothing changed, return the original file as-is
+    if (width === naturalW && height === naturalH && format === originalFormat && originalBlob) {
+      return originalBlob;
+    }
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
@@ -102,17 +113,29 @@ export function ResizePage({ onNavigate }: Props) {
     ctx.drawImage(img, 0, 0, width, height);
 
     if (format === 'png') return compressPng(canvas, 100, true);
-    const mime = format === 'jpeg' ? 'image/jpeg' : 'image/webp';
-    return new Promise(res => canvas.toBlob(b => res(b), mime, 0.92));
-  }, [img, width, height, format]);
+    if (format === 'jpeg') return encodeJpegWasm(canvas, 92);
+    return encodeWebpWasm(canvas, 90);
+  }, [img, width, height, format, naturalW, naturalH, originalFormat, originalBlob]);
 
   // Update preview when dimensions/format change
   useEffect(() => {
     if (!img || width < 1 || height < 1) return;
     let cancelled = false;
     const t = setTimeout(() => {
+      // If unchanged, just show original size without re-encoding for preview
+      if (width === naturalW && height === naturalH && format === originalFormat && originalBlob) {
+        if (!cancelled) {
+          setEstimatedSize(originalBlob.size);
+          setPreviewUrl(prev => {
+            if (prev) URL.revokeObjectURL(prev);
+            return URL.createObjectURL(originalBlob);
+          });
+        }
+        return;
+      }
       encode().then(blob => {
         if (cancelled || !blob) return;
+        setEstimatedSize(blob.size);
         setPreviewUrl(prev => {
           if (prev) URL.revokeObjectURL(prev);
           return URL.createObjectURL(blob);
@@ -120,7 +143,7 @@ export function ResizePage({ onNavigate }: Props) {
       });
     }, 250);
     return () => { cancelled = true; clearTimeout(t); };
-  }, [img, width, height, format, encode]);
+  }, [img, width, height, format, encode, naturalW, naturalH, originalFormat, originalBlob]);
 
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, []);
 
@@ -137,11 +160,24 @@ export function ResizePage({ onNavigate }: Props) {
       const loaded = await loadImageBlob(file);
       setImg(loaded);
       setFileName(file.name);
+      setOriginalSize(file.size);
+      setOriginalBlob(file);
       setNaturalW(loaded.naturalWidth);
       setNaturalH(loaded.naturalHeight);
       setWidth(loaded.naturalWidth);
       setHeight(loaded.naturalHeight);
       setLockAspect(true);
+      // Auto-detect output format from input file type
+      if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
+        setFormat('jpeg');
+        setOriginalFormat('jpeg');
+      } else if (file.type === 'image/webp') {
+        setFormat('webp');
+        setOriginalFormat('webp');
+      } else {
+        setFormat('png');
+        setOriginalFormat('png');
+      }
       showToast('Image loaded', 'success');
     } catch {
       showToast(`Failed to load "${file.name}"`, 'danger');
@@ -270,6 +306,23 @@ export function ResizePage({ onNavigate }: Props) {
                 {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: 360, borderRadius: 8 }} />}
               </div>
 
+              {/* File size info */}
+              {estimatedSize !== null && (
+                <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 12, fontSize: 13 }}>
+                  <span className="text-muted">Original: <strong style={{ color: 'var(--color-text)' }}>{formatBytes(originalSize)}</strong></span>
+                  <span className="text-muted">Output: <strong style={{ color: estimatedSize <= originalSize ? 'var(--color-success, #22c55e)' : 'var(--color-accent)' }}>{formatBytes(estimatedSize)}</strong></span>
+                  {originalSize > 0 && (
+                    <span className="text-muted">
+                      {estimatedSize < originalSize
+                        ? `↓ ${Math.round((1 - estimatedSize / originalSize) * 100)}% smaller`
+                        : estimatedSize > originalSize
+                          ? `↑ ${Math.round((estimatedSize / originalSize - 1) * 100)}% larger`
+                          : '= same size'}
+                    </span>
+                  )}
+                </div>
+              )}
+
               {/* Dimension inputs */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 12, alignItems: 'end', marginTop: 20 }}>
                 <div>
@@ -332,7 +385,7 @@ export function ResizePage({ onNavigate }: Props) {
                 disabled={busy || width < 1 || height < 1}
                 style={{ marginTop: 20 }}
               >
-                <DownloadIcon size={18} /> {busy ? 'Processing…' : `Download ${width}×${height} Image`}
+                <DownloadIcon size={18} /> {busy ? 'Processing…' : `Download ${width}×${height}${estimatedSize ? ` (${formatBytes(estimatedSize)})` : ''}`}
               </button>
             </div>
           )}

@@ -116,7 +116,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
           <div className="mobile-menu-header">
             <span className="nav-logo">
               <span className="nav-logo-mark">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fa5d29" aria-hidden="true">
                   <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
                 </svg>
               </span>
