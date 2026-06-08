@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { showToast } from '../../hooks';
 import { UploadIcon, DownloadIcon, CloseIcon } from '../../Icons';
-import { Breadcrumbs } from '../../components/Layout';
 import {
   loadImageBlob, compressPng, encodeJpegWasm, encodeWebpWasm, triggerDownload, formatBytes, MAX_FILE_SIZE,
 } from '../../image-utils';
@@ -264,7 +263,6 @@ export function ResizePage({ onNavigate }: Props) {
     <main>
       <section className="page-section" style={{ paddingBottom: 32 }}>
         <div className="container-narrow">
-          <Breadcrumbs route="/tools/resize" onNavigate={onNavigate} />
           <div style={{ textAlign: 'center', marginBottom: 32 }}>
             <div className="eyebrow" style={{ marginBottom: 12 }}>Free Tool · 100% Private</div>
             <h1 className="display-md" style={{ marginBottom: 12 }}>Resize an Image Online</h1>
