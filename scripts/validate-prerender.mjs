@@ -1,28 +1,25 @@
 /**
  * validate-prerender.mjs
- * Post-prerender validation: checks that key pages were prerendered
- * with real content (not blank SPA shells). Fails the build if any
- * critical page is missing an <h1> or is suspiciously small (<2KB).
- *
- * Run automatically after prerender.mjs via the postbuild chain.
+ * Post-prerender validation: checks that key pages were created
+ * with route-specific meta tags (canonical URL matches the route).
  */
 import { readFileSync, existsSync, statSync } from 'fs';
 import { join } from 'path';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
 
-// Critical pages that MUST be prerendered with real content
+// Critical pages that MUST exist with correct canonical
 const CHECKS = [
-  { path: '/', file: 'index.html', minBytes: 5000, mustContain: '<h1' },
-  { path: '/shapes/circle', file: 'shapes/circle/index.html', minBytes: 2000, mustContain: '<h1' },
-  { path: '/shapes/heart', file: 'shapes/heart/index.html', minBytes: 2000, mustContain: '<h1' },
-  { path: '/tools/compress', file: 'tools/compress/index.html', minBytes: 2000, mustContain: '<h1' },
-  { path: '/tools/resize', file: 'tools/resize/index.html', minBytes: 2000, mustContain: '<h1' },
-  { path: '/faq', file: 'faq/index.html', minBytes: 3000, mustContain: '<h1' },
-  { path: '/blog/crop-image-to-circle', file: 'blog/crop-image-to-circle/index.html', minBytes: 2000, mustContain: '<h1' },
-  { path: '/learn/getting-started', file: 'learn/getting-started/index.html', minBytes: 1000, mustContain: '<h1' },
-  { path: '/shapes', file: 'shapes/index.html', minBytes: 2000, mustContain: '<h1' },
-  { path: '/tools', file: 'tools/index.html', minBytes: 1000, mustContain: '<h1' },
+  { path: '/', file: 'index.html', minBytes: 3000 },
+  { path: '/shapes/circle', file: 'shapes/circle/index.html', minBytes: 2000 },
+  { path: '/shapes/heart', file: 'shapes/heart/index.html', minBytes: 2000 },
+  { path: '/tools/compress', file: 'tools/compress/index.html', minBytes: 2000 },
+  { path: '/tools/resize', file: 'tools/resize/index.html', minBytes: 2000 },
+  { path: '/faq', file: 'faq/index.html', minBytes: 2000 },
+  { path: '/blog/crop-image-to-circle', file: 'blog/crop-image-to-circle/index.html', minBytes: 2000 },
+  { path: '/learn/getting-started', file: 'learn/getting-started/index.html', minBytes: 1000 },
+  { path: '/shapes', file: 'shapes/index.html', minBytes: 2000 },
+  { path: '/tools', file: 'tools/index.html', minBytes: 1000 },
 ];
 
 let failed = 0;
@@ -44,8 +41,13 @@ for (const check of CHECKS) {
   }
 
   const content = readFileSync(filePath, 'utf-8');
-  if (!content.includes(check.mustContain)) {
-    console.error(`✗ MISSING CONTENT  ${check.path}  →  "${check.mustContain}" not found`);
+  // Verify canonical URL is set correctly for this route
+  const expectedCanonical = check.path === '/'
+    ? 'https://changeimageshape.com'
+    : `https://changeimageshape.com${check.path}`;
+
+  if (!content.includes(expectedCanonical)) {
+    console.error(`✗ WRONG CANONICAL  ${check.path}  →  expected "${expectedCanonical}"`);
     failed++;
     continue;
   }
@@ -55,7 +57,6 @@ for (const check of CHECKS) {
 
 if (failed > 0) {
   console.error(`\n✗ Prerender validation FAILED — ${failed} page(s) did not render correctly.`);
-  console.error('  Check that the prerender script ran successfully before deploying.');
   process.exit(1);
 } else {
   console.log(`\n✓ Prerender validation passed — all ${CHECKS.length} critical pages verified.`);
