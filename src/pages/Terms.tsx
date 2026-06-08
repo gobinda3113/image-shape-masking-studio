@@ -1,4 +1,23 @@
+import { useEffect } from 'react';
+
 export function TermsPage() {
+  useEffect(() => {
+    const bc = document.getElementById('terms-bc-schema');
+    if (!bc) {
+      const s = document.createElement('script');
+      s.id = 'terms-bc-schema';
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Terms of Service', item: 'https://changeimageshape.com/terms' },
+        ],
+      });
+      document.head.appendChild(s);
+    }
+  }, []);
   return (
     <main>
       <section className="page-section">

@@ -14,7 +14,7 @@ export function AboutPage() {
           {
             "@type": "AboutPage",
             "name": "About — Change Image Shape",
-            "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy.",
+            "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy. Built by Gobinda Adhikari.",
             "mainEntity": {
               "@type": "SoftwareApplication",
               "name": "Change Image Shape",
@@ -22,7 +22,7 @@ export function AboutPage() {
               "applicationCategory": "DesignApplication",
               "author": {
                 "@type": "Person",
-                "name": "Gobinda",
+                "name": "Gobinda Adhikari",
                 "url": "https://changeimageshape.com/about",
                 "sameAs": [
                   "https://github.com/gobinda3113",
@@ -31,6 +31,13 @@ export function AboutPage() {
               },
               "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
             }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+              { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://changeimageshape.com/about" },
+            ]
           }
         ]
       });

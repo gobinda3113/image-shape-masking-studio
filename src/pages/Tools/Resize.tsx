@@ -61,7 +61,26 @@ export function ResizePage({ onNavigate }: Props) {
       description: 'Free online image resizer. Resize photos by pixel dimensions or aspect ratio in your browser. 100% private, no uploads.',
     });
     document.head.appendChild(script);
-    return () => { document.getElementById(id)?.remove(); };
+
+    // BreadcrumbList
+    const bc = document.createElement('script');
+    bc.id = `${id}-breadcrumb`;
+    bc.type = 'application/ld+json';
+    bc.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://changeimageshape.com/tools' },
+        { '@type': 'ListItem', position: 3, name: 'Resize Image', item: 'https://changeimageshape.com/tools/resize' },
+      ],
+    });
+    document.head.appendChild(bc);
+
+    return () => {
+      document.getElementById(id)?.remove();
+      document.getElementById(`${id}-breadcrumb`)?.remove();
+    };
   }, []);
 
   const setWidth = useCallback((v: number) => { setWidthState(v); setWidthInput(String(v)); }, []);
@@ -321,6 +340,69 @@ export function ResizePage({ onNavigate }: Props) {
           <p className="text-muted" style={{ fontSize: 13, textAlign: 'center', marginTop: 28 }}>
             Want to crop into a shape? <a href="/editor" onClick={(e) => nav(e, '/editor')}>Open the Shape Editor →</a>
           </p>
+        </div>
+      </section>
+
+      {/* SEO content section */}
+      <section className="page-section" style={{ paddingTop: 40, borderTop: '1px solid var(--color-border)' }}>
+        <div className="container-narrow">
+          <h2 style={{ fontSize: 22, marginBottom: 16 }}>How to Resize an Image Online for Free</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            Drop your image above, enter the exact pixel dimensions you need, and click Download. The aspect-ratio
+            lock keeps proportions intact so nothing looks stretched. Everything runs in your browser — no
+            uploads, no sign up, and no watermark on the result.
+          </p>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize an Image in Exact Pixels</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 12 }}>
+            Type a width and height, or use the preset aspect-ratio buttons to fit common formats:
+          </p>
+          <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
+            <li><strong style={{ color: 'var(--color-text)' }}>1080 × 1080</strong> — Instagram square post</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>1200 × 630</strong> — Facebook / Open Graph share image</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>1920 × 1080</strong> — Full HD wallpaper or YouTube thumbnail</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>400 × 400</strong> — LinkedIn / Twitter profile picture</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>800 × 600</strong> — lightweight web image</li>
+          </ul>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize an Image to a Specific Size in KB</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            Resize the pixel dimensions here first, then open the{' '}
+            <a href="/tools/compress" onClick={(e) => nav(e, '/tools/compress')}>compress tool</a> and drag the
+            quality slider until the live size estimate hits your target — 20 KB, 50 KB, 100 KB, or 200 KB.
+            Combining resize + compress gives you the best quality at any file-size limit.
+          </p>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize Without Losing Quality</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            Quality loss usually comes from upscaling a small image or over-compressing. To stay crisp:
+          </p>
+          <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
+            <li><strong style={{ color: 'var(--color-text)' }}>Scale down, not up</strong> — reducing dimensions stays sharp; enlarging a small source adds blur.</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>Use PNG or WebP</strong> for graphics and screenshots to avoid JPEG compression artifacts.</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>Resize once</strong> — repeated JPEG re-saves compound quality loss each time.</li>
+          </ul>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Frequently Asked Questions</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {[
+              { q: 'Is this image resizer free with no sign up?', a: 'Yes — completely free. No account, no watermark, no email required. The tool works offline once the page has loaded.' },
+              { q: 'Does my photo get uploaded to a server?', a: 'No. Resizing runs entirely in your browser using the HTML5 Canvas API. Your image stays on your device.' },
+              { q: 'Can I resize a PNG without losing the transparent background?', a: 'Yes — choose PNG or WebP as the output format. Both preserve transparency. JPEG does not support transparency.' },
+              { q: 'What is the maximum output resolution?', a: 'You can set a custom width or height up to 8000 px. For most use cases, 4000 px gives excellent print-quality results.' },
+            ].map(({ q, a }) => (
+              <div key={q} style={{ padding: '16px 20px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12 }}>
+                <p style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>{q}</p>
+                <p style={{ fontSize: 14, color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.6 }}>{a}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <a href="/tools/compress" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/compress')}>Compress an Image →</a>
+            <a href="/editor" className="btn btn-secondary" onClick={(e) => nav(e, '/editor')}>Crop into a Shape →</a>
+            <a href="/blog/resize-image-online-free" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/resize-image-online-free')}>Resize Guide →</a>
+          </div>
         </div>
       </section>
     </main>

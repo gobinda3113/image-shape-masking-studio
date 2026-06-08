@@ -11,7 +11,7 @@ const FAQS = [
   { cat: 'Privacy', q: 'Do you use analytics or tracking?', a: 'No third-party tracking, no analytics scripts, no cookies — by design.' },
   { cat: 'Privacy', q: 'Can I use Change Image Shape offline?', a: 'Once the page is loaded, most features work without an internet connection. Fonts may degrade gracefully to system defaults.' },
 
-  { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 45 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic.' },
+  { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 50 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic.' },
   { cat: 'Shapes', q: 'Can I generate random organic shapes?', a: 'Yes. The Organic category includes preset shapes, and the editor has a "Random Shape" generator that creates unique organic shapes with a deterministic seed.' },
   { cat: 'Shapes', q: 'What filter presets are available?', a: 'Six one-tap presets: Original, B&W, Sepia, Vintage, Cool, and Warm. Each applies a combination of CSS filters and stacks with your manual adjustments.' },
 
@@ -83,6 +83,22 @@ export function FaqPage() {
       });
       document.head.appendChild(script);
     }
+    // BreadcrumbList for FAQ
+    const existing2 = document.getElementById('faq-breadcrumb-schema');
+    if (!existing2) {
+      const bc = document.createElement('script');
+      bc.id = 'faq-breadcrumb-schema';
+      bc.type = 'application/ld+json';
+      bc.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+          { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://changeimageshape.com/faq' },
+        ],
+      });
+      document.head.appendChild(bc);
+    }
   }, []);
 
   return (
@@ -91,9 +107,9 @@ export function FaqPage() {
         <div className="container" style={{ maxWidth: 860 }}>
           <div style={{ marginBottom: 40 }}>
             <div className="eyebrow" style={{ marginBottom: 12 }}>FAQ</div>
-            <h1 className="display-lg" style={{ marginBottom: 16 }}>Questions, answered.</h1>
+            <h1 className="display-lg" style={{ marginBottom: 16 }}>Frequently Asked Questions</h1>
             <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6 }}>
-              {FAQS.length} answers covering everything from getting started to advanced export options.
+              {FAQS.length} answers covering image shape masking, resizing, compressing, privacy, and export options.
             </p>
           </div>
 
@@ -159,6 +175,17 @@ export function FaqPage() {
               ))}
             </div>
           )}
+
+          {/* CTA */}
+          <div style={{ marginTop: 56, padding: '40px 32px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, textAlign: 'center' }}>
+            <h2 style={{ fontSize: 22, marginBottom: 8 }}>Ready to try it?</h2>
+            <p className="text-muted" style={{ fontSize: 15, marginBottom: 24 }}>Open the editor, pick a shape, and export in seconds — no sign up needed.</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
+              <a href="/editor" className="btn btn-primary">Open Shape Editor</a>
+              <a href="/tools/resize" className="btn btn-secondary">Resize an Image</a>
+              <a href="/tools/compress" className="btn btn-secondary">Compress an Image</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

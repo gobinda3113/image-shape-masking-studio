@@ -25,7 +25,8 @@ export function CircleShapePage({ onNavigate }: Props) {
         "description": "Free online tool to crop images into perfect circles",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/circle" }
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
+          { "@type": "ListItem", "position": 3, "name": "Circle Cropper", "item": "https://changeimageshape.com/shapes/circle" }
         ]}
       });
       document.head.appendChild(script);
@@ -70,6 +71,12 @@ export function CircleShapePage({ onNavigate }: Props) {
             <li><strong>Stickers</strong> — round sticker designs for print and digital</li>
             <li><strong>Thumbnails</strong> — circular YouTube and social media thumbnails</li>
           </ul>
+
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/tools/crop-image-circle-profile-picture">circle profile picture guide</a> or the{' '}
+            <a href="/tools/make-logo-circle">round logo creator guide</a>.
+          </p>
 
           <h2>Tips for Perfect Circle Crops</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>

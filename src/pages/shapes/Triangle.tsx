@@ -26,7 +26,8 @@ export function TriangleShapePage({ onNavigate }: Props) {
         "description": "Free tool to crop images into triangle shapes",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/triangle" }
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
+          { "@type": "ListItem", "position": 3, "name": "Triangle Cropper", "item": "https://changeimageshape.com/shapes/triangle" }
         ]}
       });
       document.head.appendChild(script);

@@ -4,6 +4,7 @@ import { useTheme } from './hooks';
 import { Header, Footer, ToastHost } from './components/Layout';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { POSTS } from './pages/blog/data';
+import { USE_CASE_PAGES } from './pages/usecases/data';
 
 const HomePage = lazy(() => import('./pages/Home').then(m => ({ default: m.HomePage })));
 const TemplatesPage = lazy(() => import('./pages/Templates').then(m => ({ default: m.TemplatesPage })));
@@ -31,6 +32,8 @@ const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.E
 const CompressPage = lazy(() => import('./pages/Tools/Compress').then(m => ({ default: m.CompressPage })));
 const ResizePage = lazy(() => import('./pages/Tools/Resize').then(m => ({ default: m.ResizePage })));
 const ToolsIndexPage = lazy(() => import('./pages/Tools/Index').then(m => ({ default: m.ToolsIndexPage })));
+const UseCasePageComponent = lazy(() => import('./pages/usecases/UseCasePage').then(m => ({ default: m.UseCasePage })));
+const ShapesIndexPage = lazy(() => import('./pages/shapes/ShapesIndex').then(m => ({ default: m.ShapesIndexPage })));
 
 // Build ROUTE_META entries for blog posts
 function buildRouteMeta(): Record<string, { title: string; desc: string }> {
@@ -40,8 +43,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or star mask online. 100% private, client-side, no uploads required.',
     },
     '/editor': {
-      title: 'Editor — Change Image Shape',
-      desc: 'The Change Image Shape editor: real-time photo masking with 45+ shapes, adjustments, effects, and export.',
+      title: 'Free Online Image Shape Editor — Crop Circle, Heart, Star & More',
+      desc: 'Free online image shape editor with 50+ shapes. Crop photos into circles, hearts, stars, hexagons and more. Real-time editing, no uploads, 100% private.',
     },
     '/tools/compress': {
       title: 'Compress Image Online Free — JPEG, WebP & PNG | Change Image Shape',
@@ -52,28 +55,28 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Free online image resizer. Resize photos by exact pixel dimensions or preset aspect ratios right in your browser. 100% private — no uploads, no signup.',
     },
     '/tools': {
-      title: 'Free Image Tools — Compress, Resize & More | Change Image Shape',
-      desc: 'Free online image tools: compress, resize, and convert images in your browser. 100% private — no uploads, no signup, no servers.',
+      title: 'Free Online Image Tools — Compress, Resize & Crop Shapes | Change Image Shape',
+      desc: 'Free online image tools: compress, resize, and crop images into custom shapes in your browser. 100% private — no uploads, no signup, no servers.',
     },
     '/templates': {
-      title: 'Templates — Change Image Shape',
-      desc: 'Browse 24+ professionally designed templates for social media, branding, print, and web.',
+      title: 'Free Image Shape Templates — Social Media, Branding & Print | Change Image Shape',
+      desc: 'Browse 24+ professionally designed image shape templates for social media, branding, print, and web. Ready-to-use circle, heart, hexagon and more.',
     },
     '/learn': {
-      title: 'Learn — Change Image Shape',
-      desc: 'Tutorials and guides for getting the most out of Change Image Shape: shapes, effects, exports.',
+      title: 'Image Masking Tutorials & Guides — Free | Change Image Shape',
+      desc: 'Step-by-step image masking tutorials: shape library, adjustments, effects, backgrounds, filters, multi-image workflow, and export. Free guides for all levels.',
     },
     '/faq': {
-      title: 'FAQ — Change Image Shape',
-      desc: 'Common questions about Change Image Shape: privacy, exports, browser support, shapes and more.',
+      title: 'Image Shape, Resize & Compress FAQ — Change Image Shape',
+      desc: 'Answers to common questions about image shape masking, resizing, compressing, privacy, formats, and exports. Free, no signup, 100% browser-based.',
     },
     '/about': {
-      title: 'About — Change Image Shape',
-      desc: 'Change Image Shape is a private, local-first image editor. Edit, crop, and transform photos in your browser without uploads, accounts, or tracking.',
+      title: 'About Us — Privacy-First Free Image Editor | Change Image Shape',
+      desc: 'Change Image Shape is a privacy-first, browser-based image editor. No uploads, no servers, no tracking. Built by Gobinda Adhikari.',
     },
     '/contact': {
-      title: 'Contact — Change Image Shape',
-      desc: 'Get in touch with the Change Image Shape team. Have a question, suggestion, or bug report? Email or open a GitHub issue.',
+      title: 'Contact Us — Change Image Shape',
+      desc: 'Get in touch with the Change Image Shape team. Suggestions, bug reports, or questions — we read every message.',
     },
     '/legal': {
       title: 'Privacy & Terms — Change Image Shape',
@@ -86,6 +89,10 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     '/terms': {
       title: 'Terms of Service — Change Image Shape',
       desc: 'Free to use. Yours to keep. Change Image Shape is provided as a free, browser-based tool.',
+    },
+    '/shapes': {
+      title: 'All Image Shape Masks — Crop Photos into Any Shape Free | Change Image Shape',
+      desc: 'Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private.',
     },
     '/shapes/circle': {
       title: 'Circle Image Cropper — Crop Photos into Perfect Circles Free',
@@ -129,7 +136,7 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     },
   };
   for (const p of POSTS) {
-    base[`/blog/${p.slug}`] = { title: `${p.title} — Change Image Shape`, desc: p.desc };
+    base[`/blog/${p.slug}`] = { title: `${p.title} | Change Image Shape`, desc: p.desc };
   }
   const TUTORIAL_SLUGS = ['getting-started', 'mastering-shapes', 'adjustments-fine-tuning', 'effects-borders-glows-shadows', 'backgrounds-solid-gradient-transparent', 'creative-filters', 'multi-image-workflow', 'export-quality', 'batch-export-zip'];
   const TUTORIAL_TITLES: Record<string, string> = {
@@ -145,7 +152,7 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   };
   const TUTORIAL_DESCS: Record<string, string> = {
     'getting-started': 'Upload your first image and apply a shape mask in under 60 seconds. Learn the core workflow step by step.',
-    'mastering-shapes': 'Browse 45+ presets across 6 categories. Find the perfect cutout shape for any project with our detailed guide.',
+    'mastering-shapes': 'Browse 50+ presets across 6 categories. Find the perfect cutout shape for any project with our detailed guide.',
     'adjustments-fine-tuning': 'Scale, rotate, position, brightness, contrast, saturation — every dial you need explained in detail.',
     'effects-borders-glows-shadows': 'Add depth and emphasis with layered effects. Combine borders with drop shadows for maximum impact.',
     'backgrounds-solid-gradient-transparent': 'Make your masked image pop with the right background. Mix gradients for hero images.',
@@ -156,6 +163,10 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   };
   for (const s of TUTORIAL_SLUGS) {
     base[`/learn/${s}`] = { title: `${TUTORIAL_TITLES[s]} — Change Image Shape`, desc: TUTORIAL_DESCS[s] };
+  }
+  // Long-tail use-case pages
+  for (const p of USE_CASE_PAGES) {
+    base[`/tools/${p.slug}`] = { title: p.title, desc: p.desc };
   }
   return base;
 }
@@ -193,6 +204,12 @@ export default function App() {
     setAttr('meta[property="og:url"]', 'content', url);
     setAttr('meta[name="twitter:title"]', 'content', meta.title);
     setAttr('meta[name="twitter:description"]', 'content', meta.desc);
+
+    // Noindex /legal to prevent near-duplicate content with /privacy and /terms
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) {
+      robotsMeta.setAttribute('content', route === '/legal' ? 'noindex, follow' : 'index, follow');
+    }
   }, [route]);
 
   const isEditor = route === '/editor';
@@ -211,6 +228,7 @@ export default function App() {
             {route === '/tools/compress' && <CompressPage onNavigate={navigate} />}
             {route === '/tools/resize' && <ResizePage onNavigate={navigate} />}
             {route === '/tools' && <ToolsIndexPage onNavigate={navigate} />}
+            {route.startsWith('/tools/') && !route.startsWith('/tools/compress') && !route.startsWith('/tools/resize') && <UseCasePageComponent slug={route.slice(7)} onNavigate={navigate} />}
             {route === '/templates' && <TemplatesPage onNavigate={navigate} />}
             {route === '/learn' && <LearnPage />}
             {route.startsWith('/learn/') && <TutorialPage slug={route.slice(7)} />}
@@ -220,6 +238,7 @@ export default function App() {
             {route === '/legal' && <LegalPage />}
             {route === '/privacy' && <PrivacyPage />}
             {route === '/terms' && <TermsPage />}
+            {route === '/shapes' && <ShapesIndexPage onNavigate={navigate} />}
             {route === '/shapes/circle' && <CircleShapePage onNavigate={navigate} />}
             {route === '/shapes/heart' && <HeartShapePage onNavigate={navigate} />}
             {route === '/shapes/star' && <StarShapePage onNavigate={navigate} />}
@@ -231,7 +250,7 @@ export default function App() {
             {route === '/shapes/squircle' && <SquircleShapePage onNavigate={navigate} />}
             {route === '/blog' && <BlogIndex />}
             {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
-            {!ROUTE_META[route] && !route.startsWith('/blog/') && !route.startsWith('/learn/') && <NotFoundPage onNavigate={navigate} />}
+            {!ROUTE_META[route] && !route.startsWith('/blog/') && !route.startsWith('/learn/') && !route.startsWith('/tools/') && !route.startsWith('/shapes/') && <NotFoundPage onNavigate={navigate} />}
           </div>
         </Suspense>
         </ErrorBoundary>

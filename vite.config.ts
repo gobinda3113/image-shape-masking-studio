@@ -4,6 +4,13 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Allow WASM imports from @jsquash packages
+  optimizeDeps: {
+    exclude: ['@jsquash/jpeg', '@jsquash/webp'],
+  },
+  worker: {
+    format: 'es',
+  },
   build: {
     sourcemap: false,
     rollupOptions: {
@@ -11,6 +18,9 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           jszip: ['jszip'],
+          // Keep WASM codec chunks separate so they're loaded on-demand
+          'codec-jpeg': ['@jsquash/jpeg'],
+          'codec-webp': ['@jsquash/webp'],
         },
       },
     },

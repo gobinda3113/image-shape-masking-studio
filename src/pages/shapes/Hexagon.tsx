@@ -26,7 +26,8 @@ export function HexagonShapePage({ onNavigate }: Props) {
         "description": "Free tool to crop images into hexagon shapes",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/hexagon" }
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
+          { "@type": "ListItem", "position": 3, "name": "Hexagon Cropper", "item": "https://changeimageshape.com/shapes/hexagon" }
         ]}
       });
       document.head.appendChild(script);

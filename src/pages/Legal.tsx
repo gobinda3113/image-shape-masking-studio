@@ -1,4 +1,14 @@
+import { useEffect } from 'react';
+
 export function LegalPage() {
+  useEffect(() => {
+    // Set canonical to /legal and mark noindex to avoid near-duplicate content with /privacy and /terms
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', 'https://changeimageshape.com/legal');
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, follow');
+  }, []);
+
   return (
     <main>
       <section className="page-section">

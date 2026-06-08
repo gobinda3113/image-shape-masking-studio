@@ -179,10 +179,9 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
         <div className="footer-col">
           <h4>Product</h4>
           <ul>
-            <li><a href="/editor" onClick={(e) => nav(e, '/editor')}>Editor</a></li>
+            <li><a href="/editor" onClick={(e) => nav(e, '/editor')}>Shape Editor</a></li>
             <li><a href="/templates" onClick={(e) => nav(e, '/templates')}>Templates</a></li>
-            <li><a href="/learn" onClick={(e) => nav(e, '/learn')}>Learn</a></li>
-            <li><a href="/blog" onClick={(e) => nav(e, '/blog')}>Blog</a></li>
+            <li><a href="/tools" onClick={(e) => nav(e, '/tools')}>All Tools</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -193,16 +192,9 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
-          <h4>Company</h4>
+          <h4>Shapes</h4>
           <ul>
-            <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
-            <li><a href="/contact" onClick={(e) => nav(e, '/contact')}>Contact Us</a></li>
-            <li><a href="/faq" onClick={(e) => nav(e, '/faq')}>FAQ</a></li>
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
+            <li><a href="/shapes" onClick={(e) => nav(e, '/shapes')}>All Shapes</a></li>
             <li><a href="/shapes/circle" onClick={(e) => nav(e, '/shapes/circle')}>Circle Crop</a></li>
             <li><a href="/shapes/heart" onClick={(e) => nav(e, '/shapes/heart')}>Heart Cutout</a></li>
             <li><a href="/shapes/star" onClick={(e) => nav(e, '/shapes/star')}>Star Shape</a></li>
@@ -211,18 +203,27 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/learn" onClick={(e) => nav(e, '/learn')}>Learn</a></li>
+            <li><a href="/blog" onClick={(e) => nav(e, '/blog')}>Blog</a></li>
+            <li><a href="/faq" onClick={(e) => nav(e, '/faq')}>FAQ</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
+            <li><a href="/contact" onClick={(e) => nav(e, '/contact')}>Contact Us</a></li>
+            <li><a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+            <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
           <h4>Legal</h4>
           <ul>
             <li><a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy Policy</a></li>
             <li><a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms of Service</a></li>
-            <li><a href="/legal" onClick={(e) => nav(e, '/legal')}>Privacy & Terms</a></li>
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>Developer</h4>
-          <ul>
-            <li><a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
-            <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </div>
       </div>
@@ -249,15 +250,16 @@ const BREADCRUMB_MAP: Record<string, { label: string; parent?: string; parentLab
   '/privacy': { label: 'Privacy Policy', parent: '/', parentLabel: 'Home' },
   '/terms': { label: 'Terms & Conditions', parent: '/', parentLabel: 'Home' },
   '/blog': { label: 'Blog', parent: '/', parentLabel: 'Home' },
-  '/shapes/circle': { label: 'Circle Crop', parent: '/', parentLabel: 'Home' },
-  '/shapes/heart': { label: 'Heart Crop', parent: '/', parentLabel: 'Home' },
-  '/shapes/star': { label: 'Star Crop', parent: '/', parentLabel: 'Home' },
-  '/shapes/hexagon': { label: 'Hexagon Crop', parent: '/', parentLabel: 'Home' },
-  '/shapes/triangle': { label: 'Triangle Crop', parent: '/', parentLabel: 'Home' },
-  '/shapes/diamond': { label: 'Diamond Crop', parent: '/', parentLabel: 'Home' },
-  '/shapes/square': { label: 'Square Crop', parent: '/', parentLabel: 'Home' },
-  '/shapes/rounded-square': { label: 'Rounded Square', parent: '/', parentLabel: 'Home' },
-  '/shapes/squircle': { label: 'Squircle Crop', parent: '/', parentLabel: 'Home' },
+  '/shapes': { label: 'Shapes', parent: '/', parentLabel: 'Home' },
+  '/shapes/circle': { label: 'Circle Crop', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/heart': { label: 'Heart Crop', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/star': { label: 'Star Crop', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/hexagon': { label: 'Hexagon Crop', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/triangle': { label: 'Triangle Crop', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/diamond': { label: 'Diamond Crop', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/square': { label: 'Square Crop', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/rounded-square': { label: 'Rounded Square', parent: '/shapes', parentLabel: 'Shapes' },
+  '/shapes/squircle': { label: 'Squircle Crop', parent: '/shapes', parentLabel: 'Shapes' },
 };
 
 export function Breadcrumbs({ route, onNavigate }: { route: string; onNavigate: (r: string) => void }) {

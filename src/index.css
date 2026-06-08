@@ -402,20 +402,36 @@ input:focus:not(:focus-visible) {
    FOOTER
 ============================================ */
 .site-footer { border-top: 1px solid var(--color-border); padding: 60px 24px 30px; margin-top: auto; background: var(--color-bg); }
-.footer-grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr; gap: 40px; }
-.footer-brand p { margin-top: 12px; color: var(--color-text-muted); font-size: 14px; max-width: 320px; }
-.footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: 16px; font-weight: 600; }
+.footer-grid {
+  max-width: 1440px; margin: 0 auto; display: grid;
+  /* brand (wide) + 6 equal cols */
+  grid-template-columns: 2.2fr repeat(6, 1fr);
+  gap: 40px 32px;
+  align-items: start;
+}
+.footer-brand { grid-column: 1; }
+.footer-brand p { margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6; max-width: 260px; }
+.footer-col h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-muted); margin-bottom: 14px; font-weight: 700; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.footer-col a { font-size: 14px; color: var(--color-text); }
+.footer-col a { font-size: 13.5px; color: var(--color-text); line-height: 1.4; }
 .footer-col a:hover { color: var(--color-accent); }
 .footer-bottom { max-width: 1440px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; font-size: 13px; color: var(--color-text-muted); flex-wrap: wrap; gap: 12px; }
 @media (max-width: 640px) { .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 4px; } }
-@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; } }
-@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Tablet — brand full-width on top, then 3 cols per row */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
   .footer-brand { grid-column: 1 / -1; }
-  .footer-col h4 { margin-bottom: 8px; font-size: 12px; }
-  .footer-col ul { gap: 4px; }
-  .footer-col li a { font-size: 12px; } }
+  .footer-brand p { max-width: 480px; }
+}
+/* Mobile — 2 columns, brand spans both */
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand p { font-size: 13px; margin-top: 8px; max-width: 100%; }
+  .footer-col h4 { margin-bottom: 10px; }
+  .footer-col ul { gap: 8px; }
+  .footer-col a { font-size: 13px; }
+}
 
 /* ============================================
    EDITOR
@@ -1472,7 +1488,6 @@ img, svg, video, canvas, audio, iframe, embed, object { max-width: 100%; height:
 @media (min-width: 769px) and (max-width: 1024px) {
   .hero-grid { gap: 40px; }
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px; }
   .templates-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

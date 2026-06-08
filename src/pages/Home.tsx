@@ -1,14 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { SHAPES } from '../shapes';
 import { useMediaQuery } from '../hooks';
-import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon, CompressIcon, ResizeIcon, ConvertIcon } from '../Icons';
+import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon, CompressIcon, ResizeIcon } from '../Icons';
 
 interface Props { onNavigate: (r: string) => void; }
 
 const QUICK_TOOLS = [
   { icon: <CompressIcon size={22} />, title: 'Compress Image', desc: 'Shrink JPEG, WebP & PNG file size with a live quality preview.', route: '/tools/compress' },
   { icon: <ResizeIcon size={22} />, title: 'Resize Image', desc: 'Resize by exact pixels or a preset aspect ratio — no uploads.', route: '/tools/resize' },
-  { icon: <ConvertIcon size={22} />, title: 'Batch Convert', desc: 'Convert and export multiple images at once. Coming soon.', route: '/editor' },
 ];
 
 const FEATURE_CARDS = [
@@ -132,7 +131,7 @@ export function HomePage({ onNavigate }: Props) {
             "@type": "HowToStep",
             "position": 2,
             "name": "Choose Your Shape",
-            "text": "Select a circle image mask, heart, star, or any of 45+ shapes. Apply filter presets and effects for a unique look."
+            "text": "Select a circle image mask, heart, star, or any of 50+ shapes. Apply filter presets and effects for a unique look."
           },
           {
             "@type": "HowToStep",
@@ -160,7 +159,7 @@ export function HomePage({ onNavigate }: Props) {
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Any",
         "featureList": [
-          "45+ shape masks (circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle)",
+          "50+ shape masks (circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle)",
           "Real-time canvas preview with zoom and pan",
           "Adjustment controls: scale, rotation, offset X/Y",
           "Filter presets: B&W, Sepia, Vintage, Cool, Warm",
@@ -174,7 +173,7 @@ export function HomePage({ onNavigate }: Props) {
         ],
         "mainEntity": [
           { "@type": "Question", "name": "How can I turn a picture into a circle without downloading software?", "acceptedAnswer": { "@type": "Answer", "text": "Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures, round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. No software or signup needed." } },
-          { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 45+ preset shapes." } },
+          { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 50+ preset shapes." } },
           { "@type": "Question", "name": "What formats can I export my shape image to?", "acceptedAnswer": { "@type": "Answer", "text": "You can export your shape image as PNG (lossless with transparency), WebP (best compression), JPEG (smallest file), or SVG (vector mask). Set custom dimensions up to 4000 px for crisp retina-quality results." } },
           { "@type": "Question", "name": "Does this work on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, crop a pic in circle, and share directly. Works in Chrome, Safari, Firefox, and Edge on any screen size." } },
           { "@type": "Question", "name": "Is my data safe when I upload images?", "acceptedAnswer": { "@type": "Answer", "text": "Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos." } },
@@ -325,7 +324,7 @@ export function HomePage({ onNavigate }: Props) {
               <div>
                 <h3>Choose Your Shape</h3>
                 <p>
-                  Select a circle image mask, heart, star, or any of 45+ shapes. Apply filter presets and effects for a unique look.
+                  Select a circle image mask, heart, star, or any of 50+ shapes. Apply filter presets and effects for a unique look.
                 </p>
               </div>
             </div>
@@ -422,7 +421,7 @@ export function HomePage({ onNavigate }: Props) {
           <div className="faq-list" style={{ maxWidth: 640, marginInline: 'auto' }}>
             {[
               { q: 'How can I turn a picture into a circle without downloading software?', a: <>Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. No software or signup needed. <a href="/learn">View the full tutorial →</a></> },
-              { q: 'Can I cut out a shape from an image for free?', a: <>Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.</> },
+              { q: 'Can I cut out a shape from an image for free?', a: <>Yes. You can <a href="/learn">cut out shape from image</a> completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 50+ preset shapes.</> },
               { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as PNG (lossless with transparency — ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Set custom dimensions up to 4000 px for crisp retina-quality results.' },
               { q: 'Does this work on mobile?', a: <>Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly — all from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.</> },
               { q: 'Is my data safe when I upload images?', a: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos. Your privacy is guaranteed by the architecture of the tool itself.' },
@@ -440,23 +439,64 @@ export function HomePage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="page-section" style={{ background: '#111', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 320 }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: 720 }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', marginBottom: 16, letterSpacing: '-0.03em' }}>
-            Ready to shape your photo for free?
+      {/* CTA + TOOLS */}
+      <section className="page-section" style={{ borderTop: '1px solid var(--color-border)' }}>
+        <div className="container" style={{ textAlign: 'center', maxWidth: 860 }}>
+          <div className="eyebrow" style={{ marginBottom: 12 }}>Free Tools · No Account Needed</div>
+          <h2 className="display-lg" style={{ marginBottom: 12 }}>
+            Everything you need to edit images for free
           </h2>
-          <p style={{ fontSize: 18, color: '#999', marginBottom: 32 }}>
-            Open the editor and start creating in seconds. No account required.
+          <p className="text-muted" style={{ fontSize: 18, marginBottom: 40, lineHeight: 1.6 }}>
+            Shape, compress, and resize — all in your browser. 100% private.
           </p>
-          <a
-            href="/editor"
-            className="btn btn-primary btn-lg"
-            onClick={(e) => nav(e, '/editor')}
-            style={{ padding: '16px 28px', fontSize: 16 }}
-          >
-            Open Shape Editor <ArrowRightIcon size={18} />
-          </a>
+
+          <div className="feature-grid" style={{ maxWidth: 860, marginInline: 'auto', marginBottom: 32 }}>
+            {[
+              {
+                icon: <ShapesIcon size={22} />,
+                title: 'Shape Editor',
+                desc: 'Crop into circle, heart, star & 50+ shapes. Add effects, borders, and export as PNG, WebP, SVG.',
+                route: '/editor',
+                label: 'Open Editor',
+                primary: true,
+              },
+              {
+                icon: <CompressIcon size={22} />,
+                title: 'Compress Image',
+                desc: 'Shrink JPEG, WebP & PNG file size with a live quality preview. Fast, private, free.',
+                route: '/tools/compress',
+                label: 'Open Tool',
+                primary: false,
+              },
+              {
+                icon: <ResizeIcon size={22} />,
+                title: 'Resize Image',
+                desc: 'Resize photos by exact pixel dimensions or preset aspect ratios — no uploads.',
+                route: '/tools/resize',
+                label: 'Open Tool',
+                primary: false,
+              },
+            ].map((t) => (
+              <a
+                key={t.title}
+                href={t.route}
+                className="feature-card"
+                onClick={(e) => nav(e, t.route)}
+                style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}
+              >
+                <div className="icon" style={t.primary ? { background: 'var(--color-accent)', color: '#fff' } : {}}>{t.icon}</div>
+                <h3>{t.title}</h3>
+                <p>{t.desc}</p>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 'auto', paddingTop: 12, fontSize: 13, fontWeight: 600, color: 'var(--color-accent)' }}>
+                  {t.label} <ArrowRightIcon size={14} />
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <p className="text-muted" style={{ fontSize: 13 }}>
+            No account needed · 100% private · Works in your browser
+          </p>
         </div>
       </section>
     </main>

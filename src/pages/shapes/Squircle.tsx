@@ -25,7 +25,8 @@ export function SquircleShapePage({ onNavigate }: Props) {
         "description": "Free online tool to crop images into squircle shapes",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/squircle" }
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
+          { "@type": "ListItem", "position": 3, "name": "Squircle Cropper", "item": "https://changeimageshape.com/shapes/squircle" }
         ]}
       });
       document.head.appendChild(script);

@@ -25,7 +25,8 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
         "description": "Free online tool to crop images into rounded squares",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes/rounded-square" }
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
+          { "@type": "ListItem", "position": 3, "name": "Rounded Square Cropper", "item": "https://changeimageshape.com/shapes/rounded-square" }
         ]}
       });
       document.head.appendChild(script);

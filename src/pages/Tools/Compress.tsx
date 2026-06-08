@@ -46,7 +46,26 @@ export function CompressPage({ onNavigate }: Props) {
       description: 'Free online image compressor. Reduce JPEG, WebP, and PNG file size in your browser. 100% private, no uploads.',
     });
     document.head.appendChild(script);
-    return () => { document.getElementById(id)?.remove(); };
+
+    // BreadcrumbList
+    const bc = document.createElement('script');
+    bc.id = `${id}-breadcrumb`;
+    bc.type = 'application/ld+json';
+    bc.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://changeimageshape.com/tools' },
+        { '@type': 'ListItem', position: 3, name: 'Compress Image', item: 'https://changeimageshape.com/tools/compress' },
+      ],
+    });
+    document.head.appendChild(bc);
+
+    return () => {
+      document.getElementById(id)?.remove();
+      document.getElementById(`${id}-breadcrumb`)?.remove();
+    };
   }, []);
 
   // Render the source image onto a canvas at native size and encode at the chosen quality.
@@ -267,6 +286,64 @@ export function CompressPage({ onNavigate }: Props) {
           <p className="text-muted" style={{ fontSize: 13, textAlign: 'center', marginTop: 28 }}>
             Need to crop into a shape too? <a href="/editor" onClick={(e) => nav(e, '/editor')}>Open the Shape Editor →</a>
           </p>
+        </div>
+      </section>
+
+      {/* SEO content section */}
+      <section className="page-section" style={{ paddingTop: 40, borderTop: '1px solid var(--color-border)' }}>
+        <div className="container-narrow">
+          <h2 style={{ fontSize: 22, marginBottom: 16 }}>How to Compress an Image Online for Free</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            Drop your JPEG, WebP, or PNG onto the tool above, choose your output format, and drag the quality
+            slider until the live "Compressed" size sits under your target. The preview updates in real time
+            so you can judge quality before downloading. No signup, no watermark — and your file never leaves
+            your device.
+          </p>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Compress an Image to a Specific File Size (20KB, 50KB, 100KB)</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 12 }}>
+            Government forms, job portals, and upload fields often enforce strict file-size limits. Here are
+            the typical quality settings to hit common targets with JPEG:
+          </p>
+          <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
+            <li><strong style={{ color: 'var(--color-text)' }}>Under 20 KB</strong> — quality 30–45. Best on a resized (smaller) image.</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>Around 50 KB</strong> — quality 50–65 for a standard photo.</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>Around 100 KB</strong> — quality 65–80.</li>
+            <li><strong style={{ color: 'var(--color-text)' }}>Around 200 KB</strong> — quality 80–90.</li>
+          </ul>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            For very small targets, <a href="/tools/resize" onClick={(e) => nav(e, '/tools/resize')}>resize the pixel dimensions first</a> — fewer
+            pixels means more visual quality per KB at any compression level.
+          </p>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Compress an Image Without Losing Quality</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            Use <strong>WebP at quality 75–85</strong> for the best balance of size and sharpness — WebP typically
+            produces 25–34% smaller files than JPEG at equivalent visual quality. For photos that must stay
+            as JPEG, quality 80 is a safe default. For logos and screenshots with flat colors, PNG re-encode
+            at 100 quality keeps text and edges perfectly sharp.
+          </p>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Frequently Asked Questions</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {[
+              { q: 'Is this image compressor free?', a: 'Yes — completely free, no account, no watermark, and no limits on how many images you compress.' },
+              { q: 'Does my image get uploaded to a server?', a: 'No. Everything runs in your browser using the HTML5 Canvas API. Your image never leaves your device.' },
+              { q: 'Which format gives the smallest file size?', a: 'WebP produces the smallest files for photos while keeping quality high. JPEG is the most compatible option for social media and email.' },
+              { q: 'Can I compress a PNG without losing the transparent background?', a: 'Yes — select PNG or WebP as the output format. Both preserve transparency. JPEG removes transparency and replaces it with a white background.' },
+            ].map(({ q, a }) => (
+              <div key={q} style={{ padding: '16px 20px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12 }}>
+                <p style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>{q}</p>
+                <p style={{ fontSize: 14, color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.6 }}>{a}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <a href="/tools/resize" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/resize')}>Resize an Image →</a>
+            <a href="/editor" className="btn btn-secondary" onClick={(e) => nav(e, '/editor')}>Crop into a Shape →</a>
+            <a href="/blog/compress-image-to-50kb" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/compress-image-to-50kb')}>Compression Guide →</a>
+          </div>
         </div>
       </section>
     </main>

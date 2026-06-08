@@ -182,7 +182,7 @@ export const POSTS: BlogPost[] = [
 
         <h2>Change a Photo Into Any Shape</h2>
         <p>
-          Beyond circles, our shape changer includes 45+ masks across six categories:
+          Beyond circles, our shape changer includes 50+ masks across six categories:
         </p>
         <ul>
           <li><strong>Popular</strong> — circle, heart, star, hexagon</li>
@@ -302,6 +302,8 @@ export const POSTS: BlogPost[] = [
           <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
           <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
           <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
+          <li><a href="/shapes/circle">Circle Image Cropper — dedicated circle tool</a></li>
+          <li><a href="/tools/crop-image-circle-profile-picture">Crop Circle Image for Profile Picture — step-by-step guide</a></li>
         </ul>
       </>
     ),
@@ -379,6 +381,7 @@ export const POSTS: BlogPost[] = [
           <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
           <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
           <li><a href="/shapes/heart">Heart Shape Image Editor</a> — dedicated heart cropping tool</li>
+          <li><a href="/tools/crop-image-heart-shape">Crop Image into Heart Shape — step-by-step guide</a></li>
         </ul>
       </>
     ),
@@ -456,6 +459,7 @@ export const POSTS: BlogPost[] = [
           <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
           <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
           <li><a href="/shapes/star">Star Shape Image Editor</a> — explore all star variations</li>
+          <li><a href="/tools/crop-image-star-shape">Crop Image to Star Shape — step-by-step guide</a></li>
         </ul>
       </>
     ),
@@ -530,9 +534,10 @@ export const POSTS: BlogPost[] = [
 
         <h2>Related Guides</h2>
         <ul>
-          <li><a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a></li>
+          <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
           <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
           <li><a href="/shapes/hexagon">Hexagon Image Cropper</a> — dedicated hexagon tool</li>
+          <li><a href="/tools/crop-image-hexagon">Crop Image to Hexagon — step-by-step guide</a></li>
         </ul>
       </>
     ),
@@ -805,7 +810,7 @@ export const POSTS: BlogPost[] = [
 
         <h2>1. Change Image Shape — Best Overall</h2>
         <p>
-          <strong>Our tool</strong> (<a href="/">Change Image Shape</a>) offers 45+ built-in shapes including
+          <strong>Our tool</strong> (<a href="/">Change Image Shape</a>) offers 50+ built-in shapes including
           circle, heart, star, hexagon, triangle, diamond, and organic blobs. Key advantages:
         </p>
         <ul>
@@ -839,7 +844,7 @@ export const POSTS: BlogPost[] = [
         <h2>Why Choose Change Image Shape?</h2>
         <p>
           For a dedicated shape masking tool, Change Image Shape wins on <strong>privacy</strong> (no uploads),
-          <strong>variety</strong> (45+ shapes), and <strong>price</strong> (completely free with
+          <strong>variety</strong> (50+ shapes), and <strong>price</strong> (completely free with
           no hidden tiers). If you need full graphic design with templates, Canva is a better fit. But for pure
           shape masking — especially with privacy in mind — our tool is unmatched.
         </p>

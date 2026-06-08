@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { SHAPES, SHAPE_CATEGORIES, getShapeById, generateBlobPath, type CategoryName } from '../shapes';
 import { showToast, useMediaQuery, useDebouncedCallback } from '../hooks';
-import { loadImage, compressPng, triggerDownload, formatBytes } from '../image-utils';
+import { loadImage, compressPng, encodeJpegWasm, encodeWebpWasm, triggerDownload, formatBytes } from '../image-utils';
+import { useEncodeWorker } from '../useEncodeWorker';
+import { useEditorHistory } from '../useEditorHistory';
 import {
   UploadIcon, DownloadIcon, PlusIcon, ZoomInIcon, ZoomOutIcon, FitIcon,
   ShapesIcon, SlidersIcon, SparklesIcon, ImageIcon, CloseIcon,
@@ -321,6 +323,34 @@ export function EditorPage() {
   const [mobileTab, setMobileTab] = useState<MobileTab | null>(null);
   const [pendingShapeId, setPendingShapeId] = useState<string>('square');
   const [rightTab, setRightTab] = useState<'adjust' | 'design' | 'export'>('adjust');
+  // Batch export progress  { done: number; total: number } | null
+  const [batchProgress, setBatchProgress] = useState<{ done: number; total: number } | null>(null);
+
+  // Web Worker encoder (prevents UI freeze on large files)
+  const { encode: workerEncode } = useEncodeWorker();
+
+  // IndexedDB history — restore sessions on mount
+  const { persist: persistToHistory } = useEditorHistory({
+    onRestore: (items) => {
+      if (images.length > 0) return; // don't overwrite live session
+      const restored = items.map((it) => ({
+        id: it.id,
+        name: it.name,
+        src: it.src,
+        img: it.img,
+        shapeId: it.shapeId,
+        customSvgPath: it.customSvgPath,
+        adjust: it.adjust as AdjustConfig,
+        effects: it.effects as EffectConfig,
+        bg: it.bg as BgConfig,
+      }));
+      if (restored.length) {
+        setImages(restored as ImageItem[]);
+        setActiveId(restored[0].id);
+        showToast(`Restored ${restored.length} session${restored.length > 1 ? 's' : ''} from history`, 'info', 3500);
+      }
+    },
+  });
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const exportPreviewRef = useRef<HTMLCanvasElement>(null);
@@ -639,23 +669,29 @@ export function EditorPage() {
       blob = svgBlob;
       ext = 'svg';
       mime = 'image/svg+xml';
+    } else if (exportFormat === 'jpeg') {
+      // Use WASM MozJPEG via worker for best quality
+      const quality = Math.round(effectiveQuality(exportQuality));
+      blob = await workerEncode(canvas, 'jpeg', quality, false)
+        .catch(() => encodeJpegWasm(canvas, quality));
+      ext = 'jpg'; mime = 'image/jpeg';
+    } else if (exportFormat === 'webp') {
+      const quality = Math.round(effectiveQuality(exportQuality));
+      blob = await workerEncode(canvas, 'webp', quality, false)
+        .catch(() => encodeWebpWasm(canvas, quality));
+      ext = 'webp'; mime = 'image/webp';
     } else {
-      mime = exportFormat === 'jpeg' ? 'image/jpeg' : `image/${exportFormat}`;
-      ext = exportFormat === 'jpeg' ? 'jpg' : exportFormat;
-      if (exportFormat === 'png') {
-        // For PNG, convert slider value (0-120) to quality (100-0)
-        const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
-        blob = await compressPng(canvas, pngQuality, item.bg.type === 'transparent');
-      } else {
-        const q = (exportFormat === 'jpeg' || exportFormat === 'webp') ? effectiveQuality(exportQuality) / 100 : undefined;
-        blob = await new Promise(res => canvas.toBlob(b => res(b), mime, q));
-      }
+      // PNG
+      const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
+      blob = await workerEncode(canvas, 'png', pngQuality, item.bg.type === 'transparent')
+        .catch(() => compressPng(canvas, pngQuality, item.bg.type === 'transparent'));
+      ext = 'png'; mime = 'image/png';
     }
+
     if (!blob) return null;
-    // Generate preview from the actual blob (shows compression if applied)
     const previewUrl = URL.createObjectURL(blob);
     return { blob, ext, mime, previewUrl };
-  }, [exportFormat, exportQuality, exportWidth, exportHeight]);
+  }, [exportFormat, exportQuality, exportWidth, exportHeight, workerEncode]);
 
   // Drop zone
   const onDropFiles = useCallback((e: React.DragEvent) => {
@@ -792,12 +828,21 @@ export function EditorPage() {
     if (!result) { showToast('Download failed', 'danger'); return; }
     const filename = `changeimageshape.com-${active.name.replace(/\.[^.]+$/, '')}-${exportWidth}x${exportHeight}.${result.ext}`;
     triggerDownload(result.blob, filename);
-  }, [active, renderForExport, exportWidth, exportHeight]);
+    // Persist to IndexedDB history
+    persistToHistory(active.id, active.name, active.src, {
+      shapeId: active.shapeId,
+      customSvgPath: active.customSvgPath,
+      adjust: active.adjust,
+      effects: active.effects,
+      bg: active.bg,
+    });
+  }, [active, renderForExport, exportWidth, exportHeight, persistToHistory]);
 
   // Download all as ZIP
   const downloadAllAsZip = useCallback(async () => {
     if (!images.length) return;
     try {
+      setBatchProgress({ done: 0, total: images.length });
       const JSZip = (await import('jszip')).default;
       const zip = new JSZip();
       const outW = exportWidth;
@@ -807,37 +852,51 @@ export function EditorPage() {
         const tmp = document.createElement('canvas');
         tmp.width = outW; tmp.height = outH;
         const tctx = tmp.getContext('2d');
-        if (!tctx) continue;
+        if (!tctx) { setBatchProgress(p => p ? { ...p, done: p.done + 1 } : null); continue; }
         renderItem(item, tctx, outW, outH);
         let blob: Blob | null;
         let ext: string;
         if (exportFormat === 'svg') {
           blob = generateSvgBlob(tmp, item);
           ext = 'svg';
+        } else if (exportFormat === 'jpeg') {
+          const quality = Math.round(effectiveQuality(exportQuality));
+          blob = await workerEncode(tmp, 'jpeg', quality, false).catch(() => encodeJpegWasm(tmp, quality));
+          ext = 'jpg';
+        } else if (exportFormat === 'webp') {
+          const quality = Math.round(effectiveQuality(exportQuality));
+          blob = await workerEncode(tmp, 'webp', quality, false).catch(() => encodeWebpWasm(tmp, quality));
+          ext = 'webp';
         } else {
-          const mime = `image/${exportFormat}`;
-          ext = exportFormat === 'jpeg' ? 'jpg' : exportFormat;
-          if (exportFormat === 'png') {
-            // For PNG, convert slider value (0-120) to quality (100-0)
-            const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
-            blob = await compressPng(tmp, pngQuality, item.bg.type === 'transparent');
-          } else {
-            const q = exportFormat === 'jpeg' || exportFormat === 'webp' ? effectiveQuality(exportQuality) / 100 : undefined;
-            blob = await new Promise(res => tmp.toBlob(b => res(b), mime, q));
-          }
+          const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
+          blob = await workerEncode(tmp, 'png', pngQuality, item.bg.type === 'transparent')
+            .catch(() => compressPng(tmp, pngQuality, item.bg.type === 'transparent'));
+          ext = 'png';
         }
         if (blob) {
           const safeName = item.name.replace(/\.[^.]+$/, '').replace(/[^\w\-]+/g, '_') || `image-${i + 1}`;
           zip.file(`${safeName}-mask.${ext}`, blob);
         }
+        setBatchProgress({ done: i + 1, total: images.length });
+
+        // Persist each item to IndexedDB history during batch export
+        persistToHistory(item.id, item.name, item.src, {
+          shapeId: item.shapeId,
+          customSvgPath: item.customSvgPath,
+          adjust: item.adjust,
+          effects: item.effects,
+          bg: item.bg,
+        });
       }
-      const out = await zip.generateAsync({ type: 'blob' });
+      const out = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
       triggerDownload(out, `changeimageshape.com-${new Date().toISOString().slice(0, 10)}.zip`);
       showToast(`Exported ${images.length} images as ZIP`, 'success');
-    } catch (e) {
+    } catch {
       showToast('ZIP export failed', 'danger');
+    } finally {
+      setBatchProgress(null);
     }
-  }, [images, exportFormat, exportQuality, exportWidth, exportHeight]);
+  }, [images, exportFormat, exportQuality, exportWidth, exportHeight, workerEncode, persistToHistory]);
 
   // ============================================
   // TEMPLATE LOADING (from URL hash query, once)
@@ -1180,9 +1239,29 @@ export function EditorPage() {
         <DownloadIcon size={16} /> Export current
       </button>
       {images.length > 1 && (
-        <button className="btn btn-secondary btn-block" onClick={downloadAllAsZip} style={{ marginTop: 8 }}>
-          Export all as ZIP ({images.length})
-        </button>
+        <>
+          <button
+            className="btn btn-secondary btn-block"
+            onClick={downloadAllAsZip}
+            disabled={batchProgress !== null}
+            style={{ marginTop: 8, position: 'relative', overflow: 'hidden' }}
+          >
+            {batchProgress ? (
+              <>
+                <span style={{ position: 'relative', zIndex: 1 }}>
+                  Exporting {batchProgress.done}/{batchProgress.total}…
+                </span>
+                <span
+                  style={{
+                    position: 'absolute', inset: 0, left: 0, top: 0,
+                    width: `${(batchProgress.done / batchProgress.total) * 100}%`,
+                    background: 'var(--color-accent)', opacity: 0.18, transition: 'width 0.3s',
+                  }}
+                />
+              </>
+            ) : `Export all as ZIP (${images.length})`}
+          </button>
+        </>
       )}
     </>
   );

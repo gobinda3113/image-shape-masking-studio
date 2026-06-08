@@ -13,40 +13,75 @@ export function BlogPostPage({ slug }: Props) {
     const found = POSTS.find(p => p.slug === slug);
     setPost(found || null);
     if (found) {
-      document.title = `${found.title} — Change Image Shape`;
-      const descEl = document.querySelector('meta[name="description"]');
-      if (descEl) descEl.setAttribute('content', found.desc);
+      // Title — kept short (no brand suffix) to prevent SERP truncation
+      document.title = `${found.title} | Change Image Shape`;
+      const setAttr = (sel: string, attr: string, val: string) => {
+        const el = document.querySelector(sel);
+        if (el) el.setAttribute(attr, val);
+      };
+      const url = `https://changeimageshape.com/blog/${found.slug}`;
+      setAttr('meta[name="description"]', 'content', found.desc);
+      setAttr('link[rel="canonical"]', 'href', url);
+      setAttr('meta[property="og:title"]', 'content', found.title);
+      setAttr('meta[property="og:description"]', 'content', found.desc);
+      setAttr('meta[property="og:url"]', 'content', url);
+      setAttr('meta[name="twitter:title"]', 'content', found.title);
+      setAttr('meta[name="twitter:description"]', 'content', found.desc);
+
+      // Remove stale schema from previous post navigation
+      document.getElementById('blogpost-schema')?.remove();
+      document.getElementById('blogpost-breadcrumb-schema')?.remove();
 
       // BlogPosting schema
-      const existing = document.getElementById('blogpost-schema');
-      if (!existing) {
-        const script = document.createElement('script');
-        script.id = 'blogpost-schema';
-        script.type = 'application/ld+json';
-        script.textContent = JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          "headline": found.title,
-          "description": found.desc,
-          "datePublished": found.date,
-          "author": {
-            "@type": "Person",
-            "name": "Gobinda",
-            "url": "https://changeimageshape.com/about"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Change Image Shape",
-            "url": "https://changeimageshape.com"
-          },
-          "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `https://changeimageshape.com/blog/${found.slug}`
-          }
-        });
-        document.head.appendChild(script);
-      }
+      const script = document.createElement('script');
+      script.id = 'blogpost-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: found.title,
+        description: found.desc,
+        datePublished: found.date,
+        dateModified: found.date,
+        url,
+        author: {
+          '@type': 'Person',
+          name: 'Gobinda Adhikari',
+          url: 'https://changeimageshape.com/about',
+          sameAs: ['https://github.com/gobinda3113', 'https://gobindaadhikari.com.np/'],
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Change Image Shape',
+          url: 'https://changeimageshape.com',
+          logo: { '@type': 'ImageObject', url: 'https://changeimageshape.com/og-image.png' },
+        },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        image: 'https://changeimageshape.com/og-image.png',
+        inLanguage: 'en-US',
+      });
+      document.head.appendChild(script);
+
+      // BreadcrumbList schema for blog posts
+      const breadcrumbScript = document.createElement('script');
+      breadcrumbScript.id = 'blogpost-breadcrumb-schema';
+      breadcrumbScript.type = 'application/ld+json';
+      breadcrumbScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://changeimageshape.com/blog' },
+          { '@type': 'ListItem', position: 3, name: found.title, item: url },
+        ],
+      });
+      document.head.appendChild(breadcrumbScript);
     }
+    // Cleanup schemas on unmount / slug change
+    return () => {
+      document.getElementById('blogpost-schema')?.remove();
+      document.getElementById('blogpost-breadcrumb-schema')?.remove();
+    };
   }, [slug]);
 
   if (!post) {
@@ -66,11 +101,23 @@ export function BlogPostPage({ slug }: Props) {
     <main>
       <article className="page-section">
         <div className="container" style={{ maxWidth: 720 }}>
-          <a href="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 24, fontSize: 15, color: 'var(--color-accent)', textDecoration: 'none', fontWeight: 500 }}>← Back to blog</a>
+          {/* Breadcrumb nav */}
+          <nav aria-label="Breadcrumb" style={{ marginBottom: 24 }}>
+            <ol style={{ listStyle: 'none', display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-text-muted)', flexWrap: 'wrap' }}>
+              <li><a href="/" style={{ color: 'var(--color-text-muted)' }}>Home</a></li>
+              <li style={{ margin: '0 2px', color: 'var(--color-text-subtle)' }}>/</li>
+              <li><a href="/blog" style={{ color: 'var(--color-text-muted)' }}>Blog</a></li>
+              <li style={{ margin: '0 2px', color: 'var(--color-text-subtle)' }}>/</li>
+              <li aria-current="page" style={{ color: 'var(--color-text)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 260 }}>{post.title}</li>
+            </ol>
+          </nav>
+
           <div className="meta" style={{ marginBottom: 12, fontSize: 13, color: 'var(--color-text-subtle)' }}>
             <span>{post.date}</span>
             <span style={{ margin: '0 8px' }}>·</span>
             <span>{post.readTime}</span>
+            <span style={{ margin: '0 8px' }}>·</span>
+            <span>By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a></span>
           </div>
           <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 40 }}>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -88,6 +135,14 @@ export function BlogPostPage({ slug }: Props) {
           </div>
           <div className="blog-content">
             {post.content}
+          </div>
+
+          {/* Post footer */}
+          <div style={{ marginTop: 48, paddingTop: 32, borderTop: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+            <div style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
+              Written by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>
+            </div>
+            <a href="/blog" style={{ fontSize: 14, color: 'var(--color-accent)', fontWeight: 500 }}>← All articles</a>
           </div>
         </div>
       </article>

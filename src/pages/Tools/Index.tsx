@@ -1,12 +1,12 @@
-import { CompressIcon, ResizeIcon, ConvertIcon, ArrowRightIcon } from '../../Icons';
+import { CompressIcon, ResizeIcon, ArrowRightIcon } from '../../Icons';
 import { Breadcrumbs } from '../../components/Layout';
+import { USE_CASE_PAGES } from '../usecases/data';
 
 interface Props { onNavigate: (r: string) => void; }
 
 const TOOLS = [
   { icon: <CompressIcon size={28} />, title: 'Compress Image', desc: 'Shrink JPEG, WebP & PNG file size with a live quality preview. Fast, private, free.', route: '/tools/compress' },
   { icon: <ResizeIcon size={28} />, title: 'Resize Image', desc: 'Resize photos by exact pixel dimensions or preset aspect ratios — no uploads.', route: '/tools/resize' },
-  { icon: <ConvertIcon size={28} />, title: 'Batch Convert', desc: 'Convert and export multiple images at once in different formats. Coming soon.', route: '/editor' },
 ];
 
 export function ToolsIndexPage({ onNavigate }: Props) {
@@ -19,13 +19,13 @@ export function ToolsIndexPage({ onNavigate }: Props) {
           <Breadcrumbs route="/tools" onNavigate={onNavigate} />
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <div className="eyebrow" style={{ marginBottom: 12 }}>Free Online Tools · 100% Private</div>
-            <h1 className="display-md" style={{ marginBottom: 12 }}>Image Tools</h1>
+            <h1 className="display-md" style={{ marginBottom: 12 }}>Free Online Image Tools — Compress, Resize &amp; Crop Shapes</h1>
             <p className="text-muted" style={{ fontSize: 17 }}>
               Fast, free utilities that run entirely in your browser. No uploads, no signup, no servers.
             </p>
           </div>
 
-          <div className="feature-grid">
+          <div className="feature-grid" style={{ marginBottom: 56 }}>
             {TOOLS.map((t) => (
               <a
                 key={t.title}
@@ -42,6 +42,34 @@ export function ToolsIndexPage({ onNavigate }: Props) {
                 </span>
               </a>
             ))}
+          </div>
+
+          {/* Popular Workflows — links all use-case pages (previously orphaned) */}
+          <div>
+            <h2 style={{ fontSize: 20, marginBottom: 8 }}>Popular Shape Workflows</h2>
+            <p className="text-muted" style={{ fontSize: 15, marginBottom: 20 }}>
+              Step-by-step guides for the most common image cropping tasks.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+              {USE_CASE_PAGES.map((p) => (
+                <a
+                  key={p.slug}
+                  href={`/tools/${p.slug}`}
+                  onClick={(e) => nav(e, `/tools/${p.slug}`)}
+                  style={{
+                    display: 'block', padding: '16px 20px', borderRadius: 12,
+                    border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)',
+                    textDecoration: 'none', color: 'inherit',
+                  }}
+                >
+                  <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 4, color: 'var(--color-text)' }}>{p.h1}</p>
+                  <p style={{ fontSize: 13, color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.5 }}>{p.desc.slice(0, 80)}…</p>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, marginTop: 8, fontSize: 12, fontWeight: 600, color: 'var(--color-accent)' }}>
+                    View guide <ArrowRightIcon size={12} />
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -11,17 +11,31 @@ const BASE = 'https://changeimageshape.com';
 const today = new Date().toISOString().slice(0, 10);
 const ogImage = `${BASE}/og-image.png`;
 
+// Long-tail use-case routes (keep in sync with src/pages/usecases/data.ts)
+const USE_CASE_SLUGS = [
+  'crop-image-circle-profile-picture',
+  'make-logo-circle',
+  'crop-image-heart-shape',
+  'crop-image-hexagon',
+  'crop-image-star-shape',
+  'crop-image-square-instagram',
+  'remove-background-shape-mask',
+];
+
 const ROUTES = [
   { path: '/', priority: '1.0', freq: 'weekly' },
   { path: '/editor', priority: '0.9', freq: 'weekly' },
   { path: '/tools/compress', priority: '0.8', freq: 'monthly' },
   { path: '/tools/resize', priority: '0.8', freq: 'monthly' },
   { path: '/tools', priority: '0.8', freq: 'monthly' },
+  // Long-tail use-case pages
+  ...USE_CASE_SLUGS.map(slug => ({ path: `/tools/${slug}`, priority: '0.8', freq: 'monthly' })),
   { path: '/templates', priority: '0.8', freq: 'weekly' },
   { path: '/learn', priority: '0.7', freq: 'monthly' },
   { path: '/faq', priority: '0.6', freq: 'monthly' },
   { path: '/about', priority: '0.5', freq: 'monthly' },
   { path: '/contact', priority: '0.5', freq: 'monthly' },
+  { path: '/shapes', priority: '0.8', freq: 'monthly' },
   { path: '/shapes/circle', priority: '0.7', freq: 'monthly' },
   { path: '/shapes/heart', priority: '0.7', freq: 'monthly' },
   { path: '/shapes/star', priority: '0.7', freq: 'monthly' },

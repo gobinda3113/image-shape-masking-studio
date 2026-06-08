@@ -1,4 +1,23 @@
+import { useEffect } from 'react';
+
 export function PrivacyPage() {
+  useEffect(() => {
+    const bc = document.getElementById('privacy-bc-schema');
+    if (!bc) {
+      const s = document.createElement('script');
+      s.id = 'privacy-bc-schema';
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: 'https://changeimageshape.com/privacy' },
+        ],
+      });
+      document.head.appendChild(s);
+    }
+  }, []);
   return (
     <main>
       <section className="page-section">
@@ -27,6 +46,7 @@ export function PrivacyPage() {
 
             <h2>Third-party services</h2>
             <p><strong>Google Fonts</strong> — Font files are loaded from Google's servers. Your browser may connect to fonts.googleapis.com and fonts.gstatic.com to fetch font files. Google's privacy policy applies to those requests.</p>
+            <p><strong>Google Analytics</strong> — We use Google Analytics (GA4) to understand aggregate usage patterns such as page views and session counts. This data is anonymized and does not include your images or personal files. You can opt out using browser extensions like uBlock Origin or the Google Analytics Opt-out Add-on. Google's privacy policy applies.</p>
             <p>No other third-party scripts, embeds, or resources are loaded.</p>
 
             <h2>Data retention</h2>

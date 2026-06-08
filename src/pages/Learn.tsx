@@ -21,14 +21,14 @@ const TUTORIALS: Tutorial[] = [
     num: '01', title: 'Getting Started', desc: 'Upload your first image and apply a shape mask in under 60 seconds. Learn the core workflow.', time: '2 min read', level: 'Beginner',
     content: [
       { heading: 'Upload an image', text: 'Click the Upload button or drag-and-drop a JPG, PNG, or WebP file onto the canvas. The editor accepts up to 5 images at 25 MB each.' },
-      { heading: 'Choose a shape', text: 'Open the Shapes panel and browse 45+ presets. Click any shape to apply it as a mask — the shape clips your image instantly.' },
+      { heading: 'Choose a shape', text: 'Open the Shapes panel and browse 50+ presets. Click any shape to apply it as a mask — the shape clips your image instantly.' },
       { heading: 'Position your image', text: 'Drag inside the canvas to reposition your image within the mask. Use the Position controls for pixel-accurate placement.' },
       { heading: 'Export', text: 'Click Export, choose PNG (default), and download your masked image. Your first export is one click away.' },
     ],
     tip: 'Try the Heart shape for social profile pictures — it works well with centered portraits.',
   },
   {
-    num: '02', title: 'Mastering the Shape Library', desc: 'Browse 45+ presets across 6 categories. Find the perfect cutout shape for any project.', time: '3 min read', level: 'Beginner',
+    num: '02', title: 'Mastering the Shape Library', desc: 'Browse 50+ presets across 6 categories. Find the perfect cutout shape for any project.', time: '3 min read', level: 'Beginner',
     content: [
       { heading: 'Shape categories', text: 'The library is organized into Popular, Basic, Geometric, Stars, Symbols, and Organic. Each category groups related shapes for quick browsing.' },
       { heading: 'Popular shapes', text: 'Circle, Square, Heart, Star, Hexagon, Triangle, and Squircle — the most-used shapes are always visible first.' },
@@ -112,7 +112,7 @@ const TUTORIALS: Tutorial[] = [
 const STEPS_BY_TUTORIAL: Record<string, { name: string; text: string }[]> = {
   '01': [
     { name: 'Upload an image', text: 'Upload a JPG, PNG, or WebP file onto the canvas.' },
-    { name: 'Choose a shape', text: 'Select from 45+ preset shapes to apply as a mask.' },
+    { name: 'Choose a shape', text: 'Select from 50+ preset shapes to apply as a mask.' },
     { name: 'Position the image', text: 'Drag to reposition within the shape mask.' },
     { name: 'Export', text: 'Download as PNG, WebP, JPEG, or SVG.' },
   ],
@@ -259,23 +259,25 @@ export function LearnPage() {
           </div>
 
           <div className="tutorial-grid">
-            {TUTORIALS.map(t => (
-              <article
-                key={t.num}
-                className="tutorial-card"
-                onClick={() => open(t)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(t); } }}
-              >
-                <div className="num">{t.num} · {t.level}</div>
-                <h3>{t.title}</h3>
-                <p>{t.desc}</p>
-                <div className="meta">
-                  <span>{t.time}</span>
-                </div>
-              </article>
-            ))}
+            {TUTORIALS.map(t => {
+              const slug = Object.entries(TUTORIAL_SLUGS).find(([, v]) => v === t)?.[0] ?? '';
+              return (
+                <a
+                  key={t.num}
+                  href={slug ? `/learn/${slug}` : '#'}
+                  className="tutorial-card"
+                  onClick={(e) => { if (slug) { e.preventDefault(); open(t); } }}
+                  role="article"
+                >
+                  <div className="num">{t.num} · {t.level}</div>
+                  <h3>{t.title}</h3>
+                  <p>{t.desc}</p>
+                  <div className="meta">
+                    <span>{t.time}</span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
