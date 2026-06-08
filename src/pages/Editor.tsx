@@ -166,7 +166,7 @@ async function compressPng(canvas: HTMLCanvasElement, quality: number, preserveA
   return new Promise(res => tmp.toBlob(b => res(b), 'image/png'));
 }
 
-function generateSvgBlob(canvas: HTMLCanvasElement, item: ImageItem): Blob | null {
+function generateSvgBlob(canvas: HTMLCanvasElement, item: ImageItem): Blob {
   const outW = canvas.width;
   const outH = canvas.height;
   const dataUrl = canvas.toDataURL('image/png');
@@ -471,7 +471,7 @@ export function EditorPage() {
       }
     }
     if (added > 0) showToast(`Added ${added} image${added === 1 ? '' : 's'}`, 'success');
-  }, [activeId, pendingShapeId]);
+  }, [pendingShapeId]);
 
   const removeImage = useCallback((id: string) => {
     let nextActive: string | null = null;
@@ -812,7 +812,7 @@ export function EditorPage() {
     return () => {
       if (exportPreviewDataUrl) URL.revokeObjectURL(exportPreviewDataUrl);
     };
-  }, []);
+  }, [exportPreviewDataUrl]);
 
   // Also cleanup when closing the modal
   const closeExportModal = useCallback(() => {

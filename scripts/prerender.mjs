@@ -26,7 +26,8 @@ let server;
 function startServer() {
   return new Promise((resolve) => {
     server = createServer(async (req, res) => {
-      let filePath = join(DIST, req.url === '/' ? 'index.html' : req.url);
+      const safePath = req.url ? new URL(req.url, 'http://localhost').pathname : '/';
+      let filePath = join(DIST, safePath === '/' ? 'index.html' : safePath);
       if (!existsSync(filePath)) {
         filePath = join(DIST, 'index.html');
       }

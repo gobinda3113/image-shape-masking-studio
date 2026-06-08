@@ -6,7 +6,7 @@ interface TutorialStep {
   text: string;
 }
 
-interface Tutorial {
+export interface Tutorial {
   num: string;
   title: string;
   desc: string;

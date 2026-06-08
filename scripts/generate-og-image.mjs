@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, copyFileSync } from 'fs';
+import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { spawn } from 'child_process';
 import { createServer } from 'net';
