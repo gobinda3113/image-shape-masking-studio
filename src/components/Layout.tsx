@@ -268,19 +268,38 @@ export function Breadcrumbs({ route, onNavigate }: { route: string; onNavigate: 
   if (!info) return null;
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
 
-  // Support two-level breadcrumbs (Home → Parent → Current)
   const parentInfo = info.parent && info.parent !== '/' ? BREADCRUMB_MAP[info.parent] : null;
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+      ...(parentInfo && info.parent ? [{
+        '@type': 'ListItem', position: 2, name: parentInfo.label, item: `https://changeimageshape.com${info.parent}`
+      }] : []),
+      {
+        '@type': 'ListItem',
+        position: parentInfo ? 3 : 2,
+        name: info.label,
+        item: `https://changeimageshape.com${route}`
+      }
+    ]
+  };
+
   return (
-    <nav aria-label="Breadcrumb" className="breadcrumbs">
-      <ol>
-        <li><a href="/" onClick={(e) => nav(e, '/')}>Home</a></li>
-        {parentInfo && info.parent && (
-          <li><a href={info.parent} onClick={(e) => nav(e, info.parent!)}>{parentInfo.label}</a></li>
-        )}
-        <li aria-current="page">{info.label}</li>
-      </ol>
-    </nav>
+    <>
+      <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      <nav aria-label="Breadcrumb" className="breadcrumbs">
+        <ol>
+          <li><a href="/" onClick={(e) => nav(e, '/')}>Home</a></li>
+          {parentInfo && info.parent && (
+            <li><a href={info.parent} onClick={(e) => nav(e, info.parent!)}>{parentInfo.label}</a></li>
+          )}
+          <li aria-current="page">{info.label}</li>
+        </ol>
+      </nav>
+    </>
   );
 }
 

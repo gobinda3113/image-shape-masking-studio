@@ -172,6 +172,26 @@
     </image:image>
   </url>
   <url>
+    <loc>https://changeimageshape.com/privacy</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/terms</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://changeimageshape.com/shapes</loc>
     <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -386,16 +406,6 @@
     <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
-      <image:title>Change Image Shape</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://changeimageshape.com/legal</loc>
-    <lastmod>2026-06-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
     <image:image>
       <image:loc>https://changeimageshape.com/og-image.png</image:loc>
       <image:title>Change Image Shape</image:title>
