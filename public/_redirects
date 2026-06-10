@@ -1,1 +1,4 @@
+# Redirect www to non-www (301 permanent)
+https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
+
 /*    /index.html   200

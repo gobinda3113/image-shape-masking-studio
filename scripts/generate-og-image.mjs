@@ -10,7 +10,7 @@ const ROOT = join(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist');
 const PUBLIC = join(ROOT, 'public');
 
-const files = ['og-image.png', 'apple-touch-icon.png'];
+const files = ['og-image.png', 'apple-touch-icon.png', 'favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png'];
 
 for (const name of files) {
   const src = join(PUBLIC, name);
