@@ -54,7 +54,7 @@ export function BlogPostPage({ slug }: Props) {
           '@type': 'Organization',
           name: 'Change Image Shape',
           url: 'https://changeimageshape.com',
-          logo: { '@type': 'ImageObject', url: 'https://changeimageshape.com/og-image.png' },
+          logo: { '@type': 'ImageObject', url: 'https://changeimageshape.com/favicon-192x192.png' },
         },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         image: 'https://changeimageshape.com/og-image.png',
