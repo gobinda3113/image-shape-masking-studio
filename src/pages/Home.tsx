@@ -206,8 +206,8 @@ export function HomePage({ onNavigate }: Props) {
                 Open Shape Editor
                 <ArrowRightIcon size={16} />
               </a>
-              <a href="/templates" className="btn btn-secondary" onClick={(e) => nav(e, '/templates')}>
-                Browse Templates
+              <a href="/tools" className="btn btn-secondary" onClick={(e) => nav(e, '/tools')}>
+                Other Tools
               </a>
             </div>
             <div className="hero-meta">

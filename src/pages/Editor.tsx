@@ -255,7 +255,7 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, w: number, h
   ctx.filter = filters.length ? filters.join(' ') : 'none';
 
   const img = item.img;
-  const baseScale = Math.max(size / img.width, size / img.height);
+  const baseScale = Math.min(size / img.width, size / img.height);
   const userScale = item.adjust.scale / 100;
   const finalScale = baseScale * userScale;
   const drawW = img.width * finalScale;

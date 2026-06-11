@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { showToast, useDebouncedCallback } from '../../hooks';
+import { showToast, useDebouncedCallback, useMediaQuery } from '../../hooks';
 import { UploadIcon, DownloadIcon, CloseIcon } from '../../Icons';
 import {
   loadImageBlob, compressPng, triggerDownload, formatBytes, MAX_FILE_SIZE,
@@ -21,10 +21,20 @@ export function CompressPage({ onNavigate }: Props) {
   const [originalSize, setOriginalSize] = useState(0);
   const [format, setFormat] = useState<OutFormat>('jpeg');
   const [quality, setQuality] = useState(80);
+  const [showBackConfirm, setShowBackConfirm] = useState(false);
   const [estimatedSize, setEstimatedSize] = useState<number | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  const [naturalW, setNaturalW] = useState(0);
+  const [naturalH, setNaturalH] = useState(0);
+  const [width, setWidthState] = useState(0);
+  const [height, setHeightState] = useState(0);
+  const [widthInput, setWidthInput] = useState('');
+  const [heightInput, setHeightInput] = useState('');
+  const [aspectRatio, setAspectRatio] = useState(0);
+  const [lockAspect, setLockAspect] = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -67,27 +77,83 @@ export function CompressPage({ onNavigate }: Props) {
     };
   }, []);
 
-  // Render the source image onto a canvas at native size and encode at the chosen quality.
+  // Render the source image onto a canvas at the chosen size and encode.
   const encode = useCallback(async (): Promise<Blob | null> => {
-    if (!img) return null;
+    if (!img || width < 1 || height < 1) return null;
     const canvas = document.createElement('canvas');
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    // White matte for JPEG (no alpha support)
+    ctx.imageSmoothingQuality = 'high';
     if (format === 'jpeg') {
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, width, height);
     }
-    ctx.drawImage(img, 0, 0);
+    const fitScale = Math.min(width / img.naturalWidth, height / img.naturalHeight);
+    const drawW = Math.round(img.naturalWidth * fitScale);
+    const drawH = Math.round(img.naturalHeight * fitScale);
+    const dx = Math.round((width - drawW) / 2);
+    const dy = Math.round((height - drawH) / 2);
+    ctx.drawImage(img, dx, dy, drawW, drawH);
 
     if (format === 'png') {
       return compressPng(canvas, quality);
     }
     const mime = format === 'jpeg' ? 'image/jpeg' : 'image/webp';
     return new Promise(res => canvas.toBlob(b => res(b), mime, quality / 100));
-  }, [img, format, quality]);
+  }, [img, width, height, format, quality]);
+
+  const setWidth = useCallback((v: number) => { setWidthState(v); setWidthInput(String(v)); }, []);
+  const setHeight = useCallback((v: number) => { setHeightState(v); setHeightInput(String(v)); }, []);
+
+  const onWidthChange = useCallback((raw: string) => {
+    setWidthInput(raw);
+    const n = Number(raw);
+    if (!isNaN(n) && n >= 1) {
+      setWidthState(n);
+      if (lockAspect && aspectRatio > 0) {
+        const h = Math.max(1, Math.round(n / aspectRatio));
+        setHeightState(h);
+        setHeightInput(String(h));
+      }
+    }
+  }, [lockAspect, aspectRatio]);
+
+  const onHeightChange = useCallback((raw: string) => {
+    setHeightInput(raw);
+    const n = Number(raw);
+    if (!isNaN(n) && n >= 1) {
+      setHeightState(n);
+      if (lockAspect && aspectRatio > 0) {
+        const w = Math.max(1, Math.round(n * aspectRatio));
+        setWidthState(w);
+        setWidthInput(String(w));
+      }
+    }
+  }, [lockAspect, aspectRatio]);
+
+  const restoreWidth = useCallback(() => {
+    if (widthInput === '') setWidthInput(String(width));
+  }, [widthInput, width]);
+
+  const restoreHeight = useCallback(() => {
+    if (heightInput === '') setHeightInput(String(height));
+  }, [heightInput, height]);
+
+  const isMobile = useMediaQuery('(max-width: 560px)');
+
+  useEffect(() => {
+    if (format === 'jpeg' && (width !== naturalW || height !== naturalH)) {
+      setFormat('png');
+    }
+  }, [width, height, format, naturalW, naturalH]);
+
+  useEffect(() => {
+    if (lockAspect && width > 0 && height > 0) {
+      setAspectRatio(width / height);
+    }
+  }, [lockAspect]);
 
   // Live size estimate (debounced) + preview
   const debouncedEstimate = useDebouncedCallback(() => {
@@ -104,7 +170,7 @@ export function CompressPage({ onNavigate }: Props) {
 
   useEffect(() => {
     if (img) debouncedEstimate();
-  }, [img, format, quality, debouncedEstimate]);
+  }, [img, format, quality, width, height, debouncedEstimate]);
 
   // Cleanup preview URL on unmount
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, []);
@@ -124,6 +190,12 @@ export function CompressPage({ onNavigate }: Props) {
       setFileName(file.name);
       setOriginalSize(file.size);
       setEstimatedSize(null);
+      setNaturalW(loaded.naturalWidth);
+      setNaturalH(loaded.naturalHeight);
+      setWidth(loaded.naturalWidth);
+      setHeight(loaded.naturalHeight);
+      setAspectRatio(loaded.naturalWidth / loaded.naturalHeight);
+      setLockAspect(true);
       showToast('Image loaded', 'success');
     } catch {
       showToast(`Failed to load "${file.name}"`, 'danger');
@@ -159,7 +231,8 @@ export function CompressPage({ onNavigate }: Props) {
       if (!blob) { showToast('Compression failed', 'danger'); return; }
       const fmt = FORMATS.find(f => f.id === format)!;
       const base = fileName.replace(/\.[^.]+$/, '') || 'image';
-      triggerDownload(blob, `changeimageshape.com-${base}-compressed.${fmt.ext}`);
+      const dims = width !== naturalW || height !== naturalH ? `-${width}x${height}` : '';
+      triggerDownload(blob, `changeimageshape.com-${base}${dims}-compressed.${fmt.ext}`);
       showToast('Downloaded', 'success');
     } finally {
       setBusy(false);
@@ -172,14 +245,22 @@ export function CompressPage({ onNavigate }: Props) {
 
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
 
-  return (
-    <main>
-      <section className="page-section" style={{ paddingBottom: 32 }}>
-        <div className="container-narrow">
-          <div style={{ textAlign: 'center', marginBottom: 32 }}>
-            <div className="eyebrow" style={{ marginBottom: 12 }}>Free Tool · 100% Private</div>
-            <h1 className="display-md" style={{ marginBottom: 12 }}>Compress an Image Online</h1>
-            <p className="text-muted" style={{ fontSize: 17 }}>
+   return (
+    <>
+      {img && <div style={{ position: 'fixed', inset: 0, zIndex: 9998, background: 'var(--color-bg)' }} />}
+      <div style={img ? { position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', background: 'var(--color-bg)', overflow: 'hidden' } : {}}>
+        <main style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
+          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '12px 12px' : '12px 20px', overflow: 'hidden', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
+            <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
+              <div style={{ marginBottom: 4, marginLeft: -8 }}>
+                <button className="btn btn-ghost btn-sm" onClick={() => setShowBackConfirm(true)}>
+                  ← Back to Tools
+                </button>
+          </div>
+          <div style={{ textAlign: 'center', marginBottom: img ? 0 : 28 }}>
+            <div className="eyebrow" style={{ marginBottom: 8 }}>Free Tool · 100% Private</div>
+            <h1 className="display-md" style={{ marginBottom: 8 }}>Compress an Image Online</h1>
+            <p className="text-muted" style={{ fontSize: 16 }}>
               Shrink JPEG, WebP, or PNG file size right in your browser. No uploads, no signup, no quality lost to a server.
             </p>
           </div>
@@ -203,43 +284,72 @@ export function CompressPage({ onNavigate }: Props) {
               <input ref={fileInputRef} type="file" accept="image/*" onChange={onFileInput} style={{ display: 'none' }} />
             </div>
           ) : (
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                <span className="mono" style={{ fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fileName}</span>
-                <button className="btn btn-ghost btn-sm" onClick={reset} aria-label="Remove image">
-                  <CloseIcon size={16} /> Change
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8 }}>
+                <span className="mono" style={{ fontSize: isMobile ? 11 : 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1 }}>
+                  {fileName} · {naturalW}×{naturalH}
+                </span>
+                <button className="btn btn-secondary btn-sm" onClick={reset} aria-label="Remove image" style={{ flexShrink: 0, whiteSpace: 'nowrap', padding: isMobile ? '6px 10px' : undefined }}>
+                  <CloseIcon size={14} /> Change
                 </button>
               </div>
 
-              <div style={previewBoxStyle}>
-                {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: 360, borderRadius: 8 }} />}
+              <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                background: 'var(--color-bg-muted)', border: '1px solid var(--color-border)',
+                borderRadius: 12, padding: 12, overflow: 'hidden', minHeight: 0 }}>
+                {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 8 }} />}
               </div>
 
               {/* Before / after comparison */}
-              <div style={comparisonRowStyle}>
-                <div style={statBoxStyle}>
+              <div style={isMobile ? { display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap' } : { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginTop: 16 }}>
+                <div style={isMobile ? { flex: 1, textAlign: 'center', padding: '6px 4px', minWidth: 90, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 8 } : { textAlign: 'center', padding: '14px 8px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12 }}>
                   <div className="eyebrow">Original</div>
-                  <div style={{ fontSize: 20, fontWeight: 700 }}>{formatBytes(originalSize)}</div>
+                  <div style={{ fontSize: 15, fontWeight: 700 }}>{formatBytes(originalSize)}</div>
                 </div>
-                <div style={statBoxStyle}>
-                  <div className="eyebrow">Compressed</div>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--color-accent)' }}>
+                <div style={isMobile ? { flex: 1, textAlign: 'center', padding: '6px 4px', minWidth: 90, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 8 } : { textAlign: 'center', padding: '14px 8px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12 }}>
+                  <div className="eyebrow">New Size</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-accent)' }}>
                     {estimatedSize != null ? formatBytes(estimatedSize) : '…'}
                   </div>
                 </div>
-                <div style={statBoxStyle}>
-                  <div className="eyebrow">Saved</div>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: savings != null && savings > 0 ? 'var(--color-success, #16a34a)' : 'var(--color-text)' }}>
-                    {savings != null ? `${savings > 0 ? savings : 0}%` : '…'}
+                <div style={isMobile ? { flex: 1, textAlign: 'center', padding: '6px 4px', minWidth: 90, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 8 } : { textAlign: 'center', padding: '14px 8px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12 }}>
+                  <div className="eyebrow">Changes</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: savings != null ? (savings > 0 ? 'var(--color-success, #16a34a)' : savings < 0 ? 'var(--color-danger, #ef4444)' : 'var(--color-text)') : 'var(--color-text)' }}>
+                    {savings != null ? `${savings > 0 ? '-' : '+'}${Math.abs(savings)}%` : '…'}
                   </div>
                 </div>
               </div>
 
               {/* Controls */}
-              <div style={{ marginTop: 24 }}>
-                <div style={{ marginBottom: 18 }}>
-                  <label className="eyebrow" style={{ display: 'block', marginBottom: 8 }}>Format</label>
-                  <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ marginTop: 4 }}>
+                {/* Dimensions */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 6, alignItems: 'end', marginBottom: 4 }}>
+                  <div>
+                    <label className="eyebrow" htmlFor="c-w" style={{ display: 'block', marginBottom: 4 }}>Width (px)</label>
+                    <input id="c-w" className="input-base" type="number" min={1} value={widthInput} onChange={(e) => onWidthChange(e.target.value)} onBlur={restoreWidth} />
+                  </div>
+                  <button
+                    onClick={() => setLockAspect(c => !c)}
+                    className="btn btn-icon btn-secondary"
+                    aria-label={lockAspect ? 'Unlock aspect ratio' : 'Lock aspect ratio'}
+                    style={{ marginBottom: 1 }}
+                  >
+                    <span style={{ fontSize: 22, lineHeight: 1 }}>{lockAspect ? '🔗' : '⛓️‍💥'}</span>
+                  </button>
+                  <div>
+                    <label className="eyebrow" htmlFor="c-h" style={{ display: 'block', marginBottom: 4 }}>Height (px)</label>
+                    <input id="c-h" className="input-base" type="number" min={1} value={heightInput} onChange={(e) => onHeightChange(e.target.value)} onBlur={restoreHeight} />
+                  </div>
+                </div>
+                <div style={{ marginBottom: 4 }}>
+                  <button className="btn btn-ghost btn-sm" onClick={() => { setLockAspect(true); setWidth(naturalW); setHeight(naturalH); }}>
+                    ↺ Original
+                  </button>
+                </div>
+
+                <div style={{ marginBottom: 4 }}>
+                  <label className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>Format</label>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: isMobile ? 'wrap' : undefined }}>
                     {FORMATS.map(f => (
                       <button
                         key={f.id}
@@ -253,7 +363,7 @@ export function CompressPage({ onNavigate }: Props) {
                   </div>
                 </div>
 
-                <div className="slider-row">
+                <div className="slider-row" style={{ marginBottom: 2 }}>
                   <div className="slider-head">
                     <label htmlFor="quality-slider">Quality {format === 'png' ? '(PNG re-encode)' : ''}</label>
                     <span className="val">{quality}</span>
@@ -267,27 +377,27 @@ export function CompressPage({ onNavigate }: Props) {
                     onChange={(e) => setQuality(Number(e.target.value))}
                     aria-label="Compression quality"
                   />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--color-text-muted)', marginTop: 2 }}>
+                    <span>Decrease size</span>
+                    <span>Increase size</span>
+                  </div>
                 </div>
 
                 <button
                   className="btn btn-primary btn-block btn-lg"
                   onClick={handleDownload}
-                  disabled={busy}
-                  style={{ marginTop: 20 }}
+                  disabled={busy || width < 1 || height < 1}
+                  style={{ marginTop: 4, minHeight: 40 }}
                 >
-                  <DownloadIcon size={18} /> {busy ? 'Processing…' : 'Download Compressed Image'}
+                  <DownloadIcon size={18} /> {busy ? 'Processing…' : `Download ${width}×${height}`}
                 </button>
               </div>
             </div>
           )}
-
-          <p className="text-muted" style={{ fontSize: 13, textAlign: 'center', marginTop: 28 }}>
-            Need to crop into a shape too? <a href="/editor" onClick={(e) => nav(e, '/editor')}>Open the Shape Editor →</a>
-          </p>
         </div>
       </section>
 
-      {/* SEO content section */}
+      {!img && (
       <section className="page-section" style={{ paddingTop: 40, borderTop: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
           <h2 style={{ fontSize: 22, marginBottom: 16 }}>How to Compress an Image Online for Free</h2>
@@ -343,8 +453,31 @@ export function CompressPage({ onNavigate }: Props) {
             <a href="/blog/compress-image-to-50kb" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/compress-image-to-50kb')}>Compression Guide →</a>
           </div>
         </div>
-      </section>
+      </section>)}
+
+      {showBackConfirm && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 9999,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: 'rgba(0,0,0,0.5)',
+        }} onClick={() => setShowBackConfirm(false)}>
+          <div style={{
+            background: 'var(--color-bg-elevated)', borderRadius: 16, padding: 32,
+            maxWidth: 380, width: '90%', textAlign: 'center',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+          }} onClick={e => e.stopPropagation()}>
+            <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the Compress tool?</p>
+            <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Changes will be lost.</p>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+              <button className="btn btn-secondary" onClick={() => setShowBackConfirm(false)}>Cancel</button>
+              <button className="btn btn-primary" onClick={() => onNavigate('/tools')}>Leave</button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
+      </div>
+    </>
   );
 }
 
@@ -358,18 +491,3 @@ function dropzoneStyle(dragging: boolean): React.CSSProperties {
     color: 'var(--color-text-muted)', transition: 'border-color 160ms, background 160ms',
   };
 }
-
-const previewBoxStyle: React.CSSProperties = {
-  display: 'flex', alignItems: 'center', justifyContent: 'center',
-  background: 'var(--color-bg-muted)', border: '1px solid var(--color-border)',
-  borderRadius: 12, padding: 16, minHeight: 200,
-};
-
-const comparisonRowStyle: React.CSSProperties = {
-  display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginTop: 16,
-};
-
-const statBoxStyle: React.CSSProperties = {
-  textAlign: 'center', padding: '14px 8px',
-  background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12,
-};

@@ -225,6 +225,8 @@ export default function App() {
           <div className="page-wrap" key={route}>
             {route === '/' && <HomePage onNavigate={navigate} />}
             {route === '/editor' && <EditorPage />}
+            {route === '/compress' && <CompressPage onNavigate={navigate} />}
+            {route === '/resize' && <ResizePage onNavigate={navigate} />}
             {route === '/tools/compress' && <CompressPage onNavigate={navigate} />}
             {route === '/tools/resize' && <ResizePage onNavigate={navigate} />}
             {route === '/tools' && <ToolsIndexPage onNavigate={navigate} />}

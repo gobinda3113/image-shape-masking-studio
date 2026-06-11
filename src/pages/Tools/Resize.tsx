@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { showToast } from '../../hooks';
+import { showToast, useMediaQuery } from '../../hooks';
 import { UploadIcon, DownloadIcon, CloseIcon } from '../../Icons';
 import {
   loadImageBlob, compressPng, encodeJpegWasm, encodeWebpWasm, triggerDownload, formatBytes, MAX_FILE_SIZE,
@@ -7,12 +7,13 @@ import {
 
 interface Props { onNavigate: (r: string) => void; }
 
-type OutFormat = 'png' | 'jpeg' | 'webp';
+type OutFormat = 'png' | 'jpeg' | 'webp' | 'svg';
 
 const FORMATS: { id: OutFormat; label: string; ext: string; mime: string }[] = [
   { id: 'png', label: 'PNG', ext: 'png', mime: 'image/png' },
   { id: 'jpeg', label: 'JPEG', ext: 'jpg', mime: 'image/jpeg' },
   { id: 'webp', label: 'WebP', ext: 'webp', mime: 'image/webp' },
+  { id: 'svg', label: 'SVG', ext: 'svg', mime: 'image/svg+xml' },
 ];
 
 const RATIOS: { label: string; w: number; h: number }[] = [
@@ -36,6 +37,7 @@ export function ResizePage({ onNavigate }: Props) {
   const [widthInput, setWidthInput] = useState('');
   const [heightInput, setHeightInput] = useState('');
   const [lockAspect, setLockAspect] = useState(true);
+  const [showBackConfirm, setShowBackConfirm] = useState(false);
   const [format, setFormat] = useState<OutFormat>('png');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -51,6 +53,15 @@ export function ResizePage({ onNavigate }: Props) {
   useEffect(() => {
     const id = 'resize-tool-schema';
     if (document.getElementById(id)) return;
+
+    // Canonical link for duplicate URLs (/resize → /tools/resize)
+    if (window.location.pathname === '/resize') {
+      const link = document.createElement('link');
+      link.rel = 'canonical';
+      link.href = 'https://changeimageshape.com/tools/resize';
+      document.head.appendChild(link);
+    }
+
     const script = document.createElement('script');
     script.id = id;
     script.type = 'application/ld+json';
@@ -106,10 +117,25 @@ export function ResizePage({ onNavigate }: Props) {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, height);
     }
-    ctx.drawImage(img, 0, 0, width, height);
+    const fitScale = Math.min(width / naturalW, height / naturalH);
+    const drawW = Math.round(naturalW * fitScale);
+    const drawH = Math.round(naturalH * fitScale);
+    const dx = Math.round((width - drawW) / 2);
+    const dy = Math.round((height - drawH) / 2);
+    ctx.drawImage(img, dx, dy, drawW, drawH);
 
     if (format === 'png') return compressPng(canvas, 100, true);
     if (format === 'jpeg') return encodeJpegWasm(canvas, 92);
+    if (format === 'svg') {
+      const pngBlob = await compressPng(canvas, 100, true);
+      if (!pngBlob) return null;
+      const buf = await pngBlob.arrayBuffer();
+      const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+  <image href="data:image/png;base64,${b64}" width="${width}" height="${height}"/>
+</svg>`;
+      return new Blob([svg], { type: 'image/svg+xml' });
+    }
     return encodeWebpWasm(canvas, 90);
   }, [img, width, height, format, naturalW, naturalH, originalFormat, originalBlob]);
 
@@ -198,39 +224,56 @@ export function ResizePage({ onNavigate }: Props) {
     setWidthInput(raw);
     const n = Number(raw);
     if (!isNaN(n) && n >= 1) {
+      if (n > MAX_DIM) { showToast(`Max size is ${MAX_DIM}px`, 'danger'); }
       const clamped = Math.min(n, MAX_DIM);
       setWidthState(clamped);
-      if (lockAspect && naturalW > 0) {
-        const ratio = naturalH / naturalW;
+      if (lockAspect && width > 0 && height > 0) {
+        const ratio = height / width;
         const h = Math.max(1, Math.round(clamped * ratio));
         setHeightState(h);
         setHeightInput(String(h));
       }
     }
-  }, [lockAspect, naturalW, naturalH]);
+  }, [lockAspect, width, height]);
+
+  useEffect(() => {
+    if (format === 'jpeg' && (width !== naturalW || height !== naturalH)) {
+      setFormat('png');
+    }
+  }, [width, height, format, naturalW, naturalH]);
 
   const onHeightChange = useCallback((raw: string) => {
     setHeightInput(raw);
     const n = Number(raw);
     if (!isNaN(n) && n >= 1) {
+      if (n > MAX_DIM) { showToast(`Max size is ${MAX_DIM}px`, 'danger'); }
       const clamped = Math.min(n, MAX_DIM);
       setHeightState(clamped);
-      if (lockAspect && naturalH > 0) {
-        const ratio = naturalW / naturalH;
+      if (lockAspect && width > 0 && height > 0) {
+        const ratio = width / height;
         const w = Math.max(1, Math.round(clamped * ratio));
         setWidthState(w);
         setWidthInput(String(w));
       }
     }
-  }, [lockAspect, naturalW, naturalH]);
+  }, [lockAspect, width, height]);
+
+  const restoreWidth = useCallback(() => {
+    if (widthInput === '') setWidthInput(String(width));
+  }, [widthInput, width]);
+
+  const restoreHeight = useCallback(() => {
+    if (heightInput === '') setHeightInput(String(height));
+  }, [heightInput, height]);
 
   // Apply a preset aspect ratio — keep current width, derive height
   const applyRatio = useCallback((rw: number, rh: number) => {
     const base = width || naturalW;
     const h = Math.max(1, Math.round(base * (rh / rw)));
-    setLockAspect(false);
     setWidth(base);
     setHeight(h);
+    setWidthInput(String(base));
+    setHeightInput(String(h));
   }, [width, naturalW, setWidth, setHeight]);
 
   const reset = useCallback(() => {
@@ -239,6 +282,9 @@ export function ResizePage({ onNavigate }: Props) {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
   }, [previewUrl]);
+
+  const isRatio916 = width > 0 && height > 0 && Math.abs(width / height - 9 / 16) < 0.01;
+  const ratio916WidthExceeded = isRatio916 && width > 4500;
 
   const handleDownload = useCallback(async () => {
     setBusy(true);
@@ -256,14 +302,24 @@ export function ResizePage({ onNavigate }: Props) {
 
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
 
-  return (
-    <main>
-      <section className="page-section" style={{ paddingBottom: 32 }}>
-        <div className="container-narrow">
-          <div style={{ textAlign: 'center', marginBottom: 32 }}>
-            <div className="eyebrow" style={{ marginBottom: 12 }}>Free Tool · 100% Private</div>
-            <h1 className="display-md" style={{ marginBottom: 12 }}>Resize an Image Online</h1>
-            <p className="text-muted" style={{ fontSize: 17 }}>
+  const isMobile = useMediaQuery('(max-width: 560px)');
+
+   return (
+    <>
+      {img && <div style={{ position: 'fixed', inset: 0, zIndex: 9998, background: 'var(--color-bg)' }} />}
+      <div style={img ? { position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' } : {}}>
+        <main style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
+          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '12px 12px' : '12px 20px', overflow: 'hidden' } : { paddingBottom: 32 }}>
+            <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
+              <div style={{ marginBottom: 4, marginLeft: -8 }}>
+                <button className="btn btn-ghost btn-sm" onClick={() => setShowBackConfirm(true)}>
+                  ← Back to Tools
+                </button>
+          </div>
+          <div style={{ textAlign: 'center', marginBottom: img ? 0 : 28 }}>
+            <div className="eyebrow" style={{ marginBottom: 8 }}>Free Tool · 100% Private</div>
+            <h1 className="display-md" style={{ marginBottom: 8 }}>Resize an Image Online</h1>
+            <p className="text-muted" style={{ fontSize: 16 }}>
               Resize photos by exact pixel dimensions or a preset aspect ratio — all in your browser, nothing uploaded.
             </p>
           </div>
@@ -287,23 +343,25 @@ export function ResizePage({ onNavigate }: Props) {
               <input ref={fileInputRef} type="file" accept="image/*" onChange={onFileInput} style={{ display: 'none' }} />
             </div>
           ) : (
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                <span className="mono" style={{ fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8 }}>
+                <span className="mono" style={{ fontSize: isMobile ? 11 : 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1 }}>
                   {fileName} · {naturalW}×{naturalH}
                 </span>
-                <button className="btn btn-ghost btn-sm" onClick={reset} aria-label="Remove image">
-                  <CloseIcon size={16} /> Change
+                <button className="btn btn-secondary btn-sm" onClick={reset} aria-label="Remove image" style={{ flexShrink: 0, whiteSpace: 'nowrap', padding: isMobile ? '6px 10px' : undefined }}>
+                  <CloseIcon size={14} /> Change
                 </button>
               </div>
 
-              <div style={previewBoxStyle}>
-                {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: 360, borderRadius: 8 }} />}
+              <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                background: 'var(--color-bg-muted)', border: '1px solid var(--color-border)',
+                borderRadius: 12, padding: 12, overflow: 'hidden', minHeight: 0 }}>
+                {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 8 }} />}
               </div>
 
               {/* File size info */}
               {estimatedSize !== null && (
-                <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 12, fontSize: 13 }}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 8, fontSize: 12 }}>
                   <span className="text-muted">Original: <strong style={{ color: 'var(--color-text)' }}>{formatBytes(originalSize)}</strong></span>
                   <span className="text-muted">Output: <strong style={{ color: estimatedSize <= originalSize ? 'var(--color-success, #22c55e)' : 'var(--color-accent)' }}>{formatBytes(estimatedSize)}</strong></span>
                   {originalSize > 0 && (
@@ -319,11 +377,14 @@ export function ResizePage({ onNavigate }: Props) {
               )}
 
               {/* Dimension inputs */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 12, alignItems: 'end', marginTop: 20 }}>
-                <div>
-                  <label className="eyebrow" htmlFor="resize-w" style={{ display: 'block', marginBottom: 6 }}>Width (px)</label>
-                  <input id="resize-w" className="input-base" type="number" min={1} value={widthInput} onChange={(e) => onWidthChange(e.target.value)} />
-                </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 8, alignItems: 'end', marginTop: 8 }}>
+                  <div>
+                    <label className="eyebrow" htmlFor="resize-w" style={{ display: 'block', marginBottom: 4 }}>Width (px)</label>
+                    <input id="resize-w" className="input-base" type="number" min={1} value={widthInput} onChange={(e) => onWidthChange(e.target.value)} onBlur={restoreWidth} />
+                    {ratio916WidthExceeded && (
+                      <div style={{ color: 'var(--color-danger, #ef4444)', fontSize: 11, marginTop: 2 }}>Max 4500px for 9:16</div>
+                    )}
+                  </div>
                 <button
                   onClick={() => setLockAspect(c => !c)}
                   className="btn btn-icon btn-secondary"
@@ -331,23 +392,28 @@ export function ResizePage({ onNavigate }: Props) {
                   title={lockAspect ? 'Aspect ratio locked' : 'Aspect ratio unlocked'}
                   style={{ marginBottom: 1 }}
                 >
-                  {lockAspect ? '🔗' : '⛓️‍💥'}
+                  <span style={{ fontSize: 22, lineHeight: 1 }}>{lockAspect ? '🔗' : '⛓️‍💥'}</span>
                 </button>
                 <div>
-                  <label className="eyebrow" htmlFor="resize-h" style={{ display: 'block', marginBottom: 6 }}>Height (px)</label>
-                  <input id="resize-h" className="input-base" type="number" min={1} value={heightInput} onChange={(e) => onHeightChange(e.target.value)} />
+                  <label className="eyebrow" htmlFor="resize-h" style={{ display: 'block', marginBottom: 4 }}>Height (px)</label>
+                  <input id="resize-h" className="input-base" type="number" min={1} value={heightInput} onChange={(e) => onHeightChange(e.target.value)} onBlur={restoreHeight} />
                 </div>
               </div>
 
               {/* Preset ratios */}
-              <div style={{ marginTop: 18 }}>
-                <label className="eyebrow" style={{ display: 'block', marginBottom: 8 }}>Aspect Ratio</label>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  {RATIOS.map(r => (
-                    <button key={r.label} className="btn btn-secondary btn-sm" onClick={() => applyRatio(r.w, r.h)}>
-                      {r.label}
-                    </button>
-                  ))}
+              <div style={{ marginTop: 8 }}>
+                <label className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>Aspect Ratio</label>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {RATIOS.map(r => {
+                    const ratio = height > 0 ? width / height : (naturalW / naturalH);
+                    const target = r.w / r.h;
+                    const active = Math.abs(ratio - target) < 0.01;
+                    return (
+                      <button key={r.label} className={`btn ${active ? 'btn-primary' : 'btn-secondary'} btn-sm`} onClick={() => applyRatio(r.w, r.h)}>
+                        {r.label}
+                      </button>
+                    );
+                  })}
                   <button
                     className="btn btn-ghost btn-sm"
                     onClick={() => { setLockAspect(true); setWidth(naturalW); setHeight(naturalH); }}
@@ -358,10 +424,10 @@ export function ResizePage({ onNavigate }: Props) {
               </div>
 
               {/* Format */}
-              <div style={{ marginTop: 18 }}>
-                <label className="eyebrow" style={{ display: 'block', marginBottom: 8 }}>Format</label>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  {FORMATS.map(f => (
+              <div style={{ marginTop: 8 }}>
+                <label className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>Format</label>
+                <div style={{ display: 'flex', gap: 6, flexWrap: isMobile ? 'wrap' : undefined }}>
+                  {FORMATS.filter(f => f.id !== 'jpeg' || (width === naturalW && height === naturalH)).map(f => (
                     <button
                       key={f.id}
                       className={`btn ${format === f.id ? 'btn-primary' : 'btn-secondary'} btn-block`}
@@ -374,24 +440,26 @@ export function ResizePage({ onNavigate }: Props) {
                 </div>
               </div>
 
+              {ratio916WidthExceeded && (
+                <div style={{ color: 'var(--color-danger, #ef4444)', fontSize: 13, marginTop: 8, textAlign: 'center' }}>
+                  Cannot put more than 4500px width for 9:16 ratio — reduce width to download
+                </div>
+              )}
+
               <button
                 className="btn btn-primary btn-block btn-lg"
                 onClick={handleDownload}
-                disabled={busy || width < 1 || height < 1}
-                style={{ marginTop: 20 }}
+                disabled={busy || width < 1 || height < 1 || ratio916WidthExceeded}
+                style={{ marginTop: 8, minHeight: 44 }}
               >
-                <DownloadIcon size={18} /> {busy ? 'Processing…' : `Download ${width}×${height}${estimatedSize ? ` (${formatBytes(estimatedSize)})` : ''}`}
+                <DownloadIcon size={18} /> {busy ? 'Processing…' : ratio916WidthExceeded ? `Reduce width to download` : `Download ${width}×${height}`}
               </button>
             </div>
           )}
-
-          <p className="text-muted" style={{ fontSize: 13, textAlign: 'center', marginTop: 28 }}>
-            Want to crop into a shape? <a href="/editor" onClick={(e) => nav(e, '/editor')}>Open the Shape Editor →</a>
-          </p>
         </div>
       </section>
 
-      {/* SEO content section */}
+      {!img && (
       <section className="page-section" style={{ paddingTop: 40, borderTop: '1px solid var(--color-border)' }}>
         <div className="container-narrow">
           <h2 style={{ fontSize: 22, marginBottom: 16 }}>How to Resize an Image Online for Free</h2>
@@ -452,8 +520,31 @@ export function ResizePage({ onNavigate }: Props) {
             <a href="/blog/resize-image-online-free" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/resize-image-online-free')}>Resize Guide →</a>
           </div>
         </div>
-      </section>
+      </section>)}
+
+      {showBackConfirm && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 9999,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: 'rgba(0,0,0,0.5)',
+        }} onClick={() => setShowBackConfirm(false)}>
+          <div style={{
+            background: 'var(--color-bg-elevated)', borderRadius: 16, padding: 32,
+            maxWidth: 380, width: '90%', textAlign: 'center',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+          }} onClick={e => e.stopPropagation()}>
+            <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the Resize tool?</p>
+            <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Changes will be lost.</p>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+              <button className="btn btn-secondary" onClick={() => setShowBackConfirm(false)}>Cancel</button>
+              <button className="btn btn-primary" onClick={() => onNavigate('/tools')}>Leave</button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
+      </div>
+    </>
   );
 }
 
@@ -466,9 +557,3 @@ function dropzoneStyle(dragging: boolean): React.CSSProperties {
     color: 'var(--color-text-muted)', transition: 'border-color 160ms, background 160ms',
   };
 }
-
-const previewBoxStyle: React.CSSProperties = {
-  display: 'flex', alignItems: 'center', justifyContent: 'center',
-  background: 'var(--color-bg-muted)', border: '1px solid var(--color-border)',
-  borderRadius: 12, padding: 16, minHeight: 200,
-};
