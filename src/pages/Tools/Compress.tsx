@@ -383,6 +383,11 @@ export function CompressPage({ onNavigate }: Props) {
                     <span>Increase size</span>
                   </div>
                 </div>
+                {format === 'png' && quality >= 99 && (
+                  <p style={{ fontSize: 12, color: 'var(--color-text-muted)', margin: '4px 0 0', lineHeight: 1.4 }}>
+                    PNG at 100 is lossless — file may be larger than original for photos. Lower quality applies lossy WebP compression before saving as PNG.
+                  </p>
+                )}
 
                 <button
                   className="btn btn-primary btn-block btn-lg"
