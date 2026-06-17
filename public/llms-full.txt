@@ -1,0 +1,64 @@
+# Change Image Shape — Full Site Reference
+> Free online image shape masking studio. Crop pictures into circles, hearts, stars, hexagons, and custom shapes. Pure client-side processing — your images never leave your device.
+
+## Core Tools
+- [Editor](https://changeimageshape.com/editor): Full-featured image shape editor with canvas, shape selection, adjustments, filters, and export
+- [Compress](https://changeimageshape.com/tools/compress): Compress JPEG/WebP images while controlling quality and output size
+- [Resize](https://changeimageshape.com/tools/resize): Resize images to exact dimensions with aspect ratio control
+
+## Shapes (9 total)
+- [Circle](https://changeimageshape.com/shapes/circle): Crop profile pictures and logos into perfect circles
+- [Heart](https://changeimageshape.com/shapes/heart): Romantic heart-shaped image masks for social media
+- [Star](https://changeimageshape.com/shapes/star): Five-pointed star-shaped image cropping
+- [Hexagon](https://changeimageshape.com/shapes/hexagon): Hexagonal image masks for modern designs
+- [Triangle](https://changeimageshape.com/shapes/triangle): Triangular image cropping for geometric aesthetics
+- [Diamond](https://changeimageshape.com/shapes/diamond): Diamond-shaped image masks
+- [Square](https://changeimageshape.com/shapes/square): Perfect square cropping for Instagram and social media
+- [Rounded Square](https://changeimageshape.com/shapes/rounded-square): Square images with rounded corners
+- [Squircle](https://changeimageshape.com/shapes/squircle): Squircle (square-circle hybrid) image masks — the iOS app icon shape
+
+## Use-Case Pages
+- [Crop Image Circle for Profile Picture](https://changeimageshape.com/tools/crop-image-circle-profile-picture): Make circular profile pictures for social media
+- [Make Logo Circle](https://changeimageshape.com/tools/make-logo-circle): Transform square logos into circular badges
+- [Crop Image Heart Shape](https://changeimageshape.com/tools/crop-image-heart-shape): Heart-shaped cropping for romantic content
+- [Crop Image Hexagon](https://changeimageshape.com/tools/crop-image-hexagon): Hexagonal image masks for creative projects
+- [Crop Image Star Shape](https://changeimageshape.com/tools/crop-image-star-shape): Star-shaped image cropping
+- [Crop Image Square for Instagram](https://changeimageshape.com/tools/crop-image-square-instagram): Square cropping optimized for Instagram
+- [Remove Background Shape Mask](https://changeimageshape.com/tools/remove-background-shape-mask): Remove background and apply shape mask in one step
+
+## Tutorials
+- [Getting Started](https://changeimageshape.com/learn/getting-started): How to crop an image into a shape — beginner's guide
+- [Mastering Shapes](https://changeimageshape.com/learn/mastering-shapes): Advanced shape selection and SVG mask techniques
+- [Adjustments & Fine-Tuning](https://changeimageshape.com/learn/adjustments-fine-tuning): Brightness, contrast, saturation, and positioning controls
+- [Effects: Borders, Glows, Shadows](https://changeimageshape.com/learn/effects-borders-glows-shadows): Add visual effects to shape-masked images
+- [Backgrounds: Solid, Gradient, Transparent](https://changeimageshape.com/learn/backgrounds-solid-gradient-transparent): Fill backgrounds behind your shape-masked image
+- [Creative Filters](https://changeimageshape.com/learn/creative-filters): Apply artistic filters to enhance shape-masked images
+- [Multi-Image Workflow](https://changeimageshape.com/learn/multi-image-workflow): Edit multiple images with the same shape and settings
+- [Export & Quality](https://changeimageshape.com/learn/export-quality): Export options — PNG, JPEG, WebP — and quality optimization
+- [Batch Export & ZIP](https://changeimageshape.com/learn/batch-export-zip): Download multiple shape-masked images as a ZIP archive
+
+## Blog Posts
+- [Resize Image Online Free Guide](https://changeimageshape.com/blog/resize-image-online-free)
+- [Compress Image to 50KB Guide](https://changeimageshape.com/blog/compress-image-to-50kb)
+- [Image Shape Changer Tool](https://changeimageshape.com/blog/image-shape-changer)
+- [How to Crop Image to Circle](https://changeimageshape.com/blog/crop-image-to-circle)
+- [Crop Image to Heart Shape](https://changeimageshape.com/blog/crop-image-to-heart)
+- [Crop Image to Star Shape](https://changeimageshape.com/blog/crop-image-to-star)
+- [Crop Image to Hexagon](https://changeimageshape.com/blog/crop-image-to-hexagon)
+- [Crop Image to Triangle](https://changeimageshape.com/blog/crop-image-to-triangle)
+- [Crop Image to Diamond](https://changeimageshape.com/blog/crop-image-to-diamond)
+- [Geometric Shapes Guide](https://changeimageshape.com/blog/geometric-shapes)
+- [Free Image Shape Editor Overview](https://changeimageshape.com/blog/free-image-shape-editor)
+
+## Information Pages
+- [FAQ](https://changeimageshape.com/faq): Frequently asked questions about image shape masking
+- [About](https://changeimageshape.com/about): About the Change Image Shape project
+- [Contact](https://changeimageshape.com/contact): Get in touch with the team
+- [Privacy Policy](https://changeimageshape.com/privacy): Privacy policy — no data collection, client-side processing
+- [Terms of Service](https://changeimageshape.com/terms): Terms of service
+- [Legal](https://changeimageshape.com/legal): Legal information and compliance
+- [Templates](https://changeimageshape.com/templates): Pre-built shape templates for quick image masking
+- [All Tools](https://changeimageshape.com/tools): Complete list of all available image tools
+- [All Shapes](https://changeimageshape.com/shapes): Complete list of all available shapes
+- [Blog](https://changeimageshape.com/blog): All blog articles
+- [Learn Center](https://changeimageshape.com/learn): All tutorials and learning resources

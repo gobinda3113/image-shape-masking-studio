@@ -1,0 +1,39 @@
+# Change Image Shape
+> Free online tool to crop pictures into circles, hearts, stars, and custom shapes. 100% client-side — no uploads, no server, private by design.
+
+## Essential Pages
+- [Home](https://changeimageshape.com/): Free image shape masking studio — crop, mask, and export
+- [Editor](https://changeimageshape.com/editor): Web-based image shape editor with live preview
+- [Tools](https://changeimageshape.com/tools): All image tools — compress, resize, shape masking
+- [Templates](https://changeimageshape.com/templates): Pre-made shape templates for quick editing
+- [Learn](https://changeimageshape.com/learn): Tutorials and guides for image shape editing
+- [FAQ](https://changeimageshape.com/faq): Frequently asked questions
+- [About](https://changeimageshape.com/about): About Change Image Shape
+- [Contact](https://changeimageshape.com/contact): Contact the team
+
+## Shape Pages
+- [Circle](https://changeimageshape.com/shapes/circle): Crop image into a circle
+- [Heart](https://changeimageshape.com/shapes/heart): Crop image into a heart shape
+- [Star](https://changeimageshape.com/shapes/star): Crop image into a star shape
+- [Hexagon](https://changeimageshape.com/shapes/hexagon): Crop image into a hexagon
+- [Triangle](https://changeimageshape.com/shapes/triangle): Crop image into a triangle
+- [Diamond](https://changeimageshape.com/shapes/diamond): Crop image into a diamond
+- [Square](https://changeimageshape.com/shapes/square): Crop image into a square
+- [Rounded Square](https://changeimageshape.com/shapes/rounded-square): Crop image into a rounded square
+- [Squircle](https://changeimageshape.com/shapes/squircle): Crop image into a squircle
+
+## Blog
+- [Resize Image Online Free](https://changeimageshape.com/blog/resize-image-online-free)
+- [Compress Image to 50KB](https://changeimageshape.com/blog/compress-image-to-50kb)
+- [Image Shape Changer](https://changeimageshape.com/blog/image-shape-changer)
+- [Crop Image to Circle](https://changeimageshape.com/blog/crop-image-to-circle)
+- [Crop Image to Heart](https://changeimageshape.com/blog/crop-image-to-heart)
+- [Crop Image to Star](https://changeimageshape.com/blog/crop-image-to-star)
+- [Crop Image to Hexagon](https://changeimageshape.com/blog/crop-image-to-hexagon)
+- [Crop Image to Triangle](https://changeimageshape.com/blog/crop-image-to-triangle)
+- [Crop Image to Diamond](https://changeimageshape.com/blog/crop-image-to-diamond)
+- [Geometric Shapes](https://changeimageshape.com/blog/geometric-shapes)
+- [Free Image Shape Editor](https://changeimageshape.com/blog/free-image-shape-editor)
+
+## Full Details
+- [llms-full.txt](https://changeimageshape.com/llms-full.txt): Complete site structure including all tutorials and use-case pages
