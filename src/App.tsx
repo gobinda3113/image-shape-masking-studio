@@ -219,7 +219,7 @@ export default function App() {
   return (
     <>
       <Header route={route} onNavigate={navigate} minimal={isEditor} />
-      <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <div id="main-content" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 68px)' }}>
         <ErrorBoundary>
         <Suspense fallback={fallback}>
           <div className="page-wrap" key={route}>

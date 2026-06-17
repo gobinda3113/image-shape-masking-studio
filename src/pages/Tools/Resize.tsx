@@ -357,6 +357,7 @@ export function ResizePage({ onNavigate }: Props) {
                 background: 'var(--color-bg-muted)', border: '1px solid var(--color-border)',
                 borderRadius: 12, padding: 12, overflow: 'hidden', minHeight: 0 }}>
                 {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 8 }} />}
+{!previewUrl && <div style={{ aspectRatio: '16/9', width: '100%' }} />}
               </div>
 
               {/* File size info */}

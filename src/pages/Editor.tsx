@@ -1543,7 +1543,7 @@ export function EditorPage() {
               <CloseIcon />
             </button>
             <div className="export-modal-preview">
-              <img src={exportPreviewDataUrl} alt="Export preview" loading="lazy" />
+              <img src={exportPreviewDataUrl} alt="Export preview" loading="lazy" style={{ maxWidth: '100%', height: 'auto', display: 'block' }} />
             </div>
             <div className="export-modal-meta">
               <span>{exportWidth}×{exportHeight}</span>
