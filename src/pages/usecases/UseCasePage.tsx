@@ -85,7 +85,8 @@ export function UseCasePage({ slug, onNavigate }: Props) {
   }
 
   const shape = getShapeById(page.shape);
-  const editorUrl = `/editor?shape=${page.shape}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}`;
+  const firstSize = page.sizes?.[0];
+  const editorUrl = `/editor?shape=${page.shape}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}${firstSize ? `&width=${firstSize.width}&height=${firstSize.height}` : ''}`;
 
   return (
     <main>
@@ -138,6 +139,32 @@ export function UseCasePage({ slug, onNavigate }: Props) {
               </p>
             </div>
           </div>
+
+          {/* Size presets */}
+          {page.sizes && page.sizes.length > 0 && (
+            <div style={{ marginBottom: 48 }}>
+              <h2 style={{ marginBottom: 12 }}>Select Your Platform Size</h2>
+              <p className="text-muted" style={{ fontSize: 14, marginBottom: 16 }}>
+                Click a size preset to open the editor with exact dimensions pre-set.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {page.sizes.map((s) => {
+                  const url = `${editorUrl.split('?')[0]}?shape=${page.shape}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}&width=${s.width}&height=${s.height}`;
+                  return (
+                    <a
+                      key={`${s.width}x${s.height}`}
+                      href={url}
+                      className="btn btn-secondary"
+                      style={{ fontSize: 14, padding: '10px 18px' }}
+                      onClick={(e) => nav(e, url)}
+                    >
+                      {s.label} — <strong>{s.width}×{s.height}</strong>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* How-to steps */}
           <h2>How to {page.h1}</h2>

@@ -9,7 +9,7 @@ const SHAPE_PATH = 'M50,2 A48,48 0 1,1 49.99,2 Z';
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Image into Circle — Free Online Tool | Change Image Shape';
+    document.title = 'Crop Image into Circle — Crop Photos into Perfect Circles Free | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks, 100% private.');
 

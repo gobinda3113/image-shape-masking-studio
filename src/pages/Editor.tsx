@@ -922,7 +922,9 @@ export function EditorPage() {
     const bg = params.get('bg');
     const color = params.get('color');
     const color2 = params.get('color2');
-    if (shape || bg || color) {
+    const width = params.get('width');
+    const height = params.get('height');
+    if (shape || bg || color || width || height) {
       templateApplied.current = true;
       const patch: Partial<ImageItem> = {};
       if (shape && getShapeById(shape)) patch.shapeId = shape;
@@ -932,6 +934,10 @@ export function EditorPage() {
       if (color2) bgPatch.color2 = color2;
       if (Object.keys(patch).length) updateActive(patch);
       if (Object.keys(bgPatch).length) updateBg(bgPatch);
+      const w = width ? parseInt(width, 10) : NaN;
+      const h = height ? parseInt(height, 10) : NaN;
+      if (!isNaN(w) && w >= 50) { setExportWidth(w); setWidthInput(String(w)); }
+      if (!isNaN(h) && h >= 50) { setExportHeight(h); setHeightInput(String(h)); }
       window.location.hash = '/editor';
     }
   }, [active, updateActive, updateBg]);

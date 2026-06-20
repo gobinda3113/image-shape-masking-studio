@@ -95,11 +95,11 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private.',
     },
     '/shapes/circle': {
-      title: 'Crop Image into Circle — Free Online Tool | Change Image Shape',
+      title: 'Crop Image into Circle — Crop Photos into Perfect Circles Free | Change Image Shape',
       desc: 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
     },
     '/shapes/heart': {
-      title: 'Crop Photo into Heart — Free Online Tool | Change Image Shape',
+      title: 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape',
       desc: 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media.',
     },
     '/shapes/star': {

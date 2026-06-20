@@ -9,7 +9,7 @@ const SHAPE_PATH = 'M50,85 C50,85 10,55 10,30 C10,15 22,8 32,8 C40,8 47,12 50,20
 export function HeartShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Photo into Heart — Free Online Tool | Change Image Shape';
+    document.title = 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media. No signup needed.');
 
