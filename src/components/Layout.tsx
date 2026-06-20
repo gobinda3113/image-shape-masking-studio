@@ -189,6 +189,18 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           <ul>
             <li><a href="/tools/compress" onClick={(e) => nav(e, '/tools/compress')}>Compress Image</a></li>
             <li><a href="/tools/resize" onClick={(e) => nav(e, '/tools/resize')}>Resize Image</a></li>
+            <li><a href="/tools/remove-background-shape-mask" onClick={(e) => nav(e, '/tools/remove-background-shape-mask')}>Remove BG + Shape</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
+          <h4>Use Cases</h4>
+          <ul>
+            <li><a href="/tools/crop-image-circle-profile-picture" onClick={(e) => nav(e, '/tools/crop-image-circle-profile-picture')}>Circle Profile Pic</a></li>
+            <li><a href="/tools/make-logo-circle" onClick={(e) => nav(e, '/tools/make-logo-circle')}>Make Logo Circle</a></li>
+            <li><a href="/tools/crop-image-heart-shape" onClick={(e) => nav(e, '/tools/crop-image-heart-shape')}>Heart Shape Crop</a></li>
+            <li><a href="/tools/crop-image-square-instagram" onClick={(e) => nav(e, '/tools/crop-image-square-instagram')}>Instagram Square</a></li>
+            <li><a href="/tools/discord-avatar-size" onClick={(e) => nav(e, '/tools/discord-avatar-size')}>Discord Avatar Size</a></li>
+            <li><a href="/tools/instagram-profile-picture-size" onClick={(e) => nav(e, '/tools/instagram-profile-picture-size')}>Instagram Pic Size</a></li>
           </ul>
         </div>
         <div className="footer-col">

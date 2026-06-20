@@ -11,16 +11,9 @@ const BASE = 'https://changeimageshape.com';
 const today = new Date().toISOString().slice(0, 10);
 const ogImage = `${BASE}/og-image.png`;
 
-// Long-tail use-case routes (keep in sync with src/pages/usecases/data.ts)
-const USE_CASE_SLUGS = [
-  'crop-image-circle-profile-picture',
-  'make-logo-circle',
-  'crop-image-heart-shape',
-  'crop-image-hexagon',
-  'crop-image-star-shape',
-  'crop-image-square-instagram',
-  'remove-background-shape-mask',
-];
+// Dynamically read use-case slugs from source
+import { USE_CASE_PAGES } from '../src/pages/usecases/data.ts';
+const USE_CASE_SLUGS = USE_CASE_PAGES.map(p => p.slug);
 
 const ROUTES = [
   { path: '/', priority: '1.0', freq: 'weekly' },

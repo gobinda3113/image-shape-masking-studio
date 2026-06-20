@@ -14,105 +14,47 @@ const DIST = join(import.meta.dirname, '..', 'dist');
 const SITEMAP = join(import.meta.dirname, '..', 'public', 'sitemap.xml');
 const BASE_URL = 'https://changeimageshape.com';
 
-// Route-specific meta overrides for SEO
-const ROUTE_META = {
-  '/': {
-    title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape',
-    description: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or custom SVG mask online. 100% private, client-side, no uploads required.',
-  },
-  '/editor': {
-    title: 'Image Shape Editor - Crop & Mask Photos Online Free',
-    description: 'Open the free image shape editor. Crop photos into circles, hearts, stars, and custom shapes. No uploads, 100% private.',
-  },
-  '/shapes': {
-    title: 'All Shapes - Circle, Heart, Star, Hexagon & More',
-    description: 'Browse all available shape masks: circle, heart, star, hexagon, triangle, diamond, square, and more.',
-  },
-  '/shapes/circle': {
-    title: 'Crop Image to Circle Shape Free Online',
-    description: 'Crop your image into a perfect circle shape online for free. Great for profile pictures and social media avatars.',
-  },
-  '/shapes/heart': {
-    title: 'Crop Image to Heart Shape Free Online',
-    description: 'Cut your photo into a heart shape online. Perfect for valentines, love cards, and romantic designs.',
-  },
-  '/shapes/star': {
-    title: 'Crop Image to Star Shape Free Online',
-    description: 'Crop your image into a star shape online for free. Great for badges, awards, and creative designs.',
-  },
-  '/shapes/hexagon': {
-    title: 'Crop Image to Hexagon Shape Free Online',
-    description: 'Crop your photo into a hexagon shape. Perfect for modern designs and profile pictures.',
-  },
-  '/shapes/triangle': {
-    title: 'Crop Image to Triangle Shape Free Online',
-    description: 'Cut your image into a triangle shape online for free.',
-  },
-  '/shapes/diamond': {
-    title: 'Crop Image to Diamond Shape Free Online',
-    description: 'Crop your image into a diamond shape online for free.',
-  },
-  '/shapes/square': {
-    title: 'Crop Image to Square Shape Free Online',
-    description: 'Crop your photo into a perfect square shape online.',
-  },
-  '/shapes/rounded-square': {
-    title: 'Crop Image to Rounded Square Shape Free Online',
-    description: 'Crop your image into a rounded square shape online.',
-  },
-  '/shapes/squircle': {
-    title: 'Crop Image to Squircle Shape Free Online',
-    description: 'Crop your image into a squircle (superellipse) shape online.',
-  },
-  '/tools': {
-    title: 'Free Image Tools - Compress, Resize & Shape',
-    description: 'Free online image tools: compress, resize, and crop images into shapes. No uploads required.',
-  },
-  '/tools/compress': {
-    title: 'Compress Image Online Free - Reduce File Size',
-    description: 'Compress images online for free. Reduce JPEG, PNG, WebP file sizes while maintaining quality. No uploads.',
-  },
-  '/tools/resize': {
-    title: 'Resize Image Online Free - Change Dimensions',
-    description: 'Resize images online for free. Change width, height, and scale. No uploads, 100% private.',
-  },
-  '/faq': {
-    title: 'FAQ - Frequently Asked Questions | Change Image Shape',
-    description: 'Find answers to common questions about the Change Image Shape editor.',
-  },
-  '/blog': {
-    title: 'Blog - Image Editing Tips & Tutorials',
-    description: 'Learn image editing tips, shape masking tutorials, and creative design techniques.',
-  },
-  '/blog/crop-image-to-circle': {
-    title: 'How to Crop Image to Circle - Complete Guide',
-    description: 'Learn how to crop any image into a perfect circle shape for profile pictures and social media.',
-  },
-  '/about': {
-    title: 'About Change Image Shape',
-    description: 'Learn about Change Image Shape - a free, privacy-first image shape editor.',
-  },
-  '/contact': {
-    title: 'Contact Us | Change Image Shape',
-    description: 'Get in touch with the Change Image Shape team.',
-  },
-  '/learn': {
-    title: 'Learn Image Editing - Tutorials & Guides',
-    description: 'Step-by-step tutorials for mastering image shape editing.',
-  },
-  '/learn/getting-started': {
-    title: 'Getting Started with Change Image Shape',
-    description: 'Learn how to get started with the free image shape editor.',
-  },
-  '/templates': {
-    title: 'Shape Templates - Ready-to-Use Designs',
-    description: 'Browse ready-to-use shape templates for quick image editing.',
-  },
-  '/legal': {
-    title: 'Legal Information | Change Image Shape',
-    description: 'Legal information, terms of service, and privacy policy.',
-  },
-};
+// Dynamically build ROUTE_META from use-case pages
+import { USE_CASE_PAGES } from '../src/pages/usecases/data.ts';
+
+const ROUTE_META = {};
+
+// Base routes
+const BASE_ROUTES = [
+  { path: '/', title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape', desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or custom SVG mask online. 100% private, client-side, no uploads required.' },
+  { path: '/editor', title: 'Image Shape Editor - Crop & Mask Photos Online Free', desc: 'Open the free image shape editor. Crop photos into circles, hearts, stars, and custom shapes. No uploads, 100% private.' },
+  { path: '/shapes', title: 'All Shapes - Circle, Heart, Star, Hexagon & More', desc: 'Browse all available shape masks: circle, heart, star, hexagon, triangle, diamond, square, and more.' },
+  { path: '/shapes/circle', title: 'Crop Image to Circle Shape Free Online', desc: 'Crop your image into a perfect circle shape online for free. Great for profile pictures and social media avatars.' },
+  { path: '/shapes/heart', title: 'Crop Image to Heart Shape Free Online', desc: 'Cut your photo into a heart shape online. Perfect for valentines, love cards, and romantic designs.' },
+  { path: '/shapes/star', title: 'Crop Image to Star Shape Free Online', desc: 'Crop your image into a star shape online for free. Great for badges, awards, and creative designs.' },
+  { path: '/shapes/hexagon', title: 'Crop Image to Hexagon Shape Free Online', desc: 'Crop your photo into a hexagon shape. Perfect for modern designs and profile pictures.' },
+  { path: '/shapes/triangle', title: 'Crop Image to Triangle Shape Free Online', desc: 'Cut your image into a triangle shape online for free.' },
+  { path: '/shapes/diamond', title: 'Crop Image to Diamond Shape Free Online', desc: 'Crop your image into a diamond shape online for free.' },
+  { path: '/shapes/square', title: 'Crop Image to Square Shape Free Online', desc: 'Crop your photo into a perfect square shape online.' },
+  { path: '/shapes/rounded-square', title: 'Crop Image to Rounded Square Shape Free Online', desc: 'Crop your image into a rounded square shape online.' },
+  { path: '/shapes/squircle', title: 'Crop Image to Squircle Shape Free Online', desc: 'Crop your image into a squircle (superellipse) shape online.' },
+  { path: '/tools', title: 'Free Image Tools - Compress, Resize & Shape', desc: 'Free online image tools: compress, resize, and crop images into shapes. No uploads required.' },
+  { path: '/tools/compress', title: 'Compress Image Online Free - Reduce File Size', desc: 'Compress images online for free. Reduce JPEG, PNG, WebP file sizes while maintaining quality. No uploads.' },
+  { path: '/tools/resize', title: 'Resize Image Online Free - Change Dimensions', desc: 'Resize images online for free. Change width, height, and scale. No uploads, 100% private.' },
+  { path: '/faq', title: 'FAQ - Frequently Asked Questions | Change Image Shape', desc: 'Find answers to common questions about the Change Image Shape editor.' },
+  { path: '/blog', title: 'Blog - Image Editing Tips & Tutorials', desc: 'Learn image editing tips, shape masking tutorials, and creative design techniques.' },
+  { path: '/blog/crop-image-to-circle', title: 'How to Crop Image to Circle - Complete Guide', desc: 'Learn how to crop any image into a perfect circle shape for profile pictures and social media.' },
+  { path: '/about', title: 'About Change Image Shape', desc: 'Learn about Change Image Shape - a free, privacy-first image shape editor.' },
+  { path: '/contact', title: 'Contact Us | Change Image Shape', desc: 'Get in touch with the Change Image Shape team.' },
+  { path: '/learn', title: 'Learn Image Editing - Tutorials & Guides', desc: 'Step-by-step tutorials for mastering image shape editing.' },
+  { path: '/learn/getting-started', title: 'Getting Started with Change Image Shape', desc: 'Learn how to get started with the free image shape editor.' },
+  { path: '/templates', title: 'Shape Templates - Ready-to-Use Designs', desc: 'Browse ready-to-use shape templates for quick image editing.' },
+  { path: '/legal', title: 'Legal Information | Change Image Shape', desc: 'Legal information, terms of service, and privacy policy.' },
+];
+
+for (const r of BASE_ROUTES) {
+  ROUTE_META[r.path] = { title: r.title, description: r.desc };
+}
+
+// Dynamically add use-case pages
+for (const p of USE_CASE_PAGES) {
+  ROUTE_META[`/tools/${p.slug}`] = { title: p.title, description: p.desc };
+}
 
 function parseSitemap() {
   if (!existsSync(SITEMAP)) {

@@ -17,14 +17,29 @@
 - [Rounded Square](https://changeimageshape.com/shapes/rounded-square): Square images with rounded corners
 - [Squircle](https://changeimageshape.com/shapes/squircle): Squircle (square-circle hybrid) image masks — the iOS app icon shape
 
-## Use-Case Pages
+## Use-Case Pages (22 total)
 - [Crop Image Circle for Profile Picture](https://changeimageshape.com/tools/crop-image-circle-profile-picture): Make circular profile pictures for social media
 - [Make Logo Circle](https://changeimageshape.com/tools/make-logo-circle): Transform square logos into circular badges
 - [Crop Image Heart Shape](https://changeimageshape.com/tools/crop-image-heart-shape): Heart-shaped cropping for romantic content
 - [Crop Image Hexagon](https://changeimageshape.com/tools/crop-image-hexagon): Hexagonal image masks for creative projects
 - [Crop Image Star Shape](https://changeimageshape.com/tools/crop-image-star-shape): Star-shaped image cropping
-- [Crop Image Square for Instagram](https://changeimageshape.com/tools/crop-image-square-instagram): Square cropping optimized for Instagram
+- [Crop Image Square for Instagram](https://changeimageshape.com/tools/crop-image-square-instagram): Square cropping optimized for Instagram (1080×1080)
 - [Remove Background Shape Mask](https://changeimageshape.com/tools/remove-background-shape-mask): Remove background and apply shape mask in one step
+- [Discord Avatar Size](https://changeimageshape.com/tools/discord-avatar-size): Discord avatar size guide — crop to 128×128, 512×512
+- [Social Media Profile Sizes](https://changeimageshape.com/tools/social-media-profile-picture-sizes): Complete profile picture size guide for all platforms
+- [LinkedIn Profile Pic Size](https://changeimageshape.com/tools/linkedin-profile-picture-size): LinkedIn profile photo dimensions (400×400)
+- [LinkedIn Photo Crop](https://changeimageshape.com/tools/linkedin-photo-crop): Crop photos specifically for LinkedIn profiles
+- [Instagram Profile Pic Size](https://changeimageshape.com/tools/instagram-profile-picture-size): Instagram profile picture dimensions (320×320)
+- [Instagram Avatar Dimensions](https://changeimageshape.com/tools/instagram-avatar-dimensions): Instagram avatar size guide and cropper
+- [Photoshop Circle Crop](https://changeimageshape.com/tools/photoshop-circle-crop): Photoshop-style circle cropping — no Photoshop required
+- [Etsy Product Photo Tips](https://changeimageshape.com/tools/etsy-product-photo-tips): Etsy product photo optimization guide and tips
+- [Etsy Listing Image Size](https://changeimageshape.com/tools/etsy-listing-image-size): Etsy listing image dimension guide (2000×2000)
+- [Etsy Shop Icon Size](https://changeimageshape.com/tools/etsy-shop-icon-size): Etsy shop icon size guide and cropper
+- [Best Free Image Editor No Upload](https://changeimageshape.com/tools/best-free-image-editor-no-upload): Best free image editor that processes entirely in-browser
+- [Avatar Dimensions All Platforms](https://changeimageshape.com/tools/avatar-dimensions-all-platforms): Complete avatar size reference for every social platform
+- [SVG Cut File for Cricut](https://changeimageshape.com/tools/svg-cut-file-cricut): Create SVG cut files from images for Cricut machines
+- [Export Image as SVG Online](https://changeimageshape.com/tools/export-image-svg-online): Export images and shapes to SVG format
+- [SVG Mask Photo Online](https://changeimageshape.com/tools/svg-mask-photo): Apply SVG masks to photos with custom shapes
 
 ## Tutorials
 - [Getting Started](https://changeimageshape.com/learn/getting-started): How to crop an image into a shape — beginner's guide
@@ -49,6 +64,15 @@
 - [Crop Image to Diamond](https://changeimageshape.com/blog/crop-image-to-diamond)
 - [Geometric Shapes Guide](https://changeimageshape.com/blog/geometric-shapes)
 - [Free Image Shape Editor Overview](https://changeimageshape.com/blog/free-image-shape-editor)
+
+## Important Context
+- All image processing is 100% client-side in the browser — images never leave the user's device.
+- No accounts, signups, or payments required. Free to use.
+- Privacy-first: no data collection, no analytics tracking until user interaction, no cookies.
+- Supports shapes: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle.
+- Exports: PNG (with transparency), JPEG, WebP, SVG.
+- Built with React, TypeScript, Vite. Deployed on Cloudflare Pages.
+- All use-case pages link to the same `/editor` with URL query params for shape and dimensions.
 
 ## Information Pages
 - [All Shapes](https://changeimageshape.com/shapes): Complete list of all available shapes

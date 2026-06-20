@@ -40,8 +40,8 @@ export function CircleShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image into Circle</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Create perfect circular images for profile pictures, logos, stickers, and more.
-            Free, private, no uploads required.
+            The best free circle crop tool. Crop photo circle free — no signup,
+            no uploads. Perfect for profile pictures, logos, stickers, and more.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -57,7 +57,7 @@ export function CircleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>How to Crop an Image into a Circle</h2>
+          <h2>Free Circle Crop Tool — How to Crop an Image into a Circle</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
             <li><strong>Upload your image</strong> — click the upload button or drag & drop onto the canvas</li>
             <li><strong>Position within the circle</strong> — drag to adjust placement, use zoom for precision</li>

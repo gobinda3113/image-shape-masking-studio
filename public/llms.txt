@@ -24,6 +24,30 @@
 - [Rounded Square](https://changeimageshape.com/shapes/rounded-square): Crop image into a rounded square
 - [Squircle](https://changeimageshape.com/shapes/squircle): Crop image into a squircle
 
+## Use-Case Pages
+- [Circle Profile Picture](https://changeimageshape.com/tools/crop-image-circle-profile-picture): Crop image into a circle for social media profile pictures
+- [Make Logo Circle](https://changeimageshape.com/tools/make-logo-circle): Transform square logos into circular badges
+- [Crop Heart Shape](https://changeimageshape.com/tools/crop-image-heart-shape): Heart-shaped cropping for romantic content
+- [Crop Hexagon](https://changeimageshape.com/tools/crop-image-hexagon): Hexagonal image masks for creative projects
+- [Crop Star Shape](https://changeimageshape.com/tools/crop-image-star-shape): Star-shaped image cropping
+- [Instagram Square Crop](https://changeimageshape.com/tools/crop-image-square-instagram): Square cropping optimized for Instagram
+- [Remove BG + Shape Mask](https://changeimageshape.com/tools/remove-background-shape-mask): Remove background and apply shape mask in one step
+- [Discord Avatar Size](https://changeimageshape.com/tools/discord-avatar-size): Crop to Discord avatar dimensions
+- [Social Media Profile Sizes](https://changeimageshape.com/tools/social-media-profile-picture-sizes): All platform profile picture size guides
+- [LinkedIn Profile Pic Size](https://changeimageshape.com/tools/linkedin-profile-picture-size): Crop to LinkedIn profile photo dimensions
+- [LinkedIn Photo Crop](https://changeimageshape.com/tools/linkedin-photo-crop): LinkedIn-specific photo cropping tool
+- [Instagram Profile Pic Size](https://changeimageshape.com/tools/instagram-profile-picture-size): Crop to Instagram profile picture dimensions
+- [Instagram Avatar Dimensions](https://changeimageshape.com/tools/instagram-avatar-dimensions): Instagram avatar size guide and cropper
+- [Photoshop Circle Crop](https://changeimageshape.com/tools/photoshop-circle-crop): Photoshop-style circle cropping online
+- [Etsy Product Photo Tips](https://changeimageshape.com/tools/etsy-product-photo-tips): Etsy product photo optimization guide
+- [Etsy Listing Image Size](https://changeimageshape.com/tools/etsy-listing-image-size): Etsy listing image dimension guide
+- [Etsy Shop Icon Size](https://changeimageshape.com/tools/etsy-shop-icon-size): Etsy shop icon dimension guide
+- [Best Free Image Editor](https://changeimageshape.com/tools/best-free-image-editor-no-upload): Best free image editor with no upload required
+- [Avatar Dimensions All Platforms](https://changeimageshape.com/tools/avatar-dimensions-all-platforms): Complete avatar size guide for every platform
+- [SVG Cut File for Cricut](https://changeimageshape.com/tools/svg-cut-file-cricut): Create SVG cut files for Cricut machines
+- [Export Image as SVG](https://changeimageshape.com/tools/export-image-svg-online): Export images to SVG format online
+- [SVG Mask Photo](https://changeimageshape.com/tools/svg-mask-photo): Apply SVG masks to photos online
+
 ## Blog
 - [Resize Image Online Free](https://changeimageshape.com/blog/resize-image-online-free)
 - [Compress Image to 50KB](https://changeimageshape.com/blog/compress-image-to-50kb)
@@ -36,6 +60,14 @@
 - [Crop Image to Diamond](https://changeimageshape.com/blog/crop-image-to-diamond)
 - [Geometric Shapes](https://changeimageshape.com/blog/geometric-shapes)
 - [Free Image Shape Editor](https://changeimageshape.com/blog/free-image-shape-editor)
+
+## Important Context
+- All image processing is 100% client-side in the browser — images never leave the user's device.
+- No accounts, signups, or payments required. Free to use.
+- Privacy-first: no data collection, no analytics tracking until user interaction, no cookies.
+- Supports shapes: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle.
+- Exports: PNG (with transparency), JPEG, WebP, SVG.
+- Built with React, TypeScript, Vite. Deployed on Cloudflare Pages.
 
 ## Full Details
 - [llms-full.txt](https://changeimageshape.com/llms-full.txt): Complete site structure including all tutorials and use-case pages
