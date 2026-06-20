@@ -134,13 +134,28 @@
     }
     </script>
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ8DX0S51E"></script>
+    <!-- Google tag (gtag.js) - deferred until user interaction -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-ZJ8DX0S51E');
+  (function() {
+    var d = 'dataLayer', w = window;
+    w[d] = w[d] || [];
+    function gtag(){w[d].push(arguments);}
+    w.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-ZJ8DX0S51E', { send_page_view: false });
+    function load() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZJ8DX0S51E';
+      document.head.appendChild(s);
+      document.removeEventListener('scroll', load);
+      document.removeEventListener('touchstart', load);
+      document.removeEventListener('click', load);
+    }
+    document.addEventListener('scroll', load, { once: true });
+    document.addEventListener('touchstart', load, { once: true });
+    document.addEventListener('click', load, { once: true });
+  })();
 </script>
 
     <!-- Prevent FOUC for theme -->
