@@ -9,7 +9,7 @@ const SHAPE_PATH = 'M50,2 A48,48 0 1,1 49.99,2 Z';
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Circle Image Cropper — Crop Photos into Perfect Circles Free';
+    document.title = 'Crop Image into Circle — Free Online Tool | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks, 100% private.');
 
@@ -21,12 +21,12 @@ export function CircleShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Circle Image Cropper",
+        "name": "Crop Image into Circle",
         "description": "Free online tool to crop images into perfect circles",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
-          { "@type": "ListItem", "position": 3, "name": "Circle Cropper", "item": "https://changeimageshape.com/shapes/circle" }
+          { "@type": "ListItem", "position": 3, "name": "Circle", "item": "https://changeimageshape.com/shapes/circle" }
         ]}
       });
       document.head.appendChild(script);
@@ -38,7 +38,7 @@ export function CircleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Circle Image Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image into Circle</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
             Create perfect circular images for profile pictures, logos, stickers, and more.
             Free, private, no uploads required.

@@ -302,7 +302,7 @@ export const POSTS: BlogPost[] = [
           <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
           <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
           <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
-          <li><a href="/shapes/circle">Circle Image Cropper — dedicated circle tool</a></li>
+          <li><a href="/shapes/circle">Crop Image into Circle — dedicated tool</a></li>
           <li><a href="/tools/crop-image-circle-profile-picture">Crop Circle Image for Profile Picture — step-by-step guide</a></li>
         </ul>
       </>
@@ -380,7 +380,7 @@ export const POSTS: BlogPost[] = [
         <ul>
           <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
           <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
-          <li><a href="/shapes/heart">Heart Shape Image Editor</a> — dedicated heart cropping tool</li>
+          <li><a href="/shapes/heart">Crop Photo into Heart</a> — dedicated heart cropping tool</li>
           <li><a href="/tools/crop-image-heart-shape">Crop Image into Heart Shape — step-by-step guide</a></li>
         </ul>
       </>
@@ -857,12 +857,12 @@ export const POSTS: BlogPost[] = [
 
         <h2>Explore Shape Options</h2>
         <ul>
-          <li><a href="/shapes/circle">Circle Image Cropper</a></li>
-          <li><a href="/shapes/heart">Heart Shape Image Editor</a></li>
-          <li><a href="/shapes/star">Star Shape Image Editor</a></li>
-          <li><a href="/shapes/hexagon">Hexagon Image Cropper</a></li>
-          <li><a href="/shapes/triangle">Triangle Image Cropper</a></li>
-          <li><a href="/shapes/diamond">Diamond Image Cropper</a></li>
+          <li><a href="/shapes/circle">Crop Image into Circle</a></li>
+          <li><a href="/shapes/heart">Crop Photo into Heart</a></li>
+          <li><a href="/shapes/star">Crop Photo into Star</a></li>
+          <li><a href="/shapes/hexagon">Crop Image into Hexagon</a></li>
+          <li><a href="/shapes/triangle">Crop Image into Triangle</a></li>
+          <li><a href="/shapes/diamond">Crop Image into Diamond</a></li>
         </ul>
       </>
     ),

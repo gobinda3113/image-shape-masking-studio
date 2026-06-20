@@ -9,7 +9,7 @@ const SHAPE_PATH = 'M50,85 C50,85 10,55 10,30 C10,15 22,8 32,8 C40,8 47,12 50,20
 export function HeartShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Heart Shape Image Editor — Crop Photos into Hearts Free';
+    document.title = 'Crop Photo into Heart — Free Online Tool | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media. No signup needed.');
 
@@ -21,12 +21,12 @@ export function HeartShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Heart Shape Image Editor",
+        "name": "Crop Photo into Heart",
         "description": "Free tool to crop images into heart shapes",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
-          { "@type": "ListItem", "position": 3, "name": "Heart Editor", "item": "https://changeimageshape.com/shapes/heart" }
+          { "@type": "ListItem", "position": 3, "name": "Heart", "item": "https://changeimageshape.com/shapes/heart" }
         ]}
       });
       document.head.appendChild(script);
@@ -38,7 +38,7 @@ export function HeartShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Heart Shape Image Editor</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Photo into Heart</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
             Transform your photos into beautiful heart shapes. Perfect for Valentine&apos;s Day, weddings, and romantic social media posts.
           </p>

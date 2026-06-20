@@ -217,8 +217,8 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'remove-background-shape-mask',
-    title: 'Crop Image with Transparent Background Free — Shape Mask | Change Image Shape',
-    h1: 'Crop Image with Transparent Background',
+    title: 'PNG with Transparent Background — Crop Images into Shapes | Change Image Shape',
+    h1: 'PNG with Transparent Background',
     desc: 'Free online shape masking tool with transparent background export. Crop photos into circles, stars, hearts, and 50+ shapes with a fully transparent PNG background. No signup, no upload.',
     shape: 'circle',
     bg: 'transparent',
