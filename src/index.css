@@ -1524,7 +1524,7 @@ img, svg, video, canvas, audio, iframe, embed, object { max-width: 100%; height:
 }
 
 /* ---- LANDSCAPE PHONE ---- */
-@media (max-height: 500px) and (orientation: landscape) {
+@media (max-height: 500px) and (min-width: 500px) {
   .editor-canvas-wrap { padding-bottom: 0; }
   .mobile-tabbar { padding: 4px 0 max(4px, env(safe-area-inset-bottom)); }
   .mobile-tab { min-height: 44px; padding: 4px; }

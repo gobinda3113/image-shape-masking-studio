@@ -726,9 +726,8 @@ export function EditorPage() {
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       if (initialPinchDistRef.current > 0) {
         const ratio = dist / initialPinchDistRef.current;
-        // Apply sensitivity: map ratio through exponent so small pinches feel responsive
-        // e.g. spreading fingers 1.5x → ratio=1.5 → scale * 1.5^1.8 ≈ scale * 2.0
-        const sensitiveRatio = Math.pow(ratio, 1.8);
+        // Linear pinch: ratio directly drives scale change (1:1)
+        const sensitiveRatio = Math.pow(ratio, 1.2);
         const next = Math.max(10, Math.min(300, initialPinchZoomRef.current * sensitiveRatio));
         updateAdjustRef.current({ scale: Math.round(next * 10) / 10 });
       }

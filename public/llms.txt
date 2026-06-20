@@ -10,6 +10,8 @@
 - [FAQ](https://changeimageshape.com/faq): Frequently asked questions
 - [About](https://changeimageshape.com/about): About Change Image Shape
 - [Contact](https://changeimageshape.com/contact): Contact the team
+- [Privacy Policy](https://changeimageshape.com/privacy): Privacy policy — no data collection
+- [Terms of Service](https://changeimageshape.com/terms): Terms of service
 
 ## Shape Pages
 - [Circle](https://changeimageshape.com/shapes/circle): Crop image into a circle

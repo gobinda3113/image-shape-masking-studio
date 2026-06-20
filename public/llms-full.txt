@@ -51,14 +51,14 @@
 - [Free Image Shape Editor Overview](https://changeimageshape.com/blog/free-image-shape-editor)
 
 ## Information Pages
+- [All Shapes](https://changeimageshape.com/shapes): Complete list of all available shapes
+- [All Tools](https://changeimageshape.com/tools): Complete list of all available image tools
+- [Templates](https://changeimageshape.com/templates): Pre-built shape templates for quick image masking
+- [Blog](https://changeimageshape.com/blog): All blog articles
+- [Learn Center](https://changeimageshape.com/learn): All tutorials and learning resources
 - [FAQ](https://changeimageshape.com/faq): Frequently asked questions about image shape masking
 - [About](https://changeimageshape.com/about): About the Change Image Shape project
 - [Contact](https://changeimageshape.com/contact): Get in touch with the team
 - [Privacy Policy](https://changeimageshape.com/privacy): Privacy policy — no data collection, client-side processing
 - [Terms of Service](https://changeimageshape.com/terms): Terms of service
 - [Legal](https://changeimageshape.com/legal): Legal information and compliance
-- [Templates](https://changeimageshape.com/templates): Pre-built shape templates for quick image masking
-- [All Tools](https://changeimageshape.com/tools): Complete list of all available image tools
-- [All Shapes](https://changeimageshape.com/shapes): Complete list of all available shapes
-- [Blog](https://changeimageshape.com/blog): All blog articles
-- [Learn Center](https://changeimageshape.com/learn): All tutorials and learning resources

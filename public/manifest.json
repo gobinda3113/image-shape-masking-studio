@@ -5,7 +5,6 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
   "theme_color": "#fa5d29",
   "background_color": "#0e0e0e",
   "categories": ["design", "photo", "utilities"],
