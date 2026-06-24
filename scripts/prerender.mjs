@@ -14,6 +14,23 @@ const DIST = join(import.meta.dirname, '..', 'dist');
 const SITEMAP = join(import.meta.dirname, '..', 'public', 'sitemap.xml');
 const BASE_URL = 'https://changeimageshape.com';
 
+// Page body content for non-JS crawlers (injected into <div id="root">)
+const PAGE_CONTENT = {
+  '/': '<h1 class="prerender-h1">Change Image Shape Online — Crop Into Circles, Hearts & More</h1><p class="prerender-p">The easiest way to change image shape into a circle, heart, star, or any custom mask — right in your browser. No signups, 100% private. Need to change image shape for your profile pic, product shots, or art projects? Use our free tool to crop a photo into a circle, heart, star, or any shape you want.</p>',
+  '/shapes/square': '<h1 class="prerender-h1">Change Image Shape to Square — Free Square Photo Cropper</h1><p class="prerender-p">Need to change image shape to square for profile photos, product listings, or social media posts? Our free tool makes it easy. 100% private, no uploads required.</p>',
+  '/shapes/star': '<h1 class="prerender-h1">Change Image Shape to Star — Free Star Photo Editor</h1><p class="prerender-p">Want to change image shape to star? Our free tool crops your photos into beautiful star shapes. Ideal for highlights, badges, stickers, and standout social media content.</p>',
+  '/shapes/hexagon': '<h1 class="prerender-h1">Change Image Shape to Hexagon — Free Hexagon Cropper</h1><p class="prerender-p">Need to change image shape to hexagon? Our free tool crops your photos into perfect hexagons. Ideal for badges, geometric designs, and modern branding.</p>',
+  '/shapes/triangle': '<h1 class="prerender-h1">Change Image Shape to Triangle — Free Triangle Cropper</h1><p class="prerender-p">Want to change image shape to triangle? Our free tool transforms your photos into bold triangles. Perfect for geometric art, pyramid compositions, and modern design.</p>',
+  '/shapes/diamond': '<h1 class="prerender-h1">Change Image Shape to Diamond — Free Diamond Cropper</h1><p class="prerender-p">Need to change image shape to diamond? Our free tool crops your photos into elegant diamond shapes. Perfect for jewelry branding, wedding content, and premium designs.</p>',
+  '/shapes/rounded-square': '<h1 class="prerender-h1">Change Image Shape to Rounded Square — Free Cropper</h1><p class="prerender-p">Want to change image shape to rounded square? Our free tool creates soft-corner images for app icons, profile photos, and modern social media graphics. 100% private.</p>',
+  '/shapes/squircle': '<h1 class="prerender-h1">Change Image Shape to Squircle — Free Squircle Cropper</h1><p class="prerender-p">Need to change image shape to squircle? Our free tool creates modern squircle-shaped images — the perfect blend of square and circle. 100% private.</p>',
+  '/shapes/circle': '<h1 class="prerender-h1">Crop Image into Circle — Free Circle Photo Editor</h1><p class="prerender-p">Easily crop your image into a perfect circle shape online. Great for profile pictures, round logos, and social media avatars. 100% free and private.</p>',
+  '/shapes/heart': '<h1 class="prerender-h1">Crop Photo into Heart — Free Heart Shape Editor</h1><p class="prerender-p">Cut your photo into a heart shape online. Perfect for Valentine\'s, love cards, and romantic designs. Free, private, no uploads.</p>',
+  '/editor': '<h1 class="prerender-h1">Free Online Image Shape Editor</h1><p class="prerender-p">Open the free image shape editor. Crop photos into circles, hearts, stars, and custom shapes. No uploads, 100% private.</p>',
+  '/tools/compress': '<h1 class="prerender-h1">Compress Image Online Free</h1><p class="prerender-p">Compress images online for free. Reduce JPEG, PNG, WebP file sizes while maintaining quality. No uploads.</p>',
+  '/tools/resize': '<h1 class="prerender-h1">Resize Image Online Free</h1><p class="prerender-p">Resize images online for free. Change width, height, and scale. No uploads, 100% private.</p>',
+};
+
 // Dynamically build ROUTE_META from use-case pages
 import { USE_CASE_PAGES } from '../src/pages/usecases/data.ts';
 
@@ -21,18 +38,18 @@ const ROUTE_META = {};
 
 // Base routes
 const BASE_ROUTES = [
-  { path: '/', title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape', desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or custom SVG mask online. 100% private, client-side, no uploads required.' },
+  { path: '/', title: 'Change Image Shape — Crop Circles, Hearts & Custom Shapes', desc: 'Easily change image shape into a circle, heart, star, or any custom SVG mask online — 100% free, private, and client-side. No uploads needed.' },
   { path: '/editor', title: 'Image Shape Editor - Crop & Mask Photos Online Free', desc: 'Open the free image shape editor. Crop photos into circles, hearts, stars, and custom shapes. No uploads, 100% private.' },
   { path: '/shapes', title: 'All Shapes - Circle, Heart, Star, Hexagon & More', desc: 'Browse all available shape masks: circle, heart, star, hexagon, triangle, diamond, square, and more.' },
   { path: '/shapes/circle', title: 'Crop Image to Circle Shape Free Online', desc: 'Crop your image into a perfect circle shape online for free. Great for profile pictures and social media avatars.' },
   { path: '/shapes/heart', title: 'Crop Image to Heart Shape Free Online', desc: 'Cut your photo into a heart shape online. Perfect for valentines, love cards, and romantic designs.' },
-  { path: '/shapes/star', title: 'Crop Image to Star Shape Free Online', desc: 'Crop your image into a star shape online for free. Great for badges, awards, and creative designs.' },
-  { path: '/shapes/hexagon', title: 'Crop Image to Hexagon Shape Free Online', desc: 'Crop your photo into a hexagon shape. Perfect for modern designs and profile pictures.' },
-  { path: '/shapes/triangle', title: 'Crop Image to Triangle Shape Free Online', desc: 'Cut your image into a triangle shape online for free.' },
-  { path: '/shapes/diamond', title: 'Crop Image to Diamond Shape Free Online', desc: 'Crop your image into a diamond shape online for free.' },
-  { path: '/shapes/square', title: 'Crop Image to Square Shape Free Online', desc: 'Crop your photo into a perfect square shape online.' },
-  { path: '/shapes/rounded-square', title: 'Crop Image to Rounded Square Shape Free Online', desc: 'Crop your image into a rounded square shape online.' },
-  { path: '/shapes/squircle', title: 'Crop Image to Squircle Shape Free Online', desc: 'Crop your image into a squircle (superellipse) shape online.' },
+  { path: '/shapes/star', title: 'Change Image Shape to Star — Free Star Photo Editor', desc: 'Easily change image shape to star with our free online editor. Crop photos into beautiful star shapes for Instagram, badges, stickers, and more. 100% private.' },
+  { path: '/shapes/hexagon', title: 'Change Image Shape to Hexagon — Free Hexagon Cropper', desc: 'Easily change image shape to hexagon with our free online cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, 100% private.' },
+  { path: '/shapes/triangle', title: 'Change Image Shape to Triangle — Free Triangle Cropper', desc: 'Easily change image shape to triangle with our free online cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup, 100% private.' },
+  { path: '/shapes/diamond', title: 'Change Image Shape to Diamond — Free Diamond Cropper', desc: 'Easily change image shape to diamond with our free online cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, 100% private.' },
+  { path: '/shapes/square', title: 'Change Image Shape to Square — Free Square Photo Cropper', desc: 'Easily change image shape to square with our free online cropper. Create perfect square profile pictures, product photos, and social media images. No signup, 100% private.' },
+  { path: '/shapes/rounded-square', title: 'Change Image Shape to Rounded Square — Free Cropper', desc: 'Easily change image shape to rounded square with our free online cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, 100% private.' },
+  { path: '/shapes/squircle', title: 'Change Image Shape to Squircle — Free Squircle Cropper', desc: 'Easily change image shape to squircle with our free online cropper. Create modern squircle-shaped profile pictures, app icons, and badges. No signup, 100% private.' },
   { path: '/tools', title: 'Free Image Tools - Compress, Resize & Shape', desc: 'Free online image tools: compress, resize, and crop images into shapes. No uploads required.' },
   { path: '/tools/compress', title: 'Compress Image Online Free - Reduce File Size', desc: 'Compress images online for free. Reduce JPEG, PNG, WebP file sizes while maintaining quality. No uploads.' },
   { path: '/tools/resize', title: 'Resize Image Online Free - Change Dimensions', desc: 'Resize images online for free. Change width, height, and scale. No uploads, 100% private.' },
@@ -66,6 +83,10 @@ function parseSitemap() {
     .map(m => m[0].replace(/<\/?loc>/g, ''))
     .map(url => new URL(url).pathname);
   return urls;
+}
+
+function esc(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function generateHtml(baseHtml, pathname) {
@@ -122,6 +143,18 @@ function generateHtml(baseHtml, pathname) {
     html = html.replace(
       /<meta property="og:url" content="[^"]*"/,
       `<meta property="og:url" content="${BASE_URL}${pathname}"`
+    );
+  }
+
+  // Inject body content for non-JS crawlers
+  const bodyHtml = PAGE_CONTENT[pathname];
+  if (bodyHtml) {
+    // Hide prerendered content once React mounts
+    const style = '<style>.prerender-h1,.prerender-p{display:block}.prerender-h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin:2rem auto 1rem;max-width:800px;text-align:center;line-height:1.3}.prerender-p{font-size:1rem;color:#666;max-width:640px;margin:0 auto 2rem;text-align:center;line-height:1.6}</style>';
+    html = html.replace('</head>', style + '</head>');
+    html = html.replace(
+      '<div id="root">',
+      `<div id="root"><div class="prerender-body" style="padding:60px 20px">${bodyHtml}</div>`
     );
   }
 

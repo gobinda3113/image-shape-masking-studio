@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M5,5 H95 V95 H5 Z';
 export function SquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Square Image Cropper — Crop Photos into Squares Free';
+    document.title = 'Change Image Shape to Square — Free Square Photo Cropper';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Free online square image cropper. Create perfect square profile pictures, product photos, and social media images. No signup, no watermarks, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Easily change image shape to square with our free online cropper. Create perfect square profile pictures, product photos, and social media images. No signup, 100% private.');
 
     const existing = document.getElementById('square-shape-schema');
     if (!existing) {
@@ -38,10 +38,10 @@ export function SquareShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Square Image Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Square — Free Square Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Create perfectly square images for profile photos, product listings, and social media posts.
-            Free, private, no uploads required.
+            Need to change image shape to square for profile photos, product listings, or social media posts?
+            Our free tool makes it easy. 100% private, no uploads required.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

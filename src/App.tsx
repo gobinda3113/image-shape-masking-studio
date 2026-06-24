@@ -39,12 +39,12 @@ const ShapesIndexPage = lazy(() => import('./pages/shapes/ShapesIndex').then(m =
 function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   const base: Record<string, { title: string; desc: string }> = {
     '/': {
-      title: 'Crop Picture Into Circle & Custom Shapes Free | Change Image Shape',
-      desc: 'Easily cut out shapes from an image for free. Crop a photo into a circle, square, heart, or star mask online. 100% private, client-side, no uploads required.',
+      title: 'Change Image Shape — Crop Circles, Hearts & Custom Shapes',
+      desc: 'Easily change image shape into a circle, heart, star, or any custom SVG mask online — 100% free, private, and client-side. No uploads needed.',
     },
     '/editor': {
       title: 'Free Online Image Shape Editor — Crop Circle, Heart, Star & More',
-      desc: 'Free online image shape editor with 50+ shapes. Crop photos into circles, hearts, stars, hexagons and more. Real-time editing, no uploads, 100% private.',
+      desc: 'Free online image tool no signup needed. Crop photos into circles, hearts, stars, hexagons and more. Real-time editing, no uploads, 100% private.',
     },
     '/tools/compress': {
       title: 'Compress Image Online Free — JPEG, WebP & PNG | Change Image Shape',
@@ -72,7 +72,7 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     },
     '/about': {
       title: 'About Us — Privacy-First Free Image Editor | Change Image Shape',
-      desc: 'Change Image Shape is a privacy-first, browser-based image editor. No uploads, no servers, no tracking. Built by Gobinda Adhikari.',
+      desc: 'Browser image editor privacy-first design. No uploads, no servers, no tracking. Built by Gobinda Adhikari.',
     },
     '/contact': {
       title: 'Contact Us — Change Image Shape',
@@ -96,7 +96,7 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     },
     '/shapes/circle': {
       title: 'Crop Image into Circle — Crop Photos into Perfect Circles Free | Change Image Shape',
-      desc: 'Free online circle image cropper. Create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
+      desc: 'Crop image into circle free online — create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
     },
     '/shapes/heart': {
       title: 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape',

@@ -10,9 +10,9 @@ const SHAPE_PATH = starPath(5);
 export function StarShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Star Shape Image Editor — Crop Photos into Stars Free';
+    document.title = 'Change Image Shape to Star — Free Star Photo Editor';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Free online star shape photo editor. Crop your images into star shapes for Instagram, thumbnails, stickers, and more. 100% free and private.');
+    if (descEl) descEl.setAttribute('content', 'Easily change image shape to star with our free online editor. Crop photos into beautiful star shapes for Instagram, badges, stickers, and more. 100% private.');
 
     const existing = document.getElementById('star-shape-schema');
     if (!existing) {
@@ -39,9 +39,9 @@ export function StarShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Star Shape Image Editor</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Star — Free Star Photo Editor</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop your photos into beautiful star shapes. Ideal for highlights, badges, stickers, and standout social media content.
+            Want to change image shape to star? Our free tool crops your photos into beautiful star shapes. Ideal for highlights, badges, stickers, and standout social media content.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

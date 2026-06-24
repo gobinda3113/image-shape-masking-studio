@@ -11,7 +11,7 @@ export function HeartShapePage({ onNavigate }: Props) {
   useEffect(() => {
     document.title = 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media. No signup needed.');
+    if (descEl) descEl.setAttribute('content', 'Heart photo cutout free online — crop your images into beautiful hearts for Valentine\'s, weddings, and social media. No signup needed.');
 
     const existing = document.getElementById('heart-shape-schema');
     if (!existing) {

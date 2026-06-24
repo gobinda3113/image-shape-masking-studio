@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M20,5 H80 Q95,5 95,20 V80 Q95,95 80,95 H20 Q5,95 5,80 V20 Q5
 export function RoundedSquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Rounded Square Image Cropper — Soft Edge Photos Free';
+    document.title = 'Change Image Shape to Rounded Square — Free Cropper';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Free online rounded square image cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, no watermarks, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Easily change image shape to rounded square with our free online cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, 100% private.');
 
     const existing = document.getElementById('rounded-square-shape-schema');
     if (!existing) {
@@ -38,10 +38,9 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Rounded Square Image Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Rounded Square — Free Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Create soft-corner rounded square images for app icons, profile photos, and modern social media graphics.
-            Free, private, no uploads required.
+            Want to change image shape to rounded square? Our free tool creates soft-corner images for app icons, profile photos, and modern social media graphics. 100% private.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

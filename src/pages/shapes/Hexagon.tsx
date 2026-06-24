@@ -10,9 +10,9 @@ const SHAPE_PATH = polygonPath(6);
 export function HexagonShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Hexagon Image Cropper — Crop Photos into Hexagons Free';
+    document.title = 'Change Image Shape to Hexagon — Free Hexagon Cropper';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Free online hexagon image cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, no watermarks, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Easily change image shape to hexagon with our free online cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, 100% private.');
 
     const existing = document.getElementById('hexagon-shape-schema');
     if (!existing) {
@@ -39,9 +39,9 @@ export function HexagonShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Hexagon Image Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Hexagon — Free Hexagon Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop your photos into perfect hexagons. Ideal for badges, geometric designs, and modern branding.
+            Need to change image shape to hexagon? Our free tool crops your photos into perfect hexagons. Ideal for badges, geometric designs, and modern branding.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

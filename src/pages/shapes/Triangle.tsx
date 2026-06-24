@@ -10,9 +10,9 @@ const SHAPE_PATH = polygonPath(3);
 export function TriangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Triangle Image Cropper — Crop Photos into Triangles Free';
+    document.title = 'Change Image Shape to Triangle — Free Triangle Cropper';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Free online triangle image cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup needed.');
+    if (descEl) descEl.setAttribute('content', 'Easily change image shape to triangle with our free online cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup, 100% private.');
 
     const existing = document.getElementById('triangle-shape-schema');
     if (!existing) {
@@ -39,9 +39,9 @@ export function TriangleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Triangle Image Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Triangle — Free Triangle Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Transform your photos into bold triangles. Perfect for geometric art, pyramid compositions, and modern design.
+            Want to change image shape to triangle? Our free tool transforms your photos into bold triangles. Perfect for geometric art, pyramid compositions, and modern design.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

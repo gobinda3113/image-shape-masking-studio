@@ -195,10 +195,10 @@ export function HomePage({ onNavigate }: Props) {
               <span>100% Client-side · No signup needed</span>
             </div>
             <h1 className="hero-title">
-              Crop a Circle Image or Choose from <span className="accent">50+ Custom Shapes</span>
+              Change Image Shape Online — Crop Into <span className="accent">Circles, Hearts & More</span>
             </h1>
             <p className="hero-sub">
-              The easiest way to crop a picture into a circle, heart, star, or any shape mask — right in your browser.
+              The easiest way to change image shape into a circle, heart, star, or any custom mask — right in your browser.
               No signups, 100% private.
             </p>
             <div className="hero-cta">
@@ -241,6 +241,22 @@ export function HomePage({ onNavigate }: Props) {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* SEO INTRO */}
+      <section className="page-section" style={{ paddingTop: 40, paddingBottom: 24 }}>
+        <div className="container" style={{ maxWidth: 800, marginInline: 'auto' }}>
+          <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center' }}>
+            Need to <strong>change image shape</strong> for your profile pic, product shots, or art projects?
+            Use our free online image tool no signup required to crop a photo into a circle, heart, star, or any shape you want.
+            A browser image editor privacy-first — all processing happens locally, no app to install, no files to upload.
+            Your images stay on your device.
+            Want to <strong>change image shape</strong> for a profile picture or make matching product photos?
+            Our editor makes it easy. Pick from 50+ ready-made shapes or use your own SVG mask.
+            All work is done on your side, so your data stays private.
+            Save your final images as PNG, WebP, or JPEG with clear backgrounds.
+          </p>
         </div>
       </section>
 
