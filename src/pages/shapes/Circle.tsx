@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M50,2 A48,48 0 1,1 49.99,2 Z';
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Image into Circle — Crop Photos into Perfect Circles Free | Change Image Shape';
+    document.title = 'Crop Image into Circle — Photo Shape Circle Editor Free | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop image into circle free online — create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Image shape changer to circle — free photo shape circle editor online. Crop image into circle free online — create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks, 100% private.');
 
     const existing = document.getElementById('circle-shape-schema');
     if (!existing) {
@@ -38,9 +38,9 @@ export function CircleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image into Circle</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image into Circle — Photo Shape Circle Editor</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            The best free circle crop tool — use this circle crop tool free online
+            The best image shape changer to circle — use this free photo shape circle editor online
             without signup or uploads. Perfect for profile pictures, logos, stickers, and more.
           </p>
 

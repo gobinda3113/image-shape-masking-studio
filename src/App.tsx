@@ -39,8 +39,8 @@ const ShapesIndexPage = lazy(() => import('./pages/shapes/ShapesIndex').then(m =
 function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   const base: Record<string, { title: string; desc: string }> = {
     '/': {
-      title: 'Change Image Shape — Crop Circles, Hearts & Custom Shapes',
-      desc: 'Easily change image shape into a circle, heart, star, or any custom SVG mask online — 100% free, private, and client-side. No uploads needed.',
+      title: 'Change Image Shape Online Free — Crop Circles, Hearts & Custom Shapes',
+      desc: 'Change image shape online free with our image shape cutter. Easily change image shape into a circle, heart, star, or any custom SVG mask online — 100% free, private, and client-side. No uploads needed.',
     },
     '/editor': {
       title: 'Free Online Image Shape Editor — Crop Circle, Heart, Star & More',
@@ -95,8 +95,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private.',
     },
     '/shapes/circle': {
-      title: 'Crop Image into Circle — Crop Photos into Perfect Circles Free | Change Image Shape',
-      desc: 'Crop image into circle free online — create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
+      title: 'Crop Image into Circle — Photo Shape Circle Editor Free | Change Image Shape',
+      desc: 'Image shape changer to circle — free photo shape circle editor online. Crop image into circle free online — create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
     },
     '/shapes/heart': {
       title: 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape',

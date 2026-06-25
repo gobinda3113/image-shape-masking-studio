@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SHAPES, SHAPE_CATEGORIES, getShapeById, generateBlobPath, type CategoryName } from '../shapes';
 import { showToast, useMediaQuery, useDebouncedCallback } from '../hooks';
 import { loadImage, compressPng, encodeJpegWasm, encodeWebpWasm, triggerDownload, formatBytes } from '../image-utils';
@@ -325,6 +326,45 @@ export function EditorPage() {
   const [rightTab, setRightTab] = useState<'adjust' | 'design' | 'export'>('adjust');
   // Batch export progress  { done: number; total: number } | null
   const [batchProgress, setBatchProgress] = useState<{ done: number; total: number } | null>(null);
+  const navigate = useNavigate();
+
+  const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
+
+  const hasUnsaved = images.length > 0;
+
+  // Block browser back button when there are unsaved changes
+  useEffect(() => {
+    if (!hasUnsaved) return;
+    window.history.pushState(null, '', window.location.href);
+    const handler = () => {
+      setShowLeaveConfirm(true);
+      window.history.pushState(null, '', window.location.href);
+    };
+    window.addEventListener('popstate', handler);
+    return () => {
+      window.removeEventListener('popstate', handler);
+    };
+  }, [hasUnsaved]);
+
+  const confirmLeave = useCallback(() => {
+    setShowLeaveConfirm(false);
+    navigate('/');
+  }, [navigate]);
+
+  const cancelLeave = useCallback(() => {
+    setShowLeaveConfirm(false);
+  }, []);
+
+  // Warn on tab close / refresh
+  useEffect(() => {
+    if (!hasUnsaved) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [hasUnsaved]);
 
   // Web Worker encoder (prevents UI freeze on large files)
   const { encode: workerEncode } = useEncodeWorker();
@@ -1380,7 +1420,7 @@ export function EditorPage() {
           <div className="canvas-empty-state" onClick={() => fileInputRef.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}>
             <ImageIcon size={64} />
             <h2>Drop an image to begin</h2>
-            <p>Or click anywhere. PNG, JPG, WebP, GIF — up to 25 MB. Process up to 5 at once.</p>
+            <p>Or click anywhere. PNG, JPG, WebP, GIF — supports files up to 25 MB. Process up to 5 at once.</p>
             <button className="btn btn-dark" onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>
               <UploadIcon size={16} /> Upload Image
             </button>
@@ -1497,7 +1537,7 @@ export function EditorPage() {
             <div className="canvas-empty-state" style={{ padding: '40px 24px' }} onClick={() => fileInputRef.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}>
               <ImageIcon size={48} />
               <h2>Drop an image to begin</h2>
-              <p>PNG, JPG, WebP, GIF — up to 25 MB. Process up to 5 at once.</p>
+              <p>PNG, JPG, WebP, GIF — supports files up to 25 MB. Process up to 5 at once.</p>
               <button className="btn btn-dark" onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>
                 <UploadIcon size={16} /> Upload Image
               </button>
@@ -1580,6 +1620,27 @@ export function EditorPage() {
         style={{ display: 'none' }}
         onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ''; }}
       />
+
+      {showLeaveConfirm && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 99999,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: 'rgba(0,0,0,0.5)',
+        }}>
+          <div style={{
+            background: 'var(--color-bg-elevated)', borderRadius: 16, padding: 32,
+            maxWidth: 380, width: '90%', textAlign: 'center',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+          }}>
+            <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the editor?</p>
+            <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Unsaved changes will be lost.</p>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+              <button className="btn btn-secondary" onClick={cancelLeave}>Cancel</button>
+              <button className="btn btn-primary" onClick={confirmLeave}>Leave</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { PlusIcon, SearchIcon, FilterIcon } from '../Icons';
 
 const FAQS = [
-  { cat: 'Getting Started', q: 'How do I upload an image?', a: 'Click the Upload button or drag-and-drop an image file directly onto the canvas. We support JPG, PNG, WebP, and GIF up to 25 MB per file.' },
+  { cat: 'Getting Started', q: 'How do I upload an image?', a: 'Click the Upload button or drag-and-drop an image file directly onto the canvas. We support JPG, PNG, WebP, and GIF — supports files up to 25 MB per file.' },
   { cat: 'Getting Started', q: 'Do I need an account?', a: 'No. Change Image Shape works entirely in your browser with no signup required. Your work stays on your device.' },
   { cat: 'Getting Started', q: 'Is Change Image Shape free?', a: 'Yes, the full editor is free to use. There are no paid tiers or hidden features.' },
   { cat: 'Getting Started', q: 'Which browsers are supported?', a: 'The latest versions of Chrome, Firefox, Safari, and Edge — on desktop, tablet, and mobile.' },

@@ -255,7 +255,7 @@ export const POSTS: BlogPost[] = [
         <h3>Step 1: Upload Your Image</h3>
         <p>
           Go to the <a href="/editor">Change Image Shape editor</a>. Click the upload button or drag and drop your
-          image directly onto the canvas. We support JPG, PNG, WebP, and GIF files up to 25 MB.
+          image directly onto the canvas. We support JPG, PNG, WebP, and GIF files — supports files up to 25 MB.
         </p>
 
         <h3>Step 2: Select the Circle Mask</h3>
@@ -335,7 +335,7 @@ export const POSTS: BlogPost[] = [
         <h3>Step 1: Upload Your Image</h3>
         <p>
           Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. We support JPG, PNG, and WebP
-          formats up to 25 MB. You can also drag and drop directly onto the canvas.
+          formats — supports files up to 25 MB. You can also drag and drop directly onto the canvas.
         </p>
 
         <h3>Step 2: Select the Heart Mask</h3>

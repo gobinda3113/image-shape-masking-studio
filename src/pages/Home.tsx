@@ -145,7 +145,7 @@ export function HomePage({ onNavigate }: Props) {
     }
   }, []);
 
-  // FAQ schema + SoftwareApplication
+  // FAQPage schema
   useEffect(() => {
     const existing = document.getElementById('home-faq-schema');
     if (!existing) {
@@ -154,23 +154,7 @@ export function HomePage({ onNavigate }: Props) {
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
-        "@type": ["FAQPage", "SoftwareApplication"],
-        "name": "Change Image Shape",
-        "applicationCategory": "DesignApplication",
-        "operatingSystem": "Any",
-        "featureList": [
-          "50+ shape masks (circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle)",
-          "Real-time canvas preview with zoom and pan",
-          "Adjustment controls: scale, rotation, offset X/Y",
-          "Filter presets: B&W, Sepia, Vintage, Cool, Warm",
-          "Effects: borders, drop shadows, glow effects",
-          "Background: solid colors, gradients, transparent",
-          "Multi-image workflow (up to 5 images)",
-          "Batch export as ZIP archive",
-          "Export formats: PNG, WebP, JPEG, SVG",
-          "Custom export dimensions up to 4000 px",
-          "100% client-side, no uploads, no tracking"
-        ],
+        "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "How can I turn a picture into a circle without downloading software?", "acceptedAnswer": { "@type": "Answer", "text": "Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures, round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. No software or signup needed." } },
           { "@type": "Question", "name": "Can I cut out a shape from an image for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can cut out shape from image completely free with no watermarks, no limits, and no hidden fees. Use cases include creating stickers, icons, Cricut vinyl cut files, or product photos for e-commerce. Choose from 50+ preset shapes." } },
@@ -195,10 +179,11 @@ export function HomePage({ onNavigate }: Props) {
               <span>100% Client-side · No signup needed</span>
             </div>
             <h1 className="hero-title">
-              Change Image Shape Online — Crop Into <span className="accent">Circles, Hearts & More</span>
+              Change Image Shape Online Free — Crop Into <span className="accent">Circles, Hearts & More</span>
             </h1>
             <p className="hero-sub">
-              The easiest way to change image shape into a circle, heart, star, or any custom mask — right in your browser.
+              The easiest way to change image shape online free — a powerful image shape cutter and photo shape app
+              that crops into a circle, heart, star, or any custom mask — right in your browser.
               No signups, 100% private.
             </p>
             <div className="hero-cta">
@@ -248,11 +233,11 @@ export function HomePage({ onNavigate }: Props) {
       <section className="page-section" style={{ paddingTop: 40, paddingBottom: 24 }}>
         <div className="container" style={{ maxWidth: 800, marginInline: 'auto' }}>
           <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center' }}>
-            Need to <strong>change image shape</strong> for your profile pic, product shots, or art projects?
-            Use our free online image tool no signup required to crop a photo into a circle, heart, star, or any shape you want.
+            Need to <strong>change image shape free</strong> for your profile pic, product shots, or art projects?
+            Use our free image shape cutter and photo shape app to crop a photo into a circle, heart, star, or any shape you want.
             A browser image editor privacy-first — all processing happens locally, no app to install, no files to upload.
             Your images stay on your device.
-            Want to <strong>change image shape</strong> for a profile picture or make matching product photos?
+            Want to <strong>change image shape online free</strong> for a profile picture or make matching product photos?
             Our editor makes it easy. Pick from 50+ ready-made shapes or use your own SVG mask.
             All work is done on your side, so your data stays private.
             Save your final images as PNG, WebP, or JPEG with clear backgrounds.

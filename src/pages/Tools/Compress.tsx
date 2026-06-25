@@ -280,7 +280,7 @@ export function CompressPage({ onNavigate }: Props) {
             >
               <UploadIcon size={40} />
               <h2 style={{ fontSize: 18, margin: '16px 0 6px' }}>Drop an image here</h2>
-              <p className="text-muted" style={{ fontSize: 14 }}>or click to browse · JPG, PNG, WebP · up to 25 MB</p>
+              <p className="text-muted" style={{ fontSize: 14 }}>or click to browse · JPG, PNG, WebP · supports files up to 25 MB</p>
               <input ref={fileInputRef} type="file" accept="image/*" onChange={onFileInput} style={{ display: 'none' }} />
             </div>
           ) : (
