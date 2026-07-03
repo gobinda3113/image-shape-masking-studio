@@ -227,6 +227,12 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           <ul>
             <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
             <li><a href="/contact" onClick={(e) => nav(e, '/contact')}>Contact Us</a></li>
+            <li><a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
+          <h4>Developer</h4>
+          <ul>
             <li><a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
             <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
