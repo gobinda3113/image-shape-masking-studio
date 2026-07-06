@@ -690,9 +690,9 @@ export function EditorPage() {
     debouncedSizeEstimate();
   }, [active, exportFormat, exportQuality, exportWidth, exportHeight, debouncedSizeEstimate]);
 
-  const renderForExport = useCallback(async (item: ImageItem) => {
-    const outW = exportWidth;
-    const outH = exportHeight;
+  const renderForExport = useCallback(async (item: ImageItem, overrideWidth?: number, overrideHeight?: number) => {
+    const outW = overrideWidth !== undefined ? overrideWidth : exportWidth;
+    const outH = overrideHeight !== undefined ? overrideHeight : exportHeight;
     const canvas = document.createElement('canvas');
     canvas.width = outW; canvas.height = outH;
     const ctx = canvas.getContext('2d');
@@ -874,12 +874,36 @@ export function EditorPage() {
     setShowExportModal(true);
   }, [active, renderForExport, exportWidth, exportHeight]);
 
-  // Handle download from export modal
-  const handleExportDownload = useCallback(async () => {
+  // Handle 720p download from export modal (degraded to 720p height)
+  const handleExportDownload720p = useCallback(async () => {
     if (!active) return;
-    const result = await renderForExport(active);
+    const aspect = exportWidth / exportHeight;
+    const targetHeight = 720;
+    const targetWidth = Math.round(720 * aspect);
+
+    const result = await renderForExport(active, targetWidth, targetHeight);
     if (!result) { showToast('Download failed', 'danger'); return; }
-    const filename = `changeimageshape.com-${active.name.replace(/\.[^.]+$/, '')}-${exportWidth}x${exportHeight}.${result.ext}`;
+    const filename = `changeimageshape.com-${active.name.replace(/\.[^.]+$/, '')}-720p.${result.ext}`;
+    triggerDownload(result.blob, filename);
+    // Persist to IndexedDB history
+    persistToHistory(active.id, active.name, active.src, {
+      shapeId: active.shapeId,
+      customSvgPath: active.customSvgPath,
+      adjust: active.adjust,
+      effects: active.effects,
+      bg: active.bg,
+    });
+  }, [active, renderForExport, exportWidth, exportHeight, persistToHistory]);
+
+  // Handle Full HD download from export modal (original quality dimensions)
+  const handleExportDownloadFullHD = useCallback(async () => {
+    if (!active) return;
+    const targetWidth = active.img ? active.img.naturalWidth : exportWidth;
+    const targetHeight = active.img ? active.img.naturalHeight : exportHeight;
+
+    const result = await renderForExport(active, targetWidth, targetHeight);
+    if (!result) { showToast('Download failed', 'danger'); return; }
+    const filename = `changeimageshape.com-${active.name.replace(/\.[^.]+$/, '')}-fullhd.${result.ext}`;
     triggerDownload(result.blob, filename);
     // Persist to IndexedDB history
     persistToHistory(active.id, active.name, active.src, {
@@ -1604,9 +1628,14 @@ export function EditorPage() {
                 ⚠️ <strong>JPEG doesn't support transparency.</strong> Transparent areas will appear black. Use <strong>PNG</strong> or <strong>WebP</strong> instead.
               </div>
             )}
-            <button className="btn btn-dark btn-block" onClick={handleExportDownload}>
-              <DownloadIcon size={16} /> Download {exportFormat.toUpperCase()}
-            </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', marginTop: 16 }}>
+              <button className="btn btn-secondary btn-block" onClick={handleExportDownload720p}>
+                <DownloadIcon size={16} /> Download in 720p
+              </button>
+              <button className="btn btn-primary btn-block" onClick={handleExportDownloadFullHD}>
+                <DownloadIcon size={16} /> Download in Full HD
+              </button>
+            </div>
           </div>
         </div>
       )}
