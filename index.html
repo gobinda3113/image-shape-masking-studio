@@ -4,6 +4,7 @@
 <script>
   (function() {
     function loadAdsense() {
+      if (window.location.pathname === '/editor' || window.location.pathname.startsWith('/editor?')) return;
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377503151512133';
