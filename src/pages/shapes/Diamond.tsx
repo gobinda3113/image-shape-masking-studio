@@ -100,6 +100,12 @@ export function DiamondShapePage({ onNavigate }: Props) {
             professional design use. For high-end print materials, always use PNG at maximum resolution.
           </p>
 
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/tools/crop-image-to-diamond">diamond crop guide</a>. Also check out our{' '}
+            <a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a> tutorial.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Free to use with no hidden costs or watermarks</li>

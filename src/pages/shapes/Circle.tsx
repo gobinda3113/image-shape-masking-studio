@@ -85,7 +85,7 @@ export function CircleShapePage({ onNavigate }: Props) {
             since the circle draws the eye inward. Export with a transparent PNG background if you plan to overlay
             the circular image on colored backgrounds or social media banners. For print projects, set the export
             resolution to at least 300 DPI by using a high source image and the custom dimensions up to 4000 px.
-            A thin white or dark border around the circle edge gives a polished, finished look that works well
+            A thin white or dark border around the circle edge works well
             for profile avatars and brand icons.
           </p>
 

@@ -1420,7 +1420,7 @@ export function EditorPage() {
           <div className="canvas-empty-state" onClick={() => fileInputRef.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}>
             <ImageIcon size={64} />
             <h2>Drop an image to begin</h2>
-            <p>Or click anywhere. PNG, JPG, WebP, GIF — supports files up to 25 MB. Process up to 5 at once.</p>
+            <p>Change your photo shape to a circle, heart, or star with this <strong>photo shape editor</strong>, photo shape cutter, and photo shape changer. Use it to edit photo shape, convert image to shape online, or turn any pic shape into a custom mask — PNG, JPG, WebP, GIF supported, up to 25 MB. Process up to 5 at once.</p>
             <button className="btn btn-dark" onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>
               <UploadIcon size={16} /> Upload Image
             </button>
@@ -1442,7 +1442,7 @@ export function EditorPage() {
 
       {/* Editor info text (desktop only) */}
       <div className="editor-info-text" style={{ display: images.length > 0 || isMobile ? 'none' : 'block' }}>
-        Upload an image to start. Choose from 50+ shape masks, adjust position and scale, add effects, and export as PNG, WebP, JPEG, or SVG. All processing stays on your device — nothing is uploaded to any server.
+        Use this photo shape changer, image shaper, and photo shape editor to crop your photos into any shape — circle, heart, star, hexagon, triangle, and 50+ more. Need to edit photo shape or convert image to shape? This photo editor shape tool does it all. Adjust position and scale, add effects, and export as PNG, WebP, JPEG, or SVG. All processing stays on your device.
       </div>
 
       {/* Mobile bottom tabbar */}

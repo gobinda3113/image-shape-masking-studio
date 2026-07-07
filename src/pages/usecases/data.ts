@@ -149,7 +149,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
       'Badge and achievement icons',
       'Science and nature editorial graphics',
     ],
-    tips: 'Hexagons look especially sharp with landscapes and architecture photos since the wide, angular shape shows environmental context well. For a seamless honeycomb grid, crop multiple images with the same settings and line them up in a design tool. Use a transparent PNG background to make assembly easy.',
+    tips: 'Hexagons look especially sharp with landscapes and architecture photos since the wide, angular shape shows environmental context well. For a honeycomb grid, crop multiple images with the same settings and line them up in a design tool. Use a transparent PNG background to make assembly easy.',
     faq: [
       { q: 'How do I crop a photo into a hexagon?', a: 'Upload, select the hexagon shape, adjust the scale and position, then download as PNG. Done in under a minute.' },
       { q: 'Can I make a honeycomb grid from multiple hexagon images?', a: 'Yes — crop multiple images here with the multi-image batch feature, then assemble the honeycomb in Canva, Figma, or any design tool.' },
@@ -668,7 +668,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
       'Updating all social media profiles at once',
       'Designing platform-specific avatar variations',
     ],
-    tips: 'Most platforms store avatars at a higher resolution than they display. Always upload at the stored/displayed size ratio. For platforms that display avatars as circles, use a transparent PNG background for seamless blending. Save your original at the highest resolution and downsample for each platform.',
+    tips: 'Most platforms store avatars at a higher resolution than they display. Always upload at the stored/displayed size ratio. For platforms that display avatars as circles, use a transparent PNG background so the avatar blends into any page. Save your original at the highest resolution and downsample for each platform.',
     faq: [
       { q: 'What are the standard avatar sizes for social media?', a: 'Instagram: 320×320, Facebook: 180×180 (720×720 stored), LinkedIn: 400×400, Twitter: 400×400, YouTube: 800×800, Discord: 512×512, TikTok: 200×200.' },
       { q: 'Do all platforms display avatars as circles?', a: 'Most modern platforms (Instagram, LinkedIn, Discord, TikTok) display avatars as circles. Facebook and Twitter use rounded squares.' },
@@ -780,6 +780,39 @@ export const USE_CASE_PAGES: UseCasePage[] = [
       { q: 'Is the SVG mask transparent outside the shape?', a: 'Yes — set Background to Transparent before exporting. The SVG clip path preserves transparency around the mask shape.' },
     ],
     cta: 'SVG Mask Your Photo',
+  },
+  {
+    slug: 'crop-irregular-shape',
+    title: 'Crop Irregular Shape Online Free — Custom SVG Mask Image Cutter',
+    h1: 'Crop Irregular Shape Online Free',
+    desc: 'Crop any photo into an irregular shape online free. Use custom SVG masks to cut images into any outline — blobs, silhouettes, or your own path. No signup, 100% private.',
+    shape: 'circle',
+    bg: 'transparent',
+    eyebrow: 'Custom Shape · Free Tool',
+    intro: 'Need to crop an image into an irregular shape that doesn\'t fit a standard circle or polygon? Upload your photo, paste any SVG path as a custom mask, and export the result as a transparent PNG. All in your browser, no uploads.',
+    steps: [
+      'Upload your photo — JPG, PNG, or WebP supported.',
+      'Pick a preset irregular shape from the Organic category, or paste your own SVG path into the Custom Shape field.',
+      'Position and scale the image inside the mask.',
+      'Export as PNG with a transparent background, or SVG to keep the mask as a vector clip path.',
+    ],
+    useCases: [
+      'Custom-shaped profile pictures and avatars',
+      'Product photo cutouts for e-commerce',
+      'Album art with organic shapes',
+      'Die-cut sticker and label designs',
+      'Irregular frames for scrapbooking and collages',
+      'Branded social media graphics with unique silhouettes',
+      'Creative website image masking for hero sections',
+    ],
+    tips: 'The Random Shape button in the editor generates unique organic blobs from a seed — click it until you find one you like, or fine-tune by copy-pasting your own SVG path. For clean edges on irregular shapes, export at high resolution (2000+ px) and let the browser\'s anti-aliasing smooth the mask boundary.',
+    faq: [
+      { q: 'How do I crop an image into an irregular shape?', a: 'Upload your image, select an organic blob shape from the Organic category, or paste a custom SVG path. Adjust position and export as transparent PNG.' },
+      { q: 'What SVG paths can I use as custom masks?', a: 'Any valid SVG path element works. Use paths from design tools like Figma or Illustrator, or generate them with online SVG path tools.' },
+      { q: 'Will the irregular shape have a transparent background?', a: 'Yes — set Background to Transparent in the Design tab, then export as PNG or WebP. The area outside your custom shape will be fully transparent.' },
+      { q: 'Can I use a blob generator for random shapes?', a: 'Yes — the editor includes a Random Shape button that generates unique organic blobs. Each click produces a new shape from a deterministic seed.' },
+    ],
+    cta: 'Crop to Irregular Shape',
   },
 ];
 

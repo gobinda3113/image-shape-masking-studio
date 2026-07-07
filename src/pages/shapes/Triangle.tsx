@@ -10,9 +10,9 @@ const SHAPE_PATH = polygonPath(3);
 export function TriangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Change Image Shape to Triangle — Free Triangle Cropper';
+    document.title = 'Change Image Shape to Triangle — Free Triangle Photo Cropper | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Easily change image shape to triangle with our free online cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop any photo into a triangle shape online free. Use our triangle photo cropper for geometric art, badges, pyramid designs, and modern branding. No signup, 100% private.');
 
     const existing = document.getElementById('triangle-shape-schema');
     if (!existing) {
@@ -22,8 +22,8 @@ export function TriangleShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Triangle Image Cropper",
-        "description": "Free tool to crop images into triangle shapes",
+        "name": "Change Image Shape to Triangle",
+        "description": "Crop any photo into a triangle shape online free",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
@@ -39,9 +39,9 @@ export function TriangleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Triangle — Free Triangle Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Triangle — Free Triangle Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Want to change image shape to triangle? Our free tool transforms your photos into bold triangles. Perfect for geometric art, pyramid compositions, and modern design.
+            Change image shape to triangle in seconds. Our free triangle photo cropper transforms any photo into a bold triangular crop for geometric art, badges, pyramid designs, or modern branding. No signup, 100% private.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -72,25 +72,28 @@ export function TriangleShapePage({ onNavigate }: Props) {
             <li><strong>Stickers</strong> — unique triangular sticker shapes</li>
           </ul>
 
-          <h2>Tips for Bold Triangular Crops</h2>
+          <h2>Tips for Perfect Triangle Crops</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The triangle is the most directional geometric shape — its upward point naturally draws the eye
-            upward, creating a sense of aspiration and progress. For portrait photos, position faces in the
-            upper-center area where the triangle is widest, keeping the subject comfortably within the shape.
-            Landscape photos work well when the horizon aligns with the triangle's flat base. For abstract
-            geometric art, try off-centering the subject so the triangle creates dynamic negative space.
-            A bold, thick border emphasizes the triangular silhouette, while a gradient background in brand
-            colors creates modern, presentation-ready compositions.
+            The triangle is the most directional geometric shape — its upward point draws the eye
+            upward. For portrait photos, position faces in the
+            upper-center area where the triangle is widest. Landscape photos work well when the horizon aligns
+            with the triangle's flat base. For abstract geometric art, try off-centering the subject so the
+            triangle creates dynamic negative space. A bold, thick border emphasizes the triangular silhouette,
+            while a gradient background in brand colors creates modern, presentation-ready compositions.
+            Upward-pointing triangles suggest growth and optimism — they work well for
+            business branding and inspirational content. Music festival and event graphics pair triangle crops
+            with bold typography for striking poster designs. The geometric precision of the triangular mask
+            also works well with high-contrast black and white filter presets.
           </p>
 
-          <h2>Design Principles for Triangle Compositions</h2>
+          <h2>Triangle Shape Variations</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Triangles convey direction, energy, and stability — they're one of the most powerful shapes in
-            visual design. Upward-pointing triangles suggest growth and optimism, making them ideal for
-            business branding and inspirational content. In photo collages, alternating upward and downward
-            triangles creates dynamic, tessellating patterns. For music festival and event graphics, combining
-            triangle crops with bold typography creates striking poster designs. The geometric precision of
-            the triangular mask pairs well with high-contrast black and white filter presets.
+            Beyond the classic equilateral triangle, the editor offers related geometric variations. The
+            <strong> Chevron</strong> shape creates a V-shaped crop for directional arrows and modern
+            minimalist designs. The <strong>Upward Arrow</strong> extends the triangle into a pointed
+            directional graphic ideal for call-to-action badges. <strong>Polygon</strong> shapes with 5 to
+            12 sides offer more complex geometric crop options. Each variation gives you a different visual
+            feel while maintaining the same sharp, angular aesthetic.
           </p>
 
           <h2>Best Export Formats for Triangle Images</h2>
@@ -100,6 +103,12 @@ export function TriangleShapePage({ onNavigate }: Props) {
             <strong>WebP</strong> provides excellent web optimization. <strong>SVG</strong> export captures
             the exact triangular mask as a vector for professional design software. For printed materials
             like posters and stickers, export as high-resolution PNG at 300 DPI equivalent dimensions.
+          </p>
+
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/editor?shape=triangle">triangle crop tool</a>. Also check out our{' '}
+            <a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a> tutorial.
           </p>
 
           <h2>Features</h2>

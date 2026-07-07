@@ -19,3 +19,9 @@ all.md
 
 # SEO backlink documents
 image-shape-tools.txt
+Queries_Organic_Google_Search_query.csv
+content-plan.txt
+
+# opencode configuration
+.opencode/
+opencode.json*

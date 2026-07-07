@@ -80,14 +80,14 @@ export function StarShapePage({ onNavigate }: Props) {
             silhouettes. The classic 5-point star works best for award badges and holiday content.
             A gold or yellow border enhances the star aesthetic, while a glow effect makes the star shape pop
             against dark backgrounds. For Instagram story highlights, export at 180×180 px with a transparent
-            background for seamless icon integration.
+            background to make the icon work on any surface.
           </p>
 
           <h2>Star Variations Available in the Editor</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             The editor includes 8 star variations beyond the classic 5-point star. Choose from 4-point, 6-point,
             7-point, 8-point, 10-point, 12-point, and 16-point starburst options. More points create a more
-            intricate, detailed star silhouette — 4-point stars have a clean, diamond-like appearance while
+            detailed star silhouette — 4-point stars have a clean, diamond-like appearance while
             12-point stars resemble decorative compass shapes. The starburst variant with 16 points creates
             a dramatic, explosive frame effect ideal for awards and celebratory graphics.
           </p>
@@ -99,6 +99,12 @@ export function StarShapePage({ onNavigate }: Props) {
             same transparency with smaller file sizes for web use. <strong>SVG</strong> export gives you a
             vector star mask for use in design software. For printed badges and stickers, export at maximum
             resolution (4000 px) as PNG for crisp, professional results.
+          </p>
+
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/tools/crop-image-star-shape">star shape crop guide</a>. Also check out our{' '}
+            <a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a> tutorial.
           </p>
 
           <h2>Features</h2>

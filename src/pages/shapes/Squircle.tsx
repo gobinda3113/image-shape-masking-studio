@@ -77,9 +77,9 @@ export function SquircleShapePage({ onNavigate }: Props) {
             a circle. Unlike a rounded square which has distinct straight edges with circular corners, a squircle
             uses continuous curvature — the entire perimeter is a single smooth curve. This gives it a softer,
             more organic appearance that feels more modern and refined. Apple popularized the squircle with iOS 7
-            and it has since become the standard shape for app icons across major platforms. The squircle's
-            continuous curve also means there are no visible corner joints, making it ideal for high-end
-            brand identities and premium UI elements.
+ and it has since become the standard shape for app icons across major platforms. The squircle's
+continuous curve also has no visible corner joints — a clean look for high-end
+brand identities and premium UI elements.
           </p>
 
           <h2>Squircle vs Rounded Square: Key Differences</h2>

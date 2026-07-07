@@ -208,7 +208,7 @@ export function UseCasePage({ slug, onNavigate }: Props) {
           </div>
 
           {/* CTA repeat */}
-          <div style={{ marginBottom: 40 }}>
+          <div style={{ marginBottom: 16 }}>
             <a
               href={editorUrl}
               className="btn btn-dark btn-lg"
@@ -219,22 +219,41 @@ export function UseCasePage({ slug, onNavigate }: Props) {
             </a>
           </div>
 
+          {/* Link to parent shape page */}
+          <p className="text-muted" style={{ fontSize: 14, marginBottom: 40 }}>
+            Not the shape you need? Browse all{' '}
+            <a href={`/shapes/${page.shape}`} onClick={(e) => nav(e, `/shapes/${page.shape}`)}>shape options</a>{' '}
+            or see the <a href="/shapes" onClick={(e) => nav(e, '/shapes')}>full shape library</a>.
+          </p>
+
           <ShapeLinks exclude={`/shapes/${page.shape}`} />
 
           {/* Internal links to other use-case pages */}
           <div style={{ marginTop: 40 }}>
             <h3 style={{ fontSize: 16, marginBottom: 14 }}>Related Tools</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              {USE_CASE_PAGES.filter((p) => p.slug !== slug).slice(0, 4).map((p) => (
-                <a
-                  key={p.slug}
-                  href={`/tools/${p.slug}`}
-                  className="btn btn-secondary btn-sm"
-                  onClick={(e) => nav(e, `/tools/${p.slug}`)}
-                >
-                  {p.h1}
-                </a>
-              ))}
+              {USE_CASE_PAGES.filter((p) => p.slug !== slug).filter((p) => p.shape === page.shape).slice(0, 4).length > 0
+                ? USE_CASE_PAGES.filter((p) => p.slug !== slug).filter((p) => p.shape === page.shape).slice(0, 4).map((p) => (
+                    <a
+                      key={p.slug}
+                      href={`/tools/${p.slug}`}
+                      className="btn btn-secondary btn-sm"
+                      onClick={(e) => nav(e, `/tools/${p.slug}`)}
+                    >
+                      {p.h1}
+                    </a>
+                  ))
+                : USE_CASE_PAGES.filter((p) => p.slug !== slug).slice(0, 4).map((p) => (
+                    <a
+                      key={p.slug}
+                      href={`/tools/${p.slug}`}
+                      className="btn btn-secondary btn-sm"
+                      onClick={(e) => nav(e, `/tools/${p.slug}`)}
+                    >
+                      {p.h1}
+                    </a>
+                  ))
+              }
             </div>
           </div>
         </div>

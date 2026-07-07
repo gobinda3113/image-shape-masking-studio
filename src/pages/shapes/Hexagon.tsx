@@ -100,6 +100,12 @@ export function HexagonShapePage({ onNavigate }: Props) {
             merchandise, export as PNG at maximum resolution.
           </p>
 
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/tools/crop-image-hexagon">hexagon crop guide</a>. Also check out our{' '}
+            <a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a> tutorial.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Completely free with no watermarks or limits</li>

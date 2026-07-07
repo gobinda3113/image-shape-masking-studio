@@ -100,6 +100,12 @@ export function HeartShapePage({ onNavigate }: Props) {
             color combinations that you can preview in real time before exporting.
           </p>
 
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/tools/crop-image-heart-shape">heart shape crop guide</a>. Also check out our{' '}
+            <a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a> tutorial.
+          </p>
+
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Completely free with no watermarks</li>

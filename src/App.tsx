@@ -43,8 +43,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Change image shape online free with our image shape cutter. Easily change image shape into a circle, heart, star, or any custom SVG mask online — 100% free, private, and client-side. No uploads needed.',
     },
     '/editor': {
-      title: 'Free Online Image Shape Editor — Crop Circle, Heart, Star & More',
-      desc: 'Free online image tool no signup needed. Crop photos into circles, hearts, stars, hexagons and more. Real-time editing, no uploads, 100% private.',
+      title: 'Photo Shape Changer — Crop Images into Any Shape Online Free',
+      desc: 'Free online photo shape changer and image shape editor. Crop photos into circles, hearts, stars, hexagons, and 50+ shapes. No signup, no uploads, 100% private.',
     },
     '/tools/compress': {
       title: 'Compress Image Online Free — JPEG, WebP & PNG | Change Image Shape',
@@ -111,8 +111,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Free online hexagon image cropper. Create hexagonal profile pictures, badges, and geometric designs. No signup, no watermarks.',
     },
     '/shapes/triangle': {
-      title: 'Triangle Image Cropper — Crop Photos into Triangles Free',
-      desc: 'Free online triangle image cropper. Create triangular profile pictures, geometric art, and pyramid designs. No signup needed.',
+      title: 'Triangle Crop — Crop Photos into Triangles Free Online',
+      desc: 'Free online triangle crop tool. Crop any photo into a triangle shape for geometric art, badges, pyramid designs, and modern branding. No signup, 100% private.',
     },
     '/shapes/diamond': {
       title: 'Diamond Image Cropper — Crop Photos into Diamonds Free',
@@ -123,8 +123,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Free online square image cropper. Create perfect square profile pictures, product photos, and social media images. No signup, no watermarks.',
     },
     '/shapes/rounded-square': {
-      title: 'Rounded Square Image Cropper — Soft Edge Photos Free',
-      desc: 'Free online rounded square image cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, no watermarks.',
+      title: 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free',
+      desc: 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.',
     },
     '/shapes/squircle': {
       title: 'Squircle Image Cropper — Crop Photos into Squircle Shapes Free',

@@ -85,4 +85,3 @@
 - [Contact](https://changeimageshape.com/contact): Get in touch with the team
 - [Privacy Policy](https://changeimageshape.com/privacy): Privacy policy — no data collection, client-side processing
 - [Terms of Service](https://changeimageshape.com/terms): Terms of service
-- [Legal](https://changeimageshape.com/legal): Legal information and compliance

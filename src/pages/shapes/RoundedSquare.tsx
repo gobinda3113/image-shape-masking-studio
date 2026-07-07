@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M20,5 H80 Q95,5 95,20 V80 Q95,95 80,95 H20 Q5,95 5,80 V20 Q5
 export function RoundedSquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Change Image Shape to Rounded Square — Free Cropper';
+    document.title = 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Easily change image shape to rounded square with our free online cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.');
 
     const existing = document.getElementById('rounded-square-shape-schema');
     if (!existing) {
@@ -21,8 +21,8 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Rounded Square Image Cropper",
-        "description": "Free online tool to crop images into rounded squares",
+        "name": "Rounded Square Crop — Crop Photos into Soft-Corner Squares Free",
+        "description": "Free online rounded square crop tool — crop photos into soft-corner squares",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
@@ -38,9 +38,9 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Rounded Square — Free Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Rounded Square Crop — Crop Photos into Soft-Corner Squares Free</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Want to change image shape to rounded square? Our free tool creates soft-corner images for app icons, profile photos, and modern social media graphics. 100% private.
+            Use our free rounded square crop tool to crop image to rounded square online. Turn your photos into soft-corner squares for app icons, iOS-style profile pictures, and modern social media graphics. 100% private.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -76,7 +76,7 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             Rounded squares are the dominant shape in modern UI design. iOS uses rounded squares for app icons,
             Android uses rounded squares for adaptive icons, and most modern web frameworks default to rounded
             corners on cards and buttons. The rounded square combines the structural clarity of a square with
-            the approachability of a circle, creating a shape that feels both professional and friendly.
+            the approachability of a circle — a shape that feels both professional and friendly.
             For app icon design, the rounded square mask ensures your image will display correctly within
             the platform's icon container guidelines. Export at 1024×1024 px for iOS App Store and 512×512 px
             for Google Play Store requirements.

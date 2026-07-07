@@ -32,6 +32,24 @@ export function BlogIndex() {
               </a>
             ))}
           </div>
+
+          <div style={{ marginTop: 56, borderTop: '1px solid var(--color-border)', paddingTop: 40 }}>
+            <h2 className="display-md" style={{ marginBottom: 20, textAlign: 'center' }}>Popular Tools</h2>
+            <div className="feature-grid" style={{ maxWidth: 640, marginInline: 'auto' }}>
+              <a href="/tools/make-logo-circle" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <h3>Circle Logo Maker</h3>
+                <p className="text-muted">Turn any logo into a round icon. Export as transparent PNG at the perfect size.</p>
+              </a>
+              <a href="/tools/crop-image-circle-profile-picture" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <h3>Circle Profile Picture</h3>
+                <p className="text-muted">Crop any photo into a circular avatar for Instagram, LinkedIn, Twitter, and more.</p>
+              </a>
+              <a href="/tools/discord-avatar-size" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <h3>Discord Avatar</h3>
+                <p className="text-muted">Create a 512×512 px circle avatar ready for Discord. Transparent background included.</p>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

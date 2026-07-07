@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M5,5 H95 V95 H5 Z';
 export function SquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Change Image Shape to Square — Free Square Photo Cropper';
+    document.title = 'Change Image Shape to Square — Free Square Photo Cropper | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Easily change image shape to square with our free online cropper. Create perfect square profile pictures, product photos, and social media images. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Easily change image shape to square with our free online cropper. Create perfect square profile pictures, product photos, social media images, and Etsy listings. No signup, 100% private.');
 
     const existing = document.getElementById('square-shape-schema');
     if (!existing) {
@@ -21,7 +21,7 @@ export function SquareShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Square Image Cropper",
+        "name": "Change Image Shape to Square",
         "description": "Free online tool to crop images into perfect squares",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
@@ -40,8 +40,9 @@ export function SquareShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Square — Free Square Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Need to change image shape to square for profile photos, product listings, or social media posts?
-            Our free tool makes it easy. 100% private, no uploads required.
+            Need to change image shape to square for product listings, profile photos, or social media posts?
+            Our free square photo cropper creates a perfect 1:1 crop in seconds. Set exact pixel dimensions for
+            any platform — Instagram, Etsy, LinkedIn, Amazon, and more. 100% private, no uploads required.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -74,19 +75,27 @@ export function SquareShapePage({ onNavigate }: Props) {
 
           <h2>Tips for Perfect Square Crops</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Square images are the most versatile format for social media and e-commerce. For product photography,
-            use a 1:1 aspect ratio with the product centered and occupying 70-80% of the frame for consistent
-            listing thumbnails. For LinkedIn and Facebook profile pictures, position your face in the center
-            with some headroom above. For Instagram feed posts, square images (1080×1080 px) are the standard
-            and perform best when the main subject fills the frame. The square crop is also ideal for YouTube
-            video thumbnails where the 1:1 format gives you flexibility across different display contexts.
+            Square images are the standard format for social media and e-commerce. For product photography,
+            keep your product centered in the frame at 70–80% scale for consistent listing thumbnails.
+            For LinkedIn and Facebook profile pictures, position your face in the center
+            with some headroom above. Instagram feed posts perform best at 1080×1080 px when the main subject
+            fills the frame. The square crop also works well for YouTube video thumbnails.
+          </p>
+
+          <h2>Square Shape Variations</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Beyond the standard square, the editor offers related variations. The <strong>Rounded Square</strong>
+            softens the corners for a polished, modern look that works well for app icons and social media
+            avatars. The <strong>Squircle</strong> blends square and circle aesthetics with continuously
+            curved edges — popular for iOS-style app icons and modern UI elements. Each variation keeps the
+            balanced 1:1 aspect ratio of a square but with a different visual personality.
           </p>
 
           <h2>Recommended Sizes for Different Platforms</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Different platforms have specific square image requirements. Instagram feed posts display at
-            1080×1080 px. Etsy listing photos are recommended at 3000×3000 px for zoom capability. Amazon
-            product images should be at least 1000×1000 px for the zoom feature. eBay listing photos work
+            Each platform has specific square image requirements. Instagram feed posts display at
+            1080×1080 px. Etsy listing photos need at least 1000×1000 px for zoom capability. Amazon
+            product images require 1000×1000 px minimum for the zoom feature. eBay listing photos work
             well at 1600×1600 px. For Slack and Microsoft Teams avatars, 512×512 px is sufficient. The
             editor's custom dimension controls let you set any size up to 4000 px for perfect platform
             compliance.
@@ -99,6 +108,12 @@ export function SquareShapePage({ onNavigate }: Props) {
             background or maximum quality for product photos. <strong>WebP</strong> offers the best balance
             of quality and file size for web use. For e-commerce listings where image quality directly impacts
             sales, export as JPEG at maximum resolution and 90%+ quality.
+          </p>
+
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/tools/crop-image-square-instagram">square crop guide for Instagram</a> or the{' '}
+            <a href="/tools/etsy-product-photo-tips">Etsy product photo guide</a>.
           </p>
 
           <h2>Features</h2>

@@ -159,7 +159,7 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'image-shape-changer',
     title: 'Image Shape Changer — Change a Photo Shape to Circle Free',
-    desc: 'Free online image shape changer. Change any photo into a circle, heart, star, or square shape online — no sign up, no watermark, 100% private.',
+    desc: 'Free online image shape changer and photo shape cutter. Change any photo into a circle, heart, star, or square shape online — no sign up, no watermark, 100% private.',
     date: 'June 6, 2026',
     readTime: '4 min read',
     shapeId: 'circle',
@@ -167,7 +167,8 @@ export const POSTS: BlogPost[] = [
       <>
         <p>
           An image shape changer lets you transform a plain rectangular photo into a circle, heart, star, hexagon,
-          or square — perfect for profile pictures, logos, and social media graphics. Our
+          or square — perfect for profile pictures, logos, and social media graphics. Use this photo shape cutter to
+          edit photo shape or convert image to shape in seconds. Our
           <a href="/editor"> free online shape changer</a> applies the mask instantly, with no sign up, no
           watermark, and nothing uploaded to a server.
         </p>
@@ -751,8 +752,8 @@ export const POSTS: BlogPost[] = [
         <h3>Kite and Rhombus</h3>
         <p>
           These diamond-adjacent shapes offer subtle variations on the classic diamond. The kite shape
-          has one longer axis, creating a elegant, flowing silhouette. The rhombus offers perfect symmetry
-          with sharper angles than a diamond. Both excel in jewelry branding and premium product displays.
+has one longer axis with an elegant, flowing silhouette. The rhombus offers perfect symmetry
+with sharper angles than a diamond. Both work well in jewelry branding and premium product displays.
         </p>
 
         <h3>Chevron</h3>
@@ -796,7 +797,7 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'free-image-shape-editor',
     title: 'Best Free Image Shape Editors — A Complete Comparison',
-    desc: 'Compare the top free tools for cropping images into shapes. Circle, heart, star, hexagon, and more compared.',
+    desc: 'Compare the top free tools for cropping images into shapes. Edit photo shape, convert picture to shape online, or crop to circle, heart, star, hexagon, and more.',
     date: 'June 10, 2026',
     readTime: '4 min read',
     shapeId: 'star5',

@@ -42,6 +42,38 @@ export function ToolsIndexPage({ onNavigate }: Props) {
             ))}
           </div>
 
+          {/* Circle logos and round logo tools */}
+          <div style={{ marginBottom: 32 }}>
+            <h2 style={{ fontSize: 20, marginBottom: 8 }}>Circle & Round Logo Tools</h2>
+            <p className="text-muted" style={{ fontSize: 15, marginBottom: 16 }}>
+              Create circular logos, round profile pictures, and branded icons.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              {[
+                { label: 'Circle Logo Maker', slug: 'make-logo-circle' },
+                { label: 'Circle Profile Picture', slug: 'crop-image-circle-profile-picture' },
+                { label: 'Round Logo Creator', slug: 'make-logo-circle' },
+                { label: 'Social Media Profile Sizes', slug: 'social-media-profile-picture-sizes' },
+                { label: 'Discord Avatar', slug: 'discord-avatar-size' },
+                { label: 'Instagram Profile Picture', slug: 'instagram-profile-picture-size' },
+                { label: 'LinkedIn Profile Picture', slug: 'linkedin-profile-picture-size' },
+              ].map((t) => (
+                <a
+                  key={t.slug + t.label}
+                  href={`/tools/${t.slug}`}
+                  onClick={(e) => { e.preventDefault(); nav(e, `/tools/${t.slug}`); }}
+                  style={{
+                    display: 'inline-block', padding: '8px 16px', borderRadius: 8,
+                    border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)',
+                    textDecoration: 'none', color: 'var(--color-text)', fontSize: 14,
+                  }}
+                >
+                  {t.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
           {/* Popular Workflows — links all use-case pages (previously orphaned) */}
           <div>
             <h2 style={{ fontSize: 20, marginBottom: 8 }}>Popular Shape Workflows</h2>
