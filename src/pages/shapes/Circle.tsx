@@ -58,12 +58,22 @@ export function CircleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Free Circle Crop Tool — How to Crop an Image into a Circle</h2>
-          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Upload your image</strong> — click the upload button or drag & drop onto the canvas</li>
-            <li><strong>Position within the circle</strong> — drag to adjust placement, use zoom for precision</li>
-            <li><strong>Download</strong> — export as PNG with transparent background, WebP, or JPEG</li>
-          </ol>
+          <h2>Free Circle Crop Tool — Features &amp; Key Capabilities</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             This circle crop tool turns any photo into a perfect round image with full control over
+             positioning and output quality. Upload your picture using the dropzone or drag-and-drop,
+             and the circle mask clips your image instantly. Drag to reposition the subject inside the
+             circle, use the scale slider to zoom in or out, and rotate for precise alignment.
+             The preview updates in real time as you make adjustments.
+           </p>
+           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             Export options include <strong>PNG</strong> with a transparent background (ideal for
+             overlaying on any design), <strong>WebP</strong> for smaller file sizes with transparency,
+             and <strong>JPEG</strong> for solid-background use. Add borders, drop shadows, and glow
+             effects from the Design panel before exporting. You can set custom dimensions up to
+             4000 px for high-resolution prints. Everything runs in your browser — no uploads,
+             no signup, no watermarks.
+           </p>
 
           <h2>Use Cases for Circular Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

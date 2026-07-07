@@ -57,12 +57,23 @@ export function HeartShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>How to Crop an Image into a Heart</h2>
-          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Upload your photo</strong> — drag and drop any image onto the canvas</li>
-            <li><strong>Select the heart mask</strong> — it applies automatically as your clipping shape</li>
-            <li><strong>Adjust and export</strong> — resize, add effects, and download as PNG or WebP</li>
-          </ol>
+          <h2>Heart Shape Editor — Key Features &amp; How It Works</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             The heart shape editor clips your photo into a romantic heart outline as soon as you
+             upload it — no manual tracing or selection needed. Once your image is loaded, drag
+             to position the subject within the heart's upper lobes, where it naturally frames
+             faces and focal points. The scale slider controls how much of the image fills the
+             heart, and the rotation dial lets you tilt the image for the perfect composition.
+           </p>
+           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             Add a pink, red, or rose-gold border to enhance the romantic feel, apply a drop
+             shadow for depth, or use the glow effect for a soft, dreamy look. Export as
+             <strong> PNG</strong> with a transparent background so the heart floats on any
+             colored card or background, or use <strong>WebP</strong> for smaller web-optimized
+             files. <strong>SVG</strong> export preserves the heart mask as a vector for use
+             in professional design software. All processing is client-side — your photos never
+             leave your device.
+           </p>
 
           <h2>Use Cases for Heart Shaped Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

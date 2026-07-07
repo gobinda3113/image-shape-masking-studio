@@ -57,12 +57,23 @@ export function HexagonShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>How to Crop an Image into a Hexagon</h2>
-          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Upload your image</strong> — drag and drop or click to browse</li>
-            <li><strong>Select the hexagon mask</strong> — it clips your photo into a perfect 6-sided shape</li>
-            <li><strong>Adjust and export</strong> — position, add effects, and download as PNG or WebP</li>
-          </ol>
+          <h2>Hexagon Shape Editor — Features &amp; Capabilities</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             The hexagon editor applies a precision 6-sided clip mask as soon as you upload your
+             photo. The flat-top hexagon orientation works naturally with landscape horizons,
+             while the scale slider lets you zoom in or out to control how much of the image
+             appears through the mask. Drag to reposition your subject — centering is key since
+             the angled edges can crop wider images at the corners.
+           </p>
+           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             Export as <strong>PNG</strong> with transparency for badges and avatars that need
+             to sit on any background. <strong>WebP</strong> provides excellent compression
+             for web use. <strong>SVG</strong> export preserves the hexagon as a vector clip
+             path for design software. A thin border (2-3 px) defines the hexagonal edge
+             clearly, especially in badge designs where distinct boundaries matter. You can
+             also explore pentagon, heptagon, octagon, and other polygon variations in the
+             Geometric category. All processing is client-side — no uploads, no signup.
+           </p>
 
           <h2>Use Cases for Hexagon Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

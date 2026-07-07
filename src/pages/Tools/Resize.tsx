@@ -475,12 +475,12 @@ export function ResizePage({ onNavigate }: Props) {
             Type a width and height, or use the preset aspect-ratio buttons to fit common formats:
           </p>
           <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
-            <li><strong style={{ color: 'var(--color-text)' }}>1080 × 1080</strong> — Instagram square post</li>
-            <li><strong style={{ color: 'var(--color-text)' }}>1200 × 630</strong> — Facebook / Open Graph share image</li>
-            <li><strong style={{ color: 'var(--color-text)' }}>1920 × 1080</strong> — Full HD wallpaper or YouTube thumbnail</li>
-            <li><strong style={{ color: 'var(--color-text)' }}>400 × 400</strong> — LinkedIn / Twitter profile picture</li>
-            <li><strong style={{ color: 'var(--color-text)' }}>800 × 600</strong> — lightweight web image</li>
-          </ul>
+             <li><strong style={{ color: 'var(--color-text)' }}>1080 × 1080</strong> — Instagram's native square size for feed posts</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>1200 × 630</strong> — standard Open Graph ratio for link previews</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>1920 × 1080</strong> — Full HD widescreen for wallpaper and YouTube</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>400 × 400</strong> — the recommended dimension for LinkedIn and X/Twitter avatars</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>800 × 600</strong> — lightweight web previews that load fast on any connection</li>
+           </ul>
 
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize an Image to a Specific Size in KB</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>

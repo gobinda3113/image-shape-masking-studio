@@ -56,12 +56,23 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>How to Crop an Image into a Rounded Square</h2>
-          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Upload your image</strong> — click the upload button or drag & drop onto the canvas</li>
-            <li><strong>Position within the frame</strong> — drag to adjust placement and zoom for precision</li>
-            <li><strong>Download</strong> — export as PNG with transparent background, WebP, or JPEG</li>
-          </ol>
+          <h2>Rounded Square Editor — Features &amp; Capabilities</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             The rounded square editor uses a 20% corner radius that closely matches iOS app icon
+             guidelines — creating soft, approachable corners while maintaining the square's
+             structural clarity. Upload your photo and the mask applies instantly. Drag to
+             reposition, use the scale slider to zoom, and rotate for perfect alignment.
+             The rounded square works beautifully for app icons, modern profile pictures, and
+             social media graphics where a polished look matters.
+           </p>
+           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             For app store submissions, export as <strong>PNG</strong> at 1024x1024 px for iOS
+             and 512x512 px for Android. <strong>WebP</strong> offers faster loading for web
+             and in-app use. <strong>SVG</strong> preserves the rounded square as a vector for
+             design systems. The transparent background around the corners is essential for
+             the shape to blend seamlessly with different colored interfaces. No uploads,
+             no signup — everything runs in your browser.
+           </p>
 
           <h2>Use Cases for Rounded Square Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

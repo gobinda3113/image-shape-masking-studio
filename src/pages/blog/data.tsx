@@ -34,10 +34,11 @@ export const POSTS: BlogPost[] = [
           to set custom dimensions. Common pixel sizes:
         </p>
         <ul>
-          <li><strong>1080×1080</strong> — Instagram square post</li>
-          <li><strong>1200×630</strong> — Facebook / Open Graph share image</li>
-          <li><strong>1920×1080</strong> — Full HD wallpaper or YouTube thumbnail base</li>
-          <li><strong>800×600</strong> — lightweight web image</li>
+          <li><strong>1080×1080</strong> — the square format used across Instagram's feed and profile grids</li>
+          <li><strong>1200×630</strong> — the canvas size for Facebook link previews and Open Graph cards</li>
+          <li><strong>1920×1080</strong> — Full HD resolution for desktop wallpapers and YouTube content</li>
+          <li><strong>400×400</strong> — the ideal circle-cropped avatar size for LinkedIn and X/Twitter</li>
+          <li><strong>800×600</strong> — a compact, fast-loading size for thumbnails and preview images</li>
         </ul>
 
         <h2>Resize an Image in KB (Target File Size)</h2>
@@ -116,10 +117,10 @@ export const POSTS: BlogPost[] = [
           smaller your file is. Rough starting points:
         </p>
         <ul>
-          <li><strong>Under 20 KB</strong> — quality 30–45 on a small or resized JPEG</li>
-          <li><strong>Around 50 KB</strong> — quality 50–65 for a standard photo</li>
-          <li><strong>Around 100 KB</strong> — quality 65–80</li>
-          <li><strong>Around 200 KB</strong> — quality 80–90</li>
+          <li><strong>Under 20 KB</strong> — quality 30–45. For very tight limits, resize your image to a smaller width first, then compress — you will retain much more visible quality.</li>
+          <li><strong>Around 50 KB</strong> — quality 50–65. Most standard photos from phones compress well in this range.</li>
+          <li><strong>Around 100 KB</strong> — quality 65–80. A great sweet spot for high-quality blog and social media images.</li>
+          <li><strong>Around 200 KB</strong> — quality 80–90. Ideal when you need near-original quality while staying under typical upload limits.</li>
         </ul>
 
         <h3>Step 4: Download</h3>

@@ -38,6 +38,16 @@ export function CompressPage({ onNavigate }: Props) {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Canonical link for duplicate URL (/compress → /tools/compress)
+  useEffect(() => {
+    if (window.location.pathname === '/compress') {
+      const link = document.createElement('link');
+      link.rel = 'canonical';
+      link.href = 'https://changeimageshape.com/tools/compress';
+      document.head.appendChild(link);
+    }
+  }, []);
+
   // JSON-LD structured data for the tool
   useEffect(() => {
     const id = 'compress-tool-schema';
@@ -420,11 +430,11 @@ export function CompressPage({ onNavigate }: Props) {
             the typical quality settings to hit common targets with JPEG:
           </p>
           <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
-            <li><strong style={{ color: 'var(--color-text)' }}>Under 20 KB</strong> — quality 30–45. Best on a resized (smaller) image.</li>
-            <li><strong style={{ color: 'var(--color-text)' }}>Around 50 KB</strong> — quality 50–65 for a standard photo.</li>
-            <li><strong style={{ color: 'var(--color-text)' }}>Around 100 KB</strong> — quality 65–80.</li>
-            <li><strong style={{ color: 'var(--color-text)' }}>Around 200 KB</strong> — quality 80–90.</li>
-          </ul>
+             <li><strong style={{ color: 'var(--color-text)' }}>Under 20 KB</strong> — quality 30–45. Shrink pixel dimensions first for the best visual result at this size.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>Around 50 KB</strong> — quality 50–65. A safe starting range for most typical photos.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>Around 100 KB</strong> — quality 65–80. Excellent quality-to-size balance for web use.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>Around 200 KB</strong> — quality 80–90. Near-lossless quality suitable for display and basic print.</li>
+           </ul>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
             For very small targets, <a href="/tools/resize" onClick={(e) => nav(e, '/tools/resize')}>resize the pixel dimensions first</a> — fewer
             pixels means more visual quality per KB at any compression level.

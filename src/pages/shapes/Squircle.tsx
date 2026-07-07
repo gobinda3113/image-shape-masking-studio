@@ -56,12 +56,23 @@ export function SquircleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>How to Crop an Image into a Squircle</h2>
-          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Upload your image</strong> — click the upload button or drag & drop onto the canvas</li>
-            <li><strong>Position within the squircle</strong> — drag to adjust placement, use zoom for precision</li>
-            <li><strong>Download</strong> — export as PNG with transparent background, WebP, or JPEG</li>
-          </ol>
+          <h2>Squircle Editor — Features &amp; Capabilities</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             The squircle editor applies a super-ellipse mask with continuous curvature —
+             unlike a rounded square, the entire perimeter is a single smooth curve with no
+             visible corner joints. This gives a softer, more premium appearance that Apple
+             popularized with iOS 7. Upload your image and the squircle mask clips it instantly.
+             Drag to position your subject, use the scale slider to control the fill, and
+             rotate for the perfect composition within the organic curved frame.
+           </p>
+           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+             For app store submissions, export as <strong>PNG</strong> at 1024x1024 px for iOS
+             and 512x512 px for Google Play. <strong>WebP</strong> is suitable for web and
+             in-app use where file size matters. <strong>SVG</strong> export preserves the
+             squircle mask as a vector for design systems and responsive web applications.
+             The transparent background around the continuous curve is essential for the
+             squircle to blend seamlessly with any interface. Runs entirely in your browser.
+           </p>
 
           <h2>Use Cases for Squircle Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
