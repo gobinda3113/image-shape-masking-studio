@@ -282,6 +282,36 @@
     </image:image>
   </url>
   <url>
+    <loc>https://changeimageshape.com/tools/crop-photo-into-circle</loc>
+    <lastmod>2026-07-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/tools/crop-into-square</loc>
+    <lastmod>2026-07-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://changeimageshape.com/tools/cut-out-shape-from-image</loc>
+    <lastmod>2026-07-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.png</image:loc>
+      <image:title>Change Image Shape</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://changeimageshape.com/templates</loc>
     <lastmod>2026-07-07</lastmod>
     <changefreq>weekly</changefreq>

@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M50,2 A48,48 0 1,1 49.99,2 Z';
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Image into Circle — Photo Shape Circle Editor Free | Change Image Shape';
+    document.title = 'Crop Image into Circle — Free Circle Crop & Round Photo Editor | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Image shape changer to circle — free photo shape circle editor online. Crop image into circle free online — create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop image into circle free online — circle crop and round photo editor. Cut any photo into a circle shape, turn square photos into circles, and create round profile pictures. Circle cropper for logos, avatars, and social media. No signup, 100% private.');
 
     const existing = document.getElementById('circle-shape-schema');
     if (!existing) {
@@ -38,10 +38,11 @@ export function CircleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image into Circle — Photo Shape Circle Editor</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image into Circle — Free Circle Crop &amp; Round Photo Editor</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            The best image shape changer to circle — use this free photo shape circle editor online
-            without signup or uploads. Perfect for profile pictures, logos, stickers, and more.
+            Crop image into circle free online with this circle cropper and round photo editor.
+            Cut any photo into a circle, turn square pictures into round images, and create
+            perfect circular profile pictures, logos, and avatars. No signup, no uploads.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -72,30 +73,50 @@ export function CircleShapePage({ onNavigate }: Props) {
             <li><strong>Thumbnails</strong> — circular YouTube and social media thumbnails</li>
           </ul>
 
-          <p style={{ marginBottom: 32 }}>
-            For a dedicated step-by-step workflow, see the{' '}
-            <a href="/tools/crop-image-circle-profile-picture">circle profile picture guide</a> or the{' '}
-            <a href="/tools/make-logo-circle">round logo creator guide</a>.
+          <h2>Square to Circle — Turn Any Square Photo into a Round Image</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Need to turn a square photo into a circle? The circle crop tool works with any source
+            aspect ratio — square images fill the circle naturally without empty space. Upload a square
+            picture, select the circle mask, and crop into a round image in one click. For rectangular
+            photos, use the Scale slider to zoom in or add a background color to fill the gaps. Common
+            use cases include turning square profile pictures into circular avatars and converting
+            square logos into round brand icons.
           </p>
 
-          <h2>Tips for Perfect Circle Crops</h2>
+          <p style={{ marginBottom: 32 }}>
+            For a dedicated step-by-step workflow, see the{' '}
+            <a href="/tools/crop-image-circle-profile-picture">circle profile picture guide</a>,{' '}
+            <a href="/tools/make-logo-circle">round logo creator</a>,{' '}
+            <a href="/tools/photoshop-circle-crop">Photoshop circle crop alternative</a>,{' '}
+            <a href="/tools/discord-avatar-size">Discord avatar size guide</a>,{' '}
+            <a href="/tools/instagram-profile-picture-size">Instagram profile picture size</a>,{' '}
+            <a href="/tools/linkedin-profile-picture-size">LinkedIn profile picture size</a>,{' '}
+            <a href="/tools/etsy-shop-icon-size">Etsy shop icon size</a>, or the{' '}
+            <a href="/tools/avatar-dimensions-all-platforms">full avatar dimensions guide</a>.
+          </p>
+
+          <h2>Tips for Perfect Circle Crops &amp; Round Photo Edits</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For the best circular crop results, start with a square source image — it fills the circle mask naturally
-            without awkward empty spaces. Center your subject's face or focal point in the middle of the frame,
-            since the circle draws the eye inward. Export with a transparent PNG background if you plan to overlay
-            the circular image on colored backgrounds or social media banners. For print projects, set the export
-            resolution to at least 300 DPI by using a high source image and the custom dimensions up to 4000 px.
+            For the best circle crop results, start with a square source image — it fills the circle mask
+            naturally without awkward empty spaces. When you crop a round photo, center your subject's face
+            or focal point in the middle of the frame since the circle draws the eye inward. Turn a square
+            picture into a circle by uploading it directly — the square-to-circle conversion is instant.
+            Export with a transparent PNG background if you plan to overlay the circular image on colored
+            backgrounds or social media banners. For print projects, set the export resolution to at least
+            300 DPI by using a high source image and the custom dimensions up to 4000 px.
             A thin white or dark border around the circle edge works well
             for profile avatars and brand icons.
           </p>
 
-          <h2>Best Export Formats for Circle Images</h2>
+          <h2>Best Export Formats for Circle Images &amp; Round Photos</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>PNG</strong> is the best choice for circular profile pictures and logos — it preserves full transparency
+            <strong>PNG</strong> is the best choice for circle crop images — it preserves full transparency
             around the circle edge and delivers lossless quality. <strong>WebP</strong> offers the same transparency support
-            with significantly smaller file sizes for web use. <strong>JPEG</strong> works for solid-background circle images
+            with significantly smaller file sizes for web use. <strong>JPEG</strong> works for solid-background round image crops
             where file size matters most. <strong>SVG</strong> export creates a vector container with the circular mask,
             ideal for importing into design tools like Figma, Illustrator, or Photoshop for further editing.
+            For a complete guide to circle photo editing, see our{' '}
+            <a href="/tools/crop-photo-into-circle">crop photo into circle tool</a>.
           </p>
 
           <h2>Platform-Size Guide for Circular Profile Photos</h2>

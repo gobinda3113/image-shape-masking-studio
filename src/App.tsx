@@ -95,8 +95,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private.',
     },
     '/shapes/circle': {
-      title: 'Crop Image into Circle — Photo Shape Circle Editor Free | Change Image Shape',
-      desc: 'Image shape changer to circle — free photo shape circle editor online. Crop image into circle free online — create perfect circular profile pictures, round logos, and avatars. No signup, no watermarks.',
+      title: 'Crop Image into Circle — Free Circle Crop & Round Photo Editor | Change Image Shape',
+      desc: 'Crop image into circle free online — circle crop and round photo editor. Cut any photo into a circle shape, turn square photos into circles, and create round profile pictures. Circle cropper for logos, avatars, and social media. No signup, 100% private.',
     },
     '/shapes/heart': {
       title: 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape',
@@ -119,8 +119,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks.',
     },
     '/shapes/square': {
-      title: 'Square Image Cropper — Crop Photos into Squares Free',
-      desc: 'Free online square image cropper. Create perfect square profile pictures, product photos, and social media images. No signup, no watermarks.',
+      title: 'Crop Image to Square — Free Square Photo Cropper & Crop into Square | Change Image Shape',
+      desc: 'Crop image to square online free — square photo cropper and crop into square tool. Crop square image for Instagram, Etsy, and Amazon. Change photo to square, square fit picture online. No signup, 100% private.',
     },
     '/shapes/rounded-square': {
       title: 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free',
