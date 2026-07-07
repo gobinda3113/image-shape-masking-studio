@@ -189,7 +189,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const meta = ROUTE_META[route] || ROUTE_META['/'];
     const cleanRoute = route.split('?')[0];
-    const url = `https://changeimageshape.com${cleanRoute}`;
+    const canonicalRoute = cleanRoute === '/' ? '/' : cleanRoute + '/';
+    const url = `https://changeimageshape.com${canonicalRoute}`;
     document.title = meta.title;
 
     const setAttr = (sel: string, attr: string, val: string) => {

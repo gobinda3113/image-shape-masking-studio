@@ -94,6 +94,7 @@ const BASE_ROUTES = [
   { path: '/learn', title: 'Learn Image Editing - Tutorials & Guides', desc: 'Step-by-step tutorials for mastering image shape editing.' },
   { path: '/learn/getting-started', title: 'Getting Started with Change Image Shape', desc: 'Learn how to get started with the free image shape editor.' },
   { path: '/templates', title: 'Shape Templates - Ready-to-Use Designs', desc: 'Browse ready-to-use shape templates for quick image editing.' },
+  { path: '/legal', title: 'Legal — Change Image Shape', desc: 'Legal information for Change Image Shape. Privacy Policy and Terms of Service for the free online image editor.' },
 ];
 
 for (const r of BASE_ROUTES) {
@@ -288,6 +289,16 @@ function main() {
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, 'index.html'), html);
     }
+    count++;
+  }
+
+  // Also prerender /legal (noindex, not in sitemap)
+  const legalPath = '/legal';
+  if (!urls.includes(legalPath)) {
+    const legalHtml = generateHtml(baseHtml, legalPath);
+    const legalDir = join(DIST, legalPath);
+    mkdirSync(legalDir, { recursive: true });
+    writeFileSync(join(legalDir, 'index.html'), legalHtml);
     count++;
   }
 
