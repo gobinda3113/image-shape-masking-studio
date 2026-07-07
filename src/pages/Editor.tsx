@@ -1440,10 +1440,7 @@ export function EditorPage() {
           adjustPanel={adjustPanel} designPanel={designPanel} exportPanel={exportPanel} exportPreview={exportPreviewTile} hasImage={active !== null} />
       </aside>
 
-      {/* Editor info text (desktop only) */}
-      <div className="editor-info-text" style={{ display: images.length > 0 || isMobile ? 'none' : 'block' }}>
-        Use this photo shape changer, image shaper, and photo shape editor to crop your photos into any shape — circle, heart, star, hexagon, triangle, and 50+ more. Need to edit photo shape or convert image to shape? This photo editor shape tool does it all. Adjust position and scale, add effects, and export as PNG, WebP, JPEG, or SVG. All processing stays on your device.
-      </div>
+
 
       {/* Mobile bottom tabbar */}
       <nav className="mobile-tabbar" aria-label="Mobile controls">
