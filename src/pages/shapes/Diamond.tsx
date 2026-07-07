@@ -56,23 +56,12 @@ export function DiamondShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Diamond Shape Editor — Features &amp; Capabilities</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             The diamond editor clips your photo into a rotated square shape as soon as you
-             upload — creating an instant diamond silhouette. Center your subject carefully
-             since the diamond is narrow at the top and bottom points; key elements like faces
-             should sit in the wider middle section. The scale slider controls zoom, and
-             drag repositioning lets you frame exactly what you want inside the diamond.
-           </p>
-           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             Export as <strong>PNG</strong> with transparency so the diamond floats elegantly
-             on any background — essential for luxury branding and wedding content.
-             <strong>WebP</strong> offers excellent compression for web portfolios.
-             <strong>SVG</strong> preserves the diamond as a vector for professional design
-             tools. A thin gold or silver border enhances the luxury aesthetic, and drop
-             shadows give the diamond a gem-like depth. Rhombus and Kite variations in the
-             Geometric category offer related angular shapes. All processing stays client-side.
-           </p>
+          <h2>Diamond Shape Editor — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload your image</strong> — drag & drop onto the canvas; square source images fit the diamond naturally</li>
+             <li><strong>Center in the middle section</strong> — the diamond is narrow at the top and bottom points, so position faces or key elements in the wider center; use scale and drag for precise framing</li>
+             <li><strong>Add a gold or silver border and export</strong> — thin metallic borders enhance the luxury aesthetic; export as transparent PNG for floating on any background, WebP for web, or SVG for vector masking</li>
+           </ol>
 
           <h2>Use Cases for Diamond Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

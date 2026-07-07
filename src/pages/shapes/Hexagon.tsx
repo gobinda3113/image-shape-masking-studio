@@ -57,23 +57,12 @@ export function HexagonShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Hexagon Shape Editor — Features &amp; Capabilities</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             The hexagon editor applies a precision 6-sided clip mask as soon as you upload your
-             photo. The flat-top hexagon orientation works naturally with landscape horizons,
-             while the scale slider lets you zoom in or out to control how much of the image
-             appears through the mask. Drag to reposition your subject — centering is key since
-             the angled edges can crop wider images at the corners.
-           </p>
-           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             Export as <strong>PNG</strong> with transparency for badges and avatars that need
-             to sit on any background. <strong>WebP</strong> provides excellent compression
-             for web use. <strong>SVG</strong> export preserves the hexagon as a vector clip
-             path for design software. A thin border (2-3 px) defines the hexagonal edge
-             clearly, especially in badge designs where distinct boundaries matter. You can
-             also explore pentagon, heptagon, octagon, and other polygon variations in the
-             Geometric category. All processing is client-side — no uploads, no signup.
-           </p>
+          <h2>Hexagon Shape Editor — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload your image</strong> — drag & drop onto the canvas or click to browse; all standard formats supported</li>
+             <li><strong>Position within the 6-sided mask</strong> — drag to center your subject (the angled edges can crop corners), use the scale slider to control fill, and rotate to switch between flat-top and pointy-top orientation</li>
+             <li><strong>Export as transparent PNG or WebP</strong> — ideal for badges and avatars that sit on colored backgrounds; add a thin 2-3 px border to clearly define the hexagonal edge</li>
+           </ol>
 
           <h2>Use Cases for Hexagon Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

@@ -57,24 +57,12 @@ export function TriangleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Triangle Shape Editor — Features &amp; Capabilities</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             The triangle editor applies an upward-pointing triangular clip mask automatically.
-             Its directional shape draws the eye upward — ideal for geometric art, pyramid
-             compositions, and modern branding. Drag to position your subject: keep faces in
-             the upper-center where the triangle is widest, or align landscape horizons with
-             the flat base. The scale slider controls the zoom level, and the rotation dial
-             lets you flip the triangle upside-down for a different visual feel.
-           </p>
-           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             Export as <strong>PNG</strong> with transparency for use on any background —
-             essential for stickers and overlays. <strong>WebP</strong> provides smaller
-             file sizes for web. <strong>SVG</strong> preserves the triangle as a vector
-             clip path. A bold, thick border emphasizes the triangular silhouette, while
-             gradient backgrounds in brand colors create modern, presentation-ready compositions.
-             Chevron and Upward Arrow variations in the Geometric category offer related
-             directional shapes. Everything runs in your browser, completely private.
-           </p>
+          <h2>Triangle Shape Editor — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload any photo</strong> — drag & drop or click to browse; portraits and landscapes both work well</li>
+             <li><strong>Position within the triangle</strong> — drag faces to the upper-center where the triangle is widest, or align landscape horizons with the flat base; use scale and rotation for fine control</li>
+             <li><strong>Export with effects</strong> — a bold border emphasizes the triangular silhouette; gradient backgrounds create modern compositions; export as transparent PNG, WebP, or SVG</li>
+           </ol>
 
           <h2>Use Cases for Triangle Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

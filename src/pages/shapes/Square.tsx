@@ -58,22 +58,12 @@ export function SquareShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Square Crop Tool — Features &amp; Capabilities</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             This square crop tool applies a perfect 1:1 aspect ratio mask to any photo instantly.
-             Upload your image, then drag to reframe your subject within the square bounds.
-             The scale slider controls how much of the image fills the square, and you can
-             add a solid or gradient background to rectangular images that don't naturally fill
-             the square — preventing any unwanted cropping of important content.
-           </p>
-           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             Export at platform-specific sizes using the custom dimension controls up to 4000 px.
-             <strong>JPEG</strong> is the most practical format for social media posts and
-             e-commerce listings. <strong>PNG</strong> is best when you need transparency or
-             maximum quality. <strong>WebP</strong> offers the best quality-to-size ratio for
-             web use. Set dimensions to 1080x1080 for Instagram, 1000x1000 for Etsy, or
-             400x400 for profile pictures. All processing runs client-side — no uploads.
-           </p>
+          <h2>Square Crop Tool — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload your image</strong> — drag & drop any rectangular or square photo onto the canvas</li>
+             <li><strong>Frame within the square</strong> — drag to reposition, use the scale slider to zoom, and add a solid or gradient background fill for rectangular images that don't naturally fill the 1:1 bounds</li>
+             <li><strong>Set exact dimensions and export</strong> — choose platform presets: 1080×1080 for Instagram, 1000×1000 for Etsy, 400×400 for profile pictures; download as JPEG, PNG, or WebP</li>
+           </ol>
 
           <h2>Use Cases for Square Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

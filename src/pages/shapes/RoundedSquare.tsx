@@ -56,23 +56,12 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Rounded Square Editor — Features &amp; Capabilities</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             The rounded square editor uses a 20% corner radius that closely matches iOS app icon
-             guidelines — creating soft, approachable corners while maintaining the square's
-             structural clarity. Upload your photo and the mask applies instantly. Drag to
-             reposition, use the scale slider to zoom, and rotate for perfect alignment.
-             The rounded square works beautifully for app icons, modern profile pictures, and
-             social media graphics where a polished look matters.
-           </p>
-           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             For app store submissions, export as <strong>PNG</strong> at 1024x1024 px for iOS
-             and 512x512 px for Android. <strong>WebP</strong> offers faster loading for web
-             and in-app use. <strong>SVG</strong> preserves the rounded square as a vector for
-             design systems. The transparent background around the corners is essential for
-             the shape to blend seamlessly with different colored interfaces. No uploads,
-             no signup — everything runs in your browser.
-           </p>
+          <h2>Rounded Square Editor — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload your photo</strong> — drag & drop or click to browse; square images work best for app icons</li>
+             <li><strong>Position in the soft-corner frame</strong> — the mask uses a 20% corner radius matching iOS guidelines; drag to center your subject and scale for the right crop</li>
+             <li><strong>Export at platform sizes</strong> — download as transparent PNG at 1024×1024 px for iOS or 512×512 px for Android; WebP for web use; SVG for design systems</li>
+           </ol>
 
           <h2>Use Cases for Rounded Square Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>

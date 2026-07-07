@@ -57,22 +57,12 @@ export function StarShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Star Shape Editor — Features &amp; Capabilities</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             This star shape editor clips any photo into a perfect star outline instantly on upload.
-             Choose from 8 star variations: 4, 5, 6, 7, 8, 10, 12, or 16 points. The star mask
-             applies immediately — drag to position your subject at the center of the star, use the
-             scale slider to control how much of the image fills the points, and rotate for the
-             perfect angle. The preview updates in real time as you make adjustments.
-           </p>
-           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-             Export as <strong>PNG</strong> with a transparent background so the star points float
-             cleanly on any surface — essential for stickers and overlays. <strong>WebP</strong>
-             offers the same transparency with smaller files for web use. <strong>SVG</strong>
-             preserves the star mask as a vector for professional design tools. Add a gold or
-             yellow border to enhance the award aesthetic, or use glow effects for a luminous
-             look on dark backgrounds. All processing stays in your browser — no uploads, no signup.
-           </p>
+          <h2>Star Shape Editor — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload your image</strong> — drag & drop or browse any photo; JPG, PNG, WebP, or GIF</li>
+             <li><strong>Pick a point count and position</strong> — choose from 5-point (default), 4, 6, 7, 8, 10, 12, or 16 points; drag to center your subject, scale to fill, and rotate for alignment</li>
+             <li><strong>Export with transparent background</strong> — PNG keeps the star points floating cleanly on any surface; WebP for web use; SVG preserves the star as a vector</li>
+           </ol>
 
           <h2>Use Cases for Star Shaped Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
