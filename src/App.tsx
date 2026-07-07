@@ -40,7 +40,7 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   const base: Record<string, { title: string; desc: string }> = {
     '/': {
       title: 'Change Image Shape Online Free — Crop Circles, Hearts & Custom Shapes',
-      desc: 'Change image shape online free with our image shape cutter. Easily change image shape into a circle, heart, star, or any custom SVG mask online — 100% free, private, and client-side. No uploads needed.',
+      desc: 'Change image shape online free with our image shape cutter. Easily change image shape — change shape of picture or change shape of image into a circle, heart, star, or any custom SVG mask. 100% free, private, client-side.',
     },
     '/editor': {
       title: 'Photo Shape Changer — Crop Images into Any Shape Online Free',
@@ -99,8 +99,8 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Crop image into circle free online — circle crop and round photo editor. Cut any photo into a circle shape, turn square photos into circles, and create round profile pictures. Circle cropper for logos, avatars, and social media. No signup, 100% private.',
     },
     '/shapes/heart': {
-      title: 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape',
-      desc: 'Free online heart shape photo editor. Crop your images into beautiful hearts for Valentine\'s, weddings, and social media.',
+      title: 'Make Photo Heart Shaped — Free Heart Cutter Photo Tool | Change Image Shape',
+      desc: 'Make photo heart shaped online free — heart cutter photo tool. Make a photo heart shaped or turn any image into a heart shape. Perfect for Valentine\'s and weddings. No signup.',
     },
     '/shapes/star': {
       title: 'Star Shape Image Editor — Crop Photos into Stars Free',

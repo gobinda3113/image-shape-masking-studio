@@ -1,0 +1,35 @@
+﻿======================================================================
+MAIN.CSV KEYWORD ANALYSIS — July 2026
+======================================================================
+Source: C:\Users\rr635\OneDrive\Pictures\Camera Roll\main.csv
+Period: 1 May 2026 - 31 May 2026
+Rows: 385 | With volume: 379 | Total volume: 1,045,400/mo
+
+NOTE: Volumes 10-100x higher than previous Planner exports (broad match).
+Treat as directional.
+
+======================================================================
+FOUND IN SITE (40+ keywords, ~405,200/mo)
+======================================================================
+All major intents covered. Key captures:
+  change image shape          5,000/mo  pos 6
+  image shape                50,000/mo  pos 47
+  circle image               50,000/mo  pos 3
+  change shape of picture     5,000/mo  ADDED this session
+  change shape of image       5,000/mo  ADDED this session
+  make photo heart shaped       500/mo  ADDED this session
+  make a photo heart shaped     500/mo  ADDED this session
+  make photo into heart shape   500/mo  ADDED this session
+  heart cutter photo            500/mo  ADDED this session
+
+======================================================================
+STATUS: ALL ACTIONABLE KEYWORDS COVERED
+======================================================================
+- Circle/round cluster (233 kw, 248k/mo): Covered by Circle.tsx + /tools/crop-photo-into-circle
+- Square cluster (8 kw, 6.7k/mo): Covered by Square.tsx + /tools/crop-into-square
+- Cut-out cluster (25 kw, 7.5k/mo): Covered by /tools/cut-out-shape-from-image
+- Heart cluster (11 kw, 2.3k/mo): Covered by Heart.tsx updates this session
+- Shape change (11 kw, 10.9k/mo): Covered by Home.tsx updates this session
+- Others (31 kw, 7.4k/mo): All covered by existing pages
+
+No further additions needed from this dataset.

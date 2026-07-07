@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M50,85 C50,85 10,55 10,30 C10,15 22,8 32,8 C40,8 47,12 50,20
 export function HeartShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Photo into Heart — Crop Photos into Hearts Free | Change Image Shape';
+    document.title = 'Make Photo Heart Shaped — Free Heart Cutter Photo Tool | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Heart photo cutout free online — crop your images into beautiful hearts for Valentine\'s, weddings, and social media. No signup needed.');
+    if (descEl) descEl.setAttribute('content', 'Make photo heart shaped online free — heart cutter photo tool. Make a photo heart shaped or turn any image into a heart shape. Perfect for Valentine\'s and weddings. No signup.');
 
     const existing = document.getElementById('heart-shape-schema');
     if (!existing) {
@@ -38,9 +38,10 @@ export function HeartShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Photo into Heart</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Make Photo Heart Shaped — Free Heart Cutter Photo &amp; Heart Shape Editor</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Transform your photos into beautiful heart shapes. Perfect for Valentine&apos;s Day, weddings, and romantic social media posts.
+            Make photo heart shaped online free. Make a photo heart shaped or make photo into heart shape
+            with this heart cutter photo tool. Perfect for Valentine&apos;s Day, weddings, and romantic social media posts.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

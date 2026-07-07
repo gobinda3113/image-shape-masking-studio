@@ -184,7 +184,7 @@ export function HomePage({ onNavigate }: Props) {
             <p className="hero-sub">
 The easiest way to change shape online free — a powerful image shape cutter and photo shape app
 that crops your photo into a circle, heart, star, or any custom mask — right in your browser.
-              No signups, 100% private.
+Change the shape of picture or image in seconds. No signups, 100% private.
             </p>
             <div className="hero-cta">
               <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
@@ -238,7 +238,8 @@ that crops your photo into a circle, heart, star, or any custom mask — right i
             Use our free <a href="/editor" onClick={(e) => nav(e, '/editor')}>image shape cutter</a> and <a href="/editor" onClick={(e) => nav(e, '/editor')}>photo shape app</a> to crop a photo into a circle, heart, star, or any pic shape you want.
             This browser <a href="/editor" onClick={(e) => nav(e, '/editor')}>image shape editor</a> and <a href="/editor" onClick={(e) => nav(e, '/editor')}>photo editor shape</a> tool is privacy-first — all processing happens locally, no app to install, no files to upload.
             Your images stay on your device.
-            Want to <strong>change image shape online free</strong> for a profile picture or <strong>change shape</strong> for a creative project?
+            Want to <strong>change image shape online free</strong> for a profile picture, <strong>change shape of picture</strong> for social media,
+            or <strong>change shape of image</strong> for a creative project?
             This <strong>shape change image</strong> tool runs entirely on your device — nothing is ever uploaded.
             Our <a href="/editor" onClick={(e) => nav(e, '/editor')}>image shaper</a> makes it easy. Pick from 50+ ready-made shapes or use your own SVG mask.
             All work is done on your side, so your data stays private.
