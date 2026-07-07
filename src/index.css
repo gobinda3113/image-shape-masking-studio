@@ -357,14 +357,19 @@ input:focus:not(:focus-visible) {
 .feature-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto;
 }
-.feature-grid:has(> :nth-child(2):last-child) {
-  grid-template-columns: repeat(2, 320px);
-  justify-content: center;
+@media (min-width: 561px) {
+  .feature-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, 320px);
+    justify-content: center;
+  }
 }
 @media (max-width: 900px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) {
   .feature-grid {
     display: grid; grid-template-columns: 1fr;
+  }
+  .feature-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: 1fr;
   }
   .feature-carousel-track {
     display: flex; gap: 16px;
