@@ -8,6 +8,7 @@ dist/
 
 *.local
 *.log
+temp_*.txt
 
 .DS_Store
 Thumbs.db
