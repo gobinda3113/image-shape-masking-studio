@@ -373,7 +373,9 @@ export function EditorPage() {
   const { persist: persistToHistory } = useEditorHistory({
     onRestore: (items) => {
       if (images.length > 0) return; // don't overwrite live session
-      const restored = items.map((it) => ({
+      const userItems = items.filter((it) => it.src !== SAMPLE_IMAGE_SRC);
+      if (userItems.length === 0) return;
+      const restored = userItems.map((it) => ({
         id: it.id,
         name: it.name,
         src: it.src,
@@ -384,11 +386,9 @@ export function EditorPage() {
         effects: it.effects as EffectConfig,
         bg: it.bg as BgConfig,
       }));
-      if (restored.length) {
-        setImages(restored as ImageItem[]);
-        setActiveId(restored[0].id);
-        showToast(`Restored ${restored.length} session${restored.length > 1 ? 's' : ''} from history`, 'info', 3500);
-      }
+      setImages(restored as ImageItem[]);
+      setActiveId(restored[0].id);
+      showToast(`Restored ${restored.length} session${restored.length > 1 ? 's' : ''} from history`, 'info', 3500);
     },
   });
 
@@ -978,7 +978,7 @@ export function EditorPage() {
       const h = height ? parseInt(height, 10) : NaN;
       if (!isNaN(w) && w >= 50) { setExportWidth(w); setWidthInput(String(w)); }
       if (!isNaN(h) && h >= 50) { setExportHeight(h); setHeightInput(String(h)); }
-      window.location.hash = '/editor';
+      if (window.location.hash !== '#/editor') window.location.hash = '/editor';
     }
   }, [active, updateActive, updateBg]);
 
