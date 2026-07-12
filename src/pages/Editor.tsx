@@ -370,27 +370,7 @@ export function EditorPage() {
   const { encode: workerEncode } = useEncodeWorker();
 
   // IndexedDB history — restore sessions on mount
-  const { persist: persistToHistory } = useEditorHistory({
-    onRestore: (items) => {
-      if (images.length > 0) return; // don't overwrite live session
-      const userItems = items.filter((it) => it.src !== SAMPLE_IMAGE_SRC);
-      if (userItems.length === 0) return;
-      const restored = userItems.map((it) => ({
-        id: it.id,
-        name: it.name,
-        src: it.src,
-        img: it.img,
-        shapeId: it.shapeId,
-        customSvgPath: it.customSvgPath,
-        adjust: it.adjust as AdjustConfig,
-        effects: it.effects as EffectConfig,
-        bg: it.bg as BgConfig,
-      }));
-      setImages(restored as ImageItem[]);
-      setActiveId(restored[0].id);
-      showToast(`Restored ${restored.length} session${restored.length > 1 ? 's' : ''} from history`, 'info', 3500);
-    },
-  });
+  const { persist: persistToHistory } = useEditorHistory({});
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const exportPreviewRef = useRef<HTMLCanvasElement>(null);
