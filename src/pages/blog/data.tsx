@@ -83,8 +83,8 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'compress-image-to-50kb',
-    title: 'How to Compress an Image to 50KB, 100KB or 20KB Free',
-    desc: 'Compress an image to an exact file size — 20KB, 50KB, 100KB or 200KB — online and free, without losing visible quality. No uploads, no sign up.',
+    title: 'Compress Image to 50KB Online Free — No Quality Loss',
+    desc: 'Compress any image to 50KB, 100KB, or 20KB online free without losing quality. Works in your browser — no uploads, no sign up, completely private.',
     date: 'June 7, 2026',
     readTime: '4 min read',
     content: (
