@@ -332,20 +332,6 @@ export function EditorPage() {
 
   const hasUnsaved = images.length > 0;
 
-  // Block browser back button when there are unsaved changes
-  useEffect(() => {
-    if (!hasUnsaved) return;
-    window.history.pushState(null, '', window.location.href);
-    const handler = () => {
-      setShowLeaveConfirm(true);
-      window.history.pushState(null, '', window.location.href);
-    };
-    window.addEventListener('popstate', handler);
-    return () => {
-      window.removeEventListener('popstate', handler);
-    };
-  }, [hasUnsaved]);
-
   const confirmLeave = useCallback(() => {
     setShowLeaveConfirm(false);
     navigate('/');
