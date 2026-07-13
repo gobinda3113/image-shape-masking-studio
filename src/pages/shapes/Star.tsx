@@ -1,11 +1,8 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
 import ShapeLinks from '../../components/ShapeLinks';
-import { starPath } from '../../shapes';
 
 interface Props { onNavigate: (r: string) => void; }
-
-const SHAPE_PATH = starPath(5);
 
 export function StarShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };

@@ -4,8 +4,6 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
-const SHAPE_PATH = 'M50,85 C50,85 10,55 10,30 C10,15 22,8 32,8 C40,8 47,12 50,20 C53,12 60,8 68,8 C78,8 90,15 90,30 C90,55 50,85 50,85 Z';
-
 export function HeartShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {

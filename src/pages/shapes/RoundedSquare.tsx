@@ -4,8 +4,6 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
-const SHAPE_PATH = 'M20,5 H80 Q95,5 95,20 V80 Q95,95 80,95 H20 Q5,95 5,80 V20 Q5,5 20,5 Z';
-
 export function RoundedSquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {

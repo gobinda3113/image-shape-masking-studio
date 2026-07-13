@@ -4,8 +4,6 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
-const SHAPE_PATH = 'M50,20 A45,30 0 1,1 49.99,20 Z';
-
 export function EllipseShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {

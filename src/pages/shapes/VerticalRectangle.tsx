@@ -4,8 +4,6 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
-const SHAPE_PATH = 'M20,5 H80 V95 H20 Z';
-
 export function VerticalRectangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {

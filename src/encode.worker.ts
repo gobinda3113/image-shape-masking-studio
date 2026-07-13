@@ -61,7 +61,7 @@ self.onmessage = async (e: MessageEvent<EncodeRequest>) => {
   const req = e.data;
   if (req.type !== 'encode') return;
 
-  const { id, pixels, format, quality, preserveAlpha } = req;
+  const { id, pixels, format, quality } = req;
 
   try {
     let blob: Blob;

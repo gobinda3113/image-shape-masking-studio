@@ -34,7 +34,7 @@ export function loadImageBlob(blob: Blob): Promise<HTMLImageElement> {
  * Quality is 0-100 where 100 is lossless and 0 is maximum compression.
  */
 export async function compressPng(canvas: HTMLCanvasElement, quality: number, preserveAlpha = false): Promise<Blob | null> {
-  if (quality >= 99) {
+  if (quality >= 99 || preserveAlpha) {
     return new Promise(res => canvas.toBlob(b => res(b), 'image/png'));
   }
   // Round-trip through WebP to introduce lossy compression, then re-export as PNG
