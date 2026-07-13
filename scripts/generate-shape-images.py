@@ -1,0 +1,87 @@
+from PIL import Image, ImageDraw, ImageFilter
+import math, subprocess, os, shutil
+
+SAMPLE = r"D:\project\4.7\image-shape-masking-studio\public\1780558576781-019e918f-8328-78da-943b-08cf63f194b9.jpeg"
+OUT = r"D:\project\4.7\image-shape-masking-studio\public"
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+TMP = r"D:\project\4.7\image-shape-masking-studio\tmp"
+
+os.makedirs(TMP, exist_ok=True)
+
+img = Image.open(SAMPLE).convert("RGBA")
+size = 400
+
+def render_mask_svg(svg_content, name):
+    path = os.path.join(TMP, f"{name}.svg")
+    with open(path, "w") as f:
+        f.write(svg_content)
+    out_png = os.path.join(TMP, f"{name}.png")
+    subprocess.run([
+        CHROME, "--headless", "--disable-gpu", f"--screenshot={out_png}",
+        f"--window-size={size},{size}",
+        f"file:///{path.replace(chr(92), '/')}"
+    ], capture_output=True, timeout=15)
+    if os.path.exists(out_png):
+        return Image.open(out_png).convert("L")
+    return None
+
+def save_masked(mask, bg_color, name):
+    bg = Image.new("RGBA", (size, size), bg_color)
+    resized = img.resize((size, size), Image.LANCZOS)
+    masked = Image.composite(resized, Image.new("RGBA", (size, size), (0,0,0,0)), mask)
+    final = Image.alpha_composite(bg, masked)
+    out_path = os.path.join(OUT, f"{name}.webp")
+    final.save(out_path, "WEBP", quality=80)
+    print(f"  -> {out_path} ({os.path.getsize(out_path)} bytes)")
+
+N = 4.0
+
+# Triangle (green)
+cx, cy, r = 50*N, 50*N, 48*N
+pts = []
+for i in range(3):
+    a = -math.pi/2 + (i/3)*math.pi*2
+    pts.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
+mask = Image.new("L", (size, size), 0)
+ImageDraw.Draw(mask).polygon(pts, fill=255)
+mask = mask.filter(ImageFilter.GaussianBlur(2))
+save_masked(mask, "#10b981", "triangle")
+
+# Rectangle (orange)
+mask = Image.new("L", (size, size), 0)
+ImageDraw.Draw(mask).rectangle([20*N, 40*N, 180*N, 160*N], fill=255)
+mask = mask.filter(ImageFilter.GaussianBlur(2))
+save_masked(mask, "#fa5d29", "rectangle")
+
+# Vertical Rectangle (orange)
+mask = Image.new("L", (size, size), 0)
+ImageDraw.Draw(mask).rectangle([40*N, 20*N, 160*N, 180*N], fill=255)
+mask = mask.filter(ImageFilter.GaussianBlur(2))
+save_masked(mask, "#fa5d29", "vertical-rectangle")
+
+# Ellipse (orange)
+mask = Image.new("L", (size, size), 0)
+ImageDraw.Draw(mask).ellipse([20*N, 40*N, 180*N, 160*N], fill=255)
+mask = mask.filter(ImageFilter.GaussianBlur(2))
+save_masked(mask, "#fa5d29", "ellipse")
+
+# Vertical Ellipse (orange)
+mask = Image.new("L", (size, size), 0)
+ImageDraw.Draw(mask).ellipse([40*N, 20*N, 160*N, 180*N], fill=255)
+mask = mask.filter(ImageFilter.GaussianBlur(2))
+save_masked(mask, "#fa5d29", "vertical-ellipse")
+
+# Squircle (orange) - use SVG mask
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="{size}" height="{size}">
+<rect width="100" height="100" fill="black"/>
+<path d="M50,5 C77,5 95,23 95,50 C95,77 77,95 50,95 C23,95 5,77 5,50 C5,23 23,5 50,5 Z" fill="white"/>
+</svg>'''
+mask = render_mask_svg(svg, "squircle")
+if mask:
+    mask = mask.filter(ImageFilter.GaussianBlur(1))
+    save_masked(mask, "#fa5d29", "squircle")
+else:
+    print("  FAILED to render squircle mask via Chrome")
+
+shutil.rmtree(TMP)
+print("\nDone!")

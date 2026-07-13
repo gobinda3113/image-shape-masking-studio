@@ -46,10 +46,8 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
-            <div style={{ width: 140, height: 200, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="60%" height="60%" aria-hidden="true" focusable="false">
-                <path d={SHAPE_PATH} fill="white" opacity="0.9" />
-              </svg>
+            <div style={{ width: 140, height: 200, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              <img src="/vertical-ellipse.webp" alt="Vertical ellipse crop" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=vertical-ellipse" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=vertical-ellipse')}>
