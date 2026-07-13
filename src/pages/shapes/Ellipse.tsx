@@ -1,0 +1,121 @@
+import { useEffect } from 'react';
+import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
+
+interface Props { onNavigate: (r: string) => void; }
+
+const SHAPE_PATH = 'M50,20 A45,30 0 1,1 49.99,20 Z';
+
+export function EllipseShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
+  useEffect(() => {
+    document.title = 'Ellipse Crop — Crop Photos into Oval Shapes Free | Change Image Shape';
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', 'Crop photo to ellipse online free. Use this oval shape cropper to make horizontal ellipse images for banners, badges, and artistic frames. No signup, 100% private.');
+
+    const existing = document.getElementById('ellipse-shape-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'ellipse-shape-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Crop Image to Ellipse",
+        "description": "Free online tool to crop images into horizontal ellipse (oval) shapes",
+        "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
+          { "@type": "ListItem", "position": 3, "name": "Ellipse Cropper", "item": "https://changeimageshape.com/shapes/ellipse" }
+        ]}
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
+
+  return (
+    <main>
+      <section className="page-section">
+        <div className="container">
+          <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Ellipse Crop — Crop Photos into Oval Shapes Free</h1>
+          <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
+            Crop photo to ellipse online free. Use this oval shape cropper to make horizontal
+            ellipse images for wide banners, badges, artistic frames, and landscape profile
+            pictures. No signup, no uploads, 100% private.
+          </p>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
+            <div style={{ width: 200, height: 140, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg viewBox="0 0 100 100" width="60%" height="60%" aria-hidden="true" focusable="false">
+                <path d={SHAPE_PATH} fill="white" opacity="0.9" />
+              </svg>
+            </div>
+            <div>
+              <a href="/editor?shape=ellipse" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=ellipse')}>
+                Crop to Ellipse <ArrowRightIcon size={16} />
+              </a>
+            </div>
+          </div>
+
+          <h2>Ellipse Crop Tool — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload your image</strong> — drag & drop or click to browse; landscape photos fit the horizontal oval naturally</li>
+             <li><strong>Position inside the oval</strong> — drag to center your subject, use the scale slider to zoom, and rotate for alignment — the preview updates live</li>
+             <li><strong>Export with transparency</strong> — download as transparent PNG to overlay the oval on any background, or WebP for web use</li>
+           </ol>
+
+          <h2>Use Cases for Ellipse Images</h2>
+          <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
+            <li><strong>Banners & Headers</strong> — wide oval frames for website banners and blog headers</li>
+            <li><strong>Photo Frames</strong> — artistic oval frames for portraits and landscape photography</li>
+            <li><strong>Badges & Labels</strong> — oval name badges, price tags, and product labels</li>
+            <li><strong>Profile Pictures</strong> — horizontal oval avatars for forums and creative platforms</li>
+          </ul>
+
+          <h2>Ellipse vs Circle — Key Differences</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            An ellipse is a stretched circle — wider horizontally (landscape) or taller vertically
+            (portrait). The horizontal ellipse works best for landscape and wide-format images,
+            fitting more of the scene into the frame than a circle would. Use a circle when you
+            want a perfectly symmetrical frame, and use an ellipse when you need to match
+            the proportions of a rectangular image without cropping as much of the edges.
+            The horizontal ellipse is also called an "oval" and is a classic shape in
+            portrait photography, particularly for vintage and formal portrait styles.
+          </p>
+
+          <h2>Tips for Ellipse Crops</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Start with a landscape-oriented photo for the best fit — the horizontal oval naturally
+            matches wide images. For group photos, the ellipse frame captures more people than a
+            circle. Center the subject horizontally and leave some space on the sides. For
+            vintage-style portraits, pair the ellipse mask with a warm filter preset and a
+            soft vignette effect. The ellipse also works well for product badges — export
+            at a consistent size (like 300×200 px) for uniform badge placement across a
+            product line.
+          </p>
+
+          <h2>Best Export Formats for Ellipse Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            <strong>PNG</strong> with transparency is standard for oval images — the area outside
+            the ellipse stays invisible on any background. <strong>WebP</strong> offers the same
+            transparency with smaller file sizes. <strong>JPEG</strong> works when a solid
+            background color is acceptable. <strong>SVG</strong> export preserves the ellipse
+            as a vector clip-path for design software imports.
+          </p>
+
+          <h2>Features</h2>
+          <ul style={{ lineHeight: 1.8 }}>
+            <li>100% free, no watermarks, no signups</li>
+            <li>All processing in your browser — your images stay private</li>
+            <li>High-quality PNG / WebP / JPEG export with transparency</li>
+            <li>Custom dimensions up to 4000 px</li>
+            <li>Add borders, shadows, and glow effects</li>
+          </ul>
+
+          <ShapeLinks exclude="/shapes/ellipse" />
+        </div>
+      </section>
+    </main>
+  );
+}

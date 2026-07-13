@@ -1,0 +1,126 @@
+import { useEffect } from 'react';
+import { ArrowRightIcon } from '../../Icons';
+import ShapeLinks from '../../components/ShapeLinks';
+
+interface Props { onNavigate: (r: string) => void; }
+
+const SHAPE_PATH = 'M20,5 H80 V95 H20 Z';
+
+export function VerticalRectangleShapePage({ onNavigate }: Props) {
+  const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
+  useEffect(() => {
+    document.title = 'Vertical Rectangle Crop — Crop Photos into Tall Rectangles Free | Change Image Shape';
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', 'Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait product shots, mobile banners, and Instagram stories. No signup, 100% private.');
+
+    const existing = document.getElementById('vertical-rectangle-shape-schema');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.id = 'vertical-rectangle-shape-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Crop Image to Vertical Rectangle",
+        "description": "Free online tool to crop images into tall vertical rectangles",
+        "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
+          { "@type": "ListItem", "position": 3, "name": "Vertical Rectangle Cropper", "item": "https://changeimageshape.com/shapes/vertical-rectangle" }
+        ]}
+      });
+      document.head.appendChild(script);
+    }
+  }, []);
+
+  return (
+    <main>
+      <section className="page-section">
+        <div className="container">
+          <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Vertical Rectangle Crop — Crop Photos into Tall Rectangles Free</h1>
+          <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
+            Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait
+            product shots, mobile banners, Instagram stories, and full-length portraits.
+            No signup, no uploads, 100% private.
+          </p>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
+            <div style={{ width: 140, height: 200, background: 'var(--color-accent)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg viewBox="0 0 100 100" width="60%" height="60%" aria-hidden="true" focusable="false">
+                <path d={SHAPE_PATH} fill="white" opacity="0.9" />
+              </svg>
+            </div>
+            <div>
+              <a href="/editor?shape=vertical-rectangle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=vertical-rectangle')}>
+                Crop to Vertical Rectangle <ArrowRightIcon size={16} />
+              </a>
+            </div>
+          </div>
+
+          <h2>Vertical Rectangle Crop Tool — How It Works</h2>
+          <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
+             <li><strong>Upload your image</strong> — drag & drop or click to browse; portrait-oriented photos work best</li>
+             <li><strong>Frame within the tall rectangle</strong> — drag to position your subject, use the scale slider to zoom, and rotate for alignment</li>
+             <li><strong>Set dimensions and export</strong> — choose from preset aspect ratios (9:16, 4:5, 3:4) or set custom dimensions; download as PNG, WebP, or JPEG</li>
+           </ol>
+
+          <h2>Use Cases for Vertical Rectangle Images</h2>
+          <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
+            <li><strong>Portrait Photos</strong> — full-length and three-quarter portrait crops</li>
+            <li><strong>Mobile Banners</strong> — vertical ad formats and app store screenshots</li>
+            <li><strong>Instagram Stories</strong> — 9:16 full-screen story content</li>
+            <li><strong>Product Listings</strong> — tall product photos for fashion and apparel</li>
+          </ul>
+
+          <h2>Tips for Vertical Rectangle Crops</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Vertical rectangles work best for portrait-oriented content. Instagram Stories use
+            9:16 (1080×1920 px). Fashion product photos typically use 4:5 (1000×1250 px) on
+            platforms like Etsy and Shopify. For mobile app store screenshots, use 6.5-inch
+            display proportions (1242×2688 px for iOS, 1080×2340 px for Android). Center your
+            subject vertically and leave breathing room at the top and bottom since some
+            platforms overlay text or buttons over the image. For apparel photography, frame
+            the model from head to toe with minimal cropping at the ankles and crown.
+          </p>
+
+          <h2>Vertical vs Horizontal Rectangle — When to Use Each</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Use a vertical rectangle for mobile-first content: Instagram Stories, TikTok
+            covers, portrait photography, and mobile ad units. Use a horizontal rectangle
+            for desktop content: YouTube thumbnails, blog featured images, and Facebook
+            cover photos. Both are available in the editor with preset aspect ratios.
+            The vertical rectangle has become increasingly important as mobile consumption
+            of visual content continues to grow.
+          </p>
+
+          <h2>Best Export Formats for Vertical Rectangle Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            <strong>JPEG</strong> works well for Instagram Stories and social media — good quality
+            at small file sizes. <strong>PNG</strong> is better for product photos where you need
+            maximum quality and sharpness. <strong>WebP</strong> balances quality and file size for
+            mobile web use. For print, export at 300 DPI at your target output dimensions.
+          </p>
+
+          <p style={{ marginBottom: 32 }}>
+            See the <a href="/tools/crop-image-vertical-rectangle">vertical rectangle crop guide</a>{' '}
+            for a step-by-step walkthrough, or check the{' '}
+            <a href="/tools/instagram-story-size">Instagram story size guide</a>{' '}
+            and <a href="/tools/mobile-ad-dimensions">mobile ad dimensions</a>.
+          </p>
+
+          <h2>Features</h2>
+          <ul style={{ lineHeight: 1.8 }}>
+            <li>100% free, no watermarks, no signups</li>
+            <li>All processing in your browser — your images stay private</li>
+            <li>High-quality PNG / WebP / JPEG export</li>
+            <li>Preset portrait aspect ratios and custom dimensions</li>
+            <li>Add borders, shadows, and glow effects</li>
+          </ul>
+
+          <ShapeLinks exclude="/shapes/vertical-rectangle" />
+        </div>
+      </section>
+    </main>
+  );
+}

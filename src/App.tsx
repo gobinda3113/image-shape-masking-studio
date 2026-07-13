@@ -26,6 +26,10 @@ const DiamondShapePage = lazy(() => import('./pages/shapes/Diamond').then(m => (
 const SquareShapePage = lazy(() => import('./pages/shapes/Square').then(m => ({ default: m.SquareShapePage })));
 const RoundedSquareShapePage = lazy(() => import('./pages/shapes/RoundedSquare').then(m => ({ default: m.RoundedSquareShapePage })));
 const SquircleShapePage = lazy(() => import('./pages/shapes/Squircle').then(m => ({ default: m.SquircleShapePage })));
+const RectangleShapePage = lazy(() => import('./pages/shapes/Rectangle').then(m => ({ default: m.RectangleShapePage })));
+const VerticalEllipseShapePage = lazy(() => import('./pages/shapes/VerticalEllipse').then(m => ({ default: m.VerticalEllipseShapePage })));
+const VerticalRectangleShapePage = lazy(() => import('./pages/shapes/VerticalRectangle').then(m => ({ default: m.VerticalRectangleShapePage })));
+const EllipseShapePage = lazy(() => import('./pages/shapes/Ellipse').then(m => ({ default: m.EllipseShapePage })));
 const BlogIndex = lazy(() => import('./pages/blog/Index').then(m => ({ default: m.BlogIndex })));
 const BlogPostPage = lazy(() => import('./pages/blog/BlogPostPage').then(m => ({ default: m.BlogPostPage })));
 const EditorPage = lazy(() => import('./pages/Editor').then(m => ({ default: m.EditorPage })));
@@ -126,9 +130,29 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       title: 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free',
       desc: 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.',
     },
+    '/shapes/roundedSquare': {
+      title: 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free',
+      desc: 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.',
+    },
     '/shapes/squircle': {
       title: 'Squircle Image Cropper — Crop Photos into Squircle Shapes Free',
       desc: 'Free online squircle image cropper. Create modern squircle-shaped profile pictures, app icons, and badges. No signup, no watermarks.',
+    },
+    '/shapes/rectangle': {
+      title: 'Crop Image to Rectangle — Free Rectangle Cropper Online | Change Image Shape',
+      desc: 'Crop image to rectangle online free. Use this rectangle cropper to cut photos into landscape rectangles for banners, product photos, and social media headers. No signup, 100% private.',
+    },
+    '/shapes/vertical-ellipse': {
+      title: 'Vertical Ellipse Crop — Crop Photos into Tall Oval Shapes Free | Change Image Shape',
+      desc: 'Crop photos into a vertical ellipse online free. Use this tall oval shape cropper for profile badges, portrait avatars, and artistic designs. No signup, 100% private.',
+    },
+    '/shapes/vertical-rectangle': {
+      title: 'Vertical Rectangle Crop — Crop Photos into Tall Rectangles Free | Change Image Shape',
+      desc: 'Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait product shots, mobile banners, and Instagram stories. No signup, 100% private.',
+    },
+    '/shapes/ellipse': {
+      title: 'Ellipse Crop — Crop Photos into Oval Shapes Free | Change Image Shape',
+      desc: 'Crop photo to ellipse online free. Use this oval shape cropper to make horizontal ellipse images for banners, badges, and artistic frames. No signup, 100% private.',
     },
     '/blog': {
       title: 'Free Image Cropping & Shape Masking Tutorials | Change Image Shape',
@@ -250,7 +274,12 @@ export default function App() {
             {route === '/shapes/diamond' && <DiamondShapePage onNavigate={navigate} />}
             {route === '/shapes/square' && <SquareShapePage onNavigate={navigate} />}
             {route === '/shapes/rounded-square' && <RoundedSquareShapePage onNavigate={navigate} />}
+            {route === '/shapes/roundedSquare' && <RoundedSquareShapePage onNavigate={navigate} />}
             {route === '/shapes/squircle' && <SquircleShapePage onNavigate={navigate} />}
+            {route === '/shapes/rectangle' && <RectangleShapePage onNavigate={navigate} />}
+            {route === '/shapes/vertical-ellipse' && <VerticalEllipseShapePage onNavigate={navigate} />}
+            {route === '/shapes/vertical-rectangle' && <VerticalRectangleShapePage onNavigate={navigate} />}
+            {route === '/shapes/ellipse' && <EllipseShapePage onNavigate={navigate} />}
             {route === '/blog' && <BlogIndex />}
             {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
             {!ROUTE_META[route] && !route.startsWith('/blog/') && !route.startsWith('/learn/') && !route.startsWith('/tools/') && !route.startsWith('/shapes/') && <NotFoundPage onNavigate={navigate} />}

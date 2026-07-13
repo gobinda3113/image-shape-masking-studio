@@ -72,9 +72,9 @@ export const SHAPES: ShapeDef[] = [
 
   // BASIC
   { id: 'rectangle', name: 'Rectangle', category: 'Basic', path: 'M5,20 H95 V80 H5 Z' },
-  { id: 'rectangle-v', name: 'Vertical Rect', category: 'Basic', path: 'M20,5 H80 V95 H20 Z' },
+  { id: 'vertical-rectangle', name: 'Vertical Rect', category: 'Basic', path: 'M20,5 H80 V95 H20 Z' },
   { id: 'ellipse', name: 'Ellipse', category: 'Basic', path: 'M50,20 A45,30 0 1,1 49.99,20 Z' },
-  { id: 'ellipse-v', name: 'Vertical Ellipse', category: 'Basic', path: 'M50,5 A30,45 0 1,1 49.99,5 Z' },
+  { id: 'vertical-ellipse', name: 'Vertical Ellipse', category: 'Basic', path: 'M50,5 A30,45 0 1,1 49.99,5 Z' },
   { id: 'pill', name: 'Pill', category: 'Basic', path: PILL },
   { id: 'rounded-rect', name: 'Rounded Rect', category: 'Basic', path: 'M15,20 H85 Q95,20 95,30 V70 Q95,80 85,80 H15 Q5,80 5,70 V30 Q5,20 15,20 Z' },
 

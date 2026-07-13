@@ -59,6 +59,30 @@ const SHAPE_PAGES = [
     desc: 'Superellipse shape for contemporary app icons and profile pictures.',
     useCase: 'App Icons, Badges, Modern UI',
   },
+  {
+    path: '/shapes/rectangle',
+    label: 'Rectangle',
+    desc: 'Landscape rectangle crops for banners, product photos, and headers.',
+    useCase: 'Banners, Print, Headers',
+  },
+  {
+    path: '/shapes/vertical-ellipse',
+    label: 'Vertical Ellipse',
+    desc: 'Tall oval crops for profile badges, artistic portraits, and elegant designs.',
+    useCase: 'Badges, Art, Design',
+  },
+  {
+    path: '/shapes/vertical-rectangle',
+    label: 'Vertical Rectangle',
+    desc: 'Tall rectangle crops for portrait shots, mobile banners, and stories.',
+    useCase: 'Portraits, Mobile, Stories',
+  },
+  {
+    path: '/shapes/ellipse',
+    label: 'Ellipse',
+    desc: 'Wide oval crops for banners, photo frames, and artistic badges.',
+    useCase: 'Banners, Frames, Badges',
+  },
 ];
 
 export function ShapesIndexPage({ onNavigate }: Props) {
@@ -68,7 +92,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
     document.title = 'All Image Shape Masks — Crop Photos into Any Shape Free | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
-      descEl.setAttribute('content', 'Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private.');
+      descEl.setAttribute('content', 'Browse all 13 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse. Free, no signup, 100% private.');
     }
 
     // Structured data
@@ -81,7 +105,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'All Image Shape Masks',
-        description: 'A collection of free online image shape cropping tools: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle.',
+        description: 'A collection of free online image shape cropping tools: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse.',
         url: 'https://changeimageshape.com/shapes',
         breadcrumb: {
           '@type': 'BreadcrumbList',
@@ -116,7 +140,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
           <h1 className="display-lg" style={{ marginBottom: 16 }}>All Image Shape Masks</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 48 }}>
             Crop any photo into a custom shape — free, no signup, 100% private. Every pixel stays in your browser.
-            Choose from 9 dedicated shape tools below or explore the full editor with 50+ shapes.
+            Choose from 13 dedicated shape tools below or explore the full editor with 50+ shapes.
           </p>
 
           <div className="feature-grid" style={{ marginBottom: 48 }}>
@@ -167,7 +191,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
               {[
                 {
                   q: 'Which shapes can I crop images into?',
-                  a: 'Circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle are available as dedicated tools. The full editor has 50+ additional shapes including pentagons, octagons, blobs, shields, and more.',
+                  a: 'Circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse are available as dedicated tools. The full editor has 50+ additional shapes including pentagons, octagons, blobs, shields, and more.',
                 },
                 {
                   q: 'Are all the shape croppers free?',

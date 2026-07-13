@@ -10,6 +10,10 @@ const ALL_SHAPES = [
   { path: '/shapes/hexagon', label: 'Hexagon' },
   { path: '/shapes/triangle', label: 'Triangle' },
   { path: '/shapes/diamond', label: 'Diamond' },
+  { path: '/shapes/rectangle', label: 'Rectangle' },
+  { path: '/shapes/vertical-ellipse', label: 'Vertical Ellipse' },
+  { path: '/shapes/vertical-rectangle', label: 'Vertical Rectangle' },
+  { path: '/shapes/ellipse', label: 'Ellipse' },
 ];
 
 export default function ShapeLinks({ exclude }: { exclude?: string }) {

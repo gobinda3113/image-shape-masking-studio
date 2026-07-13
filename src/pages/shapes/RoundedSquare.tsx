@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M20,5 H80 Q95,5 95,20 V80 Q95,95 80,95 H20 Q5,95 5,80 V20 Q5
 export function RoundedSquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free';
+    document.title = 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop image to rounded square online free. Use this round corner square photo editor to make soft-corner squares for app icons and profile pictures — no signup, 100% private.');
 
     const existing = document.getElementById('rounded-square-shape-schema');
     if (!existing) {
@@ -21,8 +21,8 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Rounded Square Crop — Crop Photos into Soft-Corner Squares Free",
-        "description": "Free online rounded square crop tool — crop photos into soft-corner squares",
+        "name": "Crop Image to Rounded Square",
+        "description": "Free online tool to crop images into rounded squares with soft corners",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
@@ -40,7 +40,9 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Rounded Square Crop — Crop Photos into Soft-Corner Squares Free</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Use our free rounded square crop tool to crop image to rounded square online. Turn your photos into soft-corner squares for app icons, iOS-style profile pictures, and modern social media graphics. 100% private.
+            Crop image to rounded square online free — use this rounded square crop tool to turn your
+            photos into soft-corner squares for app icons, iOS-style profile pictures, and social
+            media graphics. Round corner square photo editor with no signup, no uploads, 100% private.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -56,56 +58,90 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Rounded Square Editor — How It Works</h2>
+          <h2>Rounded Square Crop Tool — How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your photo</strong> — drag & drop or click to browse; square images work best for app icons</li>
-             <li><strong>Position in the soft-corner frame</strong> — the mask uses a 20% corner radius matching iOS guidelines; drag to center your subject and scale for the right crop</li>
-             <li><strong>Export at platform sizes</strong> — download as transparent PNG at 1024×1024 px for iOS or 512×512 px for Android; WebP for web use; SVG for design systems</li>
+             <li><strong>Upload your photo</strong> — drag & drop or click to browse; JPG, PNG, WebP, and GIF all supported</li>
+             <li><strong>Position in the soft-corner frame</strong> — the mask uses a 20% corner radius matching iOS guidelines; drag to center your subject, use the scale slider to zoom, and rotate for alignment — the preview updates live</li>
+             <li><strong>Export at platform sizes</strong> — download as transparent PNG at 1024×1024 px for iOS App Store or 512×512 px for Google Play; WebP for web-optimized delivery; SVG for design system imports</li>
            </ol>
 
           <h2>Use Cases for Rounded Square Images</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>App Icons</strong> — iOS and Android app icon shapes</li>
-            <li><strong>Profile Photos</strong> — modern rounded avatars for websites and apps</li>
-            <li><strong>Social Media Graphics</strong> — soft-corner story highlights and thumbnails</li>
-            <li><strong>UI Elements</strong> — rounded cards, badges, and buttons for web design</li>
+            <li><strong>App Icons</strong> — iOS, Android, and progressive web app icon masks</li>
+            <li><strong>Profile Photos</strong> — modern rounded avatars for websites, apps, and forums</li>
+            <li><strong>Social Media Graphics</strong> — Instagram story highlights, YouTube thumbnails, and branded tiles</li>
+            <li><strong>UI Elements</strong> — rounded cards, badges, notification icons, and design system components</li>
           </ul>
 
           <h2>Why Rounded Squares Work in Modern Design</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Rounded squares are the dominant shape in modern UI design. iOS uses rounded squares for app icons,
-            Android uses rounded squares for adaptive icons, and most modern web frameworks default to rounded
-            corners on cards and buttons. The rounded square combines the structural clarity of a square with
-            the approachability of a circle — a shape that feels both professional and friendly.
-            For app icon design, the rounded square mask ensures your image will display correctly within
-            the platform's icon container guidelines. Export at 1024×1024 px for iOS App Store and 512×512 px
-            for Google Play Store requirements.
+            iOS uses rounded squares for app icons, Android uses them for adaptive icons, and most web
+            frameworks default to rounded corners on cards and buttons. The rounded square keeps the
+            structural clarity of a square and adds the softness of a circle — professional but
+            approachable. In app icon design, the rounded square mask means your image displays correctly
+            inside the platform's icon container without awkward cropping or forced scaling.
           </p>
 
-          <h2>Corner Radius Details</h2>
+          <h2>Tips for Perfect Rounded Square Crops</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The rounded square mask uses a 20% corner radius relative to the shape size, closely matching
-            Apple's iOS app icon guidelines. This creates soft, approachable corners that still maintain
-            the square's structural integrity. For a more rounded look, try the Squircle shape which uses
-            continuous curves. For a sharper appearance, the standard Square mask has perfect 90-degree corners.
-            The rounded square offers the best middle ground for most modern design applications.
+            Start with a square source image for the best rounded square crop — it fills the frame naturally
+            without empty corners. Center your subject because the rounded corners draw the eye inward toward
+            the middle of the image. For app icons, leave some padding around the edges (10–15% margin) so
+            important content doesn't get clipped by the corner radius. iOS automatically applies a masked
+            rounded square overlay to app icons, so uploading an already-rounded image at 1024×1024 px
+            gives you full control over the final look. For web UI elements like profile pictures and badges,
+            a 20% corner radius (matching this tool) is the standard recommendation. Add a thin border or
+            drop shadow to make the rounded square stand out against busy backgrounds. See the{' '}
+            <a href="/tools/crop-image-rounded-square">rounded square crop guide</a>
+            for a step-by-step walkthrough.
+          </p>
+
+          <h2>Corner Radius: Rounded Square vs Squircle vs Square</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            The rounded square in this tool uses a 20% corner radius, matching Apple's iOS app icon
+            guidelines. This gives you soft, polished corners that still keep the square's clean
+            structure. For comparison, the <a href="/shapes/squircle">Squircle</a> uses continuous curve
+            mathematics (super-ellipse) for a smoother, more organic rounded shape — popular in modern
+            Android and iOS design. The standard <a href="/shapes/square">Square</a> has perfect 90-degree
+            corners for a crisp, sharp look. The rounded square offers the best middle ground:
+            professional enough for corporate branding, soft enough for consumer apps.
+          </p>
+
+          <h2>Platform Sizes for Rounded Square Images</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Each platform has specific size requirements for rounded square app icons and images. iOS App Store
+            requires 1024×1024 px PNG with no transparency. Google Play Store uses 512×512 px adaptive icons.
+            For PWA icons, the recommended sizes are 192×192 px and 512×512 px. For social media profile
+            pictures with rounded corners, export at 400×400 px for LinkedIn, 320×320 px for most forums,
+            and 512×512 px for Discord and Slack. The editor's custom dimensions go up to 4000 px, so
+            you can hit any platform spec.
           </p>
 
           <h2>Best Export Formats for Rounded Square Images</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For app icons and UI elements, <strong>PNG</strong> with transparency is the standard format —
-            the rounded corners need transparency to blend seamlessly with different backgrounds.
-            <strong>WebP</strong> is increasingly supported across platforms and offers better compression.
-            For iOS and Android app store submissions, upload PNG files at the platform's specified
-            dimensions to avoid rejection during review.
+            For app icons and UI elements, <strong>PNG</strong> with transparency is the standard —
+            the rounded corners rely on transparency to layer cleanly over different background colors.
+            <strong>WebP</strong> delivers the same transparency support with significantly smaller file
+            sizes for web delivery. <strong>JPEG</strong> works for social media thumbnails where a solid
+            background is acceptable. <strong>SVG</strong> export wraps your image in a vector clip-path
+            container — ideal for importing into Figma, Sketch, or Adobe XD design systems where the
+            rounded square mask needs to remain editable.
+          </p>
+
+          <p style={{ marginBottom: 32 }}>
+            See the <a href="/tools/crop-image-rounded-square">rounded square crop guide</a> for a
+            step-by-step walkthrough, or check the{' '}
+            <a href="/tools/app-icon-size-guide">app icon size guide</a>,{' '}
+            <a href="/tools/ios-app-icon-sizes">iOS app icon dimensions</a>, and{' '}
+            <a href="/tools/android-adaptive-icon-guide">Android adaptive icon guide</a>.
           </p>
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>100% free, no watermarks, no signups</li>
             <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export</li>
-            <li>Transparent background support</li>
+            <li>High-quality PNG / WebP / JPEG export with transparency</li>
+            <li>Custom dimensions up to 4000 px</li>
             <li>Add borders, shadows, and glow effects</li>
           </ul>
 
