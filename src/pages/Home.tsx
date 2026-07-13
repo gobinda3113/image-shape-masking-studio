@@ -231,18 +231,23 @@ Change the shape of picture or image in seconds. No signups, 100% private.
       {/* SEO INTRO */}
       <section className="page-section" style={{ paddingTop: 40, paddingBottom: 24 }}>
         <div className="container" style={{ maxWidth: 800, marginInline: 'auto' }}>
-          <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center' }}>
+          <h2 className="display-md" style={{ marginBottom: 16, textAlign: 'center' }}>Free Online Image Shape Editor — Crop Photos into Any Shape</h2>
+          <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center', marginBottom: 16 }}>
             Need a <strong>photo shape editor</strong> to change image shape free for your profile pic, product shots, or art projects?
             Use our free <a href="/editor" onClick={(e) => nav(e, '/editor')}>image shape cutter</a> and <a href="/editor" onClick={(e) => nav(e, '/editor')}>photo shape app</a> to crop a photo into a circle, heart, star, or any pic shape you want.
             This browser <a href="/editor" onClick={(e) => nav(e, '/editor')}>image shape editor</a> and <a href="/editor" onClick={(e) => nav(e, '/editor')}>photo editor shape</a> tool is privacy-first — all processing happens locally, no app to install, no files to upload.
             Your images stay on your device.
+          </p>
+          <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center', marginBottom: 16 }}>
             Want to <strong>change image shape online free</strong> for a profile picture, <strong>change shape of picture</strong> for social media,
             or <strong>change shape of image</strong> for a creative project?
             This <strong>shape change image</strong> tool runs entirely on your device — nothing is ever uploaded.
             Our <a href="/editor" onClick={(e) => nav(e, '/editor')}>image shaper</a> makes it easy. Pick from 50+ ready-made shapes or use your own SVG mask.
+          </p>
+          <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center' }}>
             All work is done on your side, so your data stays private.
             Save your final images as PNG, WebP, or JPEG with clear backgrounds.
-            <a href="/tools/make-logo-circle" onClick={(e) => nav(e, '/tools/make-logo-circle')}>Need a circle logo maker?</a>
+            <a href="/tools/make-logo-circle" onClick={(e) => nav(e, '/tools/make-logo-circle')}> Need a circle logo maker?</a>
             Or <a href="/editor" onClick={(e) => nav(e, '/editor')}>crop pictures into shapes online</a> in seconds.
           </p>
         </div>
