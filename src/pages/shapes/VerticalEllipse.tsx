@@ -47,7 +47,7 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 140, height: 200, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <img src="/vertical-ellipse.webp" alt="Vertical ellipse crop" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+              <img src="/vertical-ellipse.webp" alt="Crop image into a vertical ellipse shape - free online tool" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=vertical-ellipse" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=vertical-ellipse')}>

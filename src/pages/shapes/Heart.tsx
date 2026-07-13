@@ -46,7 +46,7 @@ export function HeartShapePage({ onNavigate }: Props) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-danger)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <img src="/heart.webp" alt="Heart crop" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
+              <img src="/heart.webp" alt="Crop image into a heart shape - free online tool" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=heart" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=heart')}>

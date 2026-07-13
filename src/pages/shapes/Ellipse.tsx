@@ -47,7 +47,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 140, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <img src="/ellipse.webp" alt="Ellipse crop" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+              <img src="/ellipse.webp" alt="Crop image into an ellipse shape - free online tool" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=ellipse" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=ellipse')}>

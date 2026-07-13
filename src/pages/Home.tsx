@@ -221,7 +221,7 @@ Change the shape of picture or image in seconds. No signups, 100% private.
                 onClick={(e) => nav(e, `/shapes/${s.id}`)}
                 aria-label={`${s.name} shape`}
               >
-                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}.webp`} alt={`${s.name} shape`} style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
+                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}.webp`} alt={`Crop ${s.name} shape image - free online tool`} style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
               </a>
             ))}
           </div>

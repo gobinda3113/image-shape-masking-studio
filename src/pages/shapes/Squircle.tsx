@@ -45,7 +45,7 @@ export function SquircleShapePage({ onNavigate }: Props) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <img src="/squircle.webp" alt="Squircle crop" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
+              <img src="/squircle.webp" alt="Crop image into a squircle shape - free online tool" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=squircle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=squircle')}>
