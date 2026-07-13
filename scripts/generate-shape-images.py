@@ -47,27 +47,27 @@ ImageDraw.Draw(mask).polygon(pts, fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
 save_masked(mask, "#10b981", "triangle")
 
-# Rectangle (orange)
+# Rectangle (orange) — M5,20 H95 V80 H5 Z
 mask = Image.new("L", (size, size), 0)
-ImageDraw.Draw(mask).rectangle([20*N, 40*N, 180*N, 160*N], fill=255)
+ImageDraw.Draw(mask).rectangle([5*N, 20*N, 95*N, 80*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
 save_masked(mask, "#fa5d29", "rectangle")
 
-# Vertical Rectangle (orange)
+# Vertical Rectangle (orange) — M20,5 H80 V95 H20 Z
 mask = Image.new("L", (size, size), 0)
-ImageDraw.Draw(mask).rectangle([40*N, 20*N, 160*N, 180*N], fill=255)
+ImageDraw.Draw(mask).rectangle([20*N, 5*N, 80*N, 95*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
 save_masked(mask, "#fa5d29", "vertical-rectangle")
 
-# Ellipse (orange)
+# Ellipse (orange) — center (50,50) rx=45 ry=30 → bbox (5,20)-(95,80)
 mask = Image.new("L", (size, size), 0)
-ImageDraw.Draw(mask).ellipse([20*N, 40*N, 180*N, 160*N], fill=255)
+ImageDraw.Draw(mask).ellipse([5*N, 20*N, 95*N, 80*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
 save_masked(mask, "#fa5d29", "ellipse")
 
-# Vertical Ellipse (orange)
+# Vertical Ellipse (orange) — center (50,50) rx=30 ry=45 → bbox (20,5)-(80,95)
 mask = Image.new("L", (size, size), 0)
-ImageDraw.Draw(mask).ellipse([40*N, 20*N, 160*N, 180*N], fill=255)
+ImageDraw.Draw(mask).ellipse([20*N, 5*N, 80*N, 95*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
 save_masked(mask, "#fa5d29", "vertical-ellipse")
 
