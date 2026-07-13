@@ -221,9 +221,7 @@ Change the shape of picture or image in seconds. No signups, 100% private.
                 onClick={(e) => nav(e, `/shapes/${s.id}`)}
                 aria-label={`${s.name} shape`}
               >
-                <svg viewBox="0 0 100 100" width="60%" height="60%">
-                  <path d={s.path} fill="currentColor" />
-                </svg>
+                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}.webp`} alt={`${s.name} shape`} style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
               </a>
             ))}
           </div>
