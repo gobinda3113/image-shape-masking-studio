@@ -6,7 +6,7 @@
 - [Compress](https://changeimageshape.com/tools/compress): Compress JPEG/WebP images while controlling quality and output size
 - [Resize](https://changeimageshape.com/tools/resize): Resize images to exact dimensions with aspect ratio control
 
-## Shapes (9 total)
+## Shapes (13 total)
 - [Circle](https://changeimageshape.com/shapes/circle): Crop profile pictures and logos into perfect circles
 - [Heart](https://changeimageshape.com/shapes/heart): Romantic heart-shaped image masks for social media
 - [Star](https://changeimageshape.com/shapes/star): Five-pointed star-shaped image cropping
@@ -16,6 +16,10 @@
 - [Square](https://changeimageshape.com/shapes/square): Perfect square cropping for Instagram and social media
 - [Rounded Square](https://changeimageshape.com/shapes/rounded-square): Square images with rounded corners
 - [Squircle](https://changeimageshape.com/shapes/squircle): Squircle (square-circle hybrid) image masks — the iOS app icon shape
+- [Rectangle](https://changeimageshape.com/shapes/rectangle): Rectangular image masks for standard photo formats
+- [Vertical Rectangle](https://changeimageshape.com/shapes/vertical-rectangle): Vertical rectangle image masks for portrait photos
+- [Ellipse](https://changeimageshape.com/shapes/ellipse): Elliptical image masks for oval frame effects
+- [Vertical Ellipse](https://changeimageshape.com/shapes/vertical-ellipse): Vertical ellipse image masks for tall oval frames
 
 ## Use-Case Pages (22 total)
 - [Crop Image Circle for Profile Picture](https://changeimageshape.com/tools/crop-image-circle-profile-picture): Make circular profile pictures for social media
@@ -69,7 +73,7 @@
 - All image processing is 100% client-side in the browser — images never leave the user's device.
 - No accounts, signups, or payments required. Free to use.
 - Privacy-first: no data collection, no analytics tracking until user interaction, no cookies.
-- Supports shapes: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle.
+- Supports shapes: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, vertical ellipse.
 - Exports: PNG (with transparency), JPEG, WebP, SVG.
 - Built with React, TypeScript, Vite. Deployed on Cloudflare Pages.
 - All use-case pages link to the same `/editor` with URL query params for shape and dimensions.

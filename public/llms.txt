@@ -23,6 +23,10 @@
 - [Square](https://changeimageshape.com/shapes/square): Crop image into a square
 - [Rounded Square](https://changeimageshape.com/shapes/rounded-square): Crop image into a rounded square
 - [Squircle](https://changeimageshape.com/shapes/squircle): Crop image into a squircle
+- [Rectangle](https://changeimageshape.com/shapes/rectangle): Crop image into a rectangle
+- [Vertical Rectangle](https://changeimageshape.com/shapes/vertical-rectangle): Crop image into a vertical rectangle
+- [Ellipse](https://changeimageshape.com/shapes/ellipse): Crop image into an ellipse
+- [Vertical Ellipse](https://changeimageshape.com/shapes/vertical-ellipse): Crop image into a vertical ellipse
 
 ## Use-Case Pages
 - [Circle Profile Picture](https://changeimageshape.com/tools/crop-image-circle-profile-picture): Crop image into a circle for social media profile pictures
