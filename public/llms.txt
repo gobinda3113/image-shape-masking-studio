@@ -51,6 +51,10 @@
 - [SVG Cut File for Cricut](https://changeimageshape.com/tools/svg-cut-file-cricut): Create SVG cut files for Cricut machines
 - [Export Image as SVG](https://changeimageshape.com/tools/export-image-svg-online): Export images to SVG format online
 - [SVG Mask Photo](https://changeimageshape.com/tools/svg-mask-photo): Apply SVG masks to photos online
+- [Crop Irregular Shape](https://changeimageshape.com/tools/crop-irregular-shape): Crop photos into custom irregular shapes with SVG masks
+- [Crop Photo into Circle](https://changeimageshape.com/tools/crop-photo-into-circle): Circle crop any photo for avatars and social media
+- [Crop into Square](https://changeimageshape.com/tools/crop-into-square): Crop any image into a perfect square
+- [Cut Out Shape from Image](https://changeimageshape.com/tools/cut-out-shape-from-image): Cut pictures into shapes with transparent backgrounds
 
 ## Blog
 - [Resize Image Online Free](https://changeimageshape.com/blog/resize-image-online-free)
@@ -69,7 +73,7 @@
 - All image processing is 100% client-side in the browser — images never leave the user's device.
 - No accounts, signups, or payments required. Free to use.
 - Privacy-first: no data collection, no analytics tracking until user interaction, no cookies.
-- Supports shapes: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle.
+- Supports shapes: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, ellipse, vertical rectangle, vertical ellipse.
 - Exports: PNG (with transparency), JPEG, WebP, SVG.
 - Built with React, TypeScript, Vite. Deployed on Cloudflare Pages.
 

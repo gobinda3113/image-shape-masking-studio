@@ -21,7 +21,7 @@
 - [Ellipse](https://changeimageshape.com/shapes/ellipse): Elliptical image masks for oval frame effects
 - [Vertical Ellipse](https://changeimageshape.com/shapes/vertical-ellipse): Vertical ellipse image masks for tall oval frames
 
-## Use-Case Pages (22 total)
+## Use-Case Pages (26 total)
 - [Crop Image Circle for Profile Picture](https://changeimageshape.com/tools/crop-image-circle-profile-picture): Make circular profile pictures for social media
 - [Make Logo Circle](https://changeimageshape.com/tools/make-logo-circle): Transform square logos into circular badges
 - [Crop Image Heart Shape](https://changeimageshape.com/tools/crop-image-heart-shape): Heart-shaped cropping for romantic content
@@ -44,6 +44,10 @@
 - [SVG Cut File for Cricut](https://changeimageshape.com/tools/svg-cut-file-cricut): Create SVG cut files from images for Cricut machines
 - [Export Image as SVG Online](https://changeimageshape.com/tools/export-image-svg-online): Export images and shapes to SVG format
 - [SVG Mask Photo Online](https://changeimageshape.com/tools/svg-mask-photo): Apply SVG masks to photos with custom shapes
+- [Crop Irregular Shape Online](https://changeimageshape.com/tools/crop-irregular-shape): Crop photos into custom irregular shapes using SVG masks
+- [Crop Photo into Circle](https://changeimageshape.com/tools/crop-photo-into-circle): Circle crop any photo for avatars and social media profiles
+- [Crop into Square](https://changeimageshape.com/tools/crop-into-square): Crop any image into a perfect square for platforms like Instagram and Etsy
+- [Cut Out Shape from Image](https://changeimageshape.com/tools/cut-out-shape-from-image): Cut pictures into any shape with transparent background export
 
 ## Tutorials
 - [Getting Started](https://changeimageshape.com/learn/getting-started): How to crop an image into a shape — beginner's guide
