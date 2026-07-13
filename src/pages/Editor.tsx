@@ -640,7 +640,8 @@ export function EditorPage() {
       if (exportFormat === 'png') {
         // For PNG, convert slider value (0-120) to quality (100-0)
         const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
-        compressPng(full, pngQuality).then((blob) => {
+        const preserveAlpha = active.bg.type === 'transparent';
+        compressPng(full, pngQuality, preserveAlpha).then((blob) => {
           if (blob) setExportSizeEstimate(formatBytes(blob.size));
         });
       } else {

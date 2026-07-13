@@ -25,11 +25,9 @@ def render_mask_svg(svg_content, name):
         return Image.open(out_png).convert("L")
     return None
 
-def save_masked(mask, bg_color, name):
-    bg = Image.new("RGBA", (size, size), bg_color)
+def save_masked(mask, name):
     resized = img.resize((size, size), Image.LANCZOS)
-    masked = Image.composite(resized, Image.new("RGBA", (size, size), (0,0,0,0)), mask)
-    final = Image.alpha_composite(bg, masked)
+    final = Image.composite(resized, Image.new("RGBA", (size, size), (0,0,0,0)), mask)
     out_path = os.path.join(OUT, f"{name}.webp")
     final.save(out_path, "WEBP", quality=80)
     print(f"  -> {out_path} ({os.path.getsize(out_path)} bytes)")
@@ -45,31 +43,31 @@ for i in range(3):
 mask = Image.new("L", (size, size), 0)
 ImageDraw.Draw(mask).polygon(pts, fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
-save_masked(mask, "#10b981", "triangle")
+save_masked(mask, "triangle")
 
 # Rectangle (orange) — M5,20 H95 V80 H5 Z
 mask = Image.new("L", (size, size), 0)
 ImageDraw.Draw(mask).rectangle([5*N, 20*N, 95*N, 80*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
-save_masked(mask, "#fa5d29", "rectangle")
+save_masked(mask, "rectangle")
 
 # Vertical Rectangle (orange) — M20,5 H80 V95 H20 Z
 mask = Image.new("L", (size, size), 0)
 ImageDraw.Draw(mask).rectangle([20*N, 5*N, 80*N, 95*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
-save_masked(mask, "#fa5d29", "vertical-rectangle")
+save_masked(mask, "vertical-rectangle")
 
 # Ellipse (orange) — center (50,50) rx=45 ry=30 → bbox (5,20)-(95,80)
 mask = Image.new("L", (size, size), 0)
 ImageDraw.Draw(mask).ellipse([5*N, 20*N, 95*N, 80*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
-save_masked(mask, "#fa5d29", "ellipse")
+save_masked(mask, "ellipse")
 
 # Vertical Ellipse (orange) — center (50,50) rx=30 ry=45 → bbox (20,5)-(80,95)
 mask = Image.new("L", (size, size), 0)
 ImageDraw.Draw(mask).ellipse([20*N, 5*N, 80*N, 95*N], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(2))
-save_masked(mask, "#fa5d29", "vertical-ellipse")
+save_masked(mask, "vertical-ellipse")
 
 # Squircle (orange) - use SVG mask
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="{size}" height="{size}">
@@ -79,7 +77,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="{
 mask = render_mask_svg(svg, "squircle")
 if mask:
     mask = mask.filter(ImageFilter.GaussianBlur(1))
-    save_masked(mask, "#fa5d29", "squircle")
+    save_masked(mask, "squircle")
 else:
     print("  FAILED to render squircle mask via Chrome")
 

@@ -75,14 +75,24 @@ self.onmessage = async (e: MessageEvent<EncodeRequest>) => {
       const buf = await webpEncode!(pixels, { quality });
       blob = new Blob([buf], { type: 'image/webp' });
     } else {
-      // PNG: draw pixels onto OffscreenCanvas, export
+      // PNG: round-trip through WebP for lossy compression (preserves alpha)
       const oc = new OffscreenCanvas(pixels.width, pixels.height);
       const ctx = oc.getContext('2d')!;
       ctx.putImageData(pixels, 0, 0);
-      blob = await oc.convertToBlob({
-        type: 'image/png',
-        quality: preserveAlpha ? 1.0 : quality / 100,
-      });
+      if (quality >= 99) {
+        blob = await oc.convertToBlob({ type: 'image/png' });
+      } else {
+        const webpBlob = await oc.convertToBlob({ type: 'image/webp', quality: quality / 100 });
+        if (webpBlob) {
+          const img = await createImageBitmap(webpBlob);
+          const oc2 = new OffscreenCanvas(pixels.width, pixels.height);
+          const ctx2 = oc2.getContext('2d')!;
+          ctx2.drawImage(img, 0, 0);
+          blob = await oc2.convertToBlob({ type: 'image/png' });
+        } else {
+          blob = await oc.convertToBlob({ type: 'image/png' });
+        }
+      }
     }
 
     const result: EncodeResult = { type: 'result', id, blob };
