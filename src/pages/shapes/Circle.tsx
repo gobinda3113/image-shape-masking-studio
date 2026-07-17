@@ -7,9 +7,9 @@ interface Props { onNavigate: (r: string) => void; }
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Image into Circle — Free Circle Crop & Round Photo Editor | Change Image Shape';
+    document.title = 'Circle Image Online Free — Circle Crop & Round Photo Editor | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop image into circle free online — circle crop and round photo editor. Cut any photo into a circle shape, turn square photos into circles, and create round profile pictures. Circle cropper for logos, avatars, and social media. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Circle image — crop any photo into a perfect circle online free. Use this round photo editor for avatars, logos, and profile pictures. No signup, 100% private.');
 
     const existing = document.getElementById('circle-shape-schema');
     if (!existing) {
@@ -19,8 +19,8 @@ export function CircleShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Crop Image into Circle",
-        "description": "Free online tool to crop images into perfect circles",
+        "name": "Circle Image — Free Online Tool",
+        "description": "Free online circle image tool — crop any photo into a perfect circle",
         "image": "https://changeimageshape.com/og-image.png?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
@@ -55,9 +55,9 @@ export function CircleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image into Circle — Free Circle Crop &amp; Round Photo Editor</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Circle Image — Free Circle Crop &amp; Round Photo Editor</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop image into circle free online with this circle cropper and round photo editor.
+            Generate a circle image from any photo free online with this circle cropper and round photo editor.
             Cut any photo into a circle, turn square pictures into round images, and create
             perfect circular profile pictures, logos, and avatars. No signup, no uploads.
           </p>
@@ -73,7 +73,7 @@ export function CircleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Free Circle Crop Tool — How It Works</h2>
+          <h2>Circle Image Tool — How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
              <li><strong>Upload your image</strong> — drag & drop or click to browse; JPG, PNG, WebP, and GIF all supported</li>
              <li><strong>Position inside the circle</strong> — drag to place your subject at center, use the scale slider to zoom, and rotate for alignment — the preview updates live</li>

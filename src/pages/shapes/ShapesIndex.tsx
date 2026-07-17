@@ -89,10 +89,10 @@ export function ShapesIndexPage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
 
   useEffect(() => {
-    document.title = 'All Image Shape Masks — Crop Photos into Any Shape Free | Change Image Shape';
+    document.title = 'Image Shape Select — Browse All 13 Shape Masks | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
-      descEl.setAttribute('content', 'Browse all 13 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse. Free, no signup, 100% private.');
+      descEl.setAttribute('content', 'Image shape select — pick from 13 mask types: circle, heart, star, hexagon, and more. Select a shape, crop your photo, and download. Free, private, no signup.');
     }
 
     // Structured data
@@ -104,8 +104,8 @@ export function ShapesIndexPage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'All Image Shape Masks',
-        description: 'A collection of free online image shape cropping tools: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse.',
+        name: 'Image Shape Select — Browse All Shape Masks',
+        description: 'Select a shape from 13 free online image cropping tools: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse.',
         image: 'https://changeimageshape.com/og-image.png?v=3',
         url: 'https://changeimageshape.com/shapes',
         breadcrumb: {
@@ -138,10 +138,11 @@ export function ShapesIndexPage({ onNavigate }: Props) {
           </nav>
 
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape Library</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>All Image Shape Masks</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Image Shape Select — Browse All Shapes</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 48 }}>
-            Crop any photo into a custom shape — free, no signup, 100% private. Every pixel stays in your browser.
-            Choose from 13 dedicated shape tools below or explore the full editor with 50+ shapes.
+            Pick the right photo shape for your project — circle, heart, star, hexagon, and more.
+            Select from 13 dedicated shape tools below or open the full editor with 50+ shapes.
+            Every pixel stays in your browser — free, no signup.
           </p>
 
           <div className="feature-grid" style={{ marginBottom: 48 }}>

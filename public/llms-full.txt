@@ -1,5 +1,5 @@
 # Change Image Shape — Full Site Reference
-> Free online image shape masking studio. Crop pictures into circles, hearts, stars, hexagons, and custom shapes. Pure client-side processing — your images never leave your device.
+> Free online image shape masking studio. Select a shape, crop your photo, and download. Works for circles, hearts, stars, hexagons, and more. Pure client-side processing — your images never leave your device.
 
 ## Core Tools
 - [Editor](https://changeimageshape.com/editor): Full-featured image shape editor with canvas, shape selection, adjustments, filters, and export

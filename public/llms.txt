@@ -1,5 +1,5 @@
 # Change Image Shape
-> Free online tool to crop pictures into circles, hearts, stars, and custom shapes. 100% client-side — no uploads, no server, private by design.
+> Free online tool to crop pictures into circles, hearts, stars, and custom shapes. Select a shape, upload your photo, and download — 100% client-side, no uploads, private by design.
 
 ## Essential Pages
 - [Home](https://changeimageshape.com/): Free image shape masking studio — crop, mask, and export

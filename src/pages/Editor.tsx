@@ -993,7 +993,7 @@ export function EditorPage() {
         <UploadIcon size={18} /> Upload Image
       </button>
 
-      <h2 style={{ fontSize: 14, textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, marginBottom: 12, flexShrink: 0 }}>Shapes</h2>
+      <h2 style={{ fontSize: 14, textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, marginBottom: 12, flexShrink: 0 }}>Select a Shape</h2>
       <div className="cat-tabs" style={{ flexShrink: 0 }}>
         {SHAPE_CATEGORIES.map(c => (
           <button key={c} className={`cat-tab ${shapeCat === c ? 'active' : ''}`} onClick={() => setShapeCat(c)}>
