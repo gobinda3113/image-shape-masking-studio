@@ -30,6 +30,24 @@ export function HexagonShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'hexagon-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What makes hexagon crops different from circle crops?", "acceptedAnswer": { "@type": "Answer", "text": "Hexagons have six distinct edges that create a structured, geometric look compared to the smooth curve of a circle. They tile together in honeycomb patterns without gaps, making them ideal for team grids and badge collections." } },
+          { "@type": "Question", "name": "Can I switch between flat-top and pointy-top hexagon orientation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the rotation control to switch between flat-top (horizontal edge on top) and pointy-top (corner pointing up) orientations. Flat-top works better for landscape photos, pointy-top for portraits." } },
+          { "@type": "Question", "name": "What size should I use for a hexagon badge?", "acceptedAnswer": { "@type": "Answer", "text": "For web badges and team avatars, 300×300 px works well. For print badges, export at 600×600 px or higher. The editor supports custom dimensions up to 4000 px for high-resolution output." } },
+          { "@type": "Question", "name": "What export format should I use for hexagon images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is essential for hexagon badges and avatars — the areas outside the six sides need to be invisible. WebP is ideal for web-based gaming avatars. SVG preserves the hexagon mask as a vector for design software." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (

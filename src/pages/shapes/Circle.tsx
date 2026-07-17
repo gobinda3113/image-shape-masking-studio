@@ -30,6 +30,24 @@ export function CircleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'circle-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What's the best way to crop a square photo into a circle?", "acceptedAnswer": { "@type": "Answer", "text": "Square photos fit perfectly inside a circle mask with no empty space. Upload your image, select Circle in the Shapes panel, and adjust the position with drag and scale controls. Export as PNG for a transparent background around the circle." } },
+          { "@type": "Question", "name": "Can I crop a rectangular photo into a circle without losing content?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the scale slider to zoom out until the important content fits inside the circle. Add a background color or gradient for the areas outside the circle to create a polished composition. The editor also has a background fill option." } },
+          { "@type": "Question", "name": "What size should I use for a circular profile picture?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 400×400 px to cover most platforms: Instagram and Twitter display at 320×320 px, LinkedIn at 400×400 px, and Discord at 128×128 px (upload at 512×512 px for Retina). The editor supports custom dimensions up to 4000 px." } },
+          { "@type": "Question", "name": "Does the circle crop work for YouTube channel icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. YouTube channel icons are displayed as circles. Export at 800×800 px for the best quality across all devices. Use a centered close-up portrait with a simple background for the most recognizable icon." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (

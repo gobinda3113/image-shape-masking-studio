@@ -30,6 +30,24 @@ export function HeartShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'heart-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What type of photos work best with a heart crop?", "acceptedAnswer": { "@type": "Answer", "text": "Close-up portraits and centered subjects work best. The heart's upper lobes naturally frame faces and eyes. Couple photos, engagement shots, and pet portraits also look great inside a heart mask." } },
+          { "@type": "Question", "name": "Can I add a border to my heart-shaped image?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. Pink, red, rose-gold, and white borders enhance the romantic heart aesthetic. Drop shadows add depth for print projects." } },
+          { "@type": "Question", "name": "What formats support transparent backgrounds for heart images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG and WebP support full transparency. Export as PNG for the best quality with the area around the heart invisible. SVG export preserves the heart mask as a vector for design software." } },
+          { "@type": "Question", "name": "Can I use heart-shaped images for commercial projects?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All exports are free of watermarks and attribution requirements. Use them for Valentine's Day cards, wedding invitations, social media content, print materials, or any commercial project." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (

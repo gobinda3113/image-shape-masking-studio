@@ -62,6 +62,7 @@ const ROUTES = [
   { path: withSlash('/blog/crop-image-to-diamond'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/blog/geometric-shapes'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/blog/free-image-shape-editor'), priority: '0.7', freq: 'monthly' },
+  { path: withSlash('/blog/squircle-vs-rounded-square'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/learn/getting-started'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/learn/mastering-shapes'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/learn/adjustments-fine-tuning'), priority: '0.7', freq: 'monthly' },

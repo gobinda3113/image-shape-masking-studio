@@ -30,6 +30,24 @@ export function SquareShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'square-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What size should I use for Instagram square posts?", "acceptedAnswer": { "@type": "Answer", "text": "Instagram feed posts display at 1080×1080 px. Export at this resolution for the best quality on all devices. The editor has this as a preset option in the export panel." } },
+          { "@type": "Question", "name": "Can I crop a rectangular photo into a square without cropping content?", "acceptedAnswer": { "@type": "Answer", "text": "Use the Scale slider to zoom out until your content fits, then add a background color or gradient to fill the empty areas. This is called a square fit picture — the editor handles it with the background fill option." } },
+          { "@type": "Question", "name": "What's the best format for Etsy square product photos?", "acceptedAnswer": { "@type": "Answer", "text": "Etsy listing photos need at least 1000×1000 px for the zoom feature. JPEG at 90% quality gives good results with manageable file sizes. Use consistent square crops across all listings for a professional storefront." } },
+          { "@type": "Question", "name": "Can I add a white border to my square image?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor's border effect adds a configurable-width border in any color. A thin white border around square images creates a classic Polaroid-style look. Dark borders work well for brand identity graphics." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (

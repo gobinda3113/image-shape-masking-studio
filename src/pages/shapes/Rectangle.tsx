@@ -30,6 +30,24 @@ export function RectangleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'rectangle-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What's the best rectangle aspect ratio for social media?", "acceptedAnswer": { "@type": "Answer", "text": "16:9 is the most versatile — it works for YouTube thumbnails, Facebook cover photos, Twitter headers, and blog featured images. The editor includes 16:9, 4:3, and 3:2 as preset options." } },
+          { "@type": "Question", "name": "Can I crop a portrait photo into a landscape rectangle?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upload any photo and use the Scale and Position controls to choose which part of the image fills the rectangle frame. Add a background color or gradient for portrait source images that don't fill the 16:9 width naturally." } },
+          { "@type": "Question", "name": "What size should I use for a YouTube banner?", "acceptedAnswer": { "@type": "Answer", "text": "YouTube channel art requires 2560×1440 px. The safe area where text and logos won't be cropped is 1546×423 px centered. Export at the full resolution and let YouTube handle the responsive scaling." } },
+          { "@type": "Question", "name": "Is there a recommended resolution for print rectangles?", "acceptedAnswer": { "@type": "Answer", "text": "For print, export at 300 DPI. A 6×4 inch print needs 1800×1200 px. The editor supports custom dimensions up to 4000 px, which covers most standard print sizes." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (
@@ -84,10 +102,13 @@ export function RectangleShapePage({ onNavigate }: Props) {
           <h2>Rectangle Aspect Ratios for Different Platforms</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Facebook cover photos display at 820×312 px on desktop (upload at 851×315 px). YouTube
-            channel art requires 2560×1440 px (minimum safe area: 1546×423 px). Twitter header photos
+            channel art requires 2560×1440 px with a safe area of 1546×423 px. Twitter header photos
             use 1500×500 px. LinkedIn banner images display at 1584×396 px. Etsy and Amazon listing
             photos use a 4:5 aspect ratio for best mobile visibility. The editor's custom dimension
             controls let you set any size up to 4000 px for each platform's specific requirements.
+            For presentation slides, standard 16:9 (1920×1080 px) matches most projector and
+            display formats. Blog featured images at 1200×630 px ensure proper display across
+            social share previews and search result cards.
           </p>
 
           <h2>Best Export Formats for Rectangle Images</h2>

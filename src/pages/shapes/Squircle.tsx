@@ -30,6 +30,24 @@ export function SquircleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'squircle-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What's the difference between a squircle and a rounded square?", "acceptedAnswer": { "@type": "Answer", "text": "A rounded square has straight edges with quarter-circle corners — you can see where the straight section ends. A squircle uses continuous curvature across the entire perimeter. The squircle looks softer and more organic, while a rounded square keeps more of the square's original structure." } },
+          { "@type": "Question", "name": "What size should I export a squircle for iOS app icons?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 1024×1024 px as a transparent PNG. Apple applies its own squircle mask overlay, so uploading a pre-masked squircle at the right resolution gives you full control over the final appearance." } },
+          { "@type": "Question", "name": "Can I use a squircle for Android adaptive icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Android adaptive icons use a squircle-like shape as one of the available mask options. Export at 512×512 px with transparency and the platform will apply its own masking layer." } },
+          { "@type": "Question", "name": "Does the squircle shape work for web profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Many modern websites and web apps use squircle-shaped profile pictures for a contemporary look. Export as a 400×400 px PNG with transparency and apply CSS border-radius: 30% for a similar effect on the web." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (
@@ -87,7 +105,10 @@ brand identities and premium UI elements.
             inflection points. This makes the squircle appear softer and more premium. For iOS app icons,
             Apple specifically requires a squircle mask. For Android adaptive icons, a squircle provides the
             most modern appearance. The editor supports both shapes so you can choose based on your platform
-            requirements and design preferences.
+            requirements and design preferences. For web UI profile pictures, a squircle
+            with border-radius: 30% in CSS closely approximates the shape. For app icon
+            templates in Figma or Sketch, the squircle is typically defined as a super-ellipse
+            with a corner radius of about 22-25% of the icon size.
           </p>
 
           <h2>Best Export Formats for Squircle Images</h2>

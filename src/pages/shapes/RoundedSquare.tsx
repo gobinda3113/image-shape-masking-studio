@@ -30,6 +30,24 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'rounded-square-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What corner radius does the rounded square use?", "acceptedAnswer": { "@type": "Answer", "text": "The rounded square mask uses a 20% corner radius, which matches Apple's iOS app icon guidelines. This gives soft, polished corners while keeping the square's clean structure." } },
+          { "@type": "Question", "name": "What's the difference between a rounded square and a squircle?", "acceptedAnswer": { "@type": "Answer", "text": "A rounded square has straight edges with quarter-circle corners. A squircle uses continuous curvature across the entire perimeter. The rounded square keeps more of the square's original shape while softening the corners." } },
+          { "@type": "Question", "name": "What size should I use for iOS app icons?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 1024×1024 px as a PNG with transparency. iOS applies its own rounded square mask overlay, so uploading at the full resolution gives you control over the final look on all device sizes." } },
+          { "@type": "Question", "name": "Can I use rounded square images for PWA icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Progressive web apps commonly use rounded square icons at 192×192 px and 512×512 px. Export with transparency and the platform will display the rounded corners correctly." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (

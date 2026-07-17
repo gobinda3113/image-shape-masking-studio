@@ -32,6 +32,24 @@ export function DiamondShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'diamond-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What kind of photos work best with a diamond crop?", "acceptedAnswer": { "@type": "Answer", "text": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom points. Square source images fit naturally inside the diamond. Jewelry and luxury product photos pair well with the diamond shape." } },
+          { "@type": "Question", "name": "What border color complements diamond-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and silver borders enhance the luxury diamond aesthetic. A thin metallic border (2-4 px) combined with a subtle drop shadow creates a premium, gem-like presentation that works well for jewelry branding and wedding content." } },
+          { "@type": "Question", "name": "Can I create different diamond variations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Beyond the classic diamond (rotated square), the editor offers Rhombus, Kite, and Parallelogram variations in the Geometric category. Each creates a slightly different diamond-like shape with unique proportions." } },
+          { "@type": "Question", "name": "What's the best export format for diamond images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is essential — the diamond needs to float cleanly without visible bounding boxes. For luxury branding and wedding content, export at the highest available resolution for print-ready quality." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (

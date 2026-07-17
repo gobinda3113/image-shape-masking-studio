@@ -30,6 +30,24 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'vertical-rectangle-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What aspect ratio should I use for Instagram Stories with a vertical rectangle?", "acceptedAnswer": { "@type": "Answer", "text": "Instagram Stories use a 9:16 aspect ratio (1080×1920 px). This fills the entire phone screen without black bars. The editor has this as a preset option." } },
+          { "@type": "Question", "name": "Can I crop a horizontal photo into a vertical rectangle?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upload any photo and the vertical rectangle mask clips your image. Use the Scale and Position controls to choose which part of the image shows. For horizontal source images, you may want to add a background color or gradient to fill the empty areas." } },
+          { "@type": "Question", "name": "What size should I use for fashion product photos?", "acceptedAnswer": { "@type": "Answer", "text": "Fashion product photos on Etsy and Shopify typically use 4:5 aspect ratio (1000×1250 px or 2000×2500 px). This vertical format shows full outfits naturally and performs well on mobile shopping apps." } },
+          { "@type": "Question", "name": "Does the vertical rectangle crop work for TikTok thumbnails?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. TikTok video covers use a 9:16 portrait format. Export at 1080×1920 px for the best quality on all devices. The vertical rectangle mask keeps your subject centered." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (
@@ -88,7 +106,11 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             for desktop content: YouTube thumbnails, blog featured images, and Facebook
             cover photos. Both are available in the editor with preset aspect ratios.
             The vertical rectangle has become increasingly important as mobile consumption
-            of visual content continues to grow.
+            of visual content continues to grow. For e-commerce, vertical product photos
+            outperform horizontal ones on mobile — shoppers scroll vertically and a tall
+            image fills more of the screen, keeping them engaged longer. App store
+            screenshots also use vertical rectangles because they preview better on
+            phone screens during search.
           </p>
 
           <h2>Best Export Formats for Vertical Rectangle Images</h2>

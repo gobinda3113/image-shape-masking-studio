@@ -30,6 +30,24 @@ export function StarShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'star-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Can I choose how many points the star has?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor includes 8 star variations: 4, 5, 6, 7, 8, 10, 12, and 16 points. The 5-point star is the default. More points create a more detailed silhouette — 4-point stars look like diamonds while 16-point stars resemble starbursts." } },
+          { "@type": "Question", "name": "What's the best use for a star-shaped image?", "acceptedAnswer": { "@type": "Answer", "text": "Star crops work great for Instagram story highlights, award badges, achievement certificates, holiday content, and children's projects. The star shape naturally signals celebration and excellence." } },
+          { "@type": "Question", "name": "Can I export a star image with a transparent background?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the Transparent background and export as PNG or WebP. The areas between the star points will be fully transparent, which is essential for clean overlays on any background color." } },
+          { "@type": "Question", "name": "What border color works best with star crops?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and yellow borders enhance the star aesthetic naturally. For award badges, metallic gold works well. For holiday content, red or silver borders complement the star shape. White borders create a clean, modern look." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (

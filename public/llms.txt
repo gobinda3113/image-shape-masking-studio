@@ -68,6 +68,7 @@
 - [Crop Image to Diamond](https://changeimageshape.com/blog/crop-image-to-diamond)
 - [Geometric Shapes](https://changeimageshape.com/blog/geometric-shapes)
 - [Free Image Shape Editor](https://changeimageshape.com/blog/free-image-shape-editor)
+- [Squircle vs Rounded Square — Key Differences and When to Use Each](https://changeimageshape.com/blog/squircle-vs-rounded-square)
 
 ## Important Context
 - All image processing is 100% client-side in the browser — images never leave the user's device.

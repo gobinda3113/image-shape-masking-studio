@@ -30,6 +30,24 @@ export function TriangleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+    // FAQ schema
+    const faqId = 'triangle-faq-schema';
+    if (!document.getElementById(faqId)) {
+      const fScript = document.createElement('script');
+      fScript.id = faqId;
+      fScript.type = 'application/ld+json';
+      fScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What's the best way to position a face inside a triangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Position faces in the upper-center area where the triangle is widest. The triangle narrows to a point at the bottom, so keep important content in the top half. Use the scale slider to zoom in or out for perfect framing." } },
+          { "@type": "Question", "name": "Can I use triangle crops for logo design?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upward-pointing triangles suggest growth, stability, and forward momentum — making them effective for business logos, tech branding, and creative agency marks. Add a bold border to emphasize the triangular silhouette." } },
+          { "@type": "Question", "name": "What background works best with triangle images?", "acceptedAnswer": { "@type": "Answer", "text": "Gradient backgrounds in brand colors create modern, presentation-ready compositions. Solid dark backgrounds make the triangle shape pop. The editor supports solid, gradient, and transparent backgrounds." } },
+          { "@type": "Question", "name": "Can I export a triangle image for print?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export as PNG at high resolution (up to 4000 px) for posters, stickers, and printed materials. For 300 DPI print, a 3000×3000 px export gives you a 10×10 inch print-ready triangle image." } },
+        ]
+      });
+      document.head.appendChild(fScript);
+    }
   }, []);
 
   return (
