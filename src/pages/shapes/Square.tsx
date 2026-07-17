@@ -136,11 +136,11 @@ export function SquareShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export</li>
-            <li>Transparent background support</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>Platform presets: 1080×1080 for Instagram, 1000×1000 for Etsy, 400×400 for profile pictures</li>
+            <li>Background fill options for rectangular source images that don't fill the 1:1 bounds</li>
+            <li>Consistent square format across all product listings builds a professional storefront look</li>
+            <li>JPEG at 90%+ quality for e-commerce listing photos where image quality drives sales</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/square" />

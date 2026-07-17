@@ -127,11 +127,11 @@ export function TriangleShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free with no watermarks</li>
-            <li>All processing in your browser — nothing leaves your device</li>
-            <li>Export as PNG, WebP, JPEG, or SVG</li>
-            <li>Add borders, glow effects, and drop shadows</li>
-            <li>Works on desktop and mobile</li>
+            <li>Upward-pointing triangle suggests growth and optimism — works well for business branding</li>
+            <li>Position faces in the upper-center where the triangle is widest for portraits</li>
+            <li>Bold, thick border emphasizes the triangular silhouette for striking designs</li>
+            <li>Gradient backgrounds in brand colors create modern, presentation-ready compositions</li>
+            <li>100% free, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/triangle" />

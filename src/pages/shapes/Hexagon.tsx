@@ -122,11 +122,11 @@ export function HexagonShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>Completely free with no watermarks or limits</li>
-            <li>100% browser-based — nothing uploaded to any server</li>
-            <li>High-resolution PNG and WebP export</li>
-            <li>Borders, shadows, and glow effects supported</li>
-            <li>Works on desktop and mobile</li>
+            <li>Flat-top and pointy-top orientation options for different design needs</li>
+            <li>Hexagons tile together in honeycomb patterns without the gaps you get with circles</li>
+            <li>Thin 2-3 px border defines the hexagonal edge clearly for badge designs</li>
+            <li>Ideal for team member badges, gaming avatars, and tech branding</li>
+            <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/hexagon" />

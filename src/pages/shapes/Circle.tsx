@@ -145,11 +145,11 @@ export function CircleShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export</li>
-            <li>Transparent background support</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>Export at 400×400 px to cover Instagram, LinkedIn, and Twitter avatars in one go</li>
+            <li>Square source images fill the circle naturally with no empty space</li>
+            <li>Transparent PNG export for overlaying circular avatars on any banner or cover photo</li>
+            <li>White or dark border around the circle edge for a polished profile picture look</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/circle" />

@@ -122,11 +122,11 @@ identities and UI elements.
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export</li>
-            <li>Transparent background support</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>Continuous super-ellipse curve — no visible corner joints for a smooth, organic silhouette</li>
+            <li>iOS-style squircle shape for app icons, matching Apple's standard since iOS 7</li>
+            <li>Export at 1024×1024 px for iOS App Store submissions with full control over the final look</li>
+            <li>CSS border-radius: 30% approximates the squircle shape for web UI implementations</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/squircle" />

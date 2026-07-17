@@ -123,11 +123,11 @@ export function StarShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>Free to use with no limits or watermarks</li>
-            <li>Browser-based processing — nothing uploaded to any server</li>
-            <li>High-resolution PNG and WebP export</li>
-            <li>Borders, shadows, and glow effects supported</li>
-            <li>Works on desktop and mobile</li>
+            <li>8 point variations from classic 5-point to dramatic 16-point starburst</li>
+            <li>Gold and yellow borders enhance the celebratory star aesthetic for awards and badges</li>
+            <li>Transparent areas between star points are essential for clean overlays on any background</li>
+            <li>Glow effect makes the star shape pop against dark backgrounds for holiday content</li>
+            <li>100% free, no limits, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/star" />

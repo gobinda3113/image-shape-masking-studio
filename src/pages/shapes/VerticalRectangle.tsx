@@ -128,11 +128,11 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export</li>
-            <li>Preset portrait aspect ratios and custom dimensions</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>Mobile-first formats: 9:16 for Instagram Stories and TikTok, 4:5 for fashion, 3:4 for portraits</li>
+            <li>Instagram Stories at 1080×1920 px, fashion product photos at 1000×1250 px for Etsy and Shopify</li>
+            <li>Center subjects vertically with breathing room at top and bottom for platform overlays</li>
+            <li>JPEG for social media posts, PNG for product photo quality where detail matters</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/vertical-rectangle" />

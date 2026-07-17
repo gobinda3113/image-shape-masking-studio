@@ -128,11 +128,11 @@ export function RectangleShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export</li>
-            <li>Preset aspect ratios and custom dimensions</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>Preset aspect ratios: 16:9 for YouTube and Facebook, 4:3 for print, 3:2 for photography</li>
+            <li>Facebook covers at 851×315 px, YouTube banners at 2560×1440 px, blog images at 1200×630 px</li>
+            <li>Custom dimensions up to 4000 px for print layouts like flyers and brochures</li>
+            <li>JPEG at 80-90% compression for social media, PNG for print-quality output</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/rectangle" />

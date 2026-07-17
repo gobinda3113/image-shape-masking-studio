@@ -124,11 +124,11 @@ export function HeartShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>Completely free with no watermarks</li>
-            <li>100% client-side processing — your photos stay private</li>
-            <li>Export with transparent or colored backgrounds</li>
-            <li>Add borders, glow effects, and drop shadows</li>
-            <li>Batch process multiple images</li>
+            <li>Upper lobes naturally frame faces and couples — ideal for engagement and Valentine's crops</li>
+            <li>Pink, red, or rose-gold borders enhance the romantic aesthetic for cards and invitations</li>
+            <li>Soft glow effect adds a dreamy quality to heart-shaped portraits</li>
+            <li>Transparent PNG export for floating the heart over colored card backgrounds</li>
+            <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/heart" />

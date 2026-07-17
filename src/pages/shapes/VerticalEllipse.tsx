@@ -136,11 +136,11 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export with transparency</li>
-            <li>Custom dimensions up to 4000 px</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>Tall oval format mirrors portrait photo proportions for natural subject framing</li>
+            <li>Discord and gaming badges at 512×640 px, forum profiles at 400×500 px</li>
+            <li>Academic and professional organizations use the vertical oval for official profile badges</li>
+            <li>Export at 300 DPI for print-ready membership cards and official identification badges</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/vertical-ellipse" />

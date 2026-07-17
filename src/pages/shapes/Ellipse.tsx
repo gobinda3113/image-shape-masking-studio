@@ -133,11 +133,11 @@ export function EllipseShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export with transparency</li>
-            <li>Custom dimensions up to 4000 px</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>3:2 default aspect ratio matches standard landscape photography proportions</li>
+            <li>Wide oval fits group photos, banners, and landscapes better than a circle crop</li>
+            <li>Platform sizes: 851×315 px for Facebook covers, 300×200 px for product badges</li>
+            <li>Pair with warm filter presets and vignette effects for vintage-style portrait framing</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/ellipse" />

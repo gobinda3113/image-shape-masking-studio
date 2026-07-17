@@ -127,11 +127,11 @@ export function DiamondShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>Free to use with no hidden costs or watermarks</li>
-            <li>100% client-side processing — your images stay private</li>
-            <li>High-quality PNG, WebP, and SVG export</li>
-            <li>Transparent background support</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>Narrow top and bottom points require careful centering — position faces in the wider middle</li>
+            <li>Gold and silver borders enhance the luxury diamond aesthetic for jewelry branding</li>
+            <li>Creates distinctive brand silhouettes that stand out from common circle and square icons</li>
+            <li>Pair with drop shadow for a gem-like, premium presentation</li>
+            <li>100% free, no hidden costs, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/diamond" />

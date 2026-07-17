@@ -153,11 +153,11 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>100% free, no watermarks, no signups</li>
-            <li>All processing in your browser — your images stay private</li>
-            <li>High-quality PNG / WebP / JPEG export with transparency</li>
-            <li>Custom dimensions up to 4000 px</li>
-            <li>Add borders, shadows, and glow effects</li>
+            <li>20% corner radius matching iOS app icon guidelines for a polished, platform-ready look</li>
+            <li>Upload at 1024×1024 px for App Store, 512×512 px for Google Play adaptive icons</li>
+            <li>Leave 10-15% padding around edges so important content isn't clipped by the corner radius</li>
+            <li>Transparent PNG export for app icon submissions where the platform applies its own background</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/rounded-square" />
