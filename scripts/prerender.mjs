@@ -74,6 +74,10 @@ const BASE_ROUTES = [
   { path: '/shapes/rounded-square', title: 'Change Image Shape to Rounded Square — Free Cropper', desc: 'Easily change image shape to rounded square with our free online cropper. Create soft-corner profile pictures, app icons, and social media graphics. No signup, 100% private.' },
   { path: '/shapes/roundedSquare', title: 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free', desc: 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.' },
   { path: '/shapes/squircle', title: 'Change Image Shape to Squircle — Free Squircle Cropper', desc: 'Easily change image shape to squircle with our free online cropper. Create modern squircle-shaped profile pictures, app icons, and badges. No signup, 100% private.' },
+  { path: '/shapes/ellipse', title: 'Ellipse Crop — Crop Photos into Oval Shapes Free | Change Image Shape', desc: 'Crop photo to ellipse online free. Use this oval shape cropper to make horizontal ellipse images for banners, badges, and artistic frames. No signup, 100% private.' },
+  { path: '/shapes/rectangle', title: 'Crop Image to Rectangle — Free Rectangle Cropper Online | Change Image Shape', desc: 'Crop image to rectangle online free. Use this rectangle cropper to cut photos into landscape rectangles for banners, product photos, and social media headers. No signup, 100% private.' },
+  { path: '/shapes/vertical-ellipse', title: 'Vertical Ellipse Crop — Crop Photos into Tall Oval Shapes Free | Change Image Shape', desc: 'Crop photos into a vertical ellipse online free. Use this tall oval shape cropper for profile badges, portrait avatars, and artistic designs. No signup, 100% private.' },
+  { path: '/shapes/vertical-rectangle', title: 'Vertical Rectangle Crop — Crop Photos into Tall Rectangles Free | Change Image Shape', desc: 'Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait product shots, mobile banners, and Instagram stories. No signup, 100% private.' },
   { path: '/tools', title: 'Free Image Tools - Compress, Resize & Shape', desc: 'Free online image tools: compress, resize, and crop images into shapes. No uploads required.' },
   { path: '/tools/compress', title: 'Compress Image Online Free - Reduce File Size', desc: 'Compress images online for free. Reduce JPEG, PNG, WebP file sizes while maintaining quality. No uploads.' },
   { path: '/tools/resize', title: 'Resize Image Online Free - Change Dimensions', desc: 'Resize images online for free. Change width, height, and scale. No uploads, 100% private.' },
@@ -94,6 +98,16 @@ const BASE_ROUTES = [
   { path: '/contact', title: 'Contact Us | Change Image Shape', desc: 'Get in touch with the Change Image Shape team.' },
   { path: '/learn', title: 'Learn Image Editing - Tutorials & Guides', desc: 'Step-by-step tutorials for mastering image shape editing.' },
   { path: '/learn/getting-started', title: 'Getting Started with Change Image Shape', desc: 'Learn how to get started with the free image shape editor.' },
+  { path: '/learn/mastering-shapes', title: 'Mastering the Shape Library — Change Image Shape', desc: 'Browse 50+ presets across 6 categories. Find the perfect cutout shape for any project with our detailed guide.' },
+  { path: '/learn/adjustments-fine-tuning', title: 'Adjustments & Fine-Tuning Guide — Change Image Shape', desc: 'Scale, rotate, position, brightness, contrast, saturation — every dial you need explained in detail.' },
+  { path: '/learn/effects-borders-glows-shadows', title: 'Effects: Borders, Glows, Shadows — Change Image Shape', desc: 'Add depth and emphasis with layered effects. Combine borders with drop shadows for maximum impact.' },
+  { path: '/learn/backgrounds-solid-gradient-transparent', title: 'Backgrounds: Solid, Gradient, Transparent — Change Image Shape', desc: 'Make your masked image pop with the right background. Mix gradients for hero images.' },
+  { path: '/learn/creative-filters', title: 'Creative Filter Presets Guide — Change Image Shape', desc: 'Apply one-tap filter presets — B&W, Sepia, Vintage, Cool, Warm — to style your masked image instantly.' },
+  { path: '/learn/multi-image-workflow', title: 'Multi-Image Workflow Tutorial — Change Image Shape', desc: 'Edit up to 5 images simultaneously. Each retains its own state — switch and compare instantly.' },
+  { path: '/learn/export-quality', title: 'Export & Quality Control Guide — Change Image Shape', desc: 'PNG, WebP, JPEG, SVG — choose the right format. Use the preview to estimate file size before exporting.' },
+  { path: '/learn/batch-export-zip', title: 'Batch Export with ZIP Tutorial — Change Image Shape', desc: 'Export all 5 images at once into a single ZIP archive. Great for asset packs and consistent sizing.' },
+  { path: '/privacy', title: 'Privacy Policy — Change Image Shape', desc: 'Your data stays yours. Change Image Shape is a local-first application — no uploads, no tracking, no data collection.' },
+  { path: '/terms', title: 'Terms of Service — Change Image Shape', desc: 'Free to use. Yours to keep. Change Image Shape is provided as a free, browser-based tool.' },
   { path: '/templates', title: 'Shape Templates - Ready-to-Use Designs', desc: 'Browse ready-to-use shape templates for quick image editing.' },
   { path: '/legal', title: 'Legal — Change Image Shape', desc: 'Legal information for Change Image Shape. Privacy Policy and Terms of Service for the free online image editor.' },
 ];
@@ -182,7 +196,8 @@ function esc(str) {
 
 function generateHtml(baseHtml, pathname) {
   let html = baseHtml;
-  const meta = ROUTE_META[pathname];
+  const lookup = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  const meta = ROUTE_META[lookup];
 
   if (meta) {
     // Update title
@@ -246,7 +261,7 @@ function generateHtml(baseHtml, pathname) {
   }
 
   // Inject body content for non-JS crawlers
-  const bodyHtml = PAGE_CONTENT[pathname];
+  const bodyHtml = PAGE_CONTENT[lookup];
   if (bodyHtml) {
     // Hide prerendered content once React mounts
     const style = '<style>.prerender-h1,.prerender-p,.prerender-h2,.prerender-ul{display:block}.prerender-h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin:2rem auto 1rem;max-width:800px;text-align:center;line-height:1.3}.prerender-p{font-size:1rem;color:#666;max-width:640px;margin:0 auto 1rem;text-align:center;line-height:1.6}.prerender-h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:600;margin:1.5rem auto 0.75rem;max-width:640px;text-align:center;line-height:1.4}.prerender-ul{max-width:600px;margin:0 auto 1.5rem;padding-left:2rem;font-size:0.95rem;color:#555;line-height:1.7}</style>';
