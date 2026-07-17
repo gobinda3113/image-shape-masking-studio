@@ -879,10 +879,10 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
     content: (
       <>
         <p>
-          If you have designed app icons, profile pictures, or UI elements recently, you have likely come across two
-          similar-looking shapes: the squircle and the rounded square. They look almost identical at a glance, but
-          the difference matters for platform guidelines and visual consistency. Here is how they compare and when
-          to pick one over the other.
+          App icons, profile pictures, and UI elements come in two similar shapes: the squircle and the
+          rounded square. They look almost identical, but the choice affects whether your icon follows
+          iOS guidelines, how it renders on Android, and how it fits with web design systems. Here is
+          how they compare and when to pick one over the other.
         </p>
 
         <h2>What Is a Rounded Square?</h2>
@@ -913,12 +913,11 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
 
         <h2>When to Use Each</h2>
         <p>
-          Use a <a href="/shapes/squircle">squircle</a> when you need the most modern, premium look — iOS app
-          icons, high-end brand identities, and contemporary UI elements. Use a
-          <a href="/shapes/rounded-square">rounded square</a> when you need broad platform compatibility —
-          web interfaces, Android adaptive icons, and most design systems. Both are available in the
-          <a href="/editor">Change Image Shape editor</a>, so you can try both on your image and see
-          which looks better for your specific use case.
+          Use a <a href="/shapes/squircle">squircle</a> for iOS app icons, brand identities, and
+          contemporary UI elements. Use a <a href="/shapes/rounded-square">rounded square</a> when
+          you need broad platform compatibility — web interfaces, Android adaptive icons, and most
+          design systems. Both are available in the <a href="/editor">Change Image Shape editor</a>,
+          so you can try both and pick the one that fits.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>

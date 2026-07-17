@@ -91,10 +91,10 @@ export function SquircleShapePage({ onNavigate }: Props) {
             A squircle (square + circle) is a super-ellipse shape that smoothly transitions between a square and
             a circle. Unlike a rounded square which has distinct straight edges with circular corners, a squircle
             uses continuous curvature — the entire perimeter is a single smooth curve. This gives it a softer,
-            more organic appearance that feels more modern and refined. Apple popularized the squircle with iOS 7
- and it has since become the standard shape for app icons across major platforms. The squircle's
-continuous curve also has no visible corner joints — a clean look for high-end
-brand identities and premium UI elements.
+            more organic appearance. Apple popularized the squircle with iOS 7
+  and it has since become the standard shape for app icons across major platforms. The squircle's
+continuous curve also has no visible corner joints — a clean look for brand
+identities and UI elements.
           </p>
 
           <h2>Squircle vs Rounded Square: Key Differences</h2>
@@ -102,9 +102,9 @@ brand identities and premium UI elements.
             The main difference is mathematical. A rounded square has straight edges connected by quarter-circle
             corners — you can see where the straight section ends and the curve begins. A squircle's curvature
             is continuous across the entire perimeter, transitioning seamlessly from edge to corner without any
-            inflection points. This makes the squircle appear softer and more premium. For iOS app icons,
-            Apple specifically requires a squircle mask. For Android adaptive icons, a squircle provides the
-            most modern appearance. The editor supports both shapes so you can choose based on your platform
+            inflection points. This makes the squircle appear softer. For iOS app icons,
+            Apple specifically requires a squircle mask. For Android adaptive icons, a squircle fits the
+            platform's modern design language. The editor supports both shapes so you can choose based on your platform
             requirements and design preferences. For web UI profile pictures, a squircle
             with border-radius: 30% in CSS closely approximates the shape. For app icon
             templates in Figma or Sketch, the squircle is typically defined as a super-ellipse

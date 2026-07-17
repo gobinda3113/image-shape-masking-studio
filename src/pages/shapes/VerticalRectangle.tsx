@@ -105,10 +105,8 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             covers, portrait photography, and mobile ad units. Use a horizontal rectangle
             for desktop content: YouTube thumbnails, blog featured images, and Facebook
             cover photos. Both are available in the editor with preset aspect ratios.
-            The vertical rectangle has become increasingly important as mobile consumption
-            of visual content continues to grow. For e-commerce, vertical product photos
-            outperform horizontal ones on mobile — shoppers scroll vertically and a tall
-            image fills more of the screen, keeping them engaged longer. App store
+            For e-commerce, vertical product photos work better on mobile — shoppers scroll
+            vertically and a tall image fills more of the screen. App store
             screenshots also use vertical rectangles because they preview better on
             phone screens during search.
           </p>

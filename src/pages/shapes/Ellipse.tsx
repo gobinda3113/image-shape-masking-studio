@@ -102,25 +102,24 @@ export function EllipseShapePage({ onNavigate }: Props) {
           <h2>Tips for Ellipse Crops</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Start with a landscape-oriented photo for the best fit — the horizontal oval naturally
-            matches wide images. For group photos, the ellipse frame captures more people than a
-            circle. Center the subject horizontally and leave some space on the sides. For
+            matches wide images.             For group photos, the ellipse frame captures more people than a
+            circle. Center the subject horizontally and leave space on the sides. For
             vintage-style portraits, pair the ellipse mask with a warm filter preset and a
-            soft vignette effect. The ellipse also works well for product badges — export
-            at a consistent size (like 300×200 px) for uniform badge placement across a
-            product line. For social media cover images, an ellipse crop lets you fit more of
-            the scene into the visible area compared to a circle, which is useful for
-            Facebook banners and YouTube channel art where the full width matters.
+            soft vignette effect. For product badges, export at a consistent size like
+            300×200 px for uniform placement across a product line. For social media cover
+            images, an ellipse crop fits more of the scene into the visible area than a
+            circle — useful for Facebook banners and YouTube channel art where full width
+            matters.
           </p>
 
           <h2>Platform Sizes for Ellipse Images</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Ellipse images work well as wide-format social media graphics. For Facebook cover photos,
-            export at 851×315 px and the ellipse frames the central area naturally. YouTube channel
-            banners at 2560×1440 px benefit from the ellipse crop to draw focus to the center of
-            the image while softening the edges. For product badges and labels, 300×200 px gives
-            a consistent horizontal oval format that works across packaging and listings. LinkedIn
-            banner images at 1584×396 px can use an ellipse crop to keep the subject centered and
-            avoid important content getting cropped at the edges on mobile displays.
+            For Facebook cover photos, export at 851×315 px and the ellipse frames the central
+            area naturally. YouTube channel banners at 2560×1440 px draw focus to the center
+            of the image while softening the edges. For product badges and labels, 300×200 px
+            gives a consistent horizontal oval format across packaging and listings. LinkedIn
+            banner images at 1584×396 px keep the subject centered and avoid important content
+            getting cropped at the edges on mobile displays.
           </p>
 
           <h2>Best Export Formats for Ellipse Images</h2>

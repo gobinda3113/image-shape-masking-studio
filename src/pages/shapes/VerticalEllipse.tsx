@@ -103,24 +103,23 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             Start with a portrait-oriented photo for the best fit — the tall oval naturally matches
             the proportions of vertical images. Center the subject's face in the upper-middle area
             of the oval where the shape is widest. For profile badges, export at 400×500 px or
-            200×250 px depending on the platform. Add a thin border around the oval edge to define
+            200×250 px depending on the platform.             Add a thin border around the oval edge to define
             the shape against light or busy backgrounds. The vertical ellipse pairs well with
-            vintage and elegant design themes — try it with a warm filter preset and a soft
+            vintage design themes — try it with a warm filter preset and a soft
             shadow effect for a classic portrait look. For full-body fashion shots, position the
-            subject so their head falls in the upper third and the body extends down through the
-            wider middle section of the oval. The tall proportions also work well for
+            subject so their head falls in the upper third and the body extends through the
+            wider middle section of the oval. The tall proportions also work for
             smartphone wallpapers — export at 1080×1920 px for a full-screen oval crop
             with the subject centered.
           </p>
 
           <h2>Platform Sizes for Vertical Ellipse Images</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The vertical ellipse shape is useful for several platform-specific formats. For
-            Discord and gaming profile badges, 512×640 px gives a tall oval that stands out
+            For Discord and gaming profile badges, 512×640 px gives a tall oval that stands out
             in circular avatar grids. For forum profile pictures that use oval frames,
-            400×500 px is a common size. For Instagram story highlights, the tall oval
-            can be used as a custom cover icon at 180×320 px. For membership cards and
-            digital ID badges, 300×400 px at 300 DPI gives a professional oval badge
+            400×500 px is a common size. Instagram story highlights can use the tall oval
+            as a custom cover icon at 180×320 px. For membership cards and
+            digital ID badges, 300×400 px at 300 DPI gives a clean oval badge
             layout. Academic institutions and professional organizations often use the
             vertical oval for official profile badges — export at the highest available
             resolution (up to 4000 px) for print-ready quality.

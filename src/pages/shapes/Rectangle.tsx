@@ -90,13 +90,13 @@ export function RectangleShapePage({ onNavigate }: Props) {
 
           <h2>Tips for Perfect Rectangle Crops</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Rectangle crops work best when you match the aspect ratio to your target platform.
-            Facebook cover photos use 16:9 (820×312 px display, 851×315 px upload). YouTube banners
-            use 16:9 at 2560×1440 px. Blog featured images typically work at 1200×630 px (1.91:1 ratio).
-            For product photos, use a consistent aspect ratio across all listings — 4:3 or 16:9 work well
-            for most e-commerce platforms. Center your subject and leave breathing room on the edges
-            since some platforms crop the edges on mobile views. For print, match the rectangle crop
-            to your document dimensions at 300 DPI for sharp results.
+            Match the aspect ratio to where the image will display. Facebook cover photos use
+            16:9 (820×312 px display, 851×315 px upload). YouTube banners use 16:9 at 2560×1440 px.
+            Blog featured images work at 1200×630 px (1.91:1 ratio). For product photos, keep a
+            consistent aspect ratio across listings — 4:3 or 16:9 work for most e-commerce
+            platforms. Center your subject and leave breathing room on the edges since some
+            platforms crop the edges on mobile views. For print, match the rectangle crop to
+            your document dimensions at 300 DPI for sharp results.
           </p>
 
           <h2>Rectangle Aspect Ratios for Different Platforms</h2>
@@ -104,11 +104,10 @@ export function RectangleShapePage({ onNavigate }: Props) {
             Facebook cover photos display at 820×312 px on desktop (upload at 851×315 px). YouTube
             channel art requires 2560×1440 px with a safe area of 1546×423 px. Twitter header photos
             use 1500×500 px. LinkedIn banner images display at 1584×396 px. Etsy and Amazon listing
-            photos use a 4:5 aspect ratio for best mobile visibility. The editor's custom dimension
-            controls let you set any size up to 4000 px for each platform's specific requirements.
-            For presentation slides, standard 16:9 (1920×1080 px) matches most projector and
-            display formats. Blog featured images at 1200×630 px ensure proper display across
-            social share previews and search result cards.
+            photos use a 4:5 aspect ratio for better mobile visibility. For presentation slides,
+            standard 16:9 (1920×1080 px) matches most projector and display formats. Blog featured
+            images at 1200×630 px display properly across social share previews and search result
+            cards. The editor's custom dimension controls let you set any size up to 4000 px.
           </p>
 
           <h2>Best Export Formats for Rectangle Images</h2>
