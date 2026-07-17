@@ -44,6 +44,7 @@ const ROUTES = [
   { path: withSlash('/shapes/diamond'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/shapes/square'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/shapes/rounded-square'), priority: '0.7', freq: 'monthly' },
+  { path: withSlash('/shapes/roundedSquare'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/shapes/squircle'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/shapes/ellipse'), priority: '0.7', freq: 'monthly' },
   { path: withSlash('/shapes/rectangle'), priority: '0.7', freq: 'monthly' },
