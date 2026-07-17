@@ -21,6 +21,7 @@ export function SquareShapePage({ onNavigate }: Props) {
         "@type": "WebPage",
         "name": "Change Image Shape to Square",
         "description": "Free online tool to crop images into perfect squares",
+        "image": "https://changeimageshape.com/og-image.png?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },

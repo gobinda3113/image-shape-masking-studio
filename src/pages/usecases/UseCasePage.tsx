@@ -35,6 +35,7 @@ export function UseCasePage({ slug, onNavigate }: Props) {
         '@type': 'WebPage',
         name: page.h1,
         description: page.desc,
+        image: 'https://changeimageshape.com/og-image.png?v=3',
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [

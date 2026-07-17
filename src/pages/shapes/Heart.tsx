@@ -21,6 +21,7 @@ export function HeartShapePage({ onNavigate }: Props) {
         "@type": "WebPage",
         "name": "Crop Photo into Heart",
         "description": "Free tool to crop images into heart shapes",
+        "image": "https://changeimageshape.com/og-image.png?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },

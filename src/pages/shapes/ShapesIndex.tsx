@@ -106,6 +106,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
         '@type': 'CollectionPage',
         name: 'All Image Shape Masks',
         description: 'A collection of free online image shape cropping tools: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse.',
+        image: 'https://changeimageshape.com/og-image.png?v=3',
         url: 'https://changeimageshape.com/shapes',
         breadcrumb: {
           '@type': 'BreadcrumbList',

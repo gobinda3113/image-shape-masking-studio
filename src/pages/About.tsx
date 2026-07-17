@@ -15,6 +15,7 @@ export function AboutPage() {
             "@type": "AboutPage",
             "name": "About — Change Image Shape",
             "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy. Built by Gobinda Adhikari.",
+            "image": "https://changeimageshape.com/og-image.png?v=3",
             "mainEntity": {
               "@type": "SoftwareApplication",
               "name": "Change Image Shape",

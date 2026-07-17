@@ -21,6 +21,7 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
         "@type": "WebPage",
         "name": "Crop Image to Vertical Rectangle",
         "description": "Free online tool to crop images into tall vertical rectangles",
+        "image": "https://changeimageshape.com/og-image.png?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },
