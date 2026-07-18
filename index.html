@@ -3,8 +3,11 @@
   <head>
 <script>
   (function() {
+    var _loaded = false;
     function loadAdsense() {
+      if (_loaded) return;
       if (window.location.pathname === '/editor' || window.location.pathname.startsWith('/editor?')) return;
+      _loaded = true;
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377503151512133';
@@ -17,6 +20,7 @@
     document.addEventListener('scroll', loadAdsense, { once: true });
     document.addEventListener('touchstart', loadAdsense, { once: true });
     document.addEventListener('click', loadAdsense, { once: true });
+    document.addEventListener('consent:granted', loadAdsense, { once: true });
   })();
 </script>
     <meta charset="UTF-8" />
@@ -156,24 +160,32 @@
     }
     </script>
 
+    <!-- Google Consent Mode v2 — default denied -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    analytics_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500,
+  });
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'ads_data_redaction', true);
+</script>
+
     <!-- Google tag (gtag.js) - deferred until user interaction -->
 <script>
   (function() {
-    var d = 'dataLayer', w = window;
-    w[d] = w[d] || [];
-    function gtag(){w[d].push(arguments);}
-    w.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', 'G-ZJ8DX0S51E', { send_page_view: false });
     function load() {
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZJ8DX0S51E';
       document.head.appendChild(s);
-      document.removeEventListener('scroll', load);
-      document.removeEventListener('touchstart', load);
-      document.removeEventListener('click', load);
     }
+    gtag('js', new Date());
+    gtag('config', 'G-ZJ8DX0S51E', { send_page_view: false });
     document.addEventListener('scroll', load, { once: true });
     document.addEventListener('touchstart', load, { once: true });
     document.addEventListener('click', load, { once: true });

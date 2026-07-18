@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from './hooks';
 import { Header, Footer, ToastHost } from './components/Layout';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { CookieConsent } from './components/CookieConsent';
 import { POSTS } from './pages/blog/data';
 import { USE_CASE_PAGES } from './pages/usecases/data';
 
@@ -127,10 +128,6 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
       desc: 'Crop image to square online free — square photo cropper and crop into square tool. Crop square image for Instagram, Etsy, and Amazon. Change photo to square, square fit picture online. No signup, 100% private.',
     },
     '/shapes/rounded-square': {
-      title: 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free',
-      desc: 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.',
-    },
-    '/shapes/roundedSquare': {
       title: 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free',
       desc: 'Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private.',
     },
@@ -274,7 +271,6 @@ export default function App() {
             {route === '/shapes/diamond' && <DiamondShapePage onNavigate={navigate} />}
             {route === '/shapes/square' && <SquareShapePage onNavigate={navigate} />}
             {route === '/shapes/rounded-square' && <RoundedSquareShapePage onNavigate={navigate} />}
-            {route === '/shapes/roundedSquare' && <RoundedSquareShapePage onNavigate={navigate} />}
             {route === '/shapes/squircle' && <SquircleShapePage onNavigate={navigate} />}
             {route === '/shapes/rectangle' && <RectangleShapePage onNavigate={navigate} />}
             {route === '/shapes/vertical-ellipse' && <VerticalEllipseShapePage onNavigate={navigate} />}
@@ -288,6 +284,7 @@ export default function App() {
         </ErrorBoundary>
       </div>
       {!isEditor && <Footer onNavigate={navigate} />}
+      <CookieConsent />
       <ToastHost />
     </>
   );
