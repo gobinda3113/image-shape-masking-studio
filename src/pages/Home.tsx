@@ -249,6 +249,8 @@ Change the shape of picture or image in seconds. No signups, 100% private.
             Save your final images as PNG, WebP, or JPEG with clear backgrounds.
             <a href="/tools/make-logo-circle" onClick={(e) => nav(e, '/tools/make-logo-circle')}> Need a circle logo maker?</a>
             Or <a href="/editor" onClick={(e) => nav(e, '/editor')}>crop pictures into shapes online</a> in seconds.
+            Browse popular shapes: <a href="/shapes/square" onClick={(e) => nav(e, '/shapes/square')}>square crop</a>, <a href="/shapes/heart" onClick={(e) => nav(e, '/shapes/heart')}>heart shape</a>, <a href="/shapes/star" onClick={(e) => nav(e, '/shapes/star')}>star cutout</a>.
+            Read our <a href="/blog/crop-image-to-circle" onClick={(e) => nav(e, '/blog/crop-image-to-circle')}>circle crop guide</a>, <a href="/blog/image-shape-changer" onClick={(e) => nav(e, '/blog/image-shape-changer')}>shape changer tutorial</a>, or <a href="/blog/free-image-shape-editor" onClick={(e) => nav(e, '/blog/free-image-shape-editor')}>editor comparison</a>.
           </p>
         </div>
       </section>

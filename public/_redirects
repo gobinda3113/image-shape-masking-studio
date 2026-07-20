@@ -7,23 +7,22 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 /learn/*    /learn/:splat/index.html   200
 /blog/*     /blog/:splat/index.html    200
 
-# Individual routes with prerendered HTML
-/editor     /editor/index.html         200
-/faq        /faq/index.html            200
-/about      /about/index.html          200
-/contact    /contact/index.html        200
-/templates  /templates/index.html      200
-/shapes     /shapes/index.html         200
-/tools      /tools/index.html          200
-/learn      /learn/index.html          200
-/blog       /blog/index.html           200
-/legal      /legal/index.html          200
+# Individual routes with prerendered HTML (trailing-slash versions catch Cloudflare auto-308)
+/editor/    /editor/index.html         200
+/faq/       /faq/index.html            200
+/about/     /about/index.html          200
+/contact/   /contact/index.html        200
+/templates/ /templates/index.html      200
+/shapes/    /shapes/index.html         200
+/tools/     /tools/index.html          200
+/learn/     /learn/index.html          200
+/blog/      /blog/index.html           200
 /legal/     /legal/index.html          200
-/privacy    /privacy/index.html        200
-/terms      /terms/index.html          200
+/privacy/   /privacy/index.html        200
+/terms/     /terms/index.html          200
 
-# Redirect duplicate roundedSquare to rounded-square (301)
-/shapes/roundedSquare   /shapes/rounded-square  301
+# Redirect duplicate roundedSquare to canonical rounded-square/ (single hop)
+/shapes/roundedSquare   /shapes/rounded-square/  301
 
 # 404 for everything else (replaces old SPA catch-all)
 /*          /404.html                404

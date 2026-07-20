@@ -85,8 +85,8 @@ const ROUTES = [
   { path: withSlash('/faq'), priority: '0.6', freq: 'monthly' },
   { path: withSlash('/about'), priority: '0.5', freq: 'monthly' },
   { path: withSlash('/contact'), priority: '0.5', freq: 'monthly' },
-  { path: withSlash('/privacy'), priority: '0.4', freq: 'monthly' },
-  { path: withSlash('/terms'), priority: '0.4', freq: 'monthly' },
+  { path: withSlash('/privacy'), priority: '0.3', freq: 'monthly' },
+  { path: withSlash('/terms'), priority: '0.3', freq: 'monthly' },
 
   { path: withSlash('/shapes'), priority: '0.8', freq: 'weekly' },
   { path: withSlash('/shapes/circle'), priority: '0.7', freq: 'daily' },
