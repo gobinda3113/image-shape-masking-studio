@@ -1,20 +1,38 @@
-# AI crawlers — allowed with hints for optimal crawling
+# AI training crawlers — disallowed (tool has no value for training)
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+# Google services — allowed for search, ads, and product quality
+User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
-User-agent: CCBot
+User-agent: AdsBot-Google
 Allow: /
+Disallow: /legal
 
-# All other crawlers
+# All other crawlers (Bing, Yandex, Baidu, etc.)
 User-agent: *
 Allow: /
 Disallow: /legal
+Disallow: /editor?*
 
 Sitemap: https://changeimageshape.com/sitemap.xml
 
