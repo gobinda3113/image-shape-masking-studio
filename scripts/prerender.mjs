@@ -27,7 +27,7 @@ const _PAGE_CONTENT_MANUAL = {
   '/shapes/squircle': '<h1 class="prerender-h1">Change Image Shape to Squircle — Free Squircle Cropper</h1><p class="prerender-p">Need to change image shape to squircle? Our free tool creates modern squircle-shaped images — the perfect blend of square and circle. 100% private.</p>',
   '/shapes/circle': '<h1 class="prerender-h1">Crop Image into Circle — Free Circle Crop &amp; Round Photo Editor</h1><p class="prerender-p">Crop image into circle free online — circle cropper and round photo editor. Cut any photo into a circle shape, turn square photos into circles, and create round profile pictures. 100% free and private.</p>',
   '/shapes/heart': '<h1 class="prerender-h1">Make Photo Heart Shaped — Free Heart Cutter Photo &amp; Heart Shape Editor</h1><p class="prerender-p">Make photo heart shaped online free — heart cutter photo tool. Make a photo heart shaped or turn any image into a heart. Free, private, no uploads.</p>',
-  '/editor': '<h1 class="prerender-h1">Free Online Image Shape Editor</h1><p class="prerender-p">Open the free image shape editor. Crop photos into circles, hearts, stars, and custom shapes. No uploads, 100% private.</p>',
+  '/editor': '<h1 class="prerender-h1">Free Online Image Shape Editor</h1><p class="prerender-p">Open the free image shape editor. Crop photos into circles, hearts, stars, hexagons, triangles, diamonds, squares, and 50+ custom SVG shapes. Upload a photo or try the sample image. Drag to reposition, pinch or scroll to scale, and rotate with the slider. Apply filter presets including B&amp;W, Sepia, Vintage, Cool, and Warm. Adjust brightness, contrast, saturation, and blur in real time. Add borders, drop shadows, or glow effects. Choose from transparent, solid, or gradient backgrounds. Export as PNG, WebP, JPEG, or SVG up to 4000×4000 px. Compress with a live file size estimate. Edit up to 5 images at once and batch export as ZIP. No uploads, no signup, 100% private — everything runs in your browser.</p>',
   '/tools/compress': '<h1 class="prerender-h1">Compress an Image Online Free</h1><p class="prerender-p">Compress images online for free. Drop your JPEG, WebP, or PNG onto the tool, choose your output format, and drag the quality slider until the compressed size sits under your target. The preview updates in real time so you can judge quality before downloading. No signup, no watermark, and your file never leaves your device.</p><p class="prerender-p">For government forms, job portals, and upload fields that enforce strict file size limits, use the quality settings to hit common targets: quality 30-45 for under 20 KB, 50-65 for 50 KB, 65-80 for 100 KB, and 80-90 for 200 KB. Combine with the resize tool for even better results at smaller sizes.</p><p class="prerender-p">Use WebP at quality 75-85 for the best balance of size and sharpness. WebP typically produces 25-34% smaller files than JPEG at equivalent visual quality. For logos and screenshots with flat colors, PNG re-encode at 100 quality keeps text and edges perfectly sharp. Everything runs in your browser using HTML5 Canvas API.</p>',
   '/tools/resize': '<h1 class="prerender-h1">Resize an Image Online Free</h1><p class="prerender-p">Resize images online for free. Drop your image, enter the exact pixel dimensions you need, and download. The aspect-ratio lock keeps proportions intact so nothing looks stretched. Everything runs in your browser — no uploads, no sign up, and no watermark.</p><p class="prerender-p">Common pixel sizes: 1080x1080 for Instagram square posts, 1200x630 for Facebook Open Graph images, 1920x1080 for Full HD wallpaper or YouTube thumbnails, 400x400 for LinkedIn profile pictures, and 800x600 for lightweight web images. Use the preset aspect-ratio buttons for one-click sizing.</p><p class="prerender-p">To hit a specific file size in KB, resize the pixel dimensions first then open the compress tool and drag the quality slider. Combining resize and compress gives you the best quality at any file-size limit. For the sharpest results, scale down rather than up, use PNG or WebP for graphics, and avoid repeated JPEG re-saves.</p>',
   '/tools': '<h1 class="prerender-h1">Free Online Image Tools — Compress, Resize & Crop Shapes</h1><p class="prerender-p">Free online image tools: compress, resize, and crop images into custom shapes in your browser. 100% private — no uploads, no signup, no servers.</p>',
@@ -139,11 +139,23 @@ function buildPageContent(path, meta) {
       const parts = [];
       parts.push(`<h1 class="prerender-h1">${esc(page.h1)}</h1>`);
       parts.push(`<p class="prerender-p">${esc(page.intro)}</p>`);
+      if (page.sizes && page.sizes.length > 0) {
+        const sizeStrs = page.sizes.map(s => `${esc(s.label)}: ${s.width}×${s.height} px`);
+        parts.push(`<p class="prerender-p">Recommended sizes: ${sizeStrs.join(', ')}.</p>`);
+      }
       if (page.steps.length > 0) {
         parts.push('<h2 class="prerender-h2">How To</h2>');
         parts.push('<ul class="prerender-ul">');
-        for (const step of page.steps.slice(0, 4)) {
+        for (const step of page.steps) {
           parts.push(`<li>${esc(step)}</li>`);
+        }
+        parts.push('</ul>');
+      }
+      if (page.useCases && page.useCases.length > 0) {
+        parts.push('<h2 class="prerender-h2">Common Uses</h2>');
+        parts.push('<ul class="prerender-ul">');
+        for (const uc of page.useCases.slice(0, 5)) {
+          parts.push(`<li>${esc(uc)}</li>`);
         }
         parts.push('</ul>');
       }
@@ -152,7 +164,7 @@ function buildPageContent(path, meta) {
       }
       if (page.faq.length > 0) {
         parts.push('<h2 class="prerender-h2">Frequently Asked Questions</h2>');
-        for (const faq of page.faq.slice(0, 3)) {
+        for (const faq of page.faq) {
           parts.push(`<p class="prerender-p"><strong>Q:</strong> ${esc(faq.q)}<br><strong>A:</strong> ${esc(faq.a)}</p>`);
         }
       }
