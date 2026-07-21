@@ -131,7 +131,7 @@ export function DiamondShapePage({ onNavigate }: Props) {
             <li>Gold and silver borders enhance the luxury diamond aesthetic for jewelry branding</li>
             <li>Creates distinctive brand silhouettes that stand out from common circle and square icons</li>
             <li>Pair with drop shadow for a gem-like, premium presentation</li>
-            <li>All processing stays in your browser</li>
+            <li>100% free, no hidden costs, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/diamond" />

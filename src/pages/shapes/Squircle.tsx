@@ -126,7 +126,7 @@ identities and UI elements.
             <li>iOS-style squircle shape for app icons, matching Apple's standard since iOS 7</li>
             <li>Export at 1024×1024 px for iOS App Store submissions with full control over the final look</li>
             <li>CSS border-radius: 30% approximates the squircle shape for web UI implementations</li>
-            <li>All processing stays in your browser</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/squircle" />

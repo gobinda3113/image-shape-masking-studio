@@ -131,7 +131,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
             <li>Facebook covers at 851×315 px, YouTube banners at 2560×1440 px, blog images at 1200×630 px</li>
             <li>Custom dimensions up to 4000 px for print layouts like flyers and brochures</li>
             <li>JPEG at 80-90% compression for social media, PNG for print-quality output</li>
-            <li>All processing stays in your browser</li>
+            <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/rectangle" />

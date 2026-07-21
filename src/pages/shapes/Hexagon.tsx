@@ -126,7 +126,7 @@ export function HexagonShapePage({ onNavigate }: Props) {
             <li>Hexagons tile together in honeycomb patterns without the gaps you get with circles</li>
             <li>Thin 2-3 px border defines the hexagonal edge clearly for badge designs</li>
             <li>Ideal for team member badges, gaming avatars, and tech branding</li>
-            <li>All processing stays in your browser</li>
+            <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/hexagon" />

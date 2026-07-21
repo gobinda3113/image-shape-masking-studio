@@ -14,7 +14,7 @@ export function AboutPage() {
           {
             "@type": "AboutPage",
             "name": "About — Change Image Shape",
-            "description": "Local-first image editor for shape masking. Client-side processing with no server uploads. Built by Gobinda Adhikari.",
+            "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy. Built by Gobinda Adhikari.",
             "image": "https://changeimageshape.com/og-image.png?v=3",
             "mainEntity": {
               "@type": "SoftwareApplication",
@@ -67,7 +67,7 @@ export function AboutPage() {
               </p>
               <p>
 Every shape mask, every adjustment, every export — all happens in your browser, between you
-and your device. Nothing leaves your device.
+and your device. Nothing leaves. No analytics. No tracking. No accounts.
               </p>
 
               <h2 style={{ marginTop: 32 }}>Privacy</h2>
@@ -118,7 +118,7 @@ and your device. Nothing leaves your device.
           <div style={{ marginTop: 32, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
             <h2 style={{ fontSize: 22, marginBottom: 12 }}>Open source</h2>
             <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              Spotted a bug or have a suggestion? Feedback drives the roadmap. This project is open source and welcomes contributions.
+              Spotted a bug? Have an idea? Want to suggest a new shape? Feedback drives the roadmap. This project is open source and welcomes contributions.
             </p>
           </div>
         </div>

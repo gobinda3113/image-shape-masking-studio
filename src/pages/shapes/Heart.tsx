@@ -128,7 +128,7 @@ export function HeartShapePage({ onNavigate }: Props) {
             <li>Pink, red, or rose-gold borders enhance the romantic aesthetic for cards and invitations</li>
             <li>Soft glow effect adds a dreamy quality to heart-shaped portraits</li>
             <li>Transparent PNG export for floating the heart over colored card backgrounds</li>
-            <li>All processing stays in your browser</li>
+            <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/heart" />

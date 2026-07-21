@@ -65,7 +65,7 @@ export const POSTS: BlogPost[] = [
           </a>
         </p>
 
-        <h2>Private and Works Offline</h2>
+        <h2>Free, Private, No Sign Up</h2>
         <p>
           Unlike most online resizers, our tool never sends your file to a server. No account or email needed — it works offline once the page has loaded. That makes it safe for personal photos,
           ID documents, and confidential work images.
@@ -700,7 +700,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
           circle, heart, star, hexagon, triangle, diamond, and organic blobs. Key advantages:
         </p>
         <ul>
-          <li><strong>Free</strong> — no watermarks, no signups required</li>
+          <li><strong>100% free</strong> — no watermarks, no limits, no signups</li>
           <li><strong>Client-side only</strong> — your images never leave your device</li>
           <li><strong>Filter presets</strong> — B&W, Sepia, Vintage, Cool, Warm one-tap effects</li>
           <li><strong>Effects</strong> — borders, shadows, and glow effects</li>
@@ -729,9 +729,10 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
 
         <h2>Why Choose Change Image Shape?</h2>
         <p>
-          For a dedicated shape masking tool, Change Image Shape offers client-side processing
-          (no uploads), 50+ shapes, and no paid tiers. If you need full graphic design with templates, Canva is a better fit. But for pure
-          shape masking with privacy in mind, our tool is unmatched.
+          For a dedicated shape masking tool, Change Image Shape wins on <strong>privacy</strong>
+          (no uploads), <strong>variety</strong> (50+ shapes), and <strong>price</strong> (completely free with
+          no hidden tiers). If you need full graphic design with templates, Canva is a better fit. But for pure
+          shape masking — especially with privacy in mind — our tool is unmatched.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>

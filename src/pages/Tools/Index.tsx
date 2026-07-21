@@ -4,8 +4,8 @@ import { USE_CASE_PAGES } from '../usecases/data';
 interface Props { onNavigate: (r: string) => void; }
 
 const TOOLS = [
-  { icon: <CompressIcon size={28} />, title: 'Compress Image', desc: 'Shrink JPEG, WebP & PNG file size with a live quality preview. Client-side and free.', route: '/tools/compress' },
-  { icon: <ResizeIcon size={28} />, title: 'Resize Image', desc: 'Resize photos by exact pixel dimensions or preset aspect ratios. All processing stays local.', route: '/tools/resize' },
+  { icon: <CompressIcon size={28} />, title: 'Compress Image', desc: 'Shrink JPEG, WebP & PNG file size with a live quality preview. Fast, private, free.', route: '/tools/compress' },
+  { icon: <ResizeIcon size={28} />, title: 'Resize Image', desc: 'Resize photos by exact pixel dimensions or preset aspect ratios — no uploads.', route: '/tools/resize' },
 ];
 
 export function ToolsIndexPage({ onNavigate }: Props) {
@@ -16,10 +16,10 @@ export function ToolsIndexPage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container" style={{ maxWidth: 900 }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div className="eyebrow" style={{ marginBottom: 12 }}>Free Online Tools · Client-side</div>
+            <div className="eyebrow" style={{ marginBottom: 12 }}>Free Online Tools · 100% Private</div>
             <h1 className="display-md" style={{ marginBottom: 12 }}>Free Online Image Tools — Compress, Resize &amp; Crop Shapes</h1>
             <p className="text-muted" style={{ fontSize: 17 }}>
-              Fast, free utilities that run entirely in your browser. All processing happens locally.
+              Fast, free utilities that run entirely in your browser. No uploads, no signup, no servers.
             </p>
           </div>
 
