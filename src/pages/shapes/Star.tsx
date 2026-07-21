@@ -127,7 +127,7 @@ export function StarShapePage({ onNavigate }: Props) {
             <li>Gold and yellow borders enhance the celebratory star aesthetic for awards and badges</li>
             <li>Transparent areas between star points are essential for clean overlays on any background</li>
             <li>Glow effect makes the star shape pop against dark backgrounds for holiday content</li>
-            <li>100% free, no limits, all processing stays in your browser</li>
+            <li>All processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/star" />

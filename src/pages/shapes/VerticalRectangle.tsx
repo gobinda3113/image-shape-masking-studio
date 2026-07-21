@@ -131,7 +131,7 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             <li>Instagram Stories at 1080×1920 px, fashion product photos at 1000×1250 px for Etsy and Shopify</li>
             <li>Center subjects vertically with breathing room at top and bottom for platform overlays</li>
             <li>JPEG for social media posts, PNG for product photo quality where detail matters</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+            <li>All processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/vertical-rectangle" />

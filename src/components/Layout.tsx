@@ -229,7 +229,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Change Image Shape · <a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy</a> · <a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms</a></span>
-        <span>100% Client-side · Privacy First</span>
+        <span>Client-side processing · Privacy first</span>
       </div>
     </footer>
   );

@@ -139,7 +139,7 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             <li>Discord and gaming badges at 512×640 px, forum profiles at 400×500 px</li>
             <li>Academic and professional organizations use the vertical oval for official profile badges</li>
             <li>Export at 300 DPI for print-ready membership cards and official identification badges</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+            <li>All processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/vertical-ellipse" />

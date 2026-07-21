@@ -139,7 +139,7 @@ export function SquareShapePage({ onNavigate }: Props) {
             <li>Background fill options for rectangular source images that don't fill the 1:1 bounds</li>
             <li>Consistent square format across all product listings builds a professional storefront look</li>
             <li>JPEG at 90%+ quality for e-commerce listing photos where image quality drives sales</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+            <li>All processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/square" />

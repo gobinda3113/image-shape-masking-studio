@@ -43,7 +43,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "What's the difference between an ellipse and a circle crop?", "acceptedAnswer": { "@type": "Answer", "text": "An ellipse is a stretched circle — wider horizontally or taller vertically. A circle is perfectly symmetrical. Use an ellipse when you want to fit more of a landscape or group photo into the frame without cutting off edges. Use a circle for symmetrical profile pictures and logos." } },
           { "@type": "Question", "name": "What aspect ratio does the ellipse crop use?", "acceptedAnswer": { "@type": "Answer", "text": "The default ellipse mask uses a 3:2 width-to-height ratio, which matches standard landscape photography proportions. You can adjust this with the scale slider to stretch or compress the oval to fit your image." } },
           { "@type": "Question", "name": "Can I export an ellipse image with a transparent background?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the Transparent background option and export as PNG or WebP. The area outside the oval will be fully transparent, letting the ellipse float on any background color or image." } },
-          { "@type": "Question", "name": "Is the ellipse crop free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The ellipse crop tool is completely free with no watermarks, no signups, and no usage limits. All processing happens in your browser." } },
+          { "@type": "Question", "name": "Is the ellipse crop free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The ellipse crop tool is free and all processing happens in your browser." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -137,7 +137,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
             <li>Wide oval fits group photos, banners, and landscapes better than a circle crop</li>
             <li>Platform sizes: 851×315 px for Facebook covers, 300×200 px for product badges</li>
             <li>Pair with warm filter presets and vignette effects for vintage-style portrait framing</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+            <li>All processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/ellipse" />

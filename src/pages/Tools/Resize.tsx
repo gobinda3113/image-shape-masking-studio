@@ -466,8 +466,7 @@ export function ResizePage({ onNavigate }: Props) {
           <h2 style={{ fontSize: 22, marginBottom: 16 }}>How to Resize an Image Online for Free</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
             Drop your image above, enter the exact pixel dimensions you need, and click Download. The aspect-ratio
-            lock keeps proportions intact so nothing looks stretched. Everything runs in your browser — no
-            uploads, no sign up, and no watermark on the result.
+            lock keeps proportions intact so nothing looks stretched. Everything runs in your browser.
           </p>
 
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize an Image in Exact Pixels</h2>
@@ -503,7 +502,7 @@ export function ResizePage({ onNavigate }: Props) {
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Frequently Asked Questions</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {[
-              { q: 'Is this image resizer free with no sign up?', a: 'Yes — completely free. No account, no watermark, no email required. The tool works offline once the page has loaded.' },
+              { q: 'Is this image resizer free?', a: 'Yes — completely free. No account or watermark required. The tool works offline once the page has loaded.' },
               { q: 'Does my photo get uploaded to a server?', a: 'No. Resizing runs entirely in your browser using the HTML5 Canvas API. Your image stays on your device.' },
               { q: 'Can I resize a PNG without losing the transparent background?', a: 'Yes — choose PNG or WebP as the output format. Both preserve transparency. JPEG does not support transparency.' },
               { q: 'What is the maximum output resolution?', a: 'You can set a custom width or height up to 8000 px. For most use cases, 4000 px gives excellent print-quality results.' },

@@ -149,7 +149,7 @@ export function CircleShapePage({ onNavigate }: Props) {
             <li>Square source images fill the circle naturally with no empty space</li>
             <li>Transparent PNG export for overlaying circular avatars on any banner or cover photo</li>
             <li>White or dark border around the circle edge for a polished profile picture look</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+            <li>All processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/circle" />

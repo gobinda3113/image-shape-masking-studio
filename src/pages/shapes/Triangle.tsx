@@ -131,7 +131,7 @@ export function TriangleShapePage({ onNavigate }: Props) {
             <li>Position faces in the upper-center where the triangle is widest for portraits</li>
             <li>Bold, thick border emphasizes the triangular silhouette for striking designs</li>
             <li>Gradient backgrounds in brand colors create modern, presentation-ready compositions</li>
-            <li>100% free, all processing stays in your browser</li>
+            <li>All processing stays in your browser</li>
           </ul>
 
           <ShapeLinks exclude="/shapes/triangle" />

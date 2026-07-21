@@ -268,10 +268,10 @@ export function CompressPage({ onNavigate }: Props) {
                 </button>
           </div>
           <div style={{ textAlign: 'center', marginBottom: img ? 0 : 28 }}>
-            <div className="eyebrow" style={{ marginBottom: 8 }}>Free Tool · 100% Private</div>
+            <div className="eyebrow" style={{ marginBottom: 8 }}>Free Tool · Client-side</div>
             <h1 className="display-md" style={{ marginBottom: 8 }}>Compress an Image Online</h1>
             <p className="text-muted" style={{ fontSize: 16 }}>
-              Shrink JPEG, WebP, or PNG file size right in your browser. No uploads, no signup, no quality lost to a server.
+              Shrink JPEG, WebP, or PNG file size right in your browser. All processing stays local.
             </p>
           </div>
 
@@ -420,7 +420,7 @@ export function CompressPage({ onNavigate }: Props) {
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
             Drop your JPEG, WebP, or PNG onto the tool above, choose your output format, and drag the quality
             slider until the live "Compressed" size sits under your target. The preview updates in real time
-            so you can judge quality before downloading. No signup, no watermark — and your file never leaves
+            so you can judge quality before downloading. Your file never leaves
             your device.
           </p>
 
@@ -451,7 +451,7 @@ export function CompressPage({ onNavigate }: Props) {
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Frequently Asked Questions</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {[
-              { q: 'Is this image compressor free?', a: 'Yes — completely free, no account, no watermark, and no limits on how many images you compress.' },
+              { q: 'Is this image compressor free?', a: 'Yes — completely free, no account or watermark required, and unlimited images.' },
               { q: 'Does my image get uploaded to a server?', a: 'No. Everything runs in your browser using the HTML5 Canvas API. Your image never leaves your device.' },
               { q: 'Which format gives the smallest file size?', a: 'WebP produces the smallest files for photos while keeping quality high. JPEG is the most compatible option for social media and email.' },
               { q: 'Can I compress a PNG without losing the transparent background?', a: 'Yes — select PNG or WebP as the output format. Both preserve transparency. JPEG removes transparency and replaces it with a white background.' },
