@@ -61,9 +61,9 @@ export function AboutPage() {
             <div>
               <h2>Mission</h2>
               <p>
-                Change Image Shape exists because powerful <Link to="/editor">image editing</Link> shouldn't require uploading your photos
-                to a stranger's server. We believe in <strong>local-first software</strong> — the kind that
-                works fast, works offline, and works without watching you.
+                Change Image Shape exists because <Link to="/editor">image editing</Link> should not require uploading your photos
+                to a server you do not control. This tool follows a <strong>local-first</strong> approach:
+                processing happens in your browser, works offline after the initial load, and collects no data.
               </p>
               <p>
                 Every shape mask, every adjustment, every export — all happens in your browser, between you
@@ -80,22 +80,28 @@ export function AboutPage() {
           </div>
 
           <div style={{ marginTop: 60, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
-            <h2 style={{ fontSize: 22, marginBottom: 12 }}>Built by Gobinda</h2>
-            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              Change Image Shape was built by <strong>Gobinda</strong>, a fullstack developer with expertise in
-              frontend, backend, authentication, SEO, API integration, and API creation. He is passionate about building
-              complete, privacy-first web applications from the ground up.
-            </p>
-            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
-              This tool solves a common problem — cropping images into shapes without compromising user privacy.
-              The entire application is open source and available on
-              <a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer"> GitHub</a>.
-              Contributions, bug reports, and feature suggestions are always welcome.
-            </p>
-            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
-              Check out more of Gobinda's work at
-              <a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer"> gobindaadhikari.com.np</a>.
-            </p>
+            <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+              <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 28, fontWeight: 700, flexShrink: 0 }}>
+                GA
+              </div>
+              <div style={{ flex: 1, minWidth: 200 }}>
+                <h2 style={{ fontSize: 22, marginBottom: 12 }}>Built by Gobinda</h2>
+                <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+                  Change Image Shape was built by <strong>Gobinda Adhikari</strong>, a fullstack developer based in Nepal. He specializes in building
+                  complete, privacy-first web applications from the ground up.
+                </p>
+                <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
+                  This tool crops images into shapes while keeping user data private.
+                  The entire application is open source and available on
+                  <a href="https://github.com/gobinda3113/change-image-shape" target="_blank" rel="noopener noreferrer"> GitHub</a>.
+                  Contributions, bug reports, and feature suggestions are welcome.
+                </p>
+                <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
+                  More of Gobinda's work at
+                  <a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer"> gobindaadhikari.com.np</a>.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div style={{ marginTop: 32, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, maxWidth: 720 }}>
@@ -110,9 +116,9 @@ export function AboutPage() {
           </div>
 
           <div style={{ marginTop: 32, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
-            <h2 style={{ fontSize: 22, marginBottom: 12 }}>Open & honest</h2>
+            <h2 style={{ fontSize: 22, marginBottom: 12 }}>Open source</h2>
             <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              Spotted a bug? Have an idea? Want to suggest a new shape? Feedback shapes the roadmap — this is a tool built for makers, by makers.
+              Spotted a bug? Have an idea? Want to suggest a new shape? Feedback drives the roadmap. This project is open source and welcomes contributions.
             </p>
           </div>
         </div>

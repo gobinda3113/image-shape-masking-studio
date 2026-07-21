@@ -9,9 +9,9 @@ const SHAPE_PATH = 'M50,5 L95,50 L50,95 L5,50 Z';
 export function DiamondShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Change Image Shape to Diamond — Free Diamond Cropper';
+    document.title = 'Diamond Shape Image: Free Diamond Photo Cropper | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Easily change image shape to diamond with our free online cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into diamond shapes with this free online tool. Create diamond-shaped profile pictures, logos, and elegant designs. Private browser-based processing.');
 
     const existing = document.getElementById('diamond-shape-schema');
     if (!existing) {
@@ -57,9 +57,9 @@ export function DiamondShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Diamond — Free Diamond Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Diamond Shape Image: Free Diamond Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Need to change image shape to diamond? Our free tool crops your photos into elegant diamond shapes. Perfect for jewelry branding, wedding content, and premium designs.
+            Crop photos into diamond shapes with this free online tool. Works for jewelry branding, wedding content, and premium designs.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

@@ -55,9 +55,9 @@ export function StarShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Star — Free Star Photo Editor</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Star Shaped Photo: Free Star Crop Tool</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Want to change image shape to star? Our free tool crops your photos into beautiful star shapes. Ideal for highlights, badges, stickers, and standout social media content.
+            Crop your photos into star shapes. Works for highlights, badges, stickers, and social media content.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

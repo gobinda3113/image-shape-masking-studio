@@ -7,9 +7,9 @@ interface Props { onNavigate: (r: string) => void; }
 export function VerticalEllipseShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Vertical Ellipse Crop — Crop Photos into Tall Oval Shapes Free | Change Image Shape';
+    document.title = 'Vertical Ellipse Crop: Crop Photos into Tall Oval Shapes | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop photos into a vertical ellipse online free. Use this tall oval shape cropper for profile badges, portrait avatars, and artistic designs. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into vertical ellipse (tall oval) shapes with this free online tool. Use for profile badges, portrait avatars, and artistic designs. Private browser-based processing.');
 
     const existing = document.getElementById('vertical-ellipse-shape-schema');
     if (!existing) {
@@ -55,11 +55,10 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Vertical Ellipse Crop — Crop Photos into Tall Oval Shapes Free</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Vertical Ellipse Crop: Crop Photos into Tall Oval Shapes</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop photos into a vertical ellipse free online — use this tall oval cropper to make
-            portrait-oval images for profile badges, artistic avatars, and elegant design elements.
-            No signup, no uploads, 100% private.
+            Crop photos into vertical ellipse (tall oval) shapes. Use this tool for portrait-oval
+            profile badges, artistic avatars, and elegant design elements. All processing stays on your device.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

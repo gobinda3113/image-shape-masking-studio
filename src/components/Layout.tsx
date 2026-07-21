@@ -174,33 +174,16 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
             </span>
             <span>Change Image Shape</span>
           </span>
-          <p>Transform photos with Change Image Shape. Free, private, browser-based — no uploads, no signups.</p>
+          <p>Transform photos with Change Image Shape. Browser-based processing keeps your images on your device.</p>
         </div>
         <div className="footer-col">
           <h4>Product</h4>
           <ul>
             <li><a href="/editor" onClick={(e) => nav(e, '/editor')}>Shape Editor</a></li>
-            <li><a href="/templates" onClick={(e) => nav(e, '/templates')}>Templates</a></li>
-            <li><a href="/tools" onClick={(e) => nav(e, '/tools')}>All Tools</a></li>
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>Tools</h4>
-          <ul>
+            <li><a href="/tools" onClick={(e) => nav(e, '/tools')}>Image Tools</a></li>
             <li><a href="/tools/compress" onClick={(e) => nav(e, '/tools/compress')}>Compress Image</a></li>
             <li><a href="/tools/resize" onClick={(e) => nav(e, '/tools/resize')}>Resize Image</a></li>
-            <li><a href="/tools/remove-background-shape-mask" onClick={(e) => nav(e, '/tools/remove-background-shape-mask')}>Remove BG + Shape</a></li>
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>Use Cases</h4>
-          <ul>
-            <li><a href="/tools/crop-image-circle-profile-picture" onClick={(e) => nav(e, '/tools/crop-image-circle-profile-picture')}>Circle Profile Pic</a></li>
-            <li><a href="/tools/make-logo-circle" onClick={(e) => nav(e, '/tools/make-logo-circle')}>Make Logo Circle</a></li>
-            <li><a href="/tools/crop-image-heart-shape" onClick={(e) => nav(e, '/tools/crop-image-heart-shape')}>Heart Shape Crop</a></li>
-            <li><a href="/tools/crop-image-square-instagram" onClick={(e) => nav(e, '/tools/crop-image-square-instagram')}>Instagram Square</a></li>
-            <li><a href="/tools/discord-avatar-size" onClick={(e) => nav(e, '/tools/discord-avatar-size')}>Discord Avatar Size</a></li>
-            <li><a href="/tools/instagram-profile-picture-size" onClick={(e) => nav(e, '/tools/instagram-profile-picture-size')}>Instagram Pic Size</a></li>
+            <li><a href="/templates" onClick={(e) => nav(e, '/templates')}>Templates</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -215,26 +198,23 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           </ul>
         </div>
         <div className="footer-col">
+          <h4>Use Cases</h4>
+          <ul>
+            <li><a href="/tools/crop-image-circle-profile-picture" onClick={(e) => nav(e, '/tools/crop-image-circle-profile-picture')}>Circle Profile Pic</a></li>
+            <li><a href="/tools/make-logo-circle" onClick={(e) => nav(e, '/tools/make-logo-circle')}>Make Logo Circle</a></li>
+            <li><a href="/tools/crop-image-heart-shape" onClick={(e) => nav(e, '/tools/crop-image-heart-shape')}>Heart Shape Crop</a></li>
+            <li><a href="/tools/crop-image-square-instagram" onClick={(e) => nav(e, '/tools/crop-image-square-instagram')}>Instagram Square</a></li>
+            <li><a href="/tools/discord-avatar-size" onClick={(e) => nav(e, '/tools/discord-avatar-size')}>Discord Avatar Size</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
           <h4>Resources</h4>
           <ul>
             <li><a href="/learn" onClick={(e) => nav(e, '/learn')}>Learn</a></li>
             <li><a href="/blog" onClick={(e) => nav(e, '/blog')}>Blog</a></li>
             <li><a href="/faq" onClick={(e) => nav(e, '/faq')}>FAQ</a></li>
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>Company</h4>
-          <ul>
             <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
             <li><a href="/contact" onClick={(e) => nav(e, '/contact')}>Contact Us</a></li>
-            <li><a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a></li>
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>Developer</h4>
-          <ul>
-            <li><a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
-            <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </div>
         <div className="footer-col">
@@ -242,6 +222,8 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           <ul>
             <li><a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy Policy</a></li>
             <li><a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms of Service</a></li>
+            <li><a href="https://github.com/gobinda3113/change-image-shape" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a></li>
           </ul>
         </div>
       </div>

@@ -7,9 +7,9 @@ interface Props { onNavigate: (r: string) => void; }
 export function VerticalRectangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Vertical Rectangle Crop — Crop Photos into Tall Rectangles Free | Change Image Shape';
+    document.title = 'Vertical Rectangle Crop: Crop Photos into Tall Rectangles | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait product shots, mobile banners, and Instagram stories. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into vertical rectangles with this free online tool. Use for portrait product shots, mobile banners, and Instagram stories. Private browser-based processing.');
 
     const existing = document.getElementById('vertical-rectangle-shape-schema');
     if (!existing) {
@@ -55,11 +55,10 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Vertical Rectangle Crop — Crop Photos into Tall Rectangles Free</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Vertical Rectangle Crop: Crop Photos into Tall Rectangles</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait
-            product shots, mobile banners, Instagram stories, and full-length portraits.
-            No signup, no uploads, 100% private.
+            Crop photos into vertical rectangles. Use this tool for portrait product shots, mobile
+            banners, Instagram stories, and full-length portraits. All processing stays on your device.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

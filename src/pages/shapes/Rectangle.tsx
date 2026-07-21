@@ -7,9 +7,9 @@ interface Props { onNavigate: (r: string) => void; }
 export function RectangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Image to Rectangle — Free Rectangle Cropper Online | Change Image Shape';
+    document.title = 'Rectangle Crop: Free Rectangle Image Cropper | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop image to rectangle online free — use this rectangle cropper to cut photos into landscape rectangles for banners, product photos, and social media headers. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into landscape rectangles with this free online tool. Use for banners, product photos, and social media headers. Private browser-based processing.');
 
     const existing = document.getElementById('rectangle-shape-schema');
     if (!existing) {
@@ -55,11 +55,10 @@ export function RectangleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image to Rectangle — Free Rectangle Cropper Online</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Rectangle Crop: Free Rectangle Image Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop image to rectangle online free. Use this rectangle cropper to cut photos into
-            landscape rectangles for product banners, social media headers, and print layouts.
-            No signup, no uploads, 100% private.
+            Crop photos into landscape rectangles. Use this rectangle cropper for product banners,
+            social media headers, and print layouts. All processing stays on your device.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

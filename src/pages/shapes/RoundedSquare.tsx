@@ -7,9 +7,9 @@ interface Props { onNavigate: (r: string) => void; }
 export function RoundedSquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Rounded Square Crop — Crop Photos into Soft-Corner Squares Free | Change Image Shape';
+    document.title = 'Rounded Square Crop: Crop Photos into Soft-Corner Squares | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop image to rounded square online free. Use this round corner square photo editor to make soft-corner squares for app icons and profile pictures — no signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into rounded squares with this free online tool. Soft-corner squares for app icons and profile pictures. Private browser-based processing.');
 
     const existing = document.getElementById('rounded-square-shape-schema');
     if (!existing) {
@@ -55,11 +55,11 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Rounded Square Crop — Crop Photos into Soft-Corner Squares Free</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Rounded Square Crop: Crop Photos into Soft-Corner Squares</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop image to rounded square online free — use this rounded square crop tool to turn your
-            photos into soft-corner squares for app icons, iOS-style profile pictures, and social
-            media graphics. Round corner square photo editor with no signup, no uploads, 100% private.
+            Crop photos into rounded squares with this free online tool. Turn your images into
+            soft-corner squares for app icons, iOS-style profile pictures, and social media graphics.
+            All processing stays on your device.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

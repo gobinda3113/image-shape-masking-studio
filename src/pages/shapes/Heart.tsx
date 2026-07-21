@@ -55,10 +55,10 @@ export function HeartShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Make Photo Heart Shaped — Free Heart Cutter Photo &amp; Heart Shape Editor</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Heart Shaped Photo: Free Heart Shape Editor</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Make photo heart shaped online free. Make a photo heart shaped or make photo into heart shape
-            with this heart cutter photo tool. Perfect for Valentine&apos;s Day, weddings, and romantic social media posts.
+            Make a photo heart shaped online. This heart cutter photo tool turns your images into heart shapes.
+            Works well for Valentine&apos;s Day, weddings, and romantic social media posts.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -74,9 +74,9 @@ export function HeartShapePage({ onNavigate }: Props) {
 
           <h2>Heart Shape Editor — How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload a portrait or close-up</strong> — drag & drop or browse; faces naturally fit the heart's upper lobes</li>
-             <li><strong>Position within the heart</strong> — drag to center your subject in the widest area (upper lobes), use the scale slider to fill, and rotate for the perfect angle</li>
-             <li><strong>Add effects and export</strong> — apply a pink or rose-gold border, drop shadow, or glow; download as transparent PNG for cards, WebP for web, or SVG for vector masking</li>
+              <li><strong>Upload a portrait or close-up</strong> using drag and drop or the file browser. Faces naturally fit the heart's upper lobes</li>
+              <li><strong>Position within the heart</strong> by dragging to center your subject in the widest area (upper lobes). Use the scale slider to fill and rotate for the right angle</li>
+              <li><strong>Add effects and export</strong> with a pink or rose-gold border, drop shadow, or glow. Download as transparent PNG for cards, WebP for web, or SVG for vector masking</li>
            </ol>
 
           <h2>Use Cases for Heart Shaped Images</h2>

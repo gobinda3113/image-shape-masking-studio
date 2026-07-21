@@ -7,9 +7,9 @@ interface Props { onNavigate: (r: string) => void; }
 export function SquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Crop Image to Square — Free Square Photo Cropper & Crop into Square | Change Image Shape';
+    document.title = 'Square Image Crop: Free Square Photo Cropper | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop image to square online free — square photo cropper and crop into square tool. Crop square image for Instagram, Etsy, and Amazon. Change photo to square, square fit picture online. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop images to square format with this free online tool. Square photo cropper for Instagram, Etsy, and Amazon product images. Private browser-based processing.');
 
     const existing = document.getElementById('square-shape-schema');
     if (!existing) {
@@ -55,11 +55,10 @@ export function SquareShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Crop Image to Square — Free Square Photo Cropper &amp; Crop into Square Tool</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Square Image Crop: Free Square Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop image to square online free — use this square photo cropper to crop into square
-            for product listings, profile photos, or social media posts. Change photo to square with
-            exact pixel dimensions for Instagram, Etsy, LinkedIn, Amazon, and more. 100% private.
+            Crop images to square format using this free online tool. Use for product listings,
+            profile photos, or social media posts. Set exact pixel dimensions for Instagram, Etsy, LinkedIn, and Amazon.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

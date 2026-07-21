@@ -55,11 +55,11 @@ export function CircleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Circle Image — Free Circle Crop &amp; Round Photo Editor</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Circle Image: Free Circle Crop Online</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Generate a circle image from any photo free online with this circle cropper and round photo editor.
+            Generate a circle image from any photo with this circle cropper and round photo editor.
             Cut any photo into a circle, turn square pictures into round images, and create
-            perfect circular profile pictures, logos, and avatars. No signup, no uploads.
+            circular profile pictures, logos, and avatars. Processing stays on your device.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

@@ -7,9 +7,9 @@ interface Props { onNavigate: (r: string) => void; }
 export function TriangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Change Image Shape to Triangle — Free Triangle Photo Cropper | Change Image Shape';
+    document.title = 'Triangle Shape Image: Free Triangle Photo Cropper | Change Image Shape';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop any photo into a triangle shape online free. Use our triangle photo cropper for geometric art, badges, pyramid designs, and modern branding. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into triangle shapes with this free online tool. Use for geometric art, badges, pyramid designs, and modern branding. Private browser-based processing.');
 
     const existing = document.getElementById('triangle-shape-schema');
     if (!existing) {
@@ -55,9 +55,9 @@ export function TriangleShapePage({ onNavigate }: Props) {
       <section className="page-section">
         <div className="container">
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Change Image Shape to Triangle — Free Triangle Photo Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Triangle Shape Image: Free Triangle Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Change image shape to triangle in seconds. Our free triangle photo cropper transforms any photo into a bold triangular crop for geometric art, badges, pyramid designs, or modern branding. No signup, 100% private.
+            Crop photos into triangle shapes with this free online tool. Works for geometric art, badges, pyramid designs, and modern branding. All processing stays on your device.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>

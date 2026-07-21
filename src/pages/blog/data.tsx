@@ -233,56 +233,40 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-circle',
     title: 'How to Crop an Image into a Circle — Free Online Tool',
-    desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. No uploads, no signups, completely private.',
+    desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. Completely private, no uploads.',
     date: 'June 15, 2026',
     readTime: '3 min read',
     shapeId: 'circle',
     content: (
       <>
         <p>
-          Cropping an image into a perfect circle is one of the most common photo editing tasks. Whether you need a circular
-          profile picture for social media, a round logo for your brand, or circular product photos for your store, our
-          <a href="/editor"> free online editor</a> makes it effortless.
+          Cropping an image into a perfect circle is one of the most common photo editing tasks. You might need a circular
+          profile picture for social media, a round logo for your brand, or circular product photos for your store. This
+          <a href="/editor"> free online editor</a> handles it in your browser.
         </p>
 
-        <h2>Why Use Circular Images?</h2>
+        <h2>Circle Crop Size Guide by Platform</h2>
         <p>
-          Circular images are universally recognized and visually appealing. Social media platforms like Instagram, Twitter,
-          and LinkedIn all use circular profile avatars. Circular logos feel approachable and modern. In design, circular
-          crop draws the viewer's eye to the center of the image.
+          Different platforms display circular images at different sizes. Here is a quick reference:
         </p>
+        <ul>
+          <li><strong>Instagram profile:</strong> 320x320 px stored, 110x110 px displayed in feeds</li>
+          <li><strong>LinkedIn profile:</strong> 400x400 px stored, 200x200 px in search results</li>
+          <li><strong>Twitter/X avatar:</strong> 400x400 px recommended</li>
+          <li><strong>Discord avatar:</strong> 512x512 px for server icons, 128x128 px displayed</li>
+          <li><strong>YouTube channel icon:</strong> 800x800 px recommended</li>
+          <li><strong>App icon (iOS/Android):</strong> 1024x1024 px</li>
+        </ul>
 
-        <h2>How to Crop a Photo into a Circle (Step by Step)</h2>
-
-        <h3>Step 1: Upload Your Image</h3>
+        <h2>Crop a Photo into a Circle</h2>
         <p>
-          Go to the <a href="/editor">Change Image Shape editor</a>. Click the upload button or drag and drop your
-          image directly onto the canvas. We support JPG, PNG, WebP, and GIF files — supports files up to 25 MB.
+          Go to the <a href="/editor">Shape Editor</a>. Upload your image by clicking the upload button or dragging a file onto the canvas. The Circle mask is selected by default. Your image clips into a perfect circle immediately.
         </p>
-
-        <h3>Step 2: Select the Circle Mask</h3>
         <p>
-          The Circle shape is selected by default in the Shapes panel. If you've changed shapes, simply click Circle
-          in the Popular category. The mask applies instantly — you'll see your image clipped into a perfect circle.
+          Drag the image to position it within the circle. Use the scale slider to zoom in or out. The rotation control lets you angle the image if needed. All adjustments update in real time.
         </p>
-
-        <h3>Step 3: Adjust Position and Scale</h3>
         <p>
-          Drag your image to position it within the circle. Use the scale slider to zoom in or out. The rotation
-          control lets you angle your image if needed. All adjustments happen in real time.
-        </p>
-
-        <h3>Step 4: Add Effects (Optional)</h3>
-        <p>
-          Enhance your circular image with borders, drop shadows, or glow effects. A white border around a circle
-          crop creates a classic profile picture look. A subtle shadow adds depth.
-        </p>
-
-        <h3>Step 5: Export Your Circle Image</h3>
-        <p>
-          Click Export and choose your format. <strong>PNG</strong> is best for circular images with transparent backgrounds.
-          <strong>WebP</strong> offers smaller file sizes. <strong>JPEG</strong> works for solid backgrounds.
-          For vector quality, export as <strong>SVG</strong>.
+          Add borders, drop shadows, or glow effects to the circular crop. A white border around a circle creates a classic profile picture look. Click Export and choose PNG for transparent backgrounds or JPEG for solid backgrounds.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -291,12 +275,12 @@ export const POSTS: BlogPost[] = [
           </a>
         </p>
 
-        <h2>Tips for Perfect Circle Crops</h2>
+        <h2>Tips for Better Circle Crops</h2>
         <ul>
-          <li><strong>Square images work best</strong> — the circle mask fits naturally around square photos</li>
-          <li><strong>Face positioning</strong> — for profile pictures, position your face in the center of the circle</li>
-          <li><strong>Transparent background</strong> — export as PNG to keep the area outside the circle transparent</li>
-          <li><strong>High resolution</strong> — set a custom Width and Height (up to 4000 px) in the export panel for crisp images on retina displays</li>
+          <li><strong>Square images fit best</strong> — they fill the circle mask without gaps</li>
+          <li><strong>Center faces for profile pictures</strong> — position eyes in the upper third of the circle</li>
+          <li><strong>Export as PNG</strong> to keep the area outside the circle transparent</li>
+          <li><strong>Use high resolution</strong> — set custom dimensions up to 4000 px for retina displays</li>
         </ul>
 
         <h2>Related Guides</h2>
@@ -305,7 +289,7 @@ export const POSTS: BlogPost[] = [
           <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
           <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
           <li><a href="/shapes/circle">Crop Image into Circle — dedicated tool</a></li>
-          <li><a href="/tools/crop-image-circle-profile-picture">Crop Circle Image for Profile Picture — step-by-step guide</a></li>
+          <li><a href="/tools/crop-image-circle-profile-picture">Circle Profile Picture Guide</a></li>
         </ul>
       </>
     ),
@@ -313,55 +297,35 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-heart',
     title: 'How to Crop an Image into a Heart — Free Online Tool',
-    desc: 'Learn how to crop any photo into a beautiful heart shape. Perfect for Valentine\'s, weddings, and romantic social media posts.',
+    desc: 'Crop any photo into a heart shape for Valentine\'s, weddings, and romantic social media posts. Free browser-based tool.',
     date: 'June 5, 2026',
     readTime: '3 min read',
     shapeId: 'heart',
     content: (
       <>
         <p>
-          Heart-shaped images are a timeless way to express love and creativity. Whether you're designing a Valentine's Day
-          card, a wedding invitation, or a romantic Instagram post, cropping your photo into a heart adds an instant emotional
-          touch. Our <a href="/editor">free online editor</a> makes it quick and private — no uploads, no signups.
+          Heart-shaped images work well for Valentine's Day cards, wedding invitations, anniversary posts, and Mother's Day content. Cropping a photo into a heart shape creates an immediate emotional connection. This
+          <a href="/editor">free online editor</a> handles the crop in your browser with no uploads.
         </p>
 
-        <h2>When to Use Heart-Shaped Images</h2>
+        <h2>Occasion Guide: Heart Crop Colors and Effects</h2>
         <p>
-          Heart crops work beautifully for engagement announcements, anniversary gifts, Mother's Day cards, and
-          lifestyle content. The heart shape naturally draws attention to the subject's face and creates a warm,
-          approachable feel that standard rectangles can't match.
+          The right border and background colors can match a heart crop to any occasion:
         </p>
+        <ul>
+          <li><strong>Valentine's Day:</strong> Red gradient background, thin gold border, warm filter preset</li>
+          <li><strong>Weddings:</strong> White border, soft glow effect, pastel background</li>
+          <li><strong>Mother's Day:</strong> Pink or rose-gold border, soft blur background</li>
+          <li><strong>Anniversary:</strong> Vintage filter preset, cream background, drop shadow</li>
+          <li><strong>Engagement:</strong> Silver border, light gradient background, no filter</li>
+        </ul>
 
-        <h2>How to Crop a Photo into a Heart (Step by Step)</h2>
-
-        <h3>Step 1: Upload Your Image</h3>
+        <h2>Crop a Photo into a Heart</h2>
         <p>
-          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. We support JPG, PNG, and WebP
-          formats — supports files up to 25 MB. You can also drag and drop directly onto the canvas.
+          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. In the Shapes panel, click on Heart. The mask applies instantly. Drag the image to position the subject inside the heart. For portraits, keep faces in the upper lobes of the heart where the shape is widest.
         </p>
-
-        <h3>Step 2: Select the Heart Mask</h3>
         <p>
-          In the Shapes panel, click on <strong>Heart</strong> in the Popular category. The heart mask applies
-          instantly — your image clips perfectly into the heart outline.
-        </p>
-
-        <h3>Step 3: Position Your Subject</h3>
-        <p>
-          Drag the image to position the most important part of your photo inside the heart. For portraits, keep
-          faces centered. Use the scale slider to zoom in or out for the perfect framing.
-        </p>
-
-        <h3>Step 4: Add Effects</h3>
-        <p>
-          A pink or red border around the heart enhances the romantic feel. Drop shadows add depth for print projects.
-          Experiment with glow effects for a soft, dreamy look.
-        </p>
-
-        <h3>Step 5: Export</h3>
-        <p>
-          Export as <strong>PNG</strong> for a transparent background around the heart — perfect for overlaying on
-          colored cards or invitations. <strong>WebP</strong> offers smaller file sizes for web use.
+          Add a pink or red border around the heart to enhance the romantic feel. Drop shadows add depth for print projects. Export as PNG for a transparent background around the heart or as WebP for smaller file sizes.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -370,20 +334,20 @@ export const POSTS: BlogPost[] = [
           </a>
         </p>
 
-        <h2>Tips for Perfect Heart Crops</h2>
+        <h2>Heart Crop Tips</h2>
         <ul>
           <li><strong>Close-up portraits work best</strong> — the heart naturally frames faces and upper bodies</li>
-          <li><strong>Use a white or pink border</strong> — adds a polished, gift-like presentation</li>
-          <li><strong>Transparent background</strong> — export as PNG so the heart floats on any background</li>
-          <li><strong>Square source images</strong> — give you the most control over positioning within the heart</li>
+          <li><strong>Use a white or pink border</strong> for a polished, gift-like presentation</li>
+          <li><strong>Export as PNG</strong> so the heart floats on any background</li>
+          <li><strong>Square source images</strong> give the most control over positioning</li>
         </ul>
 
         <h2>Related Guides</h2>
         <ul>
           <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
           <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
-          <li><a href="/shapes/heart">Crop Photo into Heart</a> — dedicated heart cropping tool</li>
-          <li><a href="/tools/crop-image-heart-shape">Crop Image into Heart Shape — step-by-step guide</a></li>
+          <li><a href="/shapes/heart">Crop Photo into Heart</a> — dedicated heart tool</li>
+          <li><a href="/tools/crop-image-heart-shape">Heart Shape Crop Guide</a></li>
         </ul>
       </>
     ),
@@ -391,55 +355,36 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-star',
     title: 'How to Crop an Image into a Star — Free Online Tool',
-    desc: 'Learn how to crop any photo into a star shape. Great for thumbnails, holiday content, and eye-catching social media graphics.',
+    desc: 'Crop any photo into a star shape for thumbnails, awards, badges, and holiday content. Free browser-based tool.',
     date: 'May 28, 2026',
     readTime: '3 min read',
     shapeId: 'star',
     content: (
       <>
         <p>
-          Star-shaped images make any photo feel celebratory and special. Whether you're designing a birthday post,
-          an award graphic, or a festive holiday card, cropping your photo into a star shape creates instant visual
-          impact. Our <a href="/editor">free browser-based editor</a> handles it in seconds — completely private.
+          Star-shaped images work for award badges, employee recognition graphics, holiday content, and kids' projects. The star shape signals celebration and draws attention. This
+          <a href="/editor">free browser-based editor</a> handles star crops completely in-browser.
         </p>
 
-        <h2>Why Star Crops Work</h2>
+        <h2>Star Variations: Which Point Count to Use</h2>
         <p>
-          The star shape is inherently attention-grabbing. It signals achievement, celebration, and excellence.
-          Use star crops for employee of the month features, kids' achievement posts, holiday content, or
-          any design where you want the subject to feel highlighted and special.
+          The editor includes 8 star variations. Each works best for different use cases:
         </p>
+        <ul>
+          <li><strong>4-point star:</strong> Clean diamond-like silhouette for minimalist designs</li>
+          <li><strong>5-point star:</strong> Classic star shape for awards, badges, holiday content</li>
+          <li><strong>6-point star:</strong> Softer silhouette that works well for decorative frames</li>
+          <li><strong>7 and 8-point stars:</strong> Intricate shapes for detailed badges and emblems</li>
+          <li><strong>10 and 12-point stars:</strong> Decorative compass-like shapes for celebratory graphics</li>
+          <li><strong>16-point starburst:</strong> Dramatic frame effect for awards and announcements</li>
+        </ul>
 
-        <h2>How to Crop a Photo into a Star (Step by Step)</h2>
-
-        <h3>Step 1: Upload</h3>
+        <h2>Crop a Photo into a Star</h2>
         <p>
-          Go to the <a href="/editor">editor</a> and upload your image. JPG, PNG, WebP — all standard formats work.
-          Drag and drop is supported.
+          Go to the <a href="/editor">editor</a> and upload your image. Click Star in the Shapes panel. The 5-point star applies by default. Position your subject at the center of the star where the shape is widest. Use the scale slider to control how much of the image shows through the star points.
         </p>
-
-        <h3>Step 2: Select the Star Mask</h3>
         <p>
-          Click <strong>Star</strong> in the Shapes panel. The classic 5-point star applies by default. You can
-          also explore 4-point, 6-point, 7-point, 8-point, 10-point, and 12-point star variations in the Stars category.
-        </p>
-
-        <h3>Step 3: Adjust and Scale</h3>
-        <p>
-          Position the most important part of your image within the star center. Use the scale slider to
-          control how much of the image shows through. The star's points naturally frame the subject.
-        </p>
-
-        <h3>Step 4: Add Effects</h3>
-        <p>
-          A gold or yellow border enhances the star aesthetic. Glow effects make the star pop against dark backgrounds.
-          Add a drop shadow to give your star image depth.
-        </p>
-
-        <h3>Step 5: Export</h3>
-        <p>
-          Export as <strong>PNG</strong> for transparent backgrounds — the star floats independently.
-          <strong>SVG</strong> export gives you a vector star mask for design software.
+          A gold or yellow border enhances the star aesthetic. Glow effects make the star pop against dark backgrounds. Export as PNG for transparent backgrounds or SVG for a vector star mask.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -448,20 +393,20 @@ export const POSTS: BlogPost[] = [
           </a>
         </p>
 
-        <h2>Tips for Perfect Star Crops</h2>
+        <h2>Star Crop Tips</h2>
         <ul>
-          <li><strong>Center your subject</strong> — the star's points radiate outward, so keep faces in the middle</li>
-          <li><strong>Try different star types</strong> — a 4-star gives a cleaner look, 12-star feels more intricate</li>
-          <li><strong>Golden borders</strong> — complement the star shape beautifully</li>
-          <li><strong>High contrast backgrounds</strong> — make the star shape pop even more</li>
+          <li><strong>Center your subject</strong> — star points radiate outward from the middle</li>
+          <li><strong>Try different point counts</strong> — 4-point stars look cleaner, 12-point feels more decorative</li>
+          <li><strong>Gold borders</strong> complement the star shape naturally</li>
+          <li><strong>Use high contrast backgrounds</strong> to make the star shape more visible</li>
         </ul>
 
         <h2>Related Guides</h2>
         <ul>
           <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
           <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
-          <li><a href="/shapes/star">Star Shape Image Editor</a> — explore all star variations</li>
-          <li><a href="/tools/crop-image-star-shape">Crop Image to Star Shape — step-by-step guide</a></li>
+          <li><a href="/shapes/star">Star Shape Image Editor</a> — all star variations</li>
+          <li><a href="/tools/crop-image-star-shape">Star Shape Crop Guide</a></li>
         </ul>
       </>
     ),
@@ -469,55 +414,35 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-hexagon',
     title: 'How to Crop an Image into a Hexagon — Free Online Tool',
-    desc: 'Learn how to crop any photo into a hexagonal shape. Perfect for badges, geometric designs, and modern profile pictures.',
+    desc: 'Crop any photo into a hexagon shape for badges, geometric designs, avatars, and team grids. Free browser-based tool.',
     date: 'May 20, 2026',
     readTime: '3 min read',
     shapeId: 'hexagon',
     content: (
       <>
         <p>
-          Hexagon-shaped images bring a modern, geometric edge to your designs. Popular in tech branding, gaming avatars,
-          and contemporary web layouts, the hexagon crop offers a fresh alternative to circles and squares. Our
-          <a href="/editor">free online tool</a> makes hexagonal cropping instant and private.
+          Hexagon-shaped images are used in tech branding, gaming avatars, and contemporary web layouts. The six-sided shape offers a distinctive alternative to circles and squares. This
+          <a href="/editor">free online tool</a> crops images into hexagons with transparent backgrounds.
         </p>
 
-        <h2>Why Choose a Hexagon Crop?</h2>
+        <h2>Building Hexagon Grid Layouts</h2>
         <p>
-          Hexagons are nature's most efficient shape — found in honeycombs and molecular structures. In design,
-          hexagonal images feel modern, structured, and visually interesting. They work exceptionally well for
-          badge avatars, team photo grids, and geometric collage layouts.
+          Hexagons tile together without gaps, making them ideal for grid layouts. Here is how to build a honeycomb grid:
         </p>
+        <ul>
+          <li>Crop each image with the hexagon mask at the same scale setting</li>
+          <li>Export each hex as a transparent PNG so they overlap cleanly</li>
+          <li>Import the hex images into a design tool like Canva or Figma</li>
+          <li>Line up the flat edges of adjacent hexagons to create a seamless honeycomb</li>
+          <li>Use alternating colors or images for a dynamic checkerboard effect</li>
+        </ul>
 
-        <h2>How to Crop a Photo into a Hexagon (Step by Step)</h2>
-
-        <h3>Step 1: Upload Your Image</h3>
+        <h2>Crop a Photo into a Hexagon</h2>
         <p>
-          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. Standard formats
-          supported. Drag and drop for quick uploads.
+          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. Click Hexagon in the Popular shapes section. The mask applies instantly. Drag to position your subject within the hexagon. The flat-top orientation works well for landscape photos. Scale to control how much of the image fills the six-sided shape.
         </p>
-
-        <h3>Step 2: Select the Hexagon Mask</h3>
         <p>
-          Click <strong>Hexagon</strong> in the Popular shapes section. The mask applies instantly — your image
-          clips into a perfect six-sided hexagon.
-        </p>
-
-        <h3>Step 3: Position and Scale</h3>
-        <p>
-          Drag to position your subject within the hexagon. The flat-top orientation works well for landscape
-          photos. Scale to control how much of the image fills the shape.
-        </p>
-
-        <h3>Step 4: Add Effects</h3>
-        <p>
-          A subtle border highlights the hexagonal edges beautifully. Shadow effects add depth for badge designs.
-          Try a gradient background for a modern tech aesthetic.
-        </p>
-
-        <h3>Step 5: Export</h3>
-        <p>
-          Export as <strong>PNG</strong> with transparency — ideal for overlaying hex images on any background.
-          <strong>SVG</strong> export preserves the hex mask as a vector.
+          A subtle border highlights the hexagonal edges. Shadow effects add depth for badge designs. Try a gradient background for a modern tech aesthetic. Export as PNG with transparency for overlaying hex images or SVG to preserve the hex mask as a vector.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -526,20 +451,20 @@ export const POSTS: BlogPost[] = [
           </a>
         </p>
 
-        <h2>Tips for Perfect Hexagon Crops</h2>
+        <h2>Hexagon Crop Tips</h2>
         <ul>
           <li><strong>Center subjects carefully</strong> — hexagon angles can crop edges of wider images</li>
-          <li><strong>Use for team grids</strong> — hexagons tile together beautifully without gaps</li>
-          <li><strong>Thin borders</strong> — a 2-3px border defines the hexagonal edge clearly</li>
-          <li><strong>Square source images</strong> — give the best fit inside the hexagon mask</li>
+          <li><strong>Use for team grids</strong> — hexagons tile together without gaps</li>
+          <li><strong>Thin borders</strong> (2-3 px) define the hexagonal edge clearly</li>
+          <li><strong>Square source images</strong> give the best fit inside the hexagon mask</li>
         </ul>
 
         <h2>Related Guides</h2>
         <ul>
           <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
           <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
-          <li><a href="/shapes/hexagon">Hexagon Image Cropper</a> — dedicated hexagon tool</li>
-          <li><a href="/tools/crop-image-hexagon">Crop Image to Hexagon — step-by-step guide</a></li>
+          <li><a href="/shapes/hexagon">Hexagon Image Cropper</a> — dedicated tool</li>
+          <li><a href="/tools/crop-image-hexagon">Hexagon Crop Guide</a></li>
         </ul>
       </>
     ),
@@ -547,54 +472,34 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-triangle',
     title: 'How to Crop an Image into a Triangle — Free Online Tool',
-    desc: 'Learn how to crop any photo into a triangle. Great for geometric art, pyramid designs, and creative social media posts.',
+    desc: 'Crop any photo into a triangle shape for geometric art, pyramid designs, and creative social media. Free browser-based tool.',
     date: 'May 12, 2026',
     readTime: '3 min read',
     shapeId: 'triangle',
     content: (
       <>
         <p>
-          Triangle-shaped images make bold geometric statements. Whether you're creating pyramid-inspired art,
-          modern logos, or edgy social media content, cropping a photo into a triangle shape delivers a striking
-          visual. Our <a href="/editor">free browser-based tool</a> makes it quick and private.
+          Triangle-shaped images work well for modern branding, music festival graphics, travel content with mountain themes, and abstract photo art. The triangle shape conveys direction and stability. This
+          <a href="/editor">free browser-based tool</a> crops images into triangles in your browser.
         </p>
 
-        <h2>When to Use Triangle Crops</h2>
+        <h2>Composition Tips for Triangle Crops</h2>
         <p>
-          Triangle crops work well for modern branding, music festival graphics, travel content with mountain themes,
-          and abstract photo art. The triangular shape conveys direction, energy, and stability — making it a
-          powerful design choice.
+          The triangle shape has a wide top and narrow bottom, which affects how subjects appear inside it.
         </p>
+        <ul>
+          <li><strong>Keep subjects in the upper half</strong> where the triangle is widest and has the most room</li>
+          <li><strong>Use landscape photos</strong> — align the horizon with the triangle's base for clean results</li>
+          <li><strong>Portrait photos</strong> — keep faces in the upper-center area. The narrow bottom section naturally guides the eye upward</li>
+          <li><strong>Combine with circle crops</strong> in layouts for dynamic visual contrast</li>
+        </ul>
 
-        <h2>How to Crop a Photo into a Triangle (Step by Step)</h2>
-
-        <h3>Step 1: Upload</h3>
+        <h2>Crop a Photo into a Triangle</h2>
         <p>
-          Go to the <a href="/editor">editor</a> and upload your image. Supports JPG, PNG, WebP. Drag and drop.
+          Go to the <a href="/editor">editor</a> and upload your image. Click Triangle in the Popular category. Your image clips into an upward-pointing triangle shape immediately. Drag to position your subject. For portraits, keep faces in the upper-center area. Landscape photos work well when the horizon aligns with the triangle's base.
         </p>
-
-        <h3>Step 2: Select the Triangle Mask</h3>
         <p>
-          Click <strong>Triangle</strong> in the Popular category. Your image instantly clips into an upward-pointing
-          triangle shape.
-        </p>
-
-        <h3>Step 3: Position</h3>
-        <p>
-          Drag to position your subject. For portraits, keep faces in the upper-center area where the triangle
-          is widest. Landscape photos work well when the horizon aligns with the triangle's base.
-        </p>
-
-        <h3>Step 4: Add Effects</h3>
-        <p>
-          Border effects outline the triangle edges clearly. Drop shadows create a floating effect. Try a gradient
-          background that matches your brand colors.
-        </p>
-
-        <h3>Step 5: Export</h3>
-        <p>
-          <strong>PNG</strong> with transparency for use on any background. <strong>SVG</strong> for vector
-          triangle masks in design applications.
+          Border effects outline the triangle edges clearly. Drop shadows create a floating effect. A gradient background that matches your brand colors adds a polished finish. Export as PNG with transparency or as SVG for a vector triangle mask.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -603,19 +508,19 @@ export const POSTS: BlogPost[] = [
           </a>
         </p>
 
-        <h2>Tips for Perfect Triangle Crops</h2>
+        <h2>Triangle Crop Tips</h2>
         <ul>
-          <li><strong>Keep subjects in the upper half</strong> — the triangle is widest at the top</li>
-          <li><strong>Use landscape photos</strong> — align the horizon with the triangle base for neat results</li>
-          <li><strong>Bold borders</strong> — a thick border emphasizes the triangular silhouette</li>
-          <li><strong>Pair with circle crops</strong> — circles and triangles create dynamic contrast in layouts</li>
+          <li><strong>Subjects in the upper half</strong> look best — the triangle is widest at the top</li>
+          <li><strong>Horizon alignment</strong> — match the photo's horizon with the triangle base for clean geometry</li>
+          <li><strong>Bold borders</strong> emphasize the triangular silhouette</li>
+          <li><strong>Pair with circle crops</strong> for dynamic contrast in layouts</li>
         </ul>
 
         <h2>Related Guides</h2>
         <ul>
           <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
           <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
-          <li><a href="/shapes/triangle">Triangle Image Cropper</a> — dedicated triangle tool</li>
+          <li><a href="/shapes/triangle">Triangle Image Cropper</a> — dedicated tool</li>
         </ul>
       </>
     ),
@@ -623,55 +528,35 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-to-diamond',
     title: 'How to Crop an Image into a Diamond — Free Online Tool',
-    desc: 'Learn how to crop any photo into a diamond shape. Perfect for elegant designs, jewelry logos, and sophisticated branding.',
+    desc: 'Crop any photo into a diamond shape for elegant designs, luxury logos, wedding content, and premium branding.',
     date: 'May 5, 2026',
     readTime: '3 min read',
     shapeId: 'diamond',
     content: (
       <>
         <p>
-          Diamond-shaped images add elegance and sophistication to any design. Whether you're creating a luxury brand
-          profile, an engagement announcement, or elegant social media graphics, cropping a photo into a diamond shape
-          makes it stand out. Our <a href="/editor">free online editor</a> handles it instantly — no uploads required.
+          Diamond-shaped images create a sense of premium quality. Use them for jewelry brand profiles, engagement announcements, luxury product photography, and wedding content. This
+          <a href="/editor">free online editor</a> crops images into diamond shapes in your browser.
         </p>
 
-        <h2>Why Diamond Crops Shine</h2>
+        <h2>Using Diamond Crops for Premium Branding</h2>
         <p>
-          The diamond shape naturally draws the eye to the center and creates a sense of premium quality. It's
-          an excellent choice for jewelry brands, luxury product photography, wedding content, and upscale
-          profile pictures where you want to convey refinement.
+          The diamond shape naturally draws the eye to the center and signals refinement. Here are specific uses:
         </p>
+        <ul>
+          <li><strong>Jewelry brand logos:</strong> The diamond silhouette reinforces the product category visually</li>
+          <li><strong>Luxury product photos:</strong> A diamond frame suggests exclusivity and high quality</li>
+          <li><strong>Wedding invitations:</strong> Diamond-shaped engagement photos add elegance to save-the-dates</li>
+          <li><strong>Upscale profile pictures:</strong> For executives in luxury industries, a diamond frame signals sophistication</li>
+          <li><strong>Award certificates:</strong> Diamond-shaped badges convey achievement and prestige</li>
+        </ul>
 
-        <h2>How to Crop a Photo into a Diamond (Step by Step)</h2>
-
-        <h3>Step 1: Upload Your Image</h3>
+        <h2>Crop a Photo into a Diamond</h2>
         <p>
-          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. Standard formats
-          supported. Drag and drop for convenience.
+          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. Click Diamond in the shapes panel. Your image transforms into a rotated square. Center your subject carefully. The diamond is narrow at the top and bottom points, so scale to ensure faces or key elements fit within the wider middle section.
         </p>
-
-        <h3>Step 2: Select the Diamond Mask</h3>
         <p>
-          Click <strong>Diamond</strong> in the shapes panel. Your image instantly transforms into a rotated
-          square — a classic diamond shape. Alternatively, try the Rhombus or Kite variations in the Geometric category.
-        </p>
-
-        <h3>Step 3: Position and Scale</h3>
-        <p>
-          Center your subject carefully — the diamond is narrow at the top and bottom points. Scale to ensure
-          faces or key elements fit within the wider middle section.
-        </p>
-
-        <h3>Step 4: Add Effects</h3>
-        <p>
-          A thin gold or silver border enhances the diamond aesthetic. Glow effects add a gem-like radiance.
-          Drop shadows help the diamond shape stand out clearly.
-        </p>
-
-        <h3>Step 5: Export</h3>
-        <p>
-          <strong>PNG</strong> with transparency lets the diamond float on any background. <strong>SVG</strong>
-          export preserves the diamond mask as a clean vector.
+          A thin gold or silver border enhances the diamond aesthetic. Glow effects add a gem-like radiance. Drop shadows help the diamond shape stand out. Export as PNG with transparency or SVG for a vector diamond mask.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -680,19 +565,19 @@ export const POSTS: BlogPost[] = [
           </a>
         </p>
 
-        <h2>Tips for Perfect Diamond Crops</h2>
+        <h2>Diamond Crop Tips</h2>
         <ul>
-          <li><strong>Center faces carefully</strong> — diamond points at top and bottom make positioning crucial</li>
-          <li><strong>Gold borders</strong> — reinforce the diamond jewelry aesthetic</li>
-          <li><strong>Square images</strong> — fit naturally inside the diamond shape</li>
-          <li><strong>Transparent backgrounds</strong> — essential for the diamond to float elegantly</li>
+          <li><strong>Center faces carefully</strong> — diamond points at top and bottom require precise positioning</li>
+          <li><strong>Gold borders</strong> reinforce the diamond jewelry aesthetic</li>
+          <li><strong>Square images</strong> fit naturally inside the diamond shape</li>
+          <li><strong>Transparent backgrounds</strong> let the diamond float elegantly on any surface</li>
         </ul>
 
         <h2>Related Guides</h2>
         <ul>
           <li><a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a></li>
           <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
-          <li><a href="/shapes/diamond">Diamond Image Cropper</a> — dedicated diamond tool</li>
+          <li><a href="/shapes/diamond">Diamond Image Cropper</a> — dedicated tool</li>
         </ul>
       </>
     ),
