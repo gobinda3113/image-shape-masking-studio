@@ -57,7 +57,7 @@ export function BlogPostPage({ slug }: Props) {
           logo: { '@type': 'ImageObject', url: 'https://changeimageshape.com/favicon-192x192.png' },
         },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: 'https://changeimageshape.com/og-image.png',
+        image: 'https://changeimageshape.com/og-image.webp',
         inLanguage: 'en-US',
       });
       document.head.appendChild(script);

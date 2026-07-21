@@ -9,7 +9,7 @@ const DIST = join(import.meta.dirname, '..', 'dist');
 const PUBLIC = join(import.meta.dirname, '..', 'public');
 const BASE = 'https://changeimageshape.com';
 const today = new Date().toISOString().slice(0, 10);
-const ogImage = `${BASE}/og-image.png`;
+const ogImage = `${BASE}/og-image.webp`;
 
 // Dynamically read use-case slugs from source
 import { USE_CASE_PAGES } from '../src/pages/usecases/data.ts';

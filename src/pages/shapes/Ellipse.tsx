@@ -21,7 +21,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
         "@type": "WebPage",
         "name": "Crop Image to Ellipse",
         "description": "Free online tool to crop images into horizontal ellipse (oval) shapes",
-        "image": "https://changeimageshape.com/og-image.png?v=3",
+        "image": "https://changeimageshape.com/og-image.webp?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },

@@ -21,7 +21,7 @@ export function CircleShapePage({ onNavigate }: Props) {
         "@type": "WebPage",
         "name": "Circle Image — Free Online Tool",
         "description": "Free online circle image tool — crop any photo into a perfect circle",
-        "image": "https://changeimageshape.com/og-image.png?v=3",
+        "image": "https://changeimageshape.com/og-image.webp?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },

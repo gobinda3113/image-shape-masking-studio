@@ -21,7 +21,7 @@ export function StarShapePage({ onNavigate }: Props) {
         "@type": "WebPage",
         "name": "Star Shape Image Editor",
         "description": "Free tool to crop images into star shapes",
-        "image": "https://changeimageshape.com/og-image.png?v=3",
+        "image": "https://changeimageshape.com/og-image.webp?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
           { "@type": "ListItem", "position": 2, "name": "Shapes", "item": "https://changeimageshape.com/shapes" },

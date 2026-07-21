@@ -24,7 +24,7 @@ export function TutorialPage({ slug }: Props) {
           "@type": "TechArticle",
           "headline": tutorial.title,
           "description": tutorial.desc,
-          "image": "https://changeimageshape.com/og-image.png?v=3",
+          "image": "https://changeimageshape.com/og-image.webp?v=3",
           "proficiencyLevel": tutorial.level,
           "timeRequired": tutorial.time,
           "author": {
