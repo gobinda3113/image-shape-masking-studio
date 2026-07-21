@@ -64,7 +64,7 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <img src="/rounded-square.webp" alt="Crop image into a rounded square shape - free online tool" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
+              <img src="/rounded-square-small.webp" srcSet="/rounded-square-small.webp 300w, /rounded-square.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a rounded square shape - free online tool" style={{ objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=roundedSquare" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=roundedSquare')}>

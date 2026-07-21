@@ -62,7 +62,7 @@ export function StarShapePage({ onNavigate }: Props) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-warning)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <img src="/star.webp" alt="Crop image into a star shape - free online tool" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
+              <img src="/star-small.webp" srcSet="/star-small.webp 300w, /star.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a star shape - free online tool" style={{ objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=star" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=star')}>

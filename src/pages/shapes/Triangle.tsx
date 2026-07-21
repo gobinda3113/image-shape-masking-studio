@@ -62,7 +62,7 @@ export function TriangleShapePage({ onNavigate }: Props) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-success)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <img src="/triangle.webp" alt="Crop image into a triangle shape - free online tool" style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
+              <img src="/triangle-small.webp" srcSet="/triangle-small.webp 300w, /triangle.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a triangle shape - free online tool" style={{ objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor?shape=triangle" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor?shape=triangle')}>
