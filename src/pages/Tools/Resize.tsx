@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { showToast, useMediaQuery } from '../../hooks';
 import { UploadIcon, DownloadIcon, CloseIcon } from '../../Icons';
 import {
-  loadImageBlob, compressPng, encodeJpegWasm, encodeWebpWasm, triggerDownload, formatBytes, MAX_FILE_SIZE,
+  loadImageBlob, compressPng, triggerDownload, formatBytes, MAX_FILE_SIZE,
 } from '../../image-utils';
 
 interface Props { onNavigate: (r: string) => void; }
@@ -125,7 +125,7 @@ export function ResizePage({ onNavigate }: Props) {
     ctx.drawImage(img, dx, dy, drawW, drawH);
 
     if (format === 'png') return compressPng(canvas, 100, true);
-    if (format === 'jpeg') return encodeJpegWasm(canvas, 92);
+    if (format === 'jpeg') return new Promise<Blob | null>(res => canvas.toBlob(b => res(b), 'image/jpeg', 0.92));
     if (format === 'svg') {
       const pngBlob = await compressPng(canvas, 100, true);
       if (!pngBlob) return null;
@@ -136,7 +136,7 @@ export function ResizePage({ onNavigate }: Props) {
 </svg>`;
       return new Blob([svg], { type: 'image/svg+xml' });
     }
-    return encodeWebpWasm(canvas, 90);
+    return new Promise<Blob | null>(res => canvas.toBlob(b => res(b), 'image/webp', 0.9));
   }, [img, width, height, format, naturalW, naturalH, originalFormat, originalBlob]);
 
   // Update preview when dimensions/format change

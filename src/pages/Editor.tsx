@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SHAPES, SHAPE_CATEGORIES, getShapeById, generateBlobPath, type CategoryName } from '../shapes';
 import { showToast, useMediaQuery, useDebouncedCallback } from '../hooks';
-import { loadImage, compressPng, encodeJpegWasm, encodeWebpWasm, triggerDownload, formatBytes } from '../image-utils';
+import { loadImage, compressPng, triggerDownload, formatBytes } from '../image-utils';
 import { useEncodeWorker } from '../useEncodeWorker';
 import { useEditorHistory } from '../useEditorHistory';
 import {
@@ -677,15 +677,14 @@ export function EditorPage() {
       ext = 'svg';
       mime = 'image/svg+xml';
     } else if (exportFormat === 'jpeg') {
-      // Use WASM MozJPEG via worker for best quality
       const quality = Math.round(effectiveQuality(exportQuality));
       blob = await workerEncode(canvas, 'jpeg', quality, false)
-        .catch(() => encodeJpegWasm(canvas, quality));
+        .catch(() => new Promise<Blob | null>(res => canvas.toBlob(b => res(b), 'image/jpeg', quality / 100)));
       ext = 'jpg'; mime = 'image/jpeg';
     } else if (exportFormat === 'webp') {
       const quality = Math.round(effectiveQuality(exportQuality));
       blob = await workerEncode(canvas, 'webp', quality, false)
-        .catch(() => encodeWebpWasm(canvas, quality));
+        .catch(() => new Promise<Blob | null>(res => canvas.toBlob(b => res(b), 'image/webp', quality / 100)));
       ext = 'webp'; mime = 'image/webp';
     } else {
       // PNG
@@ -881,11 +880,11 @@ export function EditorPage() {
           ext = 'svg';
         } else if (exportFormat === 'jpeg') {
           const quality = Math.round(effectiveQuality(exportQuality));
-          blob = await workerEncode(tmp, 'jpeg', quality, false).catch(() => encodeJpegWasm(tmp, quality));
+          blob = await workerEncode(tmp, 'jpeg', quality, false).catch(() => new Promise<Blob | null>(res => tmp.toBlob(b => res(b), 'image/jpeg', quality / 100)));
           ext = 'jpg';
         } else if (exportFormat === 'webp') {
           const quality = Math.round(effectiveQuality(exportQuality));
-          blob = await workerEncode(tmp, 'webp', quality, false).catch(() => encodeWebpWasm(tmp, quality));
+          blob = await workerEncode(tmp, 'webp', quality, false).catch(() => new Promise<Blob | null>(res => tmp.toBlob(b => res(b), 'image/webp', quality / 100)));
           ext = 'webp';
         } else {
           const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);

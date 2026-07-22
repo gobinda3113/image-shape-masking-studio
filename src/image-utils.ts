@@ -52,42 +52,6 @@ export async function compressPng(canvas: HTMLCanvasElement, quality: number, pr
   return new Promise(res => tmp.toBlob(b => res(b), 'image/png'));
 }
 
-/**
- * Encode a canvas to JPEG using the MozJPEG WASM encoder for superior quality.
- * Falls back to canvas.toBlob() if WASM is unavailable.
- * Quality is 0-100.
- */
-export async function encodeJpegWasm(canvas: HTMLCanvasElement, quality: number): Promise<Blob | null> {
-  try {
-    const { encode } = await import('@jsquash/jpeg');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('no ctx');
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const buf = await encode(imageData, { quality });
-    return new Blob([buf], { type: 'image/jpeg' });
-  } catch {
-    return new Promise(res => canvas.toBlob(b => res(b), 'image/jpeg', quality / 100));
-  }
-}
-
-/**
- * Encode a canvas to WebP using the libwebp WASM encoder.
- * Falls back to canvas.toBlob() if WASM is unavailable.
- * Quality is 0-100.
- */
-export async function encodeWebpWasm(canvas: HTMLCanvasElement, quality: number): Promise<Blob | null> {
-  try {
-    const { encode } = await import('@jsquash/webp');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('no ctx');
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const buf = await encode(imageData, { quality });
-    return new Blob([buf], { type: 'image/webp' });
-  } catch {
-    return new Promise(res => canvas.toBlob(b => res(b), 'image/webp', quality / 100));
-  }
-}
-
 /** Trigger a browser download for a Blob. */
 export function triggerDownload(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);

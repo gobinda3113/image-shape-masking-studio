@@ -12,16 +12,12 @@ export default defineConfig({
     format: 'es',
   },
   build: {
-    modulePreload: false,
     sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           jszip: ['jszip'],
-          // Keep WASM codec chunks separate so they're loaded on-demand
-          'codec-jpeg': ['@jsquash/jpeg'],
-          'codec-webp': ['@jsquash/webp'],
         },
       },
     },
