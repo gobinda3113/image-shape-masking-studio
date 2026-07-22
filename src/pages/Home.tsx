@@ -30,12 +30,22 @@ export function HomePage({ onNavigate }: Props) {
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const carouselIdx = useRef(0);
   const realTotal = FEATURE_CARDS.length;
+  const cardStepRef = useRef(300);
 
-  const getCardStep = useCallback(() => {
+  const updateCardStep = useCallback(() => {
     const track = trackRef.current;
-    if (!track || !track.children.length) return 300;
-    return (track.children[0] as HTMLElement).offsetWidth + 16;
+    if (!track || !track.children.length) return;
+    cardStepRef.current = (track.children[0] as HTMLElement).offsetWidth + 16;
   }, []);
+
+  useEffect(() => {
+    updateCardStep();
+    const onResize = () => updateCardStep();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [updateCardStep]);
+
+  const getCardStep = useCallback(() => cardStepRef.current, []);
 
   const goToCard = useCallback((realIdx: number, smooth = true) => {
     const track = trackRef.current;
@@ -221,7 +231,7 @@ All processing stays on your device.
                 onClick={(e) => nav(e, `/shapes/${s.id}`)}
                 aria-label={`${s.name} shape`}
               >
-                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}-small.webp`} srcSet={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}-small.webp 300w, /${['circle','square','rounded-square','heart','star','hexagon'][i]}.webp 2048w`} sizes="(max-width:560px) 80px, 140px" width="140" height="140" alt={`Crop ${s.name} shape image - free online tool`} style={{ width:'70%', height:'70%', objectFit:'contain' }} />
+                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}-small.webp`} srcSet={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}-small.webp 300w`} sizes="(max-width:560px) 80px, 140px" width="140" height="140" alt={`Crop ${s.name} shape image - free online tool`} style={{ width:'70%', height:'70%', objectFit:'contain' }} />
               </a>
             ))}
           </div>
