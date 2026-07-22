@@ -30,6 +30,25 @@ export function StarShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'star-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'star-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -43,7 +62,9 @@ export function StarShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "Can I choose how many points the star has?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor includes 8 star variations: 4, 5, 6, 7, 8, 10, 12, and 16 points. The 5-point star is the default. More points create a more detailed silhouette — 4-point stars look like diamonds while 16-point stars resemble starbursts." } },
           { "@type": "Question", "name": "What's the best use for a star-shaped image?", "acceptedAnswer": { "@type": "Answer", "text": "Star crops work great for Instagram story highlights, award badges, achievement certificates, holiday content, and children's projects. The star shape naturally signals celebration and excellence." } },
           { "@type": "Question", "name": "Can I export a star image with a transparent background?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the Transparent background and export as PNG or WebP. The areas between the star points will be fully transparent, which is essential for clean overlays on any background color." } },
-          { "@type": "Question", "name": "What border color works best with star crops?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and yellow borders enhance the star aesthetic naturally. For award badges, metallic gold works well. For holiday content, red or silver borders complement the star shape. White borders create a clean, modern look." } },
+          { "@type": "Question", "name": "What border color works best with star crops?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and yellow borders pair naturally with star crops. For award badges, metallic gold works well. For holiday content, red or silver borders complement the star shape. White borders create a clean, modern look." } },
+          { "@type": "Question", "name": "Can I use star images for Instagram story highlights?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Star-shaped images work well as Instagram story highlight covers. Export at 180x180 px as a PNG with transparency. Use a 5-point star for a classic icon look or a 4-point star for a more minimalist highlight cover." } },
+          { "@type": "Question", "name": "What file format should I use for star-shaped profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is best so the star points float over any background. For web use, WebP offers smaller file sizes with the same transparency. Avoid JPEG since it does not support transparency and will fill the area between star points with white." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -57,8 +78,12 @@ export function StarShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Star Shaped Photo: Free Star Crop Tool</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop your photos into star shapes. Works for highlights, badges, stickers, and social media content.
+            Crop your photos into star shapes with 8 point variations. Use star crops for award badges, achievement certificates, Instagram story highlights, and holiday content. The 5-point star is the classic choice for recognition graphics, while 4-point and 6-point stars create subtler decorative frames. Everything runs in your browser.
           </p>
+
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-warning)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
@@ -71,11 +96,11 @@ export function StarShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Star Shape Editor — How It Works</h2>
+          <h2>Star Shape Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong> — drag & drop or browse any photo; JPG, PNG, WebP, or GIF</li>
-             <li><strong>Pick a point count and position</strong> — choose from 5-point (default), 4, 6, 7, 8, 10, 12, or 16 points; drag to center your subject, scale to fill, and rotate for alignment</li>
-             <li><strong>Export with transparent background</strong> — PNG keeps the star points floating cleanly on any surface; WebP for web use; SVG preserves the star as a vector</li>
+             <li><strong>Upload your image</strong>. Drag & drop or browse any photo. Supports JPG, PNG, WebP, and GIF.</li>
+             <li><strong>Pick a point count and position</strong>. Choose from 5-point (default), 4, 6, 7, 8, 10, 12, or 16 points. Drag to center your subject, scale to fill, and rotate for alignment.</li>
+             <li><strong>Export with transparent background</strong>. PNG keeps the star points floating cleanly on any surface. WebP for web use. SVG preserves the star as a vector.</li>
            </ol>
 
           <h2>Use Cases for Star Shaped Images</h2>
@@ -124,11 +149,20 @@ export function StarShapePage({ onNavigate }: Props) {
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>8 point variations from classic 5-point to dramatic 16-point starburst</li>
-            <li>Gold and yellow borders enhance the celebratory star aesthetic for awards and badges</li>
-            <li>Transparent areas between star points are essential for clean overlays on any background</li>
-            <li>Glow effect makes the star shape pop against dark backgrounds for holiday content</li>
+            <li>Gold and yellow borders pair naturally with star crops for award badges and recognition graphics</li>
+            <li>Transparent areas between star points let the icon sit cleanly on any background color</li>
+            <li>Glow effect makes the star shape pop against dark backgrounds for holiday and celebration content</li>
             <li>100% free, no limits, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/star" />
         </div>

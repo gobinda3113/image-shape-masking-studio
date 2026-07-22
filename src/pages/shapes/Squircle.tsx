@@ -30,6 +30,25 @@ export function SquircleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'squircle-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'squircle-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -44,6 +63,8 @@ export function SquircleShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "What size should I export a squircle for iOS app icons?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 1024×1024 px as a transparent PNG. Apple applies its own squircle mask overlay, so uploading a pre-masked squircle at the right resolution gives you full control over the final appearance." } },
           { "@type": "Question", "name": "Can I use a squircle for Android adaptive icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Android adaptive icons use a squircle-like shape as one of the available mask options. Export at 512×512 px with transparency and the platform will apply its own masking layer." } },
           { "@type": "Question", "name": "Does the squircle shape work for web profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Many modern websites and web apps use squircle-shaped profile pictures for a contemporary look. Export as a 400×400 px PNG with transparency and apply CSS border-radius: 30% for a similar effect on the web." } },
+          { "@type": "Question", "name": "What's the best way to export a squircle for web use?", "acceptedAnswer": { "@type": "Answer", "text": "Export as WebP at 400×400 px for the best balance of quality and file size. WebP compression handles the continuous squircle curve efficiently. For maximum compatibility, export as PNG with transparency." } },
+          { "@type": "Question", "name": "What is the best resolution for squircle app icons?", "acceptedAnswer": { "@type": "Answer", "text": "For iOS App Store, export at 1024x1024 px. For Android, export at 512x512 px for adaptive icons. For web PWA icons, 192x192 px and 512x512 px cover all device sizes. Always export as PNG with transparency for maximum compatibility." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -60,6 +81,10 @@ export function SquircleShapePage({ onNavigate }: Props) {
             Crop photos into squircle shapes with this free online tool. The squircle blends the structure of a square with the softness of a circle. All processing stays on your device.
           </p>
 
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img src="/squircle-small.webp" srcSet="/squircle-small.webp 300w, /squircle.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a squircle shape - free online tool" style={{ objectFit: 'contain' }} />
@@ -71,11 +96,11 @@ export function SquircleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Squircle Editor — How It Works</h2>
+          <h2>Squircle Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong> — drag & drop any photo onto the canvas; all standard image formats supported</li>
-             <li><strong>Position within the continuous curve</strong> — the squircle uses a super-ellipse with no visible corner joints; drag to center your subject, scale to control the fill, and rotate for the perfect composition</li>
-             <li><strong>Export for app stores</strong> — download as transparent PNG at 1024×1024 px (iOS) or 512×512 px (Google Play); WebP for web use; SVG preserves the squircle as a vector for design systems</li>
+             <li><strong>Upload your image</strong>. Drag & drop any photo onto the canvas. All standard image formats supported.</li>
+             <li><strong>Position within the continuous curve</strong>. The squircle uses a super-ellipse with no visible corner joints. Drag to center your subject, scale to control the fill, and rotate for the perfect composition.</li>
+             <li><strong>Export for app stores</strong>. Download as transparent PNG at 1024×1024 px (iOS) or 512×512 px (Google Play). WebP for web use. SVG preserves the squircle as a vector for design systems.</li>
            </ol>
 
           <h2>Use Cases for Squircle Images</h2>
@@ -128,6 +153,15 @@ identities and UI elements.
             <li>CSS border-radius: 30% approximates the squircle shape for web UI implementations</li>
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/squircle" />
         </div>

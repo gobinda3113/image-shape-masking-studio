@@ -66,7 +66,7 @@ export function AboutPage() {
                 processing happens in your browser, works offline after the initial load, and collects no data.
               </p>
               <p>
-Every shape mask, every adjustment, every export — all happens in your browser, between you
+Every shape mask, every adjustment, every export happens in your browser, between you
 and your device. Nothing leaves. No analytics. No tracking. No accounts.
               </p>
 
@@ -87,8 +87,10 @@ and your device. Nothing leaves. No analytics. No tracking. No accounts.
               <div style={{ flex: 1, minWidth: 200 }}>
                 <h2 style={{ fontSize: 22, marginBottom: 12 }}>Built by Gobinda</h2>
                 <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-                  Change Image Shape was built by <strong>Gobinda Adhikari</strong>, a fullstack developer based in Nepal. He specializes in building
-                  complete, privacy-first web applications from the ground up.
+                  Change Image Shape was built by <strong>Gobinda Adhikari</strong>, a fullstack developer based in Nepal with over 3 years of experience building production web applications. He focuses on creating tools that respect user privacy and work entirely in the browser.
+                </p>
+                <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
+                  Gobinda works across the full stack: React, TypeScript, Node.js, and Python. He has built e-commerce platforms and real-time collaboration tools. Change Image Shape is his most popular open-source project, serving thousands of monthly users who need browser-based image masking.
                 </p>
                 <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
                   This tool crops images into shapes while keeping user data private.
@@ -99,9 +101,22 @@ and your device. Nothing leaves. No analytics. No tracking. No accounts.
                 <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
                   More of Gobinda's work at
                   <a href="https://gobindaadhikari.com.np/" target="_blank" rel="noopener noreferrer"> gobindaadhikari.com.np</a>.
+                  Connect on <a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  {' or '}
+                  <a href="https://www.linkedin.com/in/gobinda-adhikari-1896b2247/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
                 </p>
               </div>
             </div>
+          </div>
+
+          <div style={{ marginTop: 32, padding: 32, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, maxWidth: 720 }}>
+            <h2 style={{ fontSize: 22, marginBottom: 12 }}>Why I Built This</h2>
+            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+              I needed a way to crop photos into shapes without uploading them to a third-party server. Every online image editor I found sent my files to a cloud server, which meant I could not use them for client work with sensitive content. So I built a shape masking tool that runs entirely in the browser using the Canvas API. No uploads, no accounts, and no data leaves your device.
+            </p>
+            <p className="text-muted" style={{ fontSize: 15, lineHeight: 1.7, marginTop: 12, marginBottom: 0 }}>
+              The project started as a simple circle crop tool and grew into a library of 50+ shape masks with effects and batch export. Every feature was added because someone asked for it or because I needed it myself. That is still how the roadmap works today.
+            </p>
           </div>
 
           <div style={{ marginTop: 32, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, maxWidth: 720 }}>

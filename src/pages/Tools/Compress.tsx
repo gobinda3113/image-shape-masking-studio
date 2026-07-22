@@ -448,6 +448,16 @@ export function CompressPage({ onNavigate }: Props) {
             at 100 quality keeps text and edges perfectly sharp.
           </p>
 
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Format-Specific Compression Tips</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            Each format handles compression differently. Here is how to get the best results from each one:
+          </p>
+          <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
+             <li><strong style={{ color: 'var(--color-text)' }}>JPEG</strong> — best for photos with smooth gradients. Quality 70 preserves most detail while cutting file size by 60-80%. Avoid going below quality 30, which introduces visible block artifacts.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>WebP</strong> — ideal for web use. Quality 75 matches JPEG quality 85 at roughly half the file size. Chrome, Firefox, Edge, and Safari all support WebP as of 2025.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>PNG</strong> — use for screenshots, logos, and images with text. PNG uses lossless compression, so lowering quality has less effect. For flat-color graphics, PNG often beats JPEG and WebP in file size.</li>
+           </ul>
+
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Frequently Asked Questions</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {[
@@ -455,6 +465,7 @@ export function CompressPage({ onNavigate }: Props) {
               { q: 'Does my image get uploaded to a server?', a: 'No. Everything runs in your browser using the HTML5 Canvas API. Your image never leaves your device.' },
               { q: 'Which format gives the smallest file size?', a: 'WebP produces the smallest files for photos while keeping quality high. JPEG is the most compatible option for social media and email.' },
               { q: 'Can I compress a PNG without losing the transparent background?', a: 'Yes — select PNG or WebP as the output format. Both preserve transparency. JPEG removes transparency and replaces it with a white background.' },
+              { q: 'What quality setting should I use for email attachments?', a: 'For email attachments, aim for 100-200 KB per image. Set quality to 60-75 for JPEG or 50-65 for WebP. Most email clients display images up to 1200 px wide. Resize to 1200 px on the longest side before compressing.' },
             ].map(({ q, a }) => (
               <div key={q} style={{ padding: '16px 20px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12 }}>
                 <p style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>{q}</p>

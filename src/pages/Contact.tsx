@@ -76,6 +76,9 @@ export function ContactPage() {
             <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>
               Have a suggestion in mind? We'd love to hear about it.
             </p>
+            <p style={{ fontSize: 14, marginTop: 16, color: 'var(--color-text-muted)' }}>
+              Or email directly: <a href="mailto:gobinda3113@gmail.com" style={{ color: 'var(--color-accent)', fontWeight: 500 }}>gobinda3113@gmail.com</a>
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} style={{ maxWidth: 600, margin: '0 auto' }}>

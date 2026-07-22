@@ -30,6 +30,25 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'rounded-square-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'rounded-square-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -44,6 +63,8 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "What's the difference between a rounded square and a squircle?", "acceptedAnswer": { "@type": "Answer", "text": "A rounded square has straight edges with quarter-circle corners. A squircle uses continuous curvature across the entire perimeter. The rounded square keeps more of the square's original shape while softening the corners." } },
           { "@type": "Question", "name": "What size should I use for iOS app icons?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 1024×1024 px as a PNG with transparency. iOS applies its own rounded square mask overlay, so uploading at the full resolution gives you control over the final look on all device sizes." } },
           { "@type": "Question", "name": "Can I use rounded square images for PWA icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Progressive web apps commonly use rounded square icons at 192×192 px and 512×512 px. Export with transparency and the platform will display the rounded corners correctly." } },
+          { "@type": "Question", "name": "What border style works best with rounded square crops?", "acceptedAnswer": { "@type": "Answer", "text": "A thin border (2-4 px) in a contrasting color defines the rounded square edges clearly. White borders on dark images and dark borders on light images both work well. For app icons, consider a gradient border that matches your brand colors." } },
+          { "@type": "Question", "name": "Can I use rounded square images for Android adaptive icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Android adaptive icons use a rounded square as the default mask shape. Export your image as a transparent PNG at 512x512 px with the subject centered. Android will apply its own masking layer on top, so the rounded corners will align with the platform standard." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -62,6 +83,10 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             All processing stays on your device.
           </p>
 
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img src="/rounded-square-small.webp" srcSet="/rounded-square-small.webp 300w, /rounded-square.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a rounded square shape - free online tool" style={{ objectFit: 'contain' }} />
@@ -73,11 +98,11 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Rounded Square Crop Tool — How It Works</h2>
+          <h2>Rounded Square Crop Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your photo</strong> — drag & drop or click to browse; JPG, PNG, WebP, and GIF all supported</li>
-             <li><strong>Position in the soft-corner frame</strong> — the mask uses a 20% corner radius matching iOS guidelines; drag to center your subject, use the scale slider to zoom, and rotate for alignment — the preview updates live</li>
-             <li><strong>Export at platform sizes</strong> — download as transparent PNG at 1024×1024 px for iOS App Store or 512×512 px for Google Play; WebP for web-optimized delivery; SVG for design system imports</li>
+             <li><strong>Upload your photo</strong>. Drag & drop or click to browse. JPG, PNG, WebP, and GIF all supported.</li>
+             <li><strong>Position in the soft-corner frame</strong>. The mask uses a 20% corner radius matching iOS guidelines. Drag to center your subject, use the scale slider to zoom, and rotate for alignment. The preview updates live.</li>
+             <li><strong>Export at platform sizes</strong>. Download as transparent PNG at 1024×1024 px for iOS App Store or 512×512 px for Google Play. WebP for web-optimized delivery. SVG for design system imports.</li>
            </ol>
 
           <h2>Use Cases for Rounded Square Images</h2>
@@ -159,6 +184,15 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             <li>Transparent PNG export for app icon submissions where the platform applies its own background</li>
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/rounded-square" />
         </div>

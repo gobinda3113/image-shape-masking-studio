@@ -30,6 +30,25 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'vertical-rectangle-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'vertical-rectangle-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -44,6 +63,8 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "Can I crop a horizontal photo into a vertical rectangle?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upload any photo and the vertical rectangle mask clips your image. Use the Scale and Position controls to choose which part of the image shows. For horizontal source images, you may want to add a background color or gradient to fill the empty areas." } },
           { "@type": "Question", "name": "What size should I use for fashion product photos?", "acceptedAnswer": { "@type": "Answer", "text": "Fashion product photos on Etsy and Shopify typically use 4:5 aspect ratio (1000×1250 px or 2000×2500 px). This vertical format shows full outfits naturally and performs well on mobile shopping apps." } },
           { "@type": "Question", "name": "Does the vertical rectangle crop work for TikTok thumbnails?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. TikTok video covers use a 9:16 portrait format. Export at 1080×1920 px for the best quality on all devices. The vertical rectangle mask keeps your subject centered." } },
+          { "@type": "Question", "name": "What's the best export format for vertical rectangle images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency works well for mobile banners and app splash screens. JPEG at high quality is best for Instagram Stories and TikTok covers where file size matters. WebP offers the best compression for web-based portrait displays." } },
+          { "@type": "Question", "name": "What orientation works best for vertical rectangle photos?", "acceptedAnswer": { "@type": "Answer", "text": "Portrait-oriented source photos fit the vertical rectangle naturally. Full-body shots, fashion product photos, and mobile photography work best. For best results, match the subject orientation to the vertical frame so there is minimal empty space at the top and bottom." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -61,6 +82,10 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             banners, Instagram stories, and full-length portraits. All processing stays on your device.
           </p>
 
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 140, height: 200, background: 'var(--color-accent)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img src="/vertical-rectangle-small.webp" srcSet="/vertical-rectangle-small.webp 300w, /vertical-rectangle.webp 2048w" sizes="140px" width="140" height="200" alt="Crop image into a vertical rectangle shape - free online tool" style={{ objectFit: 'contain' }} />
@@ -72,11 +97,11 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Vertical Rectangle Crop Tool — How It Works</h2>
+          <h2>Vertical Rectangle Crop Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong> — drag & drop or click to browse; portrait-oriented photos work best</li>
-             <li><strong>Frame within the tall rectangle</strong> — drag to position your subject, use the scale slider to zoom, and rotate for alignment</li>
-             <li><strong>Set dimensions and export</strong> — choose from preset aspect ratios (9:16, 4:5, 3:4) or set custom dimensions; download as PNG, WebP, or JPEG</li>
+             <li><strong>Upload your image</strong>. Drag & drop or click to browse. Portrait-oriented photos work best.</li>
+             <li><strong>Frame within the tall rectangle</strong>. Drag to position your subject, use the scale slider to zoom, and rotate for alignment.</li>
+             <li><strong>Set dimensions and export</strong>. Choose from preset aspect ratios (9:16, 4:5, 3:4) or set custom dimensions. Download as PNG, WebP, or JPEG.</li>
            </ol>
 
           <h2>Use Cases for Vertical Rectangle Images</h2>
@@ -98,7 +123,7 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             the model from head to toe with minimal cropping at the ankles and crown.
           </p>
 
-          <h2>Vertical vs Horizontal Rectangle — When to Use Each</h2>
+          <h2>Vertical vs Horizontal Rectangle: When to Use Each</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Use a vertical rectangle for mobile-first content: Instagram Stories, TikTok
             covers, portrait photography, and mobile ad units. Use a horizontal rectangle
@@ -133,6 +158,15 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             <li>JPEG for social media posts, PNG for product photo quality where detail matters</li>
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/vertical-rectangle" />
         </div>

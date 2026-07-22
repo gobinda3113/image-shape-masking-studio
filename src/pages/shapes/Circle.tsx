@@ -30,6 +30,25 @@ export function CircleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'circle-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'circle-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -44,6 +63,8 @@ export function CircleShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "Can I crop a rectangular photo into a circle without losing content?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the scale slider to zoom out until the important content fits inside the circle. Add a background color or gradient for the areas outside the circle to create a polished composition. The editor also has a background fill option." } },
           { "@type": "Question", "name": "What size should I use for a circular profile picture?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 400×400 px to cover most platforms: Instagram and Twitter display at 320×320 px, LinkedIn at 400×400 px, and Discord at 128×128 px (upload at 512×512 px for Retina). The editor supports custom dimensions up to 4000 px." } },
           { "@type": "Question", "name": "Does the circle crop work for YouTube channel icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. YouTube channel icons are displayed as circles. Export at 800×800 px for the best quality across all devices. Use a centered close-up portrait with a simple background for the most recognizable icon." } },
+          { "@type": "Question", "name": "Can I add a border to my circle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width and any color. A thin white border around a circle creates a classic profile picture look. Dark borders work well for brand logos. Drop shadows add depth for overlaying on cover photos." } },
+          { "@type": "Question", "name": "Can I export a circle image with a solid background color?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the Background option in the editor and choose a solid color or gradient. This is useful when you need a circular image for a presentation slide, social media post, or thumbnail where transparency is not required." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -62,6 +83,10 @@ export function CircleShapePage({ onNavigate }: Props) {
             circular profile pictures, logos, and avatars. Processing stays on your device.
           </p>
 
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img src="/circle-small.webp" srcSet="/circle-small.webp 300w, /circle.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a circle shape - free online tool" style={{ objectFit: 'contain' }} />
@@ -73,11 +98,11 @@ export function CircleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Circle Image Tool — How It Works</h2>
+          <h2>Circle Image Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong> — drag & drop or click to browse; JPG, PNG, WebP, and GIF all supported</li>
-             <li><strong>Position inside the circle</strong> — drag to place your subject at center, use the scale slider to zoom, and rotate for alignment — the preview updates live</li>
-             <li><strong>Export with transparent background</strong> — choose PNG to keep the area around the circle invisible, WebP for web-optimized transparency, or JPEG for solid backgrounds</li>
+              <li><strong>Upload your image</strong>. Drag & drop or click to browse. JPG, PNG, WebP, and GIF all supported.</li>
+              <li><strong>Position inside the circle</strong>. Drag to place your subject at center, use the scale slider to zoom, and rotate for alignment. The preview updates live.</li>
+              <li><strong>Export with transparent background</strong>. Choose PNG to keep the area around the circle invisible. WebP for web-optimized transparency. JPEG for solid backgrounds.</li>
            </ol>
 
           <h2>Use Cases for Circular Images</h2>
@@ -88,7 +113,7 @@ export function CircleShapePage({ onNavigate }: Props) {
             <li><strong>Thumbnails</strong> — circular YouTube and social media thumbnails</li>
           </ul>
 
-          <h2>Square to Circle — Turn Any Square Photo into a Round Image</h2>
+          <h2>Square to Circle: Turn Any Square Photo into a Round Image</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Need to turn a square photo into a circle? The circle crop tool works with any source
             aspect ratio — square images fill the circle naturally without empty space. Upload a square
@@ -151,6 +176,15 @@ export function CircleShapePage({ onNavigate }: Props) {
             <li>White or dark border around the circle edge for a polished profile picture look</li>
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/circle" />
         </div>

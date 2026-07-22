@@ -32,6 +32,25 @@ export function DiamondShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'diamond-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'diamond-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -43,9 +62,11 @@ export function DiamondShapePage({ onNavigate }: Props) {
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "What kind of photos work best with a diamond crop?", "acceptedAnswer": { "@type": "Answer", "text": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom points. Square source images fit naturally inside the diamond. Jewelry and luxury product photos pair well with the diamond shape." } },
-          { "@type": "Question", "name": "What border color complements diamond-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and silver borders enhance the luxury diamond aesthetic. A thin metallic border (2-4 px) combined with a subtle drop shadow creates a premium, gem-like presentation that works well for jewelry branding and wedding content." } },
+          { "@type": "Question", "name": "What border color complements diamond-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and silver borders give diamond-shaped images a premium, gem-like finish. A thin metallic border (2-4 px) combined with a subtle drop shadow creates a polished presentation that works well for jewelry branding and wedding content." } },
           { "@type": "Question", "name": "Can I create different diamond variations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Beyond the classic diamond (rotated square), the editor offers Rhombus, Kite, and Parallelogram variations in the Geometric category. Each creates a slightly different diamond-like shape with unique proportions." } },
           { "@type": "Question", "name": "What's the best export format for diamond images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is essential — the diamond needs to float cleanly without visible bounding boxes. For luxury branding and wedding content, export at the highest available resolution for print-ready quality." } },
+          { "@type": "Question", "name": "Can I use diamond crops for social media profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A diamond crop makes your profile stand out from standard circles and squares. Export at 400×400 px for LinkedIn and Twitter, or 1080×1080 px for Instagram. Use a thin gold border for a premium look on luxury brand profiles." } },
+          { "@type": "Question", "name": "What type of photos look best in a diamond crop?", "acceptedAnswer": { "@type": "Answer", "text": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom. Jewelry and luxury product photos pair naturally with the diamond shape. Square source images fill the diamond without awkward cropping at the points." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -59,8 +80,12 @@ export function DiamondShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Diamond Shape Image: Free Diamond Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop photos into diamond shapes with this free online tool. Works for jewelry branding, wedding content, and premium designs.
+            Crop photos into diamond shapes with this free online tool. The diamond mask creates a luxury aesthetic for jewelry branding, wedding invitations, premium badges, and fashion lookbooks. Its four-pointed silhouette stands out from standard circle and square frames. All processing stays on your device.
           </p>
+
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -75,11 +100,11 @@ export function DiamondShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Diamond Shape Editor — How It Works</h2>
+          <h2>Diamond Shape Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong> — drag & drop onto the canvas; square source images fit the diamond naturally</li>
-             <li><strong>Center in the middle section</strong> — the diamond is narrow at the top and bottom points, so position faces or key elements in the wider center; use scale and drag for precise framing</li>
-             <li><strong>Add a gold or silver border and export</strong> — thin metallic borders enhance the luxury aesthetic; export as transparent PNG for floating on any background, WebP for web, or SVG for vector masking</li>
+             <li><strong>Upload your image</strong>. Drag & drop onto the canvas. Square source images fit the diamond naturally.</li>
+             <li><strong>Center in the middle section</strong>. The diamond is narrow at the top and bottom points. Position faces or key elements in the wider center. Use scale and drag for precise framing.</li>
+             <li><strong>Add a gold or silver border and export</strong>. Thin metallic borders give a premium, gem-like finish. Export as transparent PNG for floating on any background, WebP for web, or SVG for vector masking.</li>
            </ol>
 
           <h2>Use Cases for Diamond Images</h2>
@@ -127,12 +152,21 @@ export function DiamondShapePage({ onNavigate }: Props) {
 
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
-            <li>Narrow top and bottom points require careful centering — position faces in the wider middle</li>
-            <li>Gold and silver borders enhance the luxury diamond aesthetic for jewelry branding</li>
+            <li>Narrow top and bottom points require careful centering. Position faces in the wider middle section.</li>
+            <li>Gold and silver borders give diamond crops a premium, gem-like finish for jewelry branding</li>
             <li>Creates distinctive brand silhouettes that stand out from common circle and square icons</li>
             <li>Pair with drop shadow for a gem-like, premium presentation</li>
             <li>100% free, no hidden costs, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/diamond" />
         </div>

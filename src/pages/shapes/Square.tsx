@@ -30,6 +30,25 @@ export function SquareShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'square-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'square-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -44,6 +63,8 @@ export function SquareShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "Can I crop a rectangular photo into a square without cropping content?", "acceptedAnswer": { "@type": "Answer", "text": "Use the Scale slider to zoom out until your content fits, then add a background color or gradient to fill the empty areas. This is called a square fit picture — the editor handles it with the background fill option." } },
           { "@type": "Question", "name": "What's the best format for Etsy square product photos?", "acceptedAnswer": { "@type": "Answer", "text": "Etsy listing photos need at least 1000×1000 px for the zoom feature. JPEG at 90% quality gives good results with manageable file sizes. Use consistent square crops across all listings for a professional storefront." } },
           { "@type": "Question", "name": "Can I add a white border to my square image?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor's border effect adds a configurable-width border in any color. A thin white border around square images creates a classic Polaroid-style look. Dark borders work well for brand identity graphics." } },
+          { "@type": "Question", "name": "What's the best square size for product listings?", "acceptedAnswer": { "@type": "Answer", "text": "Most e-commerce platforms recommend 2000×2000 px square images. Etsy, Amazon, and Shopify all support this resolution for zoom features. Export as JPEG at 90% quality for fast loading without visible compression artifacts." } },
+          { "@type": "Question", "name": "Can I add rounded corners to a square crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor includes a rounded square mask that softens the corners of your square crop. Adjust the corner radius to your preference. For iOS-style app icons, use the dedicated Rounded Square shape preset which applies a 20% corner radius." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -61,6 +82,10 @@ export function SquareShapePage({ onNavigate }: Props) {
             profile photos, or social media posts. Set exact pixel dimensions for Instagram, Etsy, LinkedIn, and Amazon.
           </p>
 
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img src="/square-small.webp" srcSet="/square-small.webp 300w, /square.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a square shape - free online tool" style={{ objectFit: 'contain' }} />
@@ -72,11 +97,11 @@ export function SquareShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Square Crop Tool — How It Works</h2>
+          <h2>Square Crop Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong> — drag & drop any rectangular or square photo onto the canvas</li>
-             <li><strong>Frame within the square</strong> — drag to reposition, use the scale slider to zoom, and add a solid or gradient background fill for rectangular images that don't naturally fill the 1:1 bounds</li>
-             <li><strong>Set exact dimensions and export</strong> — choose platform presets: 1080×1080 for Instagram, 1000×1000 for Etsy, 400×400 for profile pictures; download as JPEG, PNG, or WebP</li>
+             <li><strong>Upload your image</strong>. Drag & drop any rectangular or square photo onto the canvas.</li>
+             <li><strong>Frame within the square</strong>. Drag to reposition, use the scale slider to zoom, and add a solid or gradient background fill for rectangular images that don't naturally fill the 1:1 bounds.</li>
+             <li><strong>Set exact dimensions and export</strong>. Choose platform presets: 1080×1080 for Instagram, 1000×1000 for Etsy, 400×400 for profile pictures. Download as JPEG, PNG, or WebP.</li>
            </ol>
 
           <h2>Use Cases for Square Images</h2>
@@ -87,7 +112,7 @@ export function SquareShapePage({ onNavigate }: Props) {
             <li><strong>Thumbnails</strong> — square YouTube video thumbnails</li>
           </ul>
 
-          <h2>Tips for Perfect Square Crops — Square Fit Picture Online</h2>
+          <h2>Tips for Perfect Square Crops: Square Fit Picture Online</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Square images are the standard format for social media and e-commerce. When you crop a square
             image, keep your product centered at 70–80% scale for consistent listing thumbnails.
@@ -141,6 +166,15 @@ export function SquareShapePage({ onNavigate }: Props) {
             <li>JPEG at 90%+ quality for e-commerce listing photos where image quality drives sales</li>
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/square" />
         </div>

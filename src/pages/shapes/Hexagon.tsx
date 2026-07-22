@@ -30,6 +30,25 @@ export function HexagonShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'hexagon-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'hexagon-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -44,6 +63,8 @@ export function HexagonShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "Can I switch between flat-top and pointy-top hexagon orientation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the rotation control to switch between flat-top (horizontal edge on top) and pointy-top (corner pointing up) orientations. Flat-top works better for landscape photos, pointy-top for portraits." } },
           { "@type": "Question", "name": "What size should I use for a hexagon badge?", "acceptedAnswer": { "@type": "Answer", "text": "For web badges and team avatars, 300×300 px works well. For print badges, export at 600×600 px or higher. The editor supports custom dimensions up to 4000 px for high-resolution output." } },
           { "@type": "Question", "name": "What export format should I use for hexagon images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is essential for hexagon badges and avatars — the areas outside the six sides need to be invisible. WebP is ideal for web-based gaming avatars. SVG preserves the hexagon mask as a vector for design software." } },
+          { "@type": "Question", "name": "Can I create a honeycomb grid with hexagon crops?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Hexagons tile without gaps, making them ideal for honeycomb layouts. Crop each image at the same scale setting, export as transparent PNGs, then arrange them in a design tool so the flat edges line up. Alternate colors for a checkerboard effect." } },
+          { "@type": "Question", "name": "What orientation works best for hexagon profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "Flat-top hexagons work well for landscape photos and team grids where names sit below the image. Pointy-top hexagons suit portrait photos and gaming avatars. Try both orientations using the rotation control to see which frames your subject better." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -57,8 +78,12 @@ export function HexagonShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Hexagon Shape Image: Free Hexagon Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop photos into hexagon shapes with this free online tool. Works for badges, geometric designs, and modern branding.
+            Crop photos into hexagon shapes with this free online tool. Hexagon crops work well for gaming avatars, tech company profile pictures, honeycomb portfolio grids, and geometric branding. Switch between flat-top and pointy-top orientations to match any layout. All processing stays on your device.
           </p>
+
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-info)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
@@ -71,11 +96,11 @@ export function HexagonShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Hexagon Shape Editor — How It Works</h2>
+          <h2>Hexagon Shape Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong> — drag & drop onto the canvas or click to browse; all standard formats supported</li>
-             <li><strong>Position within the 6-sided mask</strong> — drag to center your subject (the angled edges can crop corners), use the scale slider to control fill, and rotate to switch between flat-top and pointy-top orientation</li>
-             <li><strong>Export as transparent PNG or WebP</strong> — ideal for badges and avatars that sit on colored backgrounds; add a thin 2-3 px border to clearly define the hexagonal edge</li>
+             <li><strong>Upload your image</strong>. Drag & drop onto the canvas or click to browse. All standard formats supported.</li>
+             <li><strong>Position within the 6-sided mask</strong>. Drag to center your subject, use the scale slider to control fill, and rotate to switch between flat-top and pointy-top orientation.</li>
+             <li><strong>Export as transparent PNG or WebP</strong>. Ideal for badges and avatars that sit on colored backgrounds. Add a thin 2-3 px border to define the hexagonal edge.</li>
            </ol>
 
           <h2>Use Cases for Hexagon Images</h2>
@@ -128,6 +153,15 @@ export function HexagonShapePage({ onNavigate }: Props) {
             <li>Ideal for team member badges, gaming avatars, and tech branding</li>
             <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/hexagon" />
         </div>

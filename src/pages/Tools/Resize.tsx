@@ -499,6 +499,18 @@ export function ResizePage({ onNavigate }: Props) {
             <li><strong style={{ color: 'var(--color-text)' }}>Resize once</strong> — repeated JPEG re-saves compound quality loss each time.</li>
           </ul>
 
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize for Specific Platforms</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
+            Each platform has recommended image dimensions for the best display quality:
+          </p>
+          <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
+             <li><strong style={{ color: 'var(--color-text)' }}>Instagram feed</strong> — 1080x1080 px for square, 1080x1350 px for portrait, 1080x566 px for landscape.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>LinkedIn banner</strong> — 1584x396 px. Keep text and logos in the safe zone, which is the center 70% of the image.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>YouTube thumbnail</strong> — 1280x720 px. Bold text and high-contrast subjects work best at this resolution.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>X/Twitter post</strong> — 1600x800 px for single images. The 2:1 ratio prevents unwanted cropping in the timeline.</li>
+             <li><strong style={{ color: 'var(--color-text)' }}>Shopify product</strong> — 2048x2048 px with a square aspect ratio to support the zoom feature.</li>
+           </ul>
+
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Frequently Asked Questions</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {[
@@ -506,6 +518,7 @@ export function ResizePage({ onNavigate }: Props) {
               { q: 'Does my photo get uploaded to a server?', a: 'No. Resizing runs entirely in your browser using the HTML5 Canvas API. Your image stays on your device.' },
               { q: 'Can I resize a PNG without losing the transparent background?', a: 'Yes — choose PNG or WebP as the output format. Both preserve transparency. JPEG does not support transparency.' },
               { q: 'What is the maximum output resolution?', a: 'You can set a custom width or height up to 8000 px. For most use cases, 4000 px gives excellent print-quality results.' },
+              { q: 'Can I resize multiple images at once?', a: 'This tool resizes one image at a time. For batch resizing, desktop image processors handle many files at once. This tool processes each image locally in your browser with zero server uploads.' },
             ].map(({ q, a }) => (
               <div key={q} style={{ padding: '16px 20px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12 }}>
                 <p style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>{q}</p>

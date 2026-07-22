@@ -30,6 +30,25 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'vertical-ellipse-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'vertical-ellipse-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -44,6 +63,8 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
           { "@type": "Question", "name": "What size should I export a vertical ellipse for a profile badge?", "acceptedAnswer": { "@type": "Answer", "text": "For profile badges and forum avatars, 400×500 px or 200×250 px work well. For gaming profiles and membership badges where the oval format is standard, export at 512×640 px for crisp rendering on Retina displays." } },
           { "@type": "Question", "name": "Can I add a border to my vertical ellipse crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. A thin dark border helps define the oval edge against light backgrounds, while a gold or white border adds an elegant frame for profile badges." } },
           { "@type": "Question", "name": "Does the vertical ellipse crop work for printed invitations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export at 300 DPI equivalent resolution using the custom dimensions up to 4000 px. The vertical oval is a classic shape for wedding invitations, save-the-date cards, and formal announcement framing." } },
+          { "@type": "Question", "name": "Can I use vertical ellipse crops for social media avatars?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vertical ellipse avatars stand out from standard circle profiles on platforms like LinkedIn and Twitter. Export at 400×500 px for a distinctive oval profile badge. Add a thin border to define the oval edge clearly against any background." } },
+          { "@type": "Question", "name": "What border style works best for vertical ellipse images?", "acceptedAnswer": { "@type": "Answer", "text": "A thin dark or metallic border defines the vertical oval edge clearly on light backgrounds. Gold borders add an elegant feel for formal badges. White borders create a clean look on dark profile pages. The editor supports adjustable border width and any color." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -61,6 +82,10 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             profile badges, artistic avatars, and elegant design elements. All processing stays on your device.
           </p>
 
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 140, height: 200, background: 'var(--color-accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img src="/vertical-ellipse-small.webp" srcSet="/vertical-ellipse-small.webp 300w, /vertical-ellipse.webp 2048w" sizes="140px" width="140" height="200" alt="Crop image into a vertical ellipse shape - free online tool" style={{ objectFit: 'contain' }} />
@@ -72,11 +97,11 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Vertical Ellipse Crop Tool — How It Works</h2>
+          <h2>Vertical Ellipse Crop Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your photo</strong> — drag & drop or click to browse; portrait-oriented photos work best for the tall oval frame</li>
-             <li><strong>Position inside the oval</strong> — drag to center your subject, use the scale slider to zoom, and rotate for alignment — the preview updates live</li>
-             <li><strong>Export with transparency</strong> — download as transparent PNG to overlay the oval image on any background, or WebP for web use</li>
+             <li><strong>Upload your photo</strong>. Drag & drop or click to browse. Portrait-oriented photos work best for the tall oval frame.</li>
+             <li><strong>Position inside the oval</strong>. Drag to center your subject, use the scale slider to zoom, and rotate for alignment. The preview updates live.</li>
+             <li><strong>Export with transparency</strong>. Download as transparent PNG to overlay the oval image on any background, or WebP for web use.</li>
            </ol>
 
           <h2>Use Cases for Vertical Ellipse Images</h2>
@@ -87,7 +112,7 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             <li><strong>Product Badges</strong> — oval stickers and labels for product packaging and merchandise</li>
           </ul>
 
-          <h2>Ellipse Shapes — Vertical vs Horizontal</h2>
+          <h2>Ellipse Shapes: Vertical vs Horizontal</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             The vertical ellipse (tall oval) is ideal for portrait-oriented images — it frames faces
             and full-body shots naturally since it mirrors the proportions of a portrait photograph.
@@ -141,6 +166,15 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             <li>Export at 300 DPI for print-ready membership cards and official identification badges</li>
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/vertical-ellipse" />
         </div>

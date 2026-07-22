@@ -30,6 +30,25 @@ export function TriangleShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'triangle-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'triangle-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -41,9 +60,11 @@ export function TriangleShapePage({ onNavigate }: Props) {
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "What's the best way to position a face inside a triangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Position faces in the upper-center area where the triangle is widest. The triangle narrows to a point at the bottom, so keep important content in the top half. Use the scale slider to zoom in or out for perfect framing." } },
-          { "@type": "Question", "name": "Can I use triangle crops for logo design?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upward-pointing triangles suggest growth, stability, and forward momentum — making them effective for business logos, tech branding, and creative agency marks. Add a bold border to emphasize the triangular silhouette." } },
+          { "@type": "Question", "name": "Can I use triangle crops for logo design?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upward-pointing triangles suggest growth, stability, and forward momentum. They work well for business logos, tech branding, and creative agency marks. Add a bold border to emphasize the triangular silhouette." } },
           { "@type": "Question", "name": "What background works best with triangle images?", "acceptedAnswer": { "@type": "Answer", "text": "Gradient backgrounds in brand colors create modern, presentation-ready compositions. Solid dark backgrounds make the triangle shape pop. The editor supports solid, gradient, and transparent backgrounds." } },
           { "@type": "Question", "name": "Can I export a triangle image for print?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export as PNG at high resolution (up to 4000 px) for posters, stickers, and printed materials. For 300 DPI print, a 3000×3000 px export gives you a 10×10 inch print-ready triangle image." } },
+          { "@type": "Question", "name": "What type of photos look best in a triangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Landscape photos with strong horizontal lines like horizons or architecture pair well with the triangle's flat base. Portraits work when faces stay in the upper-center. Abstract photos and mountain scenes also complement the triangular shape naturally." } },
+          { "@type": "Question", "name": "Can I add a background gradient to a triangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor has solid and gradient background options. A gradient that matches your brand colors creates a modern, polished look around the triangle. Dark gradients make the triangle shape stand out, while light gradients keep the look minimal." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -57,8 +78,12 @@ export function TriangleShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Triangle Shape Image: Free Triangle Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop photos into triangle shapes with this free online tool. Works for geometric art, badges, pyramid designs, and modern branding. All processing stays on your device.
+            Crop photos into triangle shapes with this free online tool. The triangle is the most directional geometric shape — its upward point draws the eye and suggests growth and stability. Use triangle crops for geometric art, logo design, badges, pyramid compositions, and modern branding. All processing stays on your device.
           </p>
+
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-success)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
@@ -71,11 +96,11 @@ export function TriangleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Triangle Shape Editor — How It Works</h2>
+          <h2>Triangle Shape Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload any photo</strong> — drag & drop or click to browse; portraits and landscapes both work well</li>
-             <li><strong>Position within the triangle</strong> — drag faces to the upper-center where the triangle is widest, or align landscape horizons with the flat base; use scale and rotation for fine control</li>
-             <li><strong>Export with effects</strong> — a bold border emphasizes the triangular silhouette; gradient backgrounds create modern compositions; export as transparent PNG, WebP, or SVG</li>
+             <li><strong>Upload any photo</strong>. Drag & drop or click to browse. Portraits and landscapes both work well.</li>
+             <li><strong>Position within the triangle</strong>. Drag faces to the upper-center where the triangle is widest, or align landscape horizons with the flat base. Use scale and rotation for fine control.</li>
+             <li><strong>Export with effects</strong>. A bold border emphasizes the triangular silhouette. Gradient backgrounds create modern compositions. Export as transparent PNG, WebP, or SVG.</li>
            </ol>
 
           <h2>Use Cases for Triangle Images</h2>
@@ -92,7 +117,7 @@ export function TriangleShapePage({ onNavigate }: Props) {
             upward. For portrait photos, position faces in the
             upper-center area where the triangle is widest. Landscape photos work well when the horizon aligns
             with the triangle's flat base. For abstract geometric art, try off-centering the subject so the
-            triangle creates dynamic negative space. A bold, thick border emphasizes the triangular silhouette,
+            triangle creates dynamic negative space. A bold, thick border accentuates the triangular silhouette,
             while a gradient background in brand colors creates modern, presentation-ready compositions.
             Upward-pointing triangles suggest growth and optimism — they work well for
             business branding and inspirational content. Music festival and event graphics pair triangle crops
@@ -133,6 +158,15 @@ export function TriangleShapePage({ onNavigate }: Props) {
             <li>Gradient backgrounds in brand colors create modern, presentation-ready compositions</li>
             <li>100% free, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/triangle" />
         </div>

@@ -30,6 +30,25 @@ export function HeartShapePage({ onNavigate }: Props) {
       });
       document.head.appendChild(script);
     }
+      // Author schema
+      const authorId = 'heart-author-schema';
+      if (!document.getElementById(authorId)) {
+        const aScript = document.createElement('script');
+        aScript.id = authorId;
+        aScript.type = 'application/ld+json';
+        aScript.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Gobinda Adhikari",
+          "url": "https://changeimageshape.com/about",
+          "sameAs": [
+            "https://github.com/gobinda3113",
+            "https://gobindaadhikari.com.np/",
+            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+          ]
+        });
+        document.head.appendChild(aScript);
+      }
     // FAQ schema
     const faqId = 'heart-faq-schema';
     if (!document.getElementById(faqId)) {
@@ -41,9 +60,11 @@ export function HeartShapePage({ onNavigate }: Props) {
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "What type of photos work best with a heart crop?", "acceptedAnswer": { "@type": "Answer", "text": "Close-up portraits and centered subjects work best. The heart's upper lobes naturally frame faces and eyes. Couple photos, engagement shots, and pet portraits also look great inside a heart mask." } },
-          { "@type": "Question", "name": "Can I add a border to my heart-shaped image?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. Pink, red, rose-gold, and white borders enhance the romantic heart aesthetic. Drop shadows add depth for print projects." } },
+          { "@type": "Question", "name": "Can I add a border to my heart-shaped image?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. Pink, red, rose-gold, and white borders give the image a warm, romantic feel. Drop shadows add depth for print projects." } },
           { "@type": "Question", "name": "What formats support transparent backgrounds for heart images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG and WebP support full transparency. Export as PNG for the best quality with the area around the heart invisible. SVG export preserves the heart mask as a vector for design software." } },
           { "@type": "Question", "name": "Can I use heart-shaped images for commercial projects?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All exports are free of watermarks and attribution requirements. Use them for Valentine's Day cards, wedding invitations, social media content, print materials, or any commercial project." } },
+          { "@type": "Question", "name": "What resolution should I use for printing heart-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "For print, export at 300 DPI equivalent. A 5x5 inch heart image needs at least 1500x1500 px. The editor supports custom dimensions up to 4000 px, which covers standard print sizes for cards, invitations, and posters." } },
+          { "@type": "Question", "name": "What border colors work best for heart-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "Pink, red, and rose-gold borders complement the heart shape naturally. White borders create a clean, classic look for wedding content. Silver borders work well for anniversary projects. The editor supports any color with adjustable border width." } },
         ]
       });
       document.head.appendChild(fScript);
@@ -61,6 +82,10 @@ export function HeartShapePage({ onNavigate }: Props) {
             Works well for Valentine&apos;s Day, weddings, and romantic social media posts.
           </p>
 
+          <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
+            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
             <div style={{ width: 200, height: 200, background: 'var(--color-danger)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               <img src="/heart-small.webp" srcSet="/heart-small.webp 300w, /heart.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a heart shape - free online tool" style={{ objectFit: 'contain' }} />
@@ -72,7 +97,7 @@ export function HeartShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Heart Shape Editor — How It Works</h2>
+          <h2>Heart Shape Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
               <li><strong>Upload a portrait or close-up</strong> using drag and drop or the file browser. Faces naturally fit the heart's upper lobes</li>
               <li><strong>Position within the heart</strong> by dragging to center your subject in the widest area (upper lobes). Use the scale slider to fill and rotate for the right angle</li>
@@ -91,9 +116,9 @@ export function HeartShapePage({ onNavigate }: Props) {
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Heart-shaped crops work best with close-up portraits and centered subjects. Position the face in the
             upper-center area of the heart where the shape is widest — the two upper lobes naturally frame eyes
-            and facial features. Use a pink, red, or rose-gold border around the heart edge to enhance the
-            romantic aesthetic. For Valentine's or wedding content, try pairing the heart mask with a warm
-            filter preset and a soft glow effect. Export as PNG with transparency to float the heart image
+            and facial features. Use a pink, red, or rose-gold border around the heart edge. This gives the
+            heart a warm, romantic feel. Try pairing the heart mask with a warm
+            filter preset and a soft glow effect for Valentine's or wedding content. Export as PNG with transparency to float the heart image
             over colored card backgrounds for printable greeting cards or digital invitations.
           </p>
 
@@ -125,11 +150,20 @@ export function HeartShapePage({ onNavigate }: Props) {
           <h2>Features</h2>
           <ul style={{ lineHeight: 1.8 }}>
             <li>Upper lobes naturally frame faces and couples — ideal for engagement and Valentine's crops</li>
-            <li>Pink, red, or rose-gold borders enhance the romantic aesthetic for cards and invitations</li>
+            <li>Pink, red, or rose-gold borders give heart crops a warm, romantic look for cards and invitations</li>
             <li>Soft glow effect adds a dreamy quality to heart-shaped portraits</li>
             <li>Transparent PNG export for floating the heart over colored card backgrounds</li>
             <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
+
+          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+              </p>
+            </div>
+          </div>
 
           <ShapeLinks exclude="/shapes/heart" />
         </div>
