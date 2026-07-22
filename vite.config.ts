@@ -12,6 +12,7 @@ export default defineConfig({
     format: 'es',
   },
   build: {
+    modulePreload: false,
     sourcemap: false,
     rollupOptions: {
       output: {
