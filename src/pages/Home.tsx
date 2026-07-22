@@ -231,7 +231,7 @@ All processing stays on your device.
                 onClick={(e) => nav(e, `/shapes/${s.id}`)}
                 aria-label={`${s.name} shape`}
               >
-                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}-small.webp`} srcSet={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}-small.webp 300w, /${['circle','square','rounded-square','heart','star','hexagon'][i]}.webp 2048w`} sizes="(max-width:560px) 80px, 140px" width="140" height="140" alt={`Crop ${s.name} shape image - free online tool`} style={{ width:'70%', height:'70%', objectFit:'contain' }} />
+                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}.webp`} alt={`${s.name} shape`} style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
               </a>
             ))}
           </div>
