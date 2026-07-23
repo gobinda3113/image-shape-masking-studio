@@ -32,7 +32,6 @@ Disallow: /legal
 User-agent: *
 Allow: /
 Disallow: /legal
-Disallow: /editor?*
 
 Sitemap: https://changeimageshape.com/sitemap.xml
 

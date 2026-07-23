@@ -508,6 +508,33 @@ export function EditorPage() {
     if (nextActive !== null) setActiveId(nextActive);
   }, [activeId]);
 
+  // Load pending file from homepage drop zone or shape preset
+  useEffect(() => {
+    const url = sessionStorage.getItem('shape-editor-pending-url');
+    const preset = sessionStorage.getItem('shape-editor-preset');
+    sessionStorage.removeItem('shape-editor-pending-url');
+    sessionStorage.removeItem('shape-editor-preset');
+    if (preset && getShapeById(preset)) {
+      setPendingShapeId(preset);
+    }
+    if (url) {
+      loadImage(url).then(img => {
+        const item: ImageItem = {
+          id: `img-${Date.now()}-pending`,
+          name: 'uploaded-image',
+          src: url,
+          img,
+          shapeId: preset && getShapeById(preset) ? preset : 'circle',
+          adjust: { ...DEFAULT_ADJUST },
+          effects: { ...DEFAULT_EFFECTS },
+          bg: { ...DEFAULT_BG },
+        };
+        setImages([item]);
+        setActiveId(item.id);
+      }).catch(() => {});
+    }
+  }, []);
+
   // Cleanup blob URLs on unmount — track via ref so cleanup sees current images
   const imagesRef = useRef(images);
   imagesRef.current = images;

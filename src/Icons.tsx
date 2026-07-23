@@ -174,3 +174,23 @@ export const ToolsIcon = ({ size = 22, className }: IconProps) => (
     <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 1 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.3-.5-.5-2.3 2.5-2.5z" />
   </svg>
 );
+
+export const StarOutlineIcon = ({ size = 24, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={1.8} aria-hidden="true">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  </svg>
+);
+
+export const DocumentOutlineIcon = ({ size = 24, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={1.8} aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+  </svg>
+);
+
+export const LightningOutlineIcon = ({ size = 24, className }: IconProps) => (
+  <svg {...iconBase(size, className)} strokeWidth={1.8} aria-hidden="true">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </svg>
+);
+

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { SHAPES } from '../shapes';
 import { useMediaQuery } from '../hooks';
-import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon, CompressIcon, ResizeIcon } from '../Icons';
+import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon, CompressIcon, ResizeIcon, UploadIcon, StarOutlineIcon, DocumentOutlineIcon, LightningOutlineIcon } from '../Icons';
 
 interface Props { onNavigate: (r: string) => void; }
 
@@ -21,21 +21,51 @@ const FEATURE_CARDS = [
 
 export function HomePage({ onNavigate }: Props) {
   const isMobile = useMediaQuery('(max-width: 560px)');
-  const featured = SHAPES.filter(s => s.popular).slice(0, 6);
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFile = useCallback((file: File) => {
+    if (!file.type.startsWith('image/')) return;
+    const url = URL.createObjectURL(file);
+    try { sessionStorage.setItem('shape-editor-pending-url', url); } catch {}
+    onNavigate('/editor');
+  }, [onNavigate]);
+
+  const handleDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  }, [handleFile]);
+
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragOver(true);
+  }, []);
+
+  const handleDragLeave = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setDragOver(false);
+  }, []);
+
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) handleFile(file);
+  }, [handleFile]);
   const trackRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const carouselIdx = useRef(0);
   const realTotal = FEATURE_CARDS.length;
-  const cardStepRef = useRef(300);
+  const cardStepRef = useRef(0);
 
   const updateCardStep = useCallback(() => {
     const track = trackRef.current;
     if (!track || !track.children.length) return;
-    cardStepRef.current = (track.children[0] as HTMLElement).offsetWidth + 16;
+    cardStepRef.current = (track.children[0] as HTMLElement).offsetWidth;
   }, []);
 
   useEffect(() => {
@@ -96,6 +126,9 @@ export function HomePage({ onNavigate }: Props) {
   // Initialize carousel position on mount / mobile switch
   useEffect(() => {
     if (!isMobile) return;
+    const track = trackRef.current;
+    if (!track || !track.children.length) return;
+    cardStepRef.current = (track.children[0] as HTMLElement).offsetWidth;
     goToCard(0, false);
   }, [isMobile, goToCard]);
 
@@ -192,9 +225,7 @@ export function HomePage({ onNavigate }: Props) {
               Change Image Shape Online Free: Crop Into <span className="accent">Circles, Hearts & More</span>
             </h1>
             <p className="hero-sub">
-Crop your photo into a circle, heart, star, or custom mask using this browser-based
-image shape cutter. Change the shape of a picture or image in seconds.
-All processing stays on your device.
+              Crop your photo into a circle, heart, star, or custom mask using this browser-based image shape cutter. Change the shape of a picture or image in seconds. All processing stays on your device.
             </p>
             <div className="hero-cta">
               <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
@@ -205,35 +236,114 @@ All processing stays on your device.
                 Other Tools
               </a>
             </div>
-            <div className="hero-meta">
-              <div className="hero-meta-item">
-                <div className="label">Shapes</div>
-                <div className="value">50+</div>
+            <div
+              className={`hero-dropzone ${dragOver ? 'drag-over' : ''}`}
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onClick={() => fileInputRef.current?.click()}
+              role="button"
+              tabIndex={0}
+              aria-label="Upload your image"
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click(); }}
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleInputChange}
+                style={{ display: 'none' }}
+              />
+              <div className="dropzone-icon">
+                <UploadIcon size={28} />
               </div>
-              <div className="hero-meta-item">
-                <div className="label">Formats</div>
-                <div className="value">PNG · WebP · JPEG · SVG</div>
+              <div className="dropzone-title">Drag & Drop your image here to change image shape</div>
+              <div className="dropzone-sub">or click to upload</div>
+              <div className="dropzone-specs">Supports: JPG, PNG, WebP, GIF, SVG</div>
+            </div>
+            <div className="hero-meta-cards">
+              <div className="hero-stat-card">
+                <div className="stat-icon"><StarOutlineIcon size={24} /></div>
+                <div className="stat-label">SHAPES</div>
+                <div className="stat-value">50+</div>
+                <div className="stat-desc">Ready to use</div>
               </div>
-              <div className="hero-meta-item">
-                <div className="label">Images at once</div>
-                <div className="value">Up to 5</div>
+              <div className="hero-stat-card">
+                <div className="stat-icon"><DocumentOutlineIcon size={24} /></div>
+                <div className="stat-label">FORMATS</div>
+                <div className="stat-value">PNG &middot; WebP &middot; JPEG &middot; SVG</div>
+                <div className="stat-desc">High quality export</div>
+              </div>
+              <div className="hero-stat-card">
+                <div className="stat-icon"><LightningOutlineIcon size={24} /></div>
+                <div className="stat-label">IMAGES AT ONCE</div>
+                <div className="stat-value">Up to 5</div>
+                <div className="stat-desc">Batch processing</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-visual-bento">
+            <div className="bento-top-section">
+              {/* Large Circle Card */}
+              <a href="/shapes/circle" className="bento-card-main" onClick={(e) => nav(e, '/shapes/circle')} aria-label="Circle shape cutout">
+                <img src="/circle-small.webp" srcSet="/circle-small.webp 300w, /circle.webp 1024w" sizes="(max-width:560px) 120px, 220px" width="220" height="220" alt="Crop photo into circle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+              </a>
+
+              {/* Right Column (Rounded Rect & Squircle) */}
+              <div className="bento-right-col">
+                <a href="/shapes/roundedSquare" className="bento-card-sm" onClick={(e) => nav(e, '/shapes/roundedSquare')} aria-label="Rounded square shape cutout">
+                  <img src="/rounded-square-small.webp" srcSet="/rounded-square-small.webp 300w, /rounded-square.webp 1024w" sizes="(max-width:560px) 90px, 140px" width="140" height="140" alt="Crop photo into rounded square shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                </a>
+                <a href="/shapes/squircle" className="bento-card-sm" onClick={(e) => nav(e, '/shapes/squircle')} aria-label="Squircle shape cutout">
+                  <img src="/squircle-small.webp" srcSet="/squircle-small.webp 300w, /squircle.webp 1024w" sizes="(max-width:560px) 90px, 140px" width="140" height="140" alt="Crop photo into squircle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                </a>
               </div>
             </div>
 
+            {/* Bottom Row (Triangle, Star, Hexagon) */}
+            <div className="bento-bottom-row">
+              <a href="/shapes/triangle" className="bento-card-mini" onClick={(e) => nav(e, '/shapes/triangle')} aria-label="Triangle shape cutout">
+                <img src="/triangle-small.webp" srcSet="/triangle-small.webp 300w, /triangle.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into triangle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+              </a>
+              <a href="/shapes/star" className="bento-card-mini" onClick={(e) => nav(e, '/shapes/star')} aria-label="Star shape cutout">
+                <img src="/star-small.webp" srcSet="/star-small.webp 300w, /star.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into star shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+              </a>
+              <a href="/shapes/hexagon" className="bento-card-mini" onClick={(e) => nav(e, '/shapes/hexagon')} aria-label="Hexagon shape cutout">
+                <img src="/hexagon-small.webp" srcSet="/hexagon-small.webp 300w, /hexagon.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into hexagon shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+              </a>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="hero-visual">
-            {featured.map((s, i) => (
+      {/* POPULAR SHAPES */}
+      <section className="page-section" style={{ paddingTop: 0, paddingBottom: 24 }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: 24 }}>
+            <div className="eyebrow" style={{ marginBottom: 8 }}>Popular Shapes</div>
+            <h2 className="display-md">Try a shape now — no signup needed</h2>
+          </div>
+          <div className="showcase-strip" style={{ maxWidth: 800, marginInline: 'auto' }}>
+            {SHAPES.filter(s => s.popular).slice(0, 8).map((s) => (
               <a
                 key={s.id}
-                href={`/shapes/${s.id}`}
-                className={`hero-tile ${i === 0 ? 'featured' : ''}`}
-                onClick={(e) => nav(e, `/shapes/${s.id}`)}
+                href="/editor"
+                className="showcase-item"
+                onClick={(e) => { e.preventDefault(); sessionStorage.setItem('shape-editor-preset', s.id); onNavigate('/editor'); }}
                 aria-label={`${s.name} shape`}
               >
-                <img src={`/${['circle','square','rounded-square','heart','star','hexagon'][i]}.webp`} alt={`${s.name} shape`} style={{ width: '70%', height: '70%', objectFit: 'contain' }} />
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d={s.path} fill="var(--color-accent)" />
+                </svg>
+                <span className="showcase-label">{s.name}</span>
               </a>
             ))}
+          </div>
+          <div style={{ textAlign: 'center', marginTop: 24 }}>
+            <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
+              Open Shape Editor for more shapes <ArrowRightIcon size={16} />
+            </a>
           </div>
         </div>
       </section>
@@ -333,7 +443,7 @@ All processing stays on your device.
               <div>
                 <h3>Upload Your Photo</h3>
                 <p>
-                  Click "Open Shape Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP files. You can load up to 5 images at once. <a href="/learn">Need help? See the guide →</a>
+                  Click "Open Shape Editor" and select the picture you want to shape. Works with JPG, PNG, and WebP files. You can load up to 5 images at once. <a href="/learn">Need help? See the guide &rarr;</a>
                 </p>
               </div>
             </div>
@@ -355,32 +465,6 @@ All processing stays on your device.
                 </p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SHOWCASE */}
-      <section className="page-section">
-        <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32, flexWrap: 'wrap', gap: 16 }}>
-            <div>
-              <div className="eyebrow" style={{ marginBottom: 12 }}>Shape Library</div>
-              <h2 className="display-md"><span style={{ color: 'var(--color-accent)', fontStyle: 'italic', fontWeight: 400 }}>Shapes & Cutouts</span></h2>
-            </div>
-            <a href="/editor" className="btn btn-ghost" onClick={(e) => nav(e, '/editor')}>
-              Explore all shapes <ArrowRightIcon size={14} />
-            </a>
-          </div>
-
-          <div className="showcase-strip">
-            {SHAPES.slice(0, isMobile ? 6 : 12).map((s) => (
-              <a key={s.id} href={`/shapes/${s.id}`} className="showcase-item" onClick={(e) => nav(e, `/shapes/${s.id}`)}>
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <path d={s.path} fill="var(--color-accent)" />
-                </svg>
-                <span className="showcase-label">{s.name}</span>
-              </a>
-            ))}
           </div>
         </div>
       </section>
@@ -438,12 +522,12 @@ All processing stays on your device.
           </div>
           <div className="faq-list" style={{ maxWidth: 640, marginInline: 'auto' }}>
             {[
-              { q: 'How can I turn a picture into a circle without downloading software?', a: <>Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. Software download and signup are not required. <a href="/learn">View the full tutorial →</a></> },
+              { q: 'How can I turn a picture into a circle without downloading software?', a: <>Our free online tool lets you fit any photo into a <a href="/blog/crop-image-to-circle">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/blog/crop-image-to-circle">circle cropped image</a> as a transparent PNG. Software download and signup are not required. <a href="/learn">View the full tutorial &rarr;</a></> },
               { q: 'Can I cut out a shape from an image for free?', a: <>Yes. You can <a href="/learn">cut out shape from image</a> completely free. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 50+ preset shapes.</> },
               { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as PNG (lossless with transparency, ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Set custom dimensions up to 4000 px for sharp results.' },
               { q: 'Does this work on mobile?', a: <>Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/blog/crop-image-to-circle">crop a pic in circle</a> for your social media avatar, and share directly from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.</> },
               { q: 'Is my data safe when I upload images?', a: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. Files are not uploaded to any server, copies are not stored, and third parties do not access your photos. Your privacy is guaranteed by the architecture of the tool itself.' },
-               { q: 'Can I use the exported images for commercial projects?', a: <>Yes. You own your images and can use them for any purpose: personal projects, social media content, <a href="/learn">e-commerce product photos</a>, print materials, or commercial branding. Watermarks and attribution are not required.</> },
+              { q: 'Can I use the exported images for commercial projects?', a: <>Yes. You own your images and can use them for any purpose: personal projects, social media content, <a href="/learn">e-commerce product photos</a>, print materials, or commercial branding. Watermarks and attribution are not required.</> },
             ].map((faq, i) => (
               <div key={i} className={`faq-item ${openFaq === i ? 'open' : ''}`}>
                 <button className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>
@@ -454,67 +538,6 @@ All processing stays on your device.
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA + TOOLS */}
-      <section className="page-section" style={{ borderTop: '1px solid var(--color-border)' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: 860 }}>
-          <div className="eyebrow" style={{ marginBottom: 12 }}>Free Tools</div>
-          <h2 className="display-lg" style={{ marginBottom: 12 }}>
-            Edit images for free in your browser
-          </h2>
-          <p className="text-muted" style={{ fontSize: 18, marginBottom: 40, lineHeight: 1.6 }}>
-            Shape, compress, and resize images directly in your browser. All processing stays on your device.
-          </p>
-
-          <div className="feature-grid" style={{ maxWidth: 860, marginInline: 'auto', marginBottom: 32 }}>
-            {[
-              {
-                icon: <ShapesIcon size={22} />,
-                title: 'Shape Editor',
-                desc: 'Crop into circle, heart, star and 50+ shapes. Add effects and borders. Export as PNG, WebP, or SVG.',
-                route: '/editor',
-                label: 'Open Editor',
-                primary: true,
-              },
-              {
-                icon: <CompressIcon size={22} />,
-                title: 'Compress Image',
-                desc: 'Shrink JPEG, WebP and PNG file size with a live quality preview. Free and browser-based.',
-                route: '/tools/compress',
-                label: 'Open Tool',
-                primary: false,
-              },
-              {
-                icon: <ResizeIcon size={22} />,
-                title: 'Resize Image',
-                desc: 'Resize photos by exact pixel dimensions or preset aspect ratios. All processing stays local.',
-                route: '/tools/resize',
-                label: 'Open Tool',
-                primary: false,
-              },
-            ].map((t) => (
-              <a
-                key={t.title}
-                href={t.route}
-                className="feature-card"
-                onClick={(e) => nav(e, t.route)}
-                style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}
-              >
-                <div className="icon" style={t.primary ? { background: 'var(--color-accent)', color: '#fff' } : {}}>{t.icon}</div>
-                <h3>{t.title}</h3>
-                <p>{t.desc}</p>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 'auto', paddingTop: 12, fontSize: 13, fontWeight: 600, color: 'var(--color-accent)' }}>
-                  {t.label} <ArrowRightIcon size={14} />
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <p className="text-muted" style={{ fontSize: 13 }}>
-            Account not required. All processing is done in your browser.
-          </p>
         </div>
       </section>
     </main>
