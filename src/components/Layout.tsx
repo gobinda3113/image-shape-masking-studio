@@ -41,6 +41,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
     { href: '/tools', label: 'Tools' },
     { href: '/learn', label: 'Learn' },
     { href: '/blog', label: 'Blog' },
+    { href: '/extension', label: 'Extension' },
     { href: '/about', label: 'About Us' },
     { href: '/contact', label: 'Contact Us' },
   ];
@@ -212,6 +213,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           <ul>
             <li><a href="/learn" onClick={(e) => nav(e, '/learn')}>Learn</a></li>
             <li><a href="/blog" onClick={(e) => nav(e, '/blog')}>Blog</a></li>
+            <li><a href="/extension" onClick={(e) => nav(e, '/extension')}>Chrome Extension</a></li>
             <li><a href="/faq" onClick={(e) => nav(e, '/faq')}>FAQ</a></li>
             <li><a href="/about" onClick={(e) => nav(e, '/about')}>About Us</a></li>
             <li><a href="/contact" onClick={(e) => nav(e, '/contact')}>Contact Us</a></li>
@@ -246,6 +248,7 @@ const BREADCRUMB_MAP: Record<string, { label: string; parent?: string; parentLab
   '/faq': { label: 'FAQ', parent: '/', parentLabel: 'Home' },
   '/about': { label: 'About Us', parent: '/', parentLabel: 'Home' },
   '/contact': { label: 'Contact Us', parent: '/', parentLabel: 'Home' },
+  '/extension': { label: 'Chrome Extension', parent: '/', parentLabel: 'Home' },
   '/legal': { label: 'Privacy & Terms', parent: '/', parentLabel: 'Home' },
   '/privacy': { label: 'Privacy Policy', parent: '/', parentLabel: 'Home' },
   '/terms': { label: 'Terms & Conditions', parent: '/', parentLabel: 'Home' },

@@ -13,6 +13,7 @@ const LearnPage = lazy(() => import('./pages/Learn').then(m => ({ default: m.Lea
 const FaqPage = lazy(() => import('./pages/Faq').then(m => ({ default: m.FaqPage })));
 const AboutPage = lazy(() => import('./pages/About').then(m => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/Contact').then(m => ({ default: m.ContactPage })));
+const ExtensionPage = lazy(() => import('./pages/Extension').then(m => ({ default: m.ExtensionPage })));
 const LegalPage = lazy(() => import('./pages/Legal').then(m => ({ default: m.LegalPage })));
 const PrivacyPage = lazy(() => import('./pages/Privacy').then(m => ({ default: m.PrivacyPage })));
 const TermsPage = lazy(() => import('./pages/Terms').then(m => ({ default: m.TermsPage })));
@@ -82,6 +83,10 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
     '/contact': {
       title: 'Contact Us — Change Image Shape',
       desc: 'Get in touch with the Change Image Shape team. Suggestions, bug reports, or questions — we read every message.',
+    },
+    '/extension': {
+      title: 'Chrome Extension — Image Shape Editor | Change Image Shape',
+      desc: 'Free Chrome extension to crop images into circles, hearts, stars, and 50+ shapes. Right-click any image on any page and change its shape. 100% private, no data leaves your browser.',
     },
     '/legal': {
       title: 'Privacy & Terms — Change Image Shape',
@@ -259,6 +264,7 @@ export default function App() {
             {route === '/faq' && <FaqPage />}
             {route === '/about' && <AboutPage />}
             {route === '/contact' && <ContactPage />}
+            {route === '/extension' && <ExtensionPage />}
             {route === '/legal' && <LegalPage />}
             {route === '/privacy' && <PrivacyPage />}
             {route === '/terms' && <TermsPage />}

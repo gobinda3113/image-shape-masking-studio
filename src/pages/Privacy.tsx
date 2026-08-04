@@ -36,6 +36,24 @@ export function PrivacyPage() {
               Change Image Shape is operated by Gobinda Adhikari. If you have any questions about this policy, please reach out through our <a href="/contact">contact form</a>.
             </p>
 
+            <h2>Chrome extension</h2>
+            <p>
+              Our Chrome extension follows the same local-first approach as the website. Every image you edit stays on your machine. The extension never sends your images anywhere. It does not track your browsing history, read your tabs, or collect personal information.
+            </p>
+            <p>The extension stores only the following data locally on your device using Chrome's storage API:</p>
+            <ul>
+              <li><strong>Daily edit count</strong> — a date and counter to enforce the 3 free edits per day limit. This resets daily and never leaves your browser.</li>
+              <li><strong>Premium account status</strong> — if you purchase a premium license, your email and a verification timestamp are cached so you dont have to log in every time. This cache expires after 7 days.</li>
+              <li><strong>Saved image</strong> — the last image you edited is stored temporarily so it persists if you close and reopen the popup. You can clear it at any time by clicking "New Image".</li>
+              <li><strong>Picker preference</strong> — a checkbox choice ("dont show again") for the image picker modal. This is the only preference stored.</li>
+            </ul>
+            <p>The extension requests two permissions:</p>
+            <ul>
+              <li><strong>activeTab</strong> — grants temporary access to the currently open page, but only when you click the extension button and use the "Pick from Page" feature. The access ends when you close the popup.</li>
+              <li><strong>scripting</strong> — used to inject the image picker overlay into the page so you can click any image to import it into the editor. No page content is read or modified beyond the image you select.</li>
+            </ul>
+            <p>When you log in to unlock premium, your email and password are sent to our server at changeimageshape.com for verification. No image data is included in that request. If you do not purchase premium, no data is ever transmitted to any server.</p>
+
             <h2>Local-first by design</h2>
             <p>
               Change Image Shape is a local-first application. Every image you upload is processed
