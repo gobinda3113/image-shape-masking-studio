@@ -52,7 +52,7 @@ const _PAGE_CONTENT_MANUAL = {
   '/extension': '<h1 class="prerender-h1">Chrome Extension — Crop Images into Shapes on Any Page</h1><p class="prerender-p">A lightweight Chrome extension that brings the same shape masking engine to every page you visit. Right-click any image, pick "Change Shape of this Image," and the editor opens with your image loaded. Circle, heart, star, hexagon, or 45+ presets. No uploads, no tabs to switch — 100% private, everything runs in your browser.</p>',
   '/privacy': '<h1 class="prerender-h1">Privacy Policy — Change Image Shape</h1><p class="prerender-p">Your data stays yours. Change Image Shape is a local-first application — no uploads, no tracking, no data collection.</p>',
   '/terms': '<h1 class="prerender-h1">Terms of Service — Change Image Shape</h1><p class="prerender-p">Free to use. Yours to keep. Change Image Shape is provided as a free, browser-based tool.</p>',
-  '/shapes': '<h1 class="prerender-h1">All Image Shape Masks — Crop Photos into Any Shape Free</h1><p class="prerender-p">Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private.</p>',
+  '/shapes': '<h1 class="prerender-h1">All Image Shape Masks — Crop Photos into Any Shape Free</h1><p class="prerender-p">Browse all 13 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, ellipse, rectangle, vertical ellipse, and vertical rectangle. Free, no signup, 100% private.</p>',
   '/blog': '<h1 class="prerender-h1">Free Image Cropping & Shape Masking Tutorials</h1><p class="prerender-p">Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.</p>',
   // Blog post manual content — full article text for non-JS crawlers
   '/blog/resize-image-online-free': '<h1 class="prerender-h1">How to Resize an Image Online Free — in Pixels or KB</h1><p class="prerender-p">Need to resize an image online for free? Whether you have to hit an exact pixel dimension for a website, shrink a photo to a specific file size in KB, or just make a picture smaller without losing quality, our free image resizer does it in seconds. No sign up, no watermark, and nothing uploaded.</p><p class="prerender-p">The most precise way to resize is by exact pixel width and height. Open the resize tool, drop in your image, then type the Width and Height you need. Keep the lock icon enabled to preserve the aspect ratio so your photo never looks stretched. Common pixel sizes: 1080x1080 for Instagram, 1200x630 for Facebook Open Graph, 1920x1080 for Full HD wallpaper, 800x600 for lightweight web images.</p><p class="prerender-p">To hit an exact file size, resize the dimensions first, then use the compress tool to dial in the target KB. Smaller pixel dimensions plus a lower quality setting bring almost any photo under 100 KB, 50 KB, or even 20 KB. Quality loss usually comes from upscaling or over-compressing. Scale down rather than up, use PNG or WebP for graphics, and avoid repeated JPEG re-saves.</p><p class="prerender-p">Unlike most online resizers, the tool never sends your file to a server. No account to create, no email to hand over. It works offline once the page has loaded, making it safe for personal photos, ID documents, and confidential work images.</p>',
@@ -75,6 +75,20 @@ import { USE_CASE_PAGES } from '../src/pages/usecases/data.ts';
 
 // Load static routes from meta.json
 const ROUTE_META = JSON.parse(readFileSync('./src/meta.json', 'utf-8'));
+
+// Dynamically add links to /shapes
+const shapeLinks = Object.keys(ROUTE_META)
+  .filter(p => p.startsWith('/shapes/') && p.split('/').length === 3)
+  .map(p => `<li><a href="${p}">${esc(ROUTE_META[p].title.split('—')[0].trim())}</a></li>`)
+  .join('');
+_PAGE_CONTENT_MANUAL['/shapes'] += `<ul class="prerender-ul">${shapeLinks}</ul>`;
+
+// Dynamically add links to /blog
+const blogLinks = Object.keys(ROUTE_META)
+  .filter(p => p.startsWith('/blog/') && p.split('/').length === 3)
+  .map(p => `<li><a href="${p}">${esc(ROUTE_META[p].title.split('—')[0].trim())}</a></li>`)
+  .join('');
+_PAGE_CONTENT_MANUAL['/blog'] += `<ul class="prerender-ul">${blogLinks}</ul>`;
 
 // Build lookup for use-case pages to generate richer prerender content
 const USE_CASE_MAP = {};
