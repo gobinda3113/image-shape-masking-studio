@@ -1,6 +1,6 @@
 {
   "/": {
-    "title": "Image Shape Changer — Crop Circles, Hearts & Custom Shapes Free",
+    "title": "Image Shape Changer — Crop Circles, Hearts & Custom Shapes",
     "desc": "Free image shaper and photo shape editor. Easily change photo shape to circle, heart, star, or any custom mask online. 100% free, private, no signup."
   },
   "/editor": {
@@ -8,19 +8,19 @@
     "desc": "Free online photo shape editor and shape changer. Crop photos into circles, hearts, stars, and 50+ shapes. 100% private, no uploads, no signup required."
   },
   "/tools/compress": {
-    "title": "Compress Image Online Free — JPEG, WebP & PNG | Change Image Shape",
+    "title": "Compress Image Online Free — JPEG, WebP & PNG",
     "desc": "Free online image compressor. Reduce JPEG, WebP, and PNG file size in your browser with a live quality preview. 100% private — no uploads, no signup."
   },
   "/tools/resize": {
-    "title": "Resize Image Online Free — Pixel & Aspect Ratio | Change Image Shape",
+    "title": "Resize Image Online Free — Pixel & Aspect Ratio",
     "desc": "Free online image resizer. Resize photos by exact pixel dimensions or preset aspect ratios right in your browser. 100% private — no uploads, no signup."
   },
   "/tools": {
-    "title": "Free Online Image Tools — Compress, Resize & Crop Shapes | Change Image Shape",
+    "title": "Free Online Image Tools — Compress, Resize & Crop Shapes",
     "desc": "Free online image tools: compress, resize, and crop images into custom shapes in your browser. 100% private — no uploads, no signup, no servers."
   },
   "/templates": {
-    "title": "Free Image Shape Templates — Social Media, Branding & Print | Change Image Shape",
+    "title": "Free Image Shape Templates — Social Media & Branding",
     "desc": "Browse 24+ professionally designed image shape templates for social media, branding, print, and web. Ready-to-use circle, heart, hexagon and more."
   },
   "/learn": {
@@ -32,7 +32,7 @@
     "desc": "Answers to common questions about image shape masking, resizing, compressing, privacy, formats, and exports. Free, no signup, 100% browser-based."
   },
   "/about": {
-    "title": "About Us — Privacy-First Free Image Editor | Change Image Shape",
+    "title": "About Us — Privacy-First Free Online Image Editor",
     "desc": "Browser image editor privacy-first design. No uploads, no servers, no tracking. Built by Gobinda Adhikari."
   },
   "/contact": {
@@ -56,15 +56,15 @@
     "desc": "Free to use. Yours to keep. Change Image Shape is provided as a free, browser-based tool."
   },
   "/shapes": {
-    "title": "All Image Shape Masks — Crop Photos into Any Shape Free | Change Image Shape",
+    "title": "All Image Shape Masks — Crop Photos into Any Shape Free",
     "desc": "Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private."
   },
   "/shapes/circle": {
-    "title": "Crop Image into Circle — Free Circle Crop & Round Photo Editor | Change Image Shape",
+    "title": "Crop Image into Circle — Free Circle Crop & Round Editor",
     "desc": "Crop image into circle free online — circle crop and round photo editor. Cut any photo into a circle shape, turn square photos into circles, and create round profile pictures. Circle cropper for logos, avatars, and social media. No signup, 100% private."
   },
   "/shapes/heart": {
-    "title": "Make Photo Heart Shaped Online Free — 100% Private, No Signup",
+    "title": "Make Photo Heart Shaped Online Free — 100% Private",
     "desc": "Make a photo heart shaped instantly online. Our free heart cutter photo tool is 100% private, requires no signup, and exports transparent PNGs."
   },
   "/shapes/star": {
@@ -84,91 +84,91 @@
     "desc": "Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks."
   },
   "/shapes/square": {
-    "title": "Crop Image to Square — Free Square Photo Cropper & Crop into Square | Change Image Shape",
+    "title": "Crop Image to Square — Free Square Photo Cropper Tool",
     "desc": "Crop image to square online free — square photo cropper and crop into square tool. Crop square image for Instagram, Etsy, and Amazon. Change photo to square, square fit picture online. No signup, 100% private."
   },
   "/shapes/rounded-square": {
-    "title": "Rounded Square Crop — Crop Photos into Soft-Corner Squares Free",
+    "title": "Rounded Square Crop — Crop Photos into Soft Squares Free",
     "desc": "Free online rounded square crop tool. Crop photos into soft-corner squares for app icons, profile pictures, and social media graphics. No signup, 100% private."
   },
   "/shapes/squircle": {
-    "title": "Squircle Image Cropper — Crop Photos into Squircle Shapes Free",
+    "title": "Squircle Image Cropper — Crop Photos into Squircles Free",
     "desc": "Free online squircle image cropper. Create modern squircle-shaped profile pictures, app icons, and badges. No signup, no watermarks."
   },
   "/shapes/rectangle": {
-    "title": "Crop Image to Rectangle — Free Rectangle Cropper Online | Change Image Shape",
+    "title": "Crop Image to Rectangle — Free Rectangle Cropper Online",
     "desc": "Crop image to rectangle online free. Use this rectangle cropper to cut photos into landscape rectangles for banners, product photos, and social media headers. No signup, 100% private."
   },
   "/shapes/vertical-ellipse": {
-    "title": "Vertical Ellipse Crop — Crop Photos into Tall Oval Shapes Free | Change Image Shape",
+    "title": "Vertical Ellipse Crop — Crop Photos into Tall Oval Shapes",
     "desc": "Crop photos into a vertical ellipse online free. Use this tall oval shape cropper for profile badges, portrait avatars, and artistic designs. No signup, 100% private."
   },
   "/shapes/vertical-rectangle": {
-    "title": "Vertical Rectangle Crop — Crop Photos into Tall Rectangles Free | Change Image Shape",
+    "title": "Vertical Rectangle Crop — Crop Photos into Tall Rectangles",
     "desc": "Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait product shots, mobile banners, and Instagram stories. No signup, 100% private."
   },
   "/shapes/ellipse": {
-    "title": "Ellipse Crop — Crop Photos into Oval Shapes Free | Change Image Shape",
+    "title": "Ellipse Crop — Crop Photos into Oval Shapes Free",
     "desc": "Crop photo to ellipse online free. Use this oval shape cropper to make horizontal ellipse images for banners, badges, and artistic frames. No signup, 100% private."
   },
   "/blog": {
-    "title": "Free Image Cropping & Shape Masking Tutorials | Change Image Shape",
+    "title": "Free Image Cropping & Shape Masking Tutorials",
     "desc": "Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials."
   },
   "/blog/best-image-shape-changing-tool": {
-    "title": "Why Change Image Shape Is the Best Image Shape Changing Tool | Change Image Shape",
+    "title": "Why Change Image Shape Is the Best Image Shape Changing Tool",
     "desc": "Change Image Shape packs 50+ masks, works fully in your browser, and never asks for an account. Here is why it beats the other free image shape changers."
   },
   "/blog/resize-image-online-free": {
-    "title": "How to Resize an Image Online Free — in Pixels or KB | Change Image Shape",
+    "title": "How to Resize an Image Online Free — in Pixels or KB",
     "desc": "Resize any image online free, in exact pixels or to a target file size — without losing quality and with no sign up. Works entirely in your browser."
   },
   "/blog/compress-image-to-50kb": {
-    "title": "Compress Image to 50KB Online Free — No Quality Loss | Change Image Shape",
+    "title": "Compress Image to 50KB Online Free — No Quality Loss",
     "desc": "Compress any image to 50KB, 100KB, or 20KB online free without losing quality. Works in your browser — no uploads, no sign up, completely private."
   },
   "/blog/image-shape-changer": {
-    "title": "Image Shape Changer — Change a Photo Shape to Circle Free | Change Image Shape",
+    "title": "Image Shape Changer — Change a Photo Shape to Circle Free",
     "desc": "Free online image shape changer and photo shape cutter. Change any photo into a circle, heart, star, or square shape online — no sign up, no watermark, 100% private."
   },
   "/blog/crop-image-to-circle": {
-    "title": "How to Crop an Image into a Circle — Free Online Tool | Change Image Shape",
+    "title": "How to Crop an Image into a Circle — Free Online Tool",
     "desc": "Learn how to crop any photo into a perfect circle using our free browser-based tool. Completely private, no uploads."
   },
   "/blog/crop-image-to-heart": {
-    "title": "How to Crop an Image into a Heart — Free Online Tool | Change Image Shape",
+    "title": "How to Crop an Image into a Heart — Free Online Tool",
     "desc": "Crop any photo into a heart shape for Valentine's, weddings, and romantic social media posts. Free browser-based tool."
   },
   "/blog/crop-image-to-star": {
-    "title": "How to Crop an Image into a Star — Free Online Tool | Change Image Shape",
+    "title": "How to Crop an Image into a Star — Free Online Tool",
     "desc": "Crop any photo into a star shape for thumbnails, awards, badges, and holiday content. Free browser-based tool."
   },
   "/blog/crop-image-to-hexagon": {
-    "title": "How to Crop an Image into a Hexagon — Free Online Tool | Change Image Shape",
+    "title": "How to Crop an Image into a Hexagon — Free Online Tool",
     "desc": "Crop any photo into a hexagon shape for badges, geometric designs, avatars, and team grids. Free browser-based tool."
   },
   "/blog/crop-image-to-triangle": {
-    "title": "How to Crop an Image into a Triangle — Free Online Tool | Change Image Shape",
+    "title": "How to Crop an Image into a Triangle — Free Online Tool",
     "desc": "Crop any photo into a triangle shape for geometric art, pyramid designs, and creative social media. Free browser-based tool."
   },
   "/blog/crop-image-to-diamond": {
-    "title": "How to Crop an Image into a Diamond — Free Online Tool | Change Image Shape",
+    "title": "How to Crop an Image into a Diamond — Free Online Tool",
     "desc": "Crop any photo into a diamond shape for elegant designs, luxury logos, wedding content, and premium branding."
   },
   "/blog/geometric-shapes": {
-    "title": "Geometric Shape Designs — 15 Creative Image Cropping Ideas | Change Image Shape",
+    "title": "Geometric Shape Designs — 15 Creative Image Cropping Ideas",
     "desc": "Explore 15 creative ways to use geometric shape masks for your photos. From hexagons to diamonds, find inspiration for your next design."
   },
   "/blog/free-image-shape-editor": {
-    "title": "Best Free Image Shape Editors — A Complete Comparison | Change Image Shape",
+    "title": "Best Free Image Shape Editors — A Complete Comparison",
     "desc": "Compare the top free tools for cropping images into shapes. Edit photo shape, convert picture to shape online, or crop to circle, heart, star, hexagon, and more."
   },
   "/blog/squircle-vs-rounded-square": {
-    "title": "Squircle vs Rounded Square — Key Differences and When to Use Each | Change Image Shape",
+    "title": "Squircle vs Rounded Square — Differences & When to Use",
     "desc": "Squircle and rounded square are often confused. Learn the difference between these two shapes and when to use each for app icons, profile pictures, and UI design."
   },
   "/tools/crop-image-circle-profile-picture": {
-    "title": "Crop Image into Circle for Profile Picture Free — Change Image Shape",
+    "title": "Crop Image into Circle for Profile Picture Free",
     "desc": "Free online tool to crop any photo into a circle profile picture. Works for Instagram, Twitter, LinkedIn, Discord, and YouTube. Private browser-based processing."
   },
   "/tools/make-logo-circle": {
@@ -180,23 +180,23 @@
     "desc": "Heart photo cutout free online — cut any photo into a romantic heart shape for Valentine's Day cards, wedding invites, gifts, and social media. Instant download."
   },
   "/tools/crop-image-hexagon": {
-    "title": "Crop Image into Hexagon Shape Free — Hex Avatar Maker | Change Image Shape",
+    "title": "Crop Image into Hexagon Shape Free — Hex Avatar Maker",
     "desc": "Free online hexagon image cropper. Create geometric hex avatars, portfolio tiles, and honeycomb grids. Export as PNG or WebP. Client-side processing."
   },
   "/tools/crop-image-star-shape": {
-    "title": "Crop Image into Star Shape Free — Star Photo Frame | Change Image Shape",
+    "title": "Crop Image into Star Shape Free — Star Photo Frame",
     "desc": "Free online star-shaped image cropper. Cut photos into 5-point stars for ratings graphics, award badges, stickers, and social media. Instant download."
   },
   "/tools/crop-image-square-instagram": {
-    "title": "Crop Image to Square for Instagram Free — 1:1 Photo Cropper | Change Image Shape",
+    "title": "Crop Image to Square for Instagram Free — 1:1 Cropper",
     "desc": "Free online tool to crop any photo into a perfect 1:1 square for Instagram posts. Resize to 1080×1080 px. Works on any device."
   },
   "/tools/remove-background-shape-mask": {
-    "title": "PNG with Transparent Background — Crop Images into Shapes | Change Image Shape",
+    "title": "PNG with Transparent Background — Shape Mask Cropper",
     "desc": "Free online shape masking tool — export PNG with transparent background. Crop photos into circles, stars, hearts, and 50+ shapes."
   },
   "/tools/discord-avatar-size": {
-    "title": "Discord Avatar Size",
+    "title": "Discord Avatar Size & Crop — Free Profile Editor",
     "desc": "Create the perfect Discord avatar at the exact 512×512 px size. Crop any photo into a circle, add a transparent background, and download ready to upload."
   },
   "/tools/social-media-profile-picture-sizes": {
@@ -204,11 +204,11 @@
     "desc": "Crop your photo to social media profile picture sizes for every platform. Instagram, Facebook, LinkedIn, Twitter, Discord, YouTube — all in one tool."
   },
   "/tools/linkedin-profile-picture-size": {
-    "title": "LinkedIn Profile Picture Size",
+    "title": "LinkedIn Profile Picture Size — Free Crop Tool",
     "desc": "Crop your photo to the exact LinkedIn profile picture size of 400x400 px. Professional circular headshot with transparent background for your LinkedIn profile."
   },
   "/tools/linkedin-photo-crop": {
-    "title": "LinkedIn Photo Crop",
+    "title": "LinkedIn Photo Crop Online — Fit Profile Pictures",
     "desc": "Crop any photo into a professional LinkedIn circular headshot. Circle crop to 400x400 px with transparent background. No software required, works in your browser."
   },
   "/tools/instagram-profile-picture-size": {
@@ -216,23 +216,23 @@
     "desc": "Crop your photo to the recommended Instagram profile size of 320x320 px. Circular avatar with transparent background for your Instagram profile."
   },
   "/tools/instagram-avatar-dimensions": {
-    "title": "Instagram Avatar Dimensions",
+    "title": "Instagram Avatar Dimensions — Free Profile Crop",
     "desc": "Reference guide for Instagram avatar dimensions with a built-in cropping tool. Set your profile photo to the correct 320x320 px circle size."
   },
   "/tools/photoshop-circle-crop": {
-    "title": "Photoshop Circle Crop",
+    "title": "Photoshop Circle Crop Alternative — Free Editor",
     "desc": "Crop any photo into a perfect circle online — no Photoshop needed. A circle crop tool with transparent PNG export. Works in your browser."
   },
   "/tools/etsy-product-photo-tips": {
-    "title": "Etsy Product Photo Tips",
+    "title": "Etsy Product Photo Editor — Format Listings Online",
     "desc": "Crop product photos to Etsy square format at 1000x1000 px or larger. Includes photo tips for better Etsy listings. Browser-based, privacy-focused."
   },
   "/tools/etsy-listing-image-size": {
-    "title": "Etsy Listing Image Size",
+    "title": "Etsy Listing Image Size — Crop & Edit Photos Free",
     "desc": "Crop to the correct Etsy listing image size. Square format at 1000x1000 to 3000x3000 px. Works for main listing photos and detail images."
   },
   "/tools/etsy-shop-icon-size": {
-    "title": "Etsy Shop Icon Size",
+    "title": "Etsy Shop Icon Size — Make Logos & Avatars Online",
     "desc": "Crop the perfect Etsy shop icon at 500×500 px. Circular shop avatar with transparent background for your Etsy store."
   },
   "/tools/best-free-image-editor-no-upload": {
@@ -244,31 +244,31 @@
     "desc": "Complete guide to avatar dimensions all platforms. Instagram, Facebook, LinkedIn, Twitter, Discord, YouTube, TikTok, and more. Free tool with exact size presets."
   },
   "/tools/svg-cut-file-cricut": {
-    "title": "SVG Cut File Cricut",
+    "title": "SVG Cut File Cricut Generator — Free Online Tool",
     "desc": "Create a SVG cut file for Cricut projects from any photo. Convert your images to SVG shapes with transparent backgrounds."
   },
   "/tools/export-image-svg-online": {
-    "title": "Export Image SVG Online",
+    "title": "Export Image to SVG Online — Free Vector Mask Tool",
     "desc": "Export image as SVG online. Apply a shape mask and download as a clean SVG vector file with transparent background. Works in your browser."
   },
   "/tools/svg-mask-photo": {
-    "title": "SVG Mask Photo",
-    "desc": "Mask any photo with an SVG shape online. Apply circle, heart, star, or custom SVG masks to your images. Export as SVG with clip path."
+    "title": "SVG Mask Photo Online — Apply Custom Shape Cutouts",
+    "desc": "Mask any photo with an SVG shape online. Apply circle, heart, star, or custom SVG masks to your images with our free editor. Export as high-quality PNG or SVG with clip path preserving full transparency. No signup required."
   },
   "/tools/crop-irregular-shape": {
-    "title": "Crop Irregular Shape Online Free — Custom SVG Mask Image Cutter",
+    "title": "Crop Irregular Shape Online Free — Custom SVG Mask",
     "desc": "Crop any photo into an irregular shape online free. Use custom SVG masks to cut images into any outline — blobs, silhouettes, or your own path."
   },
   "/tools/crop-photo-into-circle": {
-    "title": "Crop Photo into Circle — Free Circle Crop Image Online | Change Image Shape",
+    "title": "Crop Photo into Circle — Free Circle Crop Image Online",
     "desc": "Circle crop image online free. Apply circle masks to photos for round avatars, stamps, or badge-style images. Transparent PNG output. Private browser-based tool."
   },
   "/tools/crop-into-square": {
-    "title": "Crop into Square — Free Square Crop Image Online | Change Image Shape",
+    "title": "Crop into Square — Free Square Crop Image Online",
     "desc": "Crop into square online free — square crop image tool for photos. Crop any image to a perfect square for Instagram, Etsy, Amazon, and social media."
   },
   "/tools/cut-out-shape-from-image": {
-    "title": "Cut Out Shape from Image Free — Online Shape Cutout Tool | Change Image Shape",
+    "title": "Cut Out Shape from Image Free — Online Shape Cutout",
     "desc": "Cut out shape from image free online. Cut pictures into circles, hearts, stars, and custom shapes. Shape cutout tool with transparent background export."
   }
 }

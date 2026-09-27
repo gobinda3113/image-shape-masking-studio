@@ -28,7 +28,7 @@ function extractRoutes(fileContent, pathPrefix, titleSuffix = '') {
 }
 
 const blogContent = readFileSync('./src/pages/blog/data.tsx', 'utf-8');
-extractRoutes(blogContent, '/blog/', ' | Change Image Shape');
+extractRoutes(blogContent, '/blog/');
 
 const useCaseContent = readFileSync('./src/pages/usecases/data.ts', 'utf-8');
 extractRoutes(useCaseContent, '/tools/');

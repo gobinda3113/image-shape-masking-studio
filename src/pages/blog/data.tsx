@@ -856,7 +856,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
   {
     slug: 'squircle-vs-rounded-square',
     related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
-    title: 'Squircle vs Rounded Square — Key Differences and When to Use Each',
+    title: 'Squircle vs Rounded Square — Differences & When to Use',
     desc: 'Squircle and rounded square are often confused. Learn the difference between these two shapes and when to use each for app icons, profile pictures, and UI design.',
     date: 'July 17, 2026',
     readTime: '4 min read',
