@@ -47,7 +47,7 @@ import staticRoutes from './meta.json';
 function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   const base: Record<string, { title: string; desc: string }> = { ...staticRoutes };
   for (const p of POSTS) {
-    base[`/blog/${p.slug}`] = { title: `${p.title} | Change Image Shape`, desc: p.desc };
+    base[`/blog/${p.slug}`] = { title: p.title, desc: p.desc };
   }
 
   // Long-tail use-case pages
