@@ -210,12 +210,12 @@ function generateHtml(baseHtml, pathname) {
     // Update canonical
     html = html.replace(
       /<link rel="canonical" href="[^"]*"/,
-      `<link rel="canonical" href="${BASE_URL}${pathname === '/' ? '' : pathname}"`
+      `<link rel="canonical" href="${BASE_URL}${pathname === '/' ? '/' : pathname}"`
     );
     // Update og:url
     html = html.replace(
       /<meta property="og:url" content="[^"]*"/,
-      `<meta property="og:url" content="${BASE_URL}${pathname === '/' ? '' : pathname}"`
+      `<meta property="og:url" content="${BASE_URL}${pathname === '/' ? '/' : pathname}"`
     );
     // Update og:title
     html = html.replace(
