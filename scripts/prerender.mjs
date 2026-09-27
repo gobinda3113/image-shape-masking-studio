@@ -90,6 +90,13 @@ const blogLinks = Object.keys(ROUTE_META)
   .join('');
 _PAGE_CONTENT_MANUAL['/blog'] += `<ul class="prerender-ul">${blogLinks}</ul>`;
 
+// Dynamically add links to /learn
+const learnLinks = Object.keys(ROUTE_META)
+  .filter(p => p.startsWith('/learn/') && p.split('/').length === 3)
+  .map(p => `<li><a href="${p}">${esc(ROUTE_META[p].title.split('—')[0].trim())}</a></li>`)
+  .join('');
+_PAGE_CONTENT_MANUAL['/learn'] += `<ul class="prerender-ul">${learnLinks}</ul>`;
+
 // Build lookup for use-case pages to generate richer prerender content
 const USE_CASE_MAP = {};
 for (const p of USE_CASE_PAGES) {
@@ -281,6 +288,31 @@ for (const path of Object.keys(PAGE_CONTENT)) {
     const rels = blogRelatedMap[path];
     if (rels && rels.length > 0) {
       relHtml = `<div class="prerender-related"><h2 class="prerender-h2">Related Shapes &amp; Tools</h2><ul class="prerender-ul">${rels.map(r => `<li><a href="${r.url}">${esc(r.label)}</a></li>`).join('')}</ul></div>`;
+    }
+    PAGE_CONTENT[path] = `${bcHtml}${PAGE_CONTENT[path]}${relHtml}`;
+  }
+}
+
+// Add breadcrumbs and related links for learn articles
+const learnSource = readFileSync('./src/pages/learn/data.tsx', 'utf-8');
+const learnRegex = /slug:\s*'([^']+)'(?:(?!\bslug:).)*?related:\s*(\[[^\]]+\])/gs;
+let lMatch;
+const learnRelatedMap = {};
+while ((lMatch = learnRegex.exec(learnSource)) !== null) {
+  try {
+    learnRelatedMap[`/learn/${lMatch[1]}`] = JSON.parse(lMatch[2]);
+  } catch (e) {}
+}
+
+for (const path of Object.keys(PAGE_CONTENT)) {
+  if (path.startsWith('/learn/') && path !== '/learn') {
+    const meta = ROUTE_META[path];
+    const articleTitle = meta ? meta.title.split('—')[0].trim() : 'Tutorial';
+    const bcHtml = `<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <a href="/learn">Learn</a> &rsaquo; <span>${esc(articleTitle)}</span></nav>`;
+    let relHtml = '';
+    const rels = learnRelatedMap[path];
+    if (rels && rels.length > 0) {
+      relHtml = `<div class="prerender-related"><h2 class="prerender-h2">Next Tutorial &amp; Related Tools</h2><ul class="prerender-ul">${rels.map(r => `<li><a href="${r.url}">${esc(r.label)}</a></li>`).join('')}</ul></div>`;
     }
     PAGE_CONTENT[path] = `${bcHtml}${PAGE_CONTENT[path]}${relHtml}`;
   }
@@ -481,6 +513,18 @@ function generateHtml(baseHtml, pathname) {
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
               { '@type': 'ListItem', position: 2, name: 'Shapes', item: 'https://changeimageshape.com/shapes' },
               { '@type': 'ListItem', position: 3, name: title, item: schema.url },
+            ],
+          };
+        } else if (pathname.startsWith('/learn/') && pathname.length > 7) {
+          schema['@type'] = 'SoftwareApplication';
+          if (meta) schema.name = meta.title;
+          const articleTitle = meta ? meta.title.split('—')[0].trim() : 'Tutorial';
+          schema.breadcrumb = {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Learn', item: 'https://changeimageshape.com/learn' },
+              { '@type': 'ListItem', position: 3, name: articleTitle, item: schema.url },
             ],
           };
         } else {

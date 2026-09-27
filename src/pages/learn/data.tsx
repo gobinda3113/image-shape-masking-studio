@@ -5,6 +5,7 @@ export interface TutorialStep {
 
 export interface Tutorial {
   slug: string;
+  related?: { label: string; url: string; }[];
   num: string;
   title: string;
   shortTitle?: string;
@@ -13,12 +14,16 @@ export interface Tutorial {
   level: string;
   content: TutorialStep[];
   tip?: string;
-  related?: { label: string; url: string; }[];
 }
 
 export const TUTORIALS: Tutorial[] = [
   {
     slug: 'getting-started',
+    related: [
+      { "label": "Next: Mastering the Shape Library", "url": "/learn/mastering-shapes" },
+      { "label": "Image Shape Editor", "url": "/editor" },
+      { "label": "Circle Shape Mask", "url": "/shapes/circle" }
+    ],
     num: '01',
     title: 'Getting Started with Image Shape Editor — Free Tutorial',
     shortTitle: 'Getting Started',
@@ -35,6 +40,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'mastering-shapes',
+    related: [
+      { "label": "Next: Adjustments & Fine-Tuning Guide", "url": "/learn/adjustments-fine-tuning" },
+      { "label": "All Shape Masks", "url": "/shapes" },
+      { "label": "Image Shape Editor", "url": "/editor" }
+    ],
     num: '02',
     title: 'Mastering the Shape Mask Library — 50+ Preset Guide',
     shortTitle: 'Mastering the Shape Library',
@@ -52,6 +62,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'adjustments-fine-tuning',
+    related: [
+      { "label": "Next: Adding Borders, Glows & Shadows", "url": "/learn/effects-borders-glows-shadows" },
+      { "label": "Image Shape Editor", "url": "/editor" },
+      { "label": "Heart Shape Mask", "url": "/shapes/heart" }
+    ],
     num: '03',
     title: 'Image Adjustments & Fine-Tuning Guide — Free Editor',
     shortTitle: 'Adjustments & Fine-Tuning',
@@ -69,6 +84,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'effects-borders-glows-shadows',
+    related: [
+      { "label": "Next: Backgrounds Tutorial", "url": "/learn/backgrounds-solid-gradient-transparent" },
+      { "label": "Crop Image Heart Shape", "url": "/tools/crop-image-heart-shape" },
+      { "label": "Image Shape Editor", "url": "/editor" }
+    ],
     num: '04',
     title: 'Adding Borders, Glows & Shadows to Shaped Images',
     shortTitle: 'Effects: Borders, Glows, Shadows',
@@ -84,6 +104,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'backgrounds-solid-gradient-transparent',
+    related: [
+      { "label": "Next: Creative Photo Filters", "url": "/learn/creative-filters" },
+      { "label": "SVG Mask Photo", "url": "/tools/svg-mask-photo" },
+      { "label": "Image Shape Editor", "url": "/editor" }
+    ],
     num: '05',
     title: 'Transparent, Solid & Gradient Backgrounds Tutorial',
     shortTitle: 'Backgrounds: Solid, Gradient, Transparent',
@@ -99,6 +124,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'creative-filters',
+    related: [
+      { "label": "Next: Multi-Image Workflow", "url": "/learn/multi-image-workflow" },
+      { "label": "Image Shape Editor", "url": "/editor" },
+      { "label": "Star Shape Mask", "url": "/shapes/star" }
+    ],
     num: '06',
     title: 'Creative Photo Filter Presets — One-Tap Styling Guide',
     shortTitle: 'Creative Filters',
@@ -115,6 +145,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'multi-image-workflow',
+    related: [
+      { "label": "Next: Export & Quality Control", "url": "/learn/export-quality" },
+      { "label": "Crop Into Square Tool", "url": "/tools/crop-into-square" },
+      { "label": "Image Shape Editor", "url": "/editor" }
+    ],
     num: '07',
     title: 'Multi-Image Workflow Tutorial — Edit 5 Photos at Once',
     shortTitle: 'Multi-Image Workflow',
@@ -131,6 +166,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'export-quality',
+    related: [
+      { "label": "Next: Batch Export with ZIP", "url": "/learn/batch-export-zip" },
+      { "label": "Compress Image Online", "url": "/tools/compress" },
+      { "label": "Resize Image Online", "url": "/tools/resize" }
+    ],
     num: '08',
     title: 'Image Export & Quality Guide — PNG, WebP, JPEG & SVG',
     shortTitle: 'Export & Quality Control',
@@ -148,6 +188,11 @@ export const TUTORIALS: Tutorial[] = [
   },
   {
     slug: 'batch-export-zip',
+    related: [
+      { "label": "Next: Getting Started Tutorial", "url": "/learn/getting-started" },
+      { "label": "Compress Image Online", "url": "/tools/compress" },
+      { "label": "Image Shape Editor", "url": "/editor" }
+    ],
     num: '09',
     title: 'Batch Export Images with ZIP — Free Packaging Tutorial',
     shortTitle: 'Batch Export with ZIP',
