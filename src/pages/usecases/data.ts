@@ -63,9 +63,9 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'make-logo-circle',
-    title: 'Make a Logo Circle Online Free — Round Logo Creator | Change Image Shape',
+    title: 'Make a Logo Circle Online Free — No Signup, 100% Private',
     h1: 'Make a Logo Circle Online Free',
-    desc: 'Turn any logo or brand icon into a perfect circle shape online. Transparent PNG output. Ideal for app icons, favicons, and social media profiles.',
+    desc: 'Make a logo circle instantly. Turn any logo or brand icon into a perfect circle shape online. Free, 100% private, no signup, with transparent PNG output.',
     shape: 'circle',
     bg: 'transparent',
     eyebrow: 'Brand Tool · Free',
