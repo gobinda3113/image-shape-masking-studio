@@ -130,3 +130,45 @@ This document tracks all fixes implemented during the `seo-fixes-2026-09` effort
 *   **What changed**: Prerendered semantic breadcrumb navigation (<nav aria-label="Breadcrumb" class="prerender-bc">) and related contextual links (<div class="prerender-related">) directly into the static <div id="root"> HTML payload for all shape pages (/shapes/*), tool pages (/tools/*), and blog posts (/blog/*).
 *   **Location**: scripts/prerender.mjs.
 *   **How to verify**: View raw HTML of dist/shapes/heart/index.html. Confirm presence of aria-label="Breadcrumb" and at least 5 internal <a> links pointing to real routes (/, /shapes, /shapes/star, /shapes/circle, /tools/crop-image-heart-shape).
+
+## Round 5 Fixes
+
+### 25. Real Metadata & Unique Titles for `/learn/*` Tutorials
+*   **What changed**: Centralized source of truth for the 9 `/learn/*` tutorials in `src/pages/learn/data.tsx` (mirroring `src/pages/blog/data.tsx`). Replaced generic fallback metadata ("Change Image Shape Tutorial — ...") with high-converting, keyword-targeted, unique titles (30–60 characters) and meta descriptions (120–155 characters). Wired `/learn/*` parsing into `scripts/build-meta.mjs` with an automated assertion verifying all 9 tutorials are extracted into `src/meta.json`. Replaced inline tutorial arrays in `src/pages/Learn.tsx` and `src/pages/TutorialPage.tsx` with typed imports from `src/pages/learn/data.tsx`. Added `scripts/check-titles.mjs` verifying zero duplicate titles across all 78 static routes in `dist/`.
+*   **Location**: `src/pages/learn/data.tsx` (L1–279), `scripts/build-meta.mjs` (L158–187), `src/pages/Learn.tsx` (L1–40), `src/pages/TutorialPage.tsx` (L1–55), `scripts/check-titles.mjs` (L1–45).
+*   **How to verify**:
+    1. Inspect `src/meta.json` and any prerendered tutorial in `dist/learn/*/index.html` (e.g. `dist/learn/getting-started/index.html`).
+    2. Confirm `<title>` is between 30 and 60 characters and `<meta name="description">` is between 120 and 155 characters.
+    3. Run `node scripts/check-titles.mjs` to ensure 0 duplicate titles across the entire site.
+
+### 26. Semantic Breadcrumbs & Contextual Related Links for `/learn/*`
+*   **What changed**: Added static semantic breadcrumbs (`<nav aria-label="Breadcrumb" class="prerender-bc">`) to all 9 `/learn/*` articles (`Home > Learn > [Article Title]`). Injected contextual "Next Tutorial" and related shape/tool links (`<div class="prerender-related">`) directly into the prerendered HTML body. Also updated the `/learn/` index page prerender to list all 9 articles as static `<a>` links (`<ul class="prerender-ul">`) so non-JS web crawlers can discover every tutorial from the hub.
+*   **Location**: `scripts/prerender.mjs` (L100–125, L375–410).
+*   **How to verify**:
+    1. Inspect `dist/learn/getting-started/index.html` and verify `<nav aria-label="Breadcrumb">` exists with valid links to `/` and `/learn/`.
+    2. Verify `<div class="prerender-related">` contains `<a>` links to `/learn/mastering-shapes`, `/blog/crop-image-to-circle`, and `/editor/`.
+    3. View raw source of `dist/learn/index.html` without JavaScript enabled to verify all 9 tutorial links are plain HTML anchors.
+
+### 27. Homepage Static Section Hub (`<nav aria-label="Sections">`)
+*   **What changed**: Injected a static navigation section block into the homepage (`dist/index.html`) prerendered HTML inside `<nav aria-label="Sections" class="prerender-related">` containing at least 9 clean internal `<a>` links to high-priority site sections and tools: `/shapes/`, `/tools/`, `/blog/`, `/learn/`, `/editor/`, `/faq/`, `/tools/compress`, `/tools/make-logo-circle/`, and `/shapes/heart/`.
+*   **Location**: `scripts/prerender.mjs` (L30–38).
+*   **How to verify**:
+    1. View raw HTML source of `dist/index.html`.
+    2. Search for `<nav aria-label="Sections" class="prerender-related">`.
+    3. Confirm all 9 internal anchor tags exist with correct hrefs and descriptive anchor text.
+
+### 28. Contextual FAQ Outbound Links & Bidirectional Learn/Blog Cross-Linking
+*   **What changed**:
+    - **FAQ**: Added contextual outbound links to `/editor/`, `/tools/`, and `/shapes/circle/` in the intro paragraph and in a new `<div class="prerender-related">` section in `scripts/prerender.mjs`, as well as updating the client-side CTA buttons and BreadcrumbList schema in `src/pages/Faq.tsx`.
+    - **Learn ↔ Blog Cross-Linking**: Added reciprocal cross-links between relevant blog posts and learn tutorials in both data sources (`src/pages/blog/data.tsx` and `src/pages/learn/data.tsx`):
+      - `/learn/getting-started` ↔ `/blog/best-image-shape-changing-tool` & `/blog/crop-image-to-circle`
+      - `/learn/mastering-shapes` ↔ `/blog/geometric-shapes`
+      - `/learn/export-quality` ↔ `/blog/compress-image-to-50kb`
+*   **Location**: `scripts/prerender.mjs` (L49, L187–189), `src/pages/Faq.tsx` (L107–112, L193–201), `src/pages/blog/data.tsx` (L16–18, L174–176, L683–685), `src/pages/learn/data.tsx` (L22–26, L43–47, L169–173).
+*   **How to verify**:
+    1. Inspect `dist/faq/index.html` and verify links to `/editor/`, `/tools/`, and `/shapes/circle/` appear in both the introductory text and the related tools section.
+    2. Check `dist/blog/best-image-shape-changing-tool/index.html` for a link to `/learn/getting-started`.
+    3. Check `dist/learn/getting-started/index.html` for a link to `/blog/crop-image-to-circle`.
+    4. Check `dist/blog/compress-image-to-50kb/index.html` for a link to `/learn/export-quality`.
+    5. Check `dist/learn/export-quality/index.html` for a link to `/blog/compress-image-to-50kb`.
+
