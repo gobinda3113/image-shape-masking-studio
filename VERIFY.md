@@ -108,3 +108,25 @@ This document tracks all fixes implemented during the `seo-fixes-2026-09` effort
 *   **What changed**: Injected the keywords "photo shape editor" and "image shaper" naturally into the homepage hero paragraph text to capture long-tail search intent without design disruption or keyword stuffing.
 *   **Location**: `src/pages/Home.tsx` and `scripts/prerender.mjs`
 *   **How to verify**: Check the raw HTML of `https://changeimageshape.com/` and confirm the hero paragraph contains the terms "photo shape editor" and "image shaper".
+
+## Round 4 Fixes
+
+### 21. Title Optimization & SERP Truncation Prevention
+*   **What changed**: Shortened all page titles exceeding 60 characters to <= 60 characters to prevent Google SERP truncation while keeping ranking keywords verbatim. Removed the automated ' | Change Image Shape' suffix from blog posts in scripts/build-meta.mjs. Set the homepage title to exactly "Image Shape Changer — Crop Circles, Hearts & Custom Shapes". Permanently expanded all 11 short tool titles (< 30 chars) to 40–50 chars directly in src/pages/usecases/data.ts.
+*   **Location**: src/meta.json, src/pages/usecases/data.ts, src/pages/blog/data.tsx, scripts/build-meta.mjs.
+*   **How to verify**: Run node verification script across src/meta.json. Confirmed 0 titles under 30 and 0 titles over 60 across all 68 routes.
+
+### 22. Canonical Trailing-Slash Alignment
+*   **What changed**: Updated homepage canonical URL generation in scripts/prerender.mjs and the base index.html template so that the homepage emits <link rel="canonical" href="https://changeimageshape.com/" /> with a trailing slash, matching sitemap.xml exactly. All other routes retain their respective canonical forms.
+*   **Location**: scripts/prerender.mjs and index.html.
+*   **How to verify**: Check dist/index.html canonical tag: <link rel="canonical" href="https://changeimageshape.com/" />. Inspect dist/sitemap.xml <loc> for homepage: https://changeimageshape.com/.
+
+### 23. JSON-LD Schema Application Type Standardization
+*   **What changed**: Standardized all product application schemas on @type: "SoftwareApplication" across all shapes, tools, utilities, and homepage. Removed split usage of WebApplication. Blog posts retain @type: "Article".
+*   **Location**: index.html and scripts/prerender.mjs.
+*   **How to verify**: Inspect dist/shapes/heart/index.html, dist/tools/compress/index.html, and dist/index.html. All emit "@type": "SoftwareApplication" with zero instances of WebApplication.
+
+### 24. Raw HTML Semantic Breadcrumbs & Internal Links (No-JS Crawlers)
+*   **What changed**: Prerendered semantic breadcrumb navigation (<nav aria-label="Breadcrumb" class="prerender-bc">) and related contextual links (<div class="prerender-related">) directly into the static <div id="root"> HTML payload for all shape pages (/shapes/*), tool pages (/tools/*), and blog posts (/blog/*).
+*   **Location**: scripts/prerender.mjs.
+*   **How to verify**: View raw HTML of dist/shapes/heart/index.html. Confirm presence of aria-label="Breadcrumb" and at least 5 internal <a> links pointing to real routes (/, /shapes, /shapes/star, /shapes/circle, /tools/crop-image-heart-shape).
