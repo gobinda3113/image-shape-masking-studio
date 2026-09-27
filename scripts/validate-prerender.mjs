@@ -64,6 +64,18 @@ for (const check of CHECKS) {
     continue;
   }
 
+  if (/<link[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/index-[^"']+\.css["']/i.test(content)) {
+    console.error(`✗ RENDER-BLOCKING CSS  ${check.path}  →  still has render-blocking stylesheet link`);
+    failed++;
+    continue;
+  }
+
+  if (!content.includes('id="main-css"')) {
+    console.error(`✗ MISSING INLINED CSS  ${check.path}  →  missing inlined main-css style tag`);
+    failed++;
+    continue;
+  }
+
   console.log(`✓  ${check.path}  (${(size / 1024).toFixed(1)} KB)`);
 }
 

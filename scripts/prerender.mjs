@@ -7,7 +7,7 @@
  * For Cloudflare Pages: the _redirects file handles SPA fallback,
  * but having real HTML files per route improves SEO crawler support.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
@@ -592,7 +592,28 @@ function main() {
     process.exit(1);
   }
 
-  const baseHtml = readFileSync(indexPath, 'utf-8');
+  let baseHtml = readFileSync(indexPath, 'utf-8');
+
+  // Inline the compiled CSS to eliminate render-blocking stylesheet request (zero FOUC)
+  const assetsDir = join(DIST, 'assets');
+  if (existsSync(assetsDir)) {
+    const cssFileName = readdirSync(assetsDir).find(f => f.startsWith('index-') && f.endsWith('.css'));
+    if (cssFileName) {
+      const cssContent = readFileSync(join(assetsDir, cssFileName), 'utf-8');
+      const cssRegex = new RegExp(`<link[^>]*rel=["']stylesheet["'][^>]*href=["']/assets/${cssFileName}["'][^>]*>`, 'i');
+      if (cssRegex.test(baseHtml)) {
+        baseHtml = baseHtml.replace(cssRegex, `<style id="main-css">${cssContent}</style>`);
+        console.log(`  ✓ Inlined ${cssFileName} (${(cssContent.length / 1024).toFixed(1)} KB) into prerender HTML\n`);
+      } else {
+        const genericCssRegex = /<link[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/index-[^"']+\.css["'][^>]*>/i;
+        if (genericCssRegex.test(baseHtml)) {
+          baseHtml = baseHtml.replace(genericCssRegex, `<style id="main-css">${cssContent}</style>`);
+          console.log(`  ✓ Inlined ${cssFileName} (${(cssContent.length / 1024).toFixed(1)} KB) into prerender HTML\n`);
+        }
+      }
+    }
+  }
+
   const urls = parseSitemap();
 
   if (urls.length === 0) {
