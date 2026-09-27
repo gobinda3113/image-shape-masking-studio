@@ -99,7 +99,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   {
     slug: 'crop-image-heart-shape',
     related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
-    title: 'Crop Image into Heart Shape Online Free | Change Image Shape',
+    title: 'Crop Image into Heart Shape Online Free',
     h1: 'Crop Image into Heart Shape Online',
     desc: 'Heart photo cutout free online — cut any photo into a romantic heart shape for Valentine\'s Day cards, wedding invites, gifts, and social media. Instant download.',
     shape: 'heart',

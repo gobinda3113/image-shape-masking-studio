@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function HeartShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Make Photo Heart Shaped — Free Heart Cutter Photo Tool | Change Image Shape';
+    document.title = 'Make Photo Heart Shaped — Free Heart Cutter Photo Tool';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Make photo heart shaped online free — heart cutter photo tool. Make a photo heart shaped or turn any image into a heart shape. Perfect for Valentine\'s and weddings. No signup.');
 

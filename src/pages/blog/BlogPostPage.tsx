@@ -14,7 +14,7 @@ export function BlogPostPage({ slug }: Props) {
     setPost(found || null);
     if (found) {
       // Title — kept short (no brand suffix) to prevent SERP truncation
-      document.title = `${found.title} | Change Image Shape`;
+      document.title = found.title;
       const setAttr = (sel: string, attr: string, val: string) => {
         const el = document.querySelector(sel);
         if (el) el.setAttribute(attr, val);

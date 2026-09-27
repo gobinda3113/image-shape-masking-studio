@@ -9,7 +9,7 @@ const SHAPE_PATH = 'M50,5 L95,50 L50,95 L5,50 Z';
 export function DiamondShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Diamond Shape Image: Free Diamond Photo Cropper | Change Image Shape';
+    document.title = 'Diamond Shape Image: Free Diamond Photo Cropper';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into diamond shapes with this free online tool. Create diamond-shaped profile pictures, logos, and elegant designs. Private browser-based processing.');
 

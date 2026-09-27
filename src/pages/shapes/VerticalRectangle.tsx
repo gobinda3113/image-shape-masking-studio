@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function VerticalRectangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Vertical Rectangle Crop: Crop Photos into Tall Rectangles | Change Image Shape';
+    document.title = 'Vertical Rectangle Crop: Crop Photos into Tall Rectangles';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into vertical rectangles with this free online tool. Use for portrait product shots, mobile banners, and Instagram stories. Private browser-based processing.');
 

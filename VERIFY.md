@@ -172,3 +172,11 @@ This document tracks all fixes implemented during the `seo-fixes-2026-09` effort
     4. Check `dist/blog/compress-image-to-50kb/index.html` for a link to `/learn/export-quality`.
     5. Check `dist/learn/export-quality/index.html` for a link to `/blog/compress-image-to-50kb`.
 
+### 29. Client-Side Title Brand Suffix Removal (Zero-Match Suffix Cleanup)
+*   **What changed**: Removed `' | Change Image Shape'` brand suffix across all client-side page title logic. In `src/App.tsx`, updated `buildRouteMeta()` to stop appending the suffix to blog post titles. In `src/pages/blog/BlogPostPage.tsx` and `src/pages/blog/Index.tsx`, updated `document.title` on mount to set the clean title without suffix. In `src/pages/usecases/data.ts`, trimmed `/tools/crop-image-heart-shape` title to <= 60 characters without suffix. In `src/pages/shapes/*.tsx` (13 shape files), removed the hardcoded ` | Change Image Shape` suffix from `document.title` on mount so client mounting never reverts titles to 70+ characters. In `src/meta.json`, cleaned residual suffixes for `/learn` and `/extension`. Verified that zero occurrences of `| Change Image Shape` remain anywhere in `src/`.
+*   **Location**: `src/App.tsx` (L50), `src/pages/blog/BlogPostPage.tsx` (L17), `src/pages/blog/Index.tsx` (L6), `src/pages/usecases/data.ts` (L102), `src/meta.json` (L27, L43, L179), `src/pages/shapes/*.tsx` (L10/L12/L92).
+*   **How to verify**:
+    1. Run `grep -rn "\| Change Image Shape" src/` (or PowerShell `Select-String`). Verify zero matches in `src/`.
+    2. Inspect any rendered blog or shape page in the browser (e.g., `/blog/crop-image-to-circle` or `/shapes/circle`). Confirm `document.title` matches `src/meta.json` and does not contain ` | Change Image Shape`.
+
+

@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function RectangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Rectangle Crop: Free Rectangle Image Cropper | Change Image Shape';
+    document.title = 'Rectangle Crop: Free Rectangle Image Cropper';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into landscape rectangles with this free online tool. Use for banners, product photos, and social media headers. Private browser-based processing.');
 

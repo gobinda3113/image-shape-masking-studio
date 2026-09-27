@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function HexagonShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Hexagon Shape Image: Free Hexagon Photo Cropper | Change Image Shape';
+    document.title = 'Hexagon Shape Image: Free Hexagon Photo Cropper';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into hexagon shapes with this free online tool. Create hexagonal profile pictures, badges, and geometric designs. Private browser-based processing.');
 

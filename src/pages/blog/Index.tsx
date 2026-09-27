@@ -3,7 +3,7 @@ import { POSTS } from './data';
 
 export function BlogIndex() {
   useEffect(() => {
-    document.title = 'Free Image Cropping & Shape Masking Tutorials | Change Image Shape';
+    document.title = 'Free Image Cropping & Shape Masking Tutorials';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Learn how to crop images into shapes, create transparent backgrounds, and master image masking with our free guides and tutorials.');
   }, []);

@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Circle Image Online Free — Circle Crop & Round Photo Editor | Change Image Shape';
+    document.title = 'Circle Image Online Free — Circle Crop & Round Photo Editor';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Circle image — crop any photo into a perfect circle online free. Use this round photo editor for avatars, logos, and profile pictures. No signup, 100% private.');
 

@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function VerticalEllipseShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Vertical Ellipse Crop: Crop Photos into Tall Oval Shapes | Change Image Shape';
+    document.title = 'Vertical Ellipse Crop: Crop Photos into Tall Oval Shapes';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into vertical ellipse (tall oval) shapes with this free online tool. Use for profile badges, portrait avatars, and artistic designs. Private browser-based processing.');
 

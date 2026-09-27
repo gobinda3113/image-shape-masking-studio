@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function SquircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Squircle Shape: Free Squircle Image Cropper | Change Image Shape';
+    document.title = 'Squircle Shape: Free Squircle Image Cropper';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into squircle shapes with this free online tool. Create squircle-shaped profile pictures, app icons, and badges. Private browser-based processing.');
 

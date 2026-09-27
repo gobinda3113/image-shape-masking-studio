@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function SquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Square Image Crop: Free Square Photo Cropper | Change Image Shape';
+    document.title = 'Square Image Crop: Free Square Photo Cropper';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop images to square format with this free online tool. Square photo cropper for Instagram, Etsy, and Amazon product images. Private browser-based processing.');
 

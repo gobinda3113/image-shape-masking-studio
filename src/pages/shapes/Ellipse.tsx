@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function EllipseShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Ellipse Crop: Crop Photos into Oval Shapes | Change Image Shape';
+    document.title = 'Ellipse Crop: Crop Photos into Oval Shapes';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into ellipse (oval) shapes with this free online tool. Use for banners, badges, and artistic frames. Private browser-based processing.');
 

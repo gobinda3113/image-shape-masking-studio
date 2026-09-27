@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function TriangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Triangle Shape Image: Free Triangle Photo Cropper | Change Image Shape';
+    document.title = 'Triangle Shape Image: Free Triangle Photo Cropper';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into triangle shapes with this free online tool. Use for geometric art, badges, pyramid designs, and modern branding. Private browser-based processing.');
 

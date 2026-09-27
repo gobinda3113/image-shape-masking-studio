@@ -7,7 +7,7 @@ interface Props { onNavigate: (r: string) => void; }
 export function RoundedSquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Rounded Square Crop: Crop Photos into Soft-Corner Squares | Change Image Shape';
+    document.title = 'Rounded Square Crop: Crop Photos into Soft-Corner Squares';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop photos into rounded squares with this free online tool. Soft-corner squares for app icons and profile pictures. Private browser-based processing.');
 

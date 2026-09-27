@@ -89,7 +89,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
 
   useEffect(() => {
-    document.title = 'Image Shape Select — Browse All 13 Shape Masks | Change Image Shape';
+    document.title = 'Image Shape Select — Browse All 13 Shape Masks';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
       descEl.setAttribute('content', 'Image shape select — pick from 13 mask types: circle, heart, star, hexagon, and more. Select a shape, crop your photo, and download. Free, private, no signup.');
