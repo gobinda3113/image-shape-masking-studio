@@ -178,7 +178,7 @@ export default function App() {
             {route === '/shapes/ellipse' && <EllipseShapePage onNavigate={navigate} />}
             {route === '/blog' && <BlogIndex />}
             {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
-            {!ROUTE_META[route] && route !== '/compress' && route !== '/resize' && <NotFoundPage onNavigate={navigate} />}
+            {!ROUTE_META[route] && !route.startsWith('/blog/') && !route.startsWith('/learn/') && !route.startsWith('/tools/') && route !== '/compress' && route !== '/resize' && <NotFoundPage onNavigate={navigate} />}
           </div>
         </Suspense>
         </ErrorBoundary>
