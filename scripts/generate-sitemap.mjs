@@ -91,12 +91,42 @@ const ROUTES = [
   { path: withSlash('/learn/batch-export-zip'), priority: '0.7', freq: 'weekly' },
 ];
 
+import { execSync } from 'child_process';
+
+function getLastMod(path) {
+  let fileToTrack = 'src/meta.json';
+  if (path.startsWith('/blog/')) {
+    fileToTrack = 'src/pages/blog/data.tsx';
+  } else if (path.startsWith('/shapes/')) {
+    fileToTrack = 'src/pages/shapes/ShapesIndex.tsx';
+  } else if (path.startsWith('/tools/') || path.startsWith('/tools')) {
+    if (path.includes('compress')) fileToTrack = 'src/pages/tools/Compress.tsx';
+    else if (path.includes('resize')) fileToTrack = 'src/pages/tools/Resize.tsx';
+    else fileToTrack = 'src/pages/usecases/data.ts';
+  } else if (path.startsWith('/learn/')) {
+    fileToTrack = 'src/pages/learn/data.tsx';
+  } else if (path === '/') {
+    fileToTrack = 'src/pages/Home.tsx';
+  }
+
+  try {
+    const output = execSync(`git log -1 --format="%cI" -- ${fileToTrack}`, { encoding: 'utf-8' }).trim();
+    if (output) {
+      return output.split('T')[0];
+    }
+  } catch (e) {
+    // fallback below
+  }
+  return today;
+}
+
 function urlEntry({ path, priority, freq }) {
   const title = titleFor(path);
   const imgPath = path === '/' ? `${ogImage}` : `${ogImage}`;
+  const lastmod = getLastMod(path);
   return `  <url>
     <loc>${BASE}${path === '/' ? '/' : path}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${freq}</changefreq>
     <priority>${priority}</priority>
     <image:image>
