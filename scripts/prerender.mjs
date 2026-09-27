@@ -242,6 +242,34 @@ function generateHtml(baseHtml, pathname) {
     );
   }
 
+  // Fix JSON-LD Schema (Task 7)
+  html = html.replace(
+    /<script type="application\/ld\+json">\s*(\{[\s\S]*?"@type":\s*"WebApplication"[\s\S]*?\})\s*<\/script>/,
+    (match, jsonString) => {
+      try {
+        const schema = JSON.parse(jsonString);
+        schema.url = `${BASE_URL}${pathname === '/' ? '' : pathname}`;
+        if (pathname.startsWith('/blog/')) {
+          schema['@type'] = 'Article';
+          if (meta) schema.headline = meta.title;
+          delete schema.applicationCategory;
+          delete schema.browserRequirements;
+          delete schema.operatingSystem;
+          delete schema.offers;
+        } else if (pathname.startsWith('/tools/')) {
+          schema['@type'] = 'WebApplication';
+          if (meta) schema.name = meta.title;
+        } else {
+          schema['@type'] = 'SoftwareApplication';
+          if (meta) schema.name = meta.title;
+        }
+        return `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n</script>`;
+      } catch (e) {
+        return match;
+      }
+    }
+  );
+
   return html;
 }
 
