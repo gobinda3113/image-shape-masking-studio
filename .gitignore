@@ -27,3 +27,4 @@ content-plan.txt
 # opencode configuration
 .opencode/
 opencode.json*
+/out.html
