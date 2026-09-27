@@ -32,8 +32,8 @@ const _PAGE_CONTENT_MANUAL = {
   '/shapes/vertical-ellipse': '<h1 class="prerender-h1">Crop Image into Vertical Ellipse — Free Tall Oval Cropper</h1><p class="prerender-p">Crop image into vertical ellipse online free — tall oval shape cropper and portrait ellipse editor. Create vertical oval images for profile badges, portrait avatars, and artistic frames. 100% free, private, no uploads.</p>',
   '/shapes/vertical-rectangle': '<h1 class="prerender-h1">Crop Image into Vertical Rectangle — Free Tall Rectangle Cropper</h1><p class="prerender-p">Crop image into vertical rectangle online free — tall rectangle photo cropper and portrait image cutter. Create vertical rectangular images for mobile banners, Instagram stories, and portrait product shots. 100% free, private, no uploads.</p>',
   '/editor': '<h1 class="prerender-h1">Free Online Image Shape Editor</h1><p class="prerender-p">Open the free image shape editor. Crop photos into circles, hearts, stars, hexagons, triangles, diamonds, squares, and 50+ custom SVG shapes. Upload a photo or try the sample image. Drag to reposition, pinch or scroll to scale, and rotate with the slider. Apply filter presets including B&amp;W, Sepia, Vintage, Cool, and Warm. Adjust brightness, contrast, saturation, and blur in real time. Add borders, drop shadows, or glow effects. Choose from transparent, solid, or gradient backgrounds. Export as PNG, WebP, JPEG, or SVG up to 4000×4000 px. Compress with a live file size estimate. Edit up to 5 images at once and batch export as ZIP. No uploads, no signup, 100% private — everything runs in your browser.</p>',
-  '/tools/compress': '<h1 class="prerender-h1">Compress an Image Online Free</h1><p class="prerender-p">Compress images online for free. Drop your JPEG, WebP, or PNG onto the tool, choose your output format, and drag the quality slider until the compressed size sits under your target. The preview updates in real time so you can judge quality before downloading. No signup, no watermark, and your file never leaves your device.</p><p class="prerender-p">For government forms, job portals, and upload fields that enforce strict file size limits, use the quality settings to hit common targets: quality 30-45 for under 20 KB, 50-65 for 50 KB, 65-80 for 100 KB, and 80-90 for 200 KB. Combine with the resize tool for even better results at smaller sizes.</p><p class="prerender-p">Use WebP at quality 75-85 for the best balance of size and sharpness. WebP typically produces 25-34% smaller files than JPEG at equivalent visual quality. For logos and screenshots with flat colors, PNG re-encode at 100 quality keeps text and edges perfectly sharp. Everything runs in your browser using HTML5 Canvas API.</p>',
-  '/tools/resize': '<h1 class="prerender-h1">Resize an Image Online Free</h1><p class="prerender-p">Resize images online for free. Drop your image, enter the exact pixel dimensions you need, and download. The aspect-ratio lock keeps proportions intact so nothing looks stretched. Everything runs in your browser — no uploads, no sign up, and no watermark.</p><p class="prerender-p">Common pixel sizes: 1080x1080 for Instagram square posts, 1200x630 for Facebook Open Graph images, 1920x1080 for Full HD wallpaper or YouTube thumbnails, 400x400 for LinkedIn profile pictures, and 800x600 for lightweight web images. Use the preset aspect-ratio buttons for one-click sizing.</p><p class="prerender-p">To hit a specific file size in KB, resize the pixel dimensions first then open the compress tool and drag the quality slider. Combining resize and compress gives you the best quality at any file-size limit. For the sharpest results, scale down rather than up, use PNG or WebP for graphics, and avoid repeated JPEG re-saves.</p>',
+  '/tools/compress': '<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <a href="/tools">Tools</a> &rsaquo; <span>Compress Image</span></nav><h1 class="prerender-h1">Compress an Image Online Free</h1><p class="prerender-p">Compress images online for free. Drop your JPEG, WebP, or PNG onto the tool, choose your output format, and drag the quality slider until the compressed size sits under your target. The preview updates in real time so you can judge quality before downloading. No signup, no watermark, and your file never leaves your device.</p><p class="prerender-p">For government forms, job portals, and upload fields that enforce strict file size limits, use the quality settings to hit common targets: quality 30-45 for under 20 KB, 50-65 for 50 KB, 65-80 for 100 KB, and 80-90 for 200 KB. Combine with the resize tool for even better results at smaller sizes.</p><p class="prerender-p">Use WebP at quality 75-85 for the best balance of size and sharpness. WebP typically produces 25-34% smaller files than JPEG at equivalent visual quality. For logos and screenshots with flat colors, PNG re-encode at 100 quality keeps text and edges perfectly sharp. Everything runs in your browser using HTML5 Canvas API.</p><div class="prerender-related"><h2 class="prerender-h2">Related Tools</h2><ul class="prerender-ul"><li><a href="/tools/resize">Resize Image Online</a></li><li><a href="/editor">Image Shape Editor</a></li><li><a href="/shapes/circle">Circle Crop</a></li></ul></div>',
+  '/tools/resize': '<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <a href="/tools">Tools</a> &rsaquo; <span>Resize Image</span></nav><h1 class="prerender-h1">Resize an Image Online Free</h1><p class="prerender-p">Resize images online for free. Drop your image, enter the exact pixel dimensions you need, and download. The aspect-ratio lock keeps proportions intact so nothing looks stretched. Everything runs in your browser — no uploads, no sign up, and no watermark.</p><p class="prerender-p">Common pixel sizes: 1080x1080 for Instagram square posts, 1200x630 for Facebook Open Graph images, 1920x1080 for Full HD wallpaper or YouTube thumbnails, 400x400 for LinkedIn profile pictures, and 800x600 for lightweight web images. Use the preset aspect-ratio buttons for one-click sizing.</p><p class="prerender-p">To hit a specific file size in KB, resize the pixel dimensions first then open the compress tool and drag the quality slider. Combining resize and compress gives you the best quality at any file-size limit. For the sharpest results, scale down rather than up, use PNG or WebP for graphics, and avoid repeated JPEG re-saves.</p><div class="prerender-related"><h2 class="prerender-h2">Related Tools</h2><ul class="prerender-ul"><li><a href="/tools/compress">Compress Image Online</a></li><li><a href="/editor">Image Shape Editor</a></li><li><a href="/shapes/square">Square Crop</a></li></ul></div>',
   '/tools': '<h1 class="prerender-h1">Free Online Image Tools — Compress, Resize & Crop Shapes</h1><p class="prerender-p">Free online image tools: compress, resize, and crop images into custom shapes in your browser. 100% private — no uploads, no signup, no servers.</p>',
   '/templates': '<h1 class="prerender-h1">Free Image Shape Templates — Social Media, Branding & Print</h1><p class="prerender-p">Browse 24+ professionally designed image shape templates for social media, branding, print, and web. Ready-to-use circle, heart, hexagon and more.</p>',
   '/learn': '<h1 class="prerender-h1">Image Masking Tutorials & Guides — Free</h1><p class="prerender-p">Step-by-step image masking tutorials: shape library, adjustments, effects, backgrounds, filters, multi-image workflow, and export. Free guides for all levels.</p>',
@@ -105,6 +105,7 @@ function buildPageContent(path, meta) {
     const page = USE_CASE_MAP[slug];
     if (page) {
       const parts = [];
+      parts.push(`<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <a href="/tools">Tools</a> &rsaquo; <span>${esc(page.h1)}</span></nav>`);
       parts.push(`<h1 class="prerender-h1">${esc(page.h1)}</h1>`);
       parts.push(`<p class="prerender-p">${esc(page.intro)}</p>`);
       if (page.sizes && page.sizes.length > 0) {
@@ -135,6 +136,13 @@ function buildPageContent(path, meta) {
         for (const faq of page.faq) {
           parts.push(`<p class="prerender-p"><strong>Q:</strong> ${esc(faq.q)}<br><strong>A:</strong> ${esc(faq.a)}</p>`);
         }
+      }
+      if (page.related && page.related.length > 0) {
+        parts.push('<div class="prerender-related"><h2 class="prerender-h2">Related Shapes &amp; Tools</h2><ul class="prerender-ul">');
+        for (const rel of page.related) {
+          parts.push(`<li><a href="${rel.url}">${esc(rel.label)}</a></li>`);
+        }
+        parts.push('</ul></div>');
       }
       return parts.join('');
     }
@@ -170,6 +178,112 @@ if (matchTop && PAGE_CONTENT['/faq']) {
     PAGE_CONTENT['/faq'] += `<div class="faq-item"><h3 class="faq-q">${esc(faq.q)}</h3><div class="faq-a">${esc(faq.a)}</div></div>`;
   }
   PAGE_CONTENT['/faq'] += '</div>';
+}
+
+// Add breadcrumbs and related links for shapes
+const SHAPE_RELATIONS = {
+  '/shapes/circle': [
+    { path: '/shapes/heart', label: 'Heart Shape' },
+    { path: '/shapes/square', label: 'Square Shape' },
+    { path: '/shapes/squircle', label: 'Squircle Shape' },
+    { path: '/tools/make-logo-circle', label: 'Make Logo Circle' },
+  ],
+  '/shapes/square': [
+    { path: '/shapes/rectangle', label: 'Rectangle' },
+    { path: '/shapes/rounded-square', label: 'Rounded Square' },
+    { path: '/tools/crop-into-square', label: 'Crop Into Square Tool' },
+  ],
+  '/shapes/heart': [
+    { path: '/shapes/star', label: 'Star Shape' },
+    { path: '/shapes/circle', label: 'Circle Shape' },
+    { path: '/tools/crop-image-heart-shape', label: 'Crop Image Heart Shape' },
+  ],
+  '/shapes/star': [
+    { path: '/shapes/heart', label: 'Heart Shape' },
+    { path: '/shapes/diamond', label: 'Diamond Shape' },
+    { path: '/tools/crop-image-star-shape', label: 'Crop Image Star Shape' },
+  ],
+  '/shapes/hexagon': [
+    { path: '/shapes/triangle', label: 'Triangle Shape' },
+    { path: '/shapes/circle', label: 'Circle Shape' },
+    { path: '/tools/crop-image-hexagon', label: 'Crop Image Hexagon' },
+  ],
+  '/shapes/triangle': [
+    { path: '/shapes/diamond', label: 'Diamond Shape' },
+    { path: '/shapes/hexagon', label: 'Hexagon Shape' },
+    { path: '/tools/crop-irregular-shape', label: 'Crop Irregular Shape Tool' },
+  ],
+  '/shapes/diamond': [
+    { path: '/shapes/triangle', label: 'Triangle Shape' },
+    { path: '/shapes/star', label: 'Star Shape' },
+    { path: '/tools/crop-irregular-shape', label: 'Crop Irregular Shape' },
+  ],
+  '/shapes/rounded-square': [
+    { path: '/shapes/square', label: 'Square Shape' },
+    { path: '/shapes/squircle', label: 'Squircle Shape' },
+    { path: '/tools/instagram-profile-picture-size', label: 'Instagram Profile Pic Size' },
+  ],
+  '/shapes/squircle': [
+    { path: '/shapes/rounded-square', label: 'Rounded Square' },
+    { path: '/shapes/circle', label: 'Circle Shape' },
+    { path: '/tools/discord-avatar-size', label: 'Discord Avatar Size' },
+  ],
+  '/shapes/rectangle': [
+    { path: '/shapes/square', label: 'Square Shape' },
+    { path: '/shapes/vertical-rectangle', label: 'Vertical Rectangle' },
+    { path: '/tools/social-media-profile-picture-sizes', label: 'Social Media Sizes' },
+  ],
+  '/shapes/vertical-rectangle': [
+    { path: '/shapes/rectangle', label: 'Rectangle Shape' },
+    { path: '/shapes/vertical-ellipse', label: 'Vertical Ellipse' },
+    { path: '/tools/etsy-product-photo-tips', label: 'Etsy Product Photo Tool' },
+  ],
+  '/shapes/ellipse': [
+    { path: '/shapes/circle', label: 'Circle Shape' },
+    { path: '/shapes/vertical-ellipse', label: 'Vertical Ellipse' },
+    { path: '/tools/photoshop-circle-crop', label: 'Photoshop Circle Crop Alternative' },
+  ],
+  '/shapes/vertical-ellipse': [
+    { path: '/shapes/ellipse', label: 'Ellipse Shape' },
+    { path: '/shapes/circle', label: 'Circle Shape' },
+    { path: '/tools/crop-photo-into-circle', label: 'Crop Photo Into Circle' },
+  ],
+};
+
+for (const [path, rels] of Object.entries(SHAPE_RELATIONS)) {
+  const slug = path.replace('/shapes/', '');
+  const title = slug.charAt(0).toUpperCase() + slug.slice(1).replace('-', ' ');
+  const bcHtml = `<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <a href="/shapes">Shapes</a> &rsaquo; <span>${esc(title)}</span></nav>`;
+  const relHtml = `<div class="prerender-related"><h2 class="prerender-h2">Related Shapes &amp; Tools</h2><ul class="prerender-ul">${rels.map(r => `<li><a href="${r.path}">${esc(r.label)}</a></li>`).join('')}</ul></div>`;
+  
+  if (PAGE_CONTENT[path]) {
+    PAGE_CONTENT[path] = `${bcHtml}${PAGE_CONTENT[path]}${relHtml}`;
+  }
+}
+
+// Add breadcrumbs and related links for blog posts
+const blogSource = readFileSync('./src/pages/blog/data.tsx', 'utf-8');
+const blogRegex = /slug:\s*'([^']+)'(?:(?!\bslug:).)*?related:\s*(\[[^\]]+\])/gs;
+let bMatch;
+const blogRelatedMap = {};
+while ((bMatch = blogRegex.exec(blogSource)) !== null) {
+  try {
+    blogRelatedMap[`/blog/${bMatch[1]}`] = JSON.parse(bMatch[2]);
+  } catch (e) {}
+}
+
+for (const path of Object.keys(PAGE_CONTENT)) {
+  if (path.startsWith('/blog/') && path !== '/blog') {
+    const meta = ROUTE_META[path];
+    const postTitle = meta ? meta.title.split('—')[0].trim() : 'Post';
+    const bcHtml = `<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>${esc(postTitle)}</span></nav>`;
+    let relHtml = '';
+    const rels = blogRelatedMap[path];
+    if (rels && rels.length > 0) {
+      relHtml = `<div class="prerender-related"><h2 class="prerender-h2">Related Shapes &amp; Tools</h2><ul class="prerender-ul">${rels.map(r => `<li><a href="${r.url}">${esc(r.label)}</a></li>`).join('')}</ul></div>`;
+    }
+    PAGE_CONTENT[path] = `${bcHtml}${PAGE_CONTENT[path]}${relHtml}`;
+  }
 }
 
 function parseSitemap() {
@@ -298,7 +412,7 @@ function generateHtml(baseHtml, pathname) {
   const bodyHtml = PAGE_CONTENT[lookup];
   if (bodyHtml) {
     // Hide prerendered content once React mounts
-    const style = '<style>.prerender-h1,.prerender-p,.prerender-h2,.prerender-ul{display:block}.prerender-h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin:2rem auto 1rem;max-width:800px;text-align:center;line-height:1.3}.prerender-p{font-size:1rem;color:#666;max-width:640px;margin:0 auto 1rem;text-align:center;line-height:1.6}.prerender-h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:600;margin:1.5rem auto 0.75rem;max-width:640px;text-align:center;line-height:1.4}.prerender-ul{max-width:600px;margin:0 auto 1.5rem;padding-left:2rem;font-size:0.95rem;color:#555;line-height:1.7}</style>';
+    const style = '<style>.prerender-h1,.prerender-p,.prerender-h2,.prerender-ul,.prerender-bc,.prerender-related{display:block}.prerender-bc{font-size:0.95rem;color:#777;margin:0 auto 1.5rem;max-width:800px;text-align:center}.prerender-bc a{color:#4f46e5;text-decoration:none}.prerender-bc a:hover{text-decoration:underline}.prerender-h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin:1rem auto;max-width:800px;text-align:center;line-height:1.3}.prerender-p{font-size:1rem;color:#666;max-width:640px;margin:0 auto 1rem;text-align:center;line-height:1.6}.prerender-h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:600;margin:1.5rem auto 0.75rem;max-width:640px;text-align:center;line-height:1.4}.prerender-ul{max-width:600px;margin:0 auto 1.5rem;padding-left:2rem;font-size:0.95rem;color:#555;line-height:1.7}.prerender-related{margin:2rem auto;max-width:640px}</style>';
     html = html.replace('</head>', style + '</head>');
     html = html.replace(
       '<div id="root">',
@@ -308,11 +422,11 @@ function generateHtml(baseHtml, pathname) {
 
   // Fix JSON-LD Schema (Task 7)
   html = html.replace(
-    /<script type="application\/ld\+json">\s*(\{[\s\S]*?"@type":\s*"WebApplication"[\s\S]*?\})\s*<\/script>/,
+    /<script type="application\/ld\+json">\s*(\{[\s\S]*?"@type":\s*"(?:WebApplication|SoftwareApplication)"[\s\S]*?\})\s*<\/script>/,
     (match, jsonString) => {
       try {
         const schema = JSON.parse(jsonString);
-        schema.url = `${BASE_URL}${pathname === '/' ? '' : pathname}`;
+        schema.url = `${BASE_URL}${pathname === '/' ? '/' : pathname}`;
         
         if (pathname.startsWith('/blog/') && pathname.length > 6) {
           schema['@type'] = 'Article';
@@ -330,7 +444,7 @@ function generateHtml(baseHtml, pathname) {
             ],
           };
         } else if (pathname.startsWith('/tools/') && pathname.length > 7) {
-          schema['@type'] = 'WebApplication';
+          schema['@type'] = 'SoftwareApplication';
           if (meta) schema.name = meta.title;
           const slug = pathname.replace('/tools/', '').replace(/\/$/, '');
           const page = USE_CASE_MAP[slug];
@@ -357,7 +471,7 @@ function generateHtml(baseHtml, pathname) {
             schema._faqSchemaRaw = `<script type="application/ld+json" id="usecase-faq-schema-${page.slug}">\n${JSON.stringify(faqSchema, null, 2)}\n</script>`;
           }
         } else if (pathname.startsWith('/shapes/') && pathname.length > 8) {
-          schema['@type'] = 'WebApplication';
+          schema['@type'] = 'SoftwareApplication';
           if (meta) schema.name = meta.title;
           const slug = pathname.replace('/shapes/', '').replace(/\/$/, '');
           const title = slug.charAt(0).toUpperCase() + slug.slice(1).replace('-', ' ');
