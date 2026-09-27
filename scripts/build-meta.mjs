@@ -33,5 +33,8 @@ extractRoutes(blogContent, '/blog/');
 const useCaseContent = readFileSync('./src/pages/usecases/data.ts', 'utf-8');
 extractRoutes(useCaseContent, '/tools/');
 
+const learnContent = readFileSync('./src/pages/learn/data.tsx', 'utf-8');
+extractRoutes(learnContent, '/learn/');
+
 // Write it back to a unified meta.json!
 writeFileSync('./src/meta.json', JSON.stringify(staticRoutes, null, 2) + '\n');

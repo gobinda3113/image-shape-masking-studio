@@ -270,5 +270,41 @@
   "/tools/cut-out-shape-from-image": {
     "title": "Cut Out Shape from Image Free — Online Shape Cutout",
     "desc": "Cut out shape from image free online. Cut pictures into circles, hearts, stars, and custom shapes. Shape cutout tool with transparent background export."
+  },
+  "/learn/getting-started": {
+    "title": "Getting Started with Image Shape Editor — Free Tutorial",
+    "desc": "Learn how to upload photos, apply custom shape masks, and export clean transparent PNGs in under 60 seconds with our free online image shape editor."
+  },
+  "/learn/mastering-shapes": {
+    "title": "Mastering the Shape Mask Library — 50+ Preset Guide",
+    "desc": "Explore 50+ preset shape masks across 6 categories. Find the perfect circle, polygon, symbol, or organic blob cutout for any graphic design project."
+  },
+  "/learn/adjustments-fine-tuning": {
+    "title": "Image Adjustments & Fine-Tuning Guide — Free Editor",
+    "desc": "Master scale, rotation, positioning, brightness, contrast, and saturation controls. Fine-tune your photos inside custom shape masks with ease."
+  },
+  "/learn/effects-borders-glows-shadows": {
+    "title": "Adding Borders, Glows & Shadows to Shaped Images",
+    "desc": "Add depth to your cutout photos with layered borders, soft neon glows, and natural drop shadows. Step-by-step tutorial for stylish masked graphics."
+  },
+  "/learn/backgrounds-solid-gradient-transparent": {
+    "title": "Transparent, Solid & Gradient Backgrounds Tutorial",
+    "desc": "Choose the right background for your masked images. Learn how to preserve transparency or design custom solid and gradient backdrops in seconds."
+  },
+  "/learn/creative-filters": {
+    "title": "Creative Photo Filter Presets — One-Tap Styling Guide",
+    "desc": "Apply one-tap filter presets including Black & White, Sepia, Vintage, Cool, and Warm to transform your shape-masked photos quickly and effortlessly."
+  },
+  "/learn/multi-image-workflow": {
+    "title": "Multi-Image Workflow Tutorial — Edit 5 Photos at Once",
+    "desc": "Edit up to 5 images simultaneously in your browser. Maintain independent shapes, adjustments, and effects per image with instant switching."
+  },
+  "/learn/export-quality": {
+    "title": "Image Export & Quality Guide — PNG, WebP, JPEG & SVG",
+    "desc": "Pick the right format for your project between PNG, WebP, JPEG, and SVG. Control resolution up to 4000px and estimate file sizes before downloading."
+  },
+  "/learn/batch-export-zip": {
+    "title": "Batch Export Images with ZIP — Free Packaging Tutorial",
+    "desc": "Process and download all your masked images at once in a single ZIP archive. Perfect for social media asset packs, sticker sets, and batch workflows."
   }
 }

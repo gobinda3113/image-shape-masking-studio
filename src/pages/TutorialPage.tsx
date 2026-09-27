@@ -10,7 +10,7 @@ export function TutorialPage({ slug }: Props) {
 
   useEffect(() => {
     if (tutorial) {
-      document.title = `${tutorial.title} — Change Image Shape`;
+      document.title = tutorial.title;
       const descEl = document.querySelector('meta[name="description"]');
       if (descEl) descEl.setAttribute('content', tutorial.desc);
 

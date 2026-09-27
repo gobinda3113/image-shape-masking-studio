@@ -49,32 +49,7 @@ function buildRouteMeta(): Record<string, { title: string; desc: string }> {
   for (const p of POSTS) {
     base[`/blog/${p.slug}`] = { title: `${p.title} | Change Image Shape`, desc: p.desc };
   }
-  const TUTORIAL_SLUGS = ['getting-started', 'mastering-shapes', 'adjustments-fine-tuning', 'effects-borders-glows-shadows', 'backgrounds-solid-gradient-transparent', 'creative-filters', 'multi-image-workflow', 'export-quality', 'batch-export-zip'];
-  const TUTORIAL_TITLES: Record<string, string> = {
-    'getting-started': 'Getting Started with Image Shape Masking',
-    'mastering-shapes': 'Mastering the Shape Library',
-    'adjustments-fine-tuning': 'Adjustments & Fine-Tuning Guide',
-    'effects-borders-glows-shadows': 'Effects: Borders, Glows, Shadows',
-    'backgrounds-solid-gradient-transparent': 'Backgrounds: Solid, Gradient, Transparent',
-    'creative-filters': 'Creative Filter Presets Guide',
-    'multi-image-workflow': 'Multi-Image Workflow Tutorial',
-    'export-quality': 'Export & Quality Control Guide',
-    'batch-export-zip': 'Batch Export with ZIP Tutorial',
-  };
-  const TUTORIAL_DESCS: Record<string, string> = {
-    'getting-started': 'Upload your first image and apply a shape mask in under 60 seconds. Learn the core workflow step by step.',
-    'mastering-shapes': 'Browse 50+ presets across 6 categories. Find the perfect cutout shape for any project with our detailed guide.',
-    'adjustments-fine-tuning': 'Scale, rotate, position, brightness, contrast, saturation — every dial you need explained in detail.',
-    'effects-borders-glows-shadows': 'Add depth and emphasis with layered effects. Combine borders with drop shadows for maximum impact.',
-    'backgrounds-solid-gradient-transparent': 'Make your masked image pop with the right background. Mix gradients for hero images.',
-    'creative-filters': 'Apply one-tap filter presets — B&W, Sepia, Vintage, Cool, Warm — to style your masked image instantly.',
-    'multi-image-workflow': 'Edit up to 5 images simultaneously. Each retains its own state — switch and compare instantly.',
-    'export-quality': 'PNG, WebP, JPEG, SVG — choose the right format. Use the preview to estimate file size before exporting.',
-    'batch-export-zip': 'Export all 5 images at once into a single ZIP archive. Great for asset packs and consistent sizing.',
-  };
-  for (const s of TUTORIAL_SLUGS) {
-    base[`/learn/${s}`] = { title: `${TUTORIAL_TITLES[s]} — Change Image Shape`, desc: TUTORIAL_DESCS[s] };
-  }
+
   // Long-tail use-case pages
   for (const p of USE_CASE_PAGES) {
     base[`/tools/${p.slug}`] = { title: p.title, desc: p.desc };
