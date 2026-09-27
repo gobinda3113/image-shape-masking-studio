@@ -107,7 +107,7 @@ export function FaqPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
-          { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://changeimageshape.com/faq' },
+          { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://changeimageshape.com/faq/' },
         ],
       });
       document.head.appendChild(bc);
@@ -194,9 +194,9 @@ export function FaqPage() {
             <h2 style={{ fontSize: 22, marginBottom: 8 }}>Ready to try it?</h2>
             <p className="text-muted" style={{ fontSize: 15, marginBottom: 24 }}>Open the editor, pick a shape, and export in seconds — no sign up needed.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
-              <a href="/editor" className="btn btn-primary">Open Shape Editor</a>
-              <a href="/tools/resize" className="btn btn-secondary">Resize an Image</a>
-              <a href="/tools/compress" className="btn btn-secondary">Compress an Image</a>
+              <a href="/editor/" className="btn btn-primary">Open Shape Editor</a>
+              <a href="/tools/" className="btn btn-secondary">Explore All Tools</a>
+              <a href="/shapes/circle/" className="btn btn-secondary">Circle Shape Mask</a>
             </div>
           </div>
         </div>

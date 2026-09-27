@@ -14,7 +14,7 @@ export interface BlogPost {
 export const POSTS: BlogPost[] = [
   {
     slug: 'best-image-shape-changing-tool',
-    related: [{"label":"Image shape changer tools","url":"/tools"},{"label":"Crop photo into circle","url":"/shapes/circle"},{"label":"Free image shape editor","url":"/editor"}],
+    related: [{"label":"Getting Started Tutorial","url":"/learn/getting-started"},{"label":"Image shape changer tools","url":"/tools"},{"label":"Free image shape editor","url":"/editor"}],
     title: 'Why Change Image Shape Is the Best Image Shape Changing Tool',
     desc: 'Change Image Shape packs 50+ masks, works fully in your browser, and never asks for an account. Here is why it beats the other free image shape changers.',
     date: 'August 16, 2026',
@@ -172,7 +172,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'compress-image-to-50kb',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Export & Quality Guide","url":"/learn/export-quality"},{"label":"Compress Image Online","url":"/tools/compress"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'Compress Image to 50KB Online Free — No Quality Loss',
     desc: 'Compress any image to 50KB, 100KB, or 20KB online free without losing quality. Works in your browser — no uploads, no sign up, completely private.',
     date: 'June 7, 2026',
@@ -681,7 +681,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'geometric-shapes',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Mastering 50+ Shape Presets","url":"/learn/mastering-shapes"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'Geometric Shape Designs — 15 Creative Image Cropping Ideas',
     desc: 'Explore 15 creative ways to use geometric shape masks for your photos. From hexagons to diamonds, find inspiration for your next design.',
     date: 'April 25, 2026',

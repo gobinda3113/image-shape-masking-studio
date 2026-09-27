@@ -21,8 +21,8 @@ export const TUTORIALS: Tutorial[] = [
     slug: 'getting-started',
     related: [
       { "label": "Next: Mastering the Shape Library", "url": "/learn/mastering-shapes" },
-      { "label": "Image Shape Editor", "url": "/editor" },
-      { "label": "Circle Shape Mask", "url": "/shapes/circle" }
+      { "label": "How to Crop into a Circle", "url": "/blog/crop-image-to-circle" },
+      { "label": "Image Shape Editor", "url": "/editor" }
     ],
     num: '01',
     title: 'Getting Started with Image Shape Editor — Free Tutorial',
@@ -42,8 +42,8 @@ export const TUTORIALS: Tutorial[] = [
     slug: 'mastering-shapes',
     related: [
       { "label": "Next: Adjustments & Fine-Tuning Guide", "url": "/learn/adjustments-fine-tuning" },
-      { "label": "All Shape Masks", "url": "/shapes" },
-      { "label": "Image Shape Editor", "url": "/editor" }
+      { "label": "Geometric Shape Ideas", "url": "/blog/geometric-shapes" },
+      { "label": "All Shape Masks", "url": "/shapes" }
     ],
     num: '02',
     title: 'Mastering the Shape Mask Library — 50+ Preset Guide',
@@ -168,8 +168,8 @@ export const TUTORIALS: Tutorial[] = [
     slug: 'export-quality',
     related: [
       { "label": "Next: Batch Export with ZIP", "url": "/learn/batch-export-zip" },
-      { "label": "Compress Image Online", "url": "/tools/compress" },
-      { "label": "Resize Image Online", "url": "/tools/resize" }
+      { "label": "How to Compress to 50KB", "url": "/blog/compress-image-to-50kb" },
+      { "label": "Compress Image Online", "url": "/tools/compress" }
     ],
     num: '08',
     title: 'Image Export & Quality Guide — PNG, WebP, JPEG & SVG',
