@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const CWS_URL = 'https://chromewebstore.google.com/detail/image-shape-editor/';
+const CWS_URL = 'https://chromewebstore.google.com/detail/change-image-shape/llmajejimookdejehnebefpgpfjbckmp';
 
 function ChromeIcon() {
   return (

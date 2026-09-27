@@ -213,9 +213,14 @@ export default function App() {
   // Scroll to top + update document title + meta on route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    const isUnknown = !ROUTE_META[route] && route !== '/compress' && route !== '/resize';
     const meta = ROUTE_META[route] || ROUTE_META['/'];
     const cleanRoute = route.split('?')[0];
-    const canonicalRoute = cleanRoute === '/' ? '/' : cleanRoute + '/';
+    
+    let canonicalRoute = cleanRoute === '/' ? '/' : cleanRoute + '/';
+    if (cleanRoute === '/compress') canonicalRoute = '/tools/compress/';
+    if (cleanRoute === '/resize') canonicalRoute = '/tools/resize/';
+    
     const url = `https://changeimageshape.com${canonicalRoute}`;
     document.title = meta.title;
 
@@ -232,10 +237,14 @@ export default function App() {
     setAttr('meta[name="twitter:title"]', 'content', meta.title);
     setAttr('meta[name="twitter:description"]', 'content', meta.desc);
 
-    // Noindex /legal to prevent near-duplicate content with /privacy and /terms
+    // Noindex unknown routes and /legal
     const robotsMeta = document.querySelector('meta[name="robots"]');
     if (robotsMeta) {
-      robotsMeta.setAttribute('content', route === '/legal' ? 'noindex, follow' : 'index, follow');
+      if (route === '/legal' || isUnknown) {
+        robotsMeta.setAttribute('content', 'noindex, follow');
+      } else {
+        robotsMeta.setAttribute('content', 'index, follow');
+      }
     }
   }, [route]);
 
@@ -284,7 +293,7 @@ export default function App() {
             {route === '/shapes/ellipse' && <EllipseShapePage onNavigate={navigate} />}
             {route === '/blog' && <BlogIndex />}
             {route.startsWith('/blog/') && <BlogPostPage slug={route.slice(6)} />}
-            {!ROUTE_META[route] && !route.startsWith('/blog/') && !route.startsWith('/learn/') && !route.startsWith('/tools/') && !route.startsWith('/shapes/') && <NotFoundPage onNavigate={navigate} />}
+            {!ROUTE_META[route] && route !== '/compress' && route !== '/resize' && <NotFoundPage onNavigate={navigate} />}
           </div>
         </Suspense>
         </ErrorBoundary>

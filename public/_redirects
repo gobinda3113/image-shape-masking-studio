@@ -7,6 +7,12 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 /learn/*    /learn/:splat/index.html   200
 /blog/*     /blog/:splat/index.html    200
 
+# Individual routes without trailing slashes (fix GSC redirect errors by serving 200 directly)
+/tools                      /tools/index.html                      200
+/blog/crop-image-to-circle  /blog/crop-image-to-circle/index.html  200
+/shapes/squircle            /shapes/squircle/index.html            200
+/shapes/diamond             /shapes/diamond/index.html             200
+
 # Individual routes with prerendered HTML (trailing-slash versions catch Cloudflare auto-308)
 /editor/    /editor/index.html         200
 /faq/       /faq/index.html            200
@@ -20,9 +26,22 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 /legal/     /legal/index.html          200
 /privacy/   /privacy/index.html        200
 /terms/     /terms/index.html          200
+/extension/ /extension/index.html      200
 
 # Redirect duplicate roundedSquare to canonical rounded-square/ (single hop)
 /shapes/roundedSquare   /shapes/rounded-square/  301
+
+# Task 3 & 4: 404 Redirects
+/shapes/roundedSquare/            /shapes/rounded-square/      301
+/tools/crop-image-to-diamond      /shapes/diamond/             301
+/tools/youtube-banner-size        /tools/                      301
+/Change                           /                            301
+/tools/app-icon-size-guide        /tools/make-logo-circle/     301
+/tools/crop-image-rounded-square  /shapes/rounded-square/      301
+/compress                         /tools/compress/             301
+/compress/                        /tools/compress/             301
+/resize                           /tools/resize/               301
+/resize/                          /tools/resize/               301
 
 # 404 for everything else (replaces old SPA catch-all)
 /*          /404.html                404

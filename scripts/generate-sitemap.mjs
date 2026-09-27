@@ -19,6 +19,15 @@ function withSlash(path) {
   return path === '/' ? path : path + '/';
 }
 
+function escapeXml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 function titleFor(path) {
   if (path === '/') return 'Free Image Shape Masking Studio — Crop, Mask & Export Online | Change Image Shape';
   if (path.startsWith('/editor')) return 'Online Image Shape Editor — Crop into Circles, Hearts & Stars';
@@ -40,6 +49,7 @@ function titleFor(path) {
   if (path.startsWith('/faq')) return 'Frequently Asked Questions — Image Shape Masking';
   if (path.startsWith('/about')) return 'About Change Image Shape — Free Online Masking Studio';
   if (path.startsWith('/contact')) return 'Contact Us — Change Image Shape Support';
+  if (path.startsWith('/extension')) return 'Chrome Extension — Crop Images into Shapes on Any Page | Change Image Shape';
   if (path.startsWith('/privacy')) return 'Privacy Policy — No Data Collection, 100% Private';
   if (path.startsWith('/terms')) return 'Terms of Service — Change Image Shape';
   if (path.startsWith('/shapes/circle')) return 'Crop Image into Circle — Free Online Circle Cropper';
@@ -68,6 +78,7 @@ function titleFor(path) {
   if (path.startsWith('/blog/geometric-shapes')) return 'Geometric Shapes for Image Masking — Complete Guide';
   if (path.startsWith('/blog/free-image-shape-editor')) return 'Free Image Shape Editor — Best Online Tools';
   if (path.startsWith('/blog/squircle-vs-rounded-square')) return 'Squircle vs Rounded Square — Key Differences Guide';
+  if (path.startsWith('/blog/best-image-shape-changing-tool')) return 'Why Change Image Shape Is the Best Image Shape Changing Tool';
   if (path.startsWith('/blog')) return 'Image Shape Editing Blog — Tips, Guides & Tutorials';
   return 'Change Image Shape — Free Online Image Masking Studio';
 }
@@ -85,6 +96,7 @@ const ROUTES = [
   { path: withSlash('/faq'), priority: '0.6', freq: 'monthly' },
   { path: withSlash('/about'), priority: '0.5', freq: 'monthly' },
   { path: withSlash('/contact'), priority: '0.5', freq: 'monthly' },
+  { path: withSlash('/extension'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/privacy'), priority: '0.3', freq: 'monthly' },
   { path: withSlash('/terms'), priority: '0.3', freq: 'monthly' },
 
@@ -115,6 +127,7 @@ const ROUTES = [
   { path: withSlash('/blog/geometric-shapes'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/free-image-shape-editor'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/squircle-vs-rounded-square'), priority: '0.7', freq: 'weekly' },
+  { path: withSlash('/blog/best-image-shape-changing-tool'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/getting-started'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/mastering-shapes'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/adjustments-fine-tuning'), priority: '0.7', freq: 'weekly' },
@@ -136,7 +149,7 @@ function urlEntry({ path, priority, freq }) {
     <priority>${priority}</priority>
     <image:image>
       <image:loc>${ogImage}</image:loc>
-      <image:title>${title}</image:title>
+      <image:title>${escapeXml(title)}</image:title>
     </image:image>
   </url>`;
 }

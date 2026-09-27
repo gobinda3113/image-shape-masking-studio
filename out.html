@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>
+  (function() {
+    var _loaded = false;
+    function loadAdsense() {
+      if (_loaded) return;
+      if (window.location.pathname === '/editor' || window.location.pathname.startsWith('/editor?')) return;
+      _loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377503151512133';
+      s.crossOrigin = 'anonymous';
+      document.head.appendChild(s);
+      document.removeEventListener('scroll', loadAdsense);
+      document.removeEventListener('touchstart', loadAdsense);
+      document.removeEventListener('click', loadAdsense);
+    }
+    document.addEventListener('scroll', loadAdsense, { once: true });
+    document.addEventListener('touchstart', loadAdsense, { once: true });
+    document.addEventListener('click', loadAdsense, { once: true });
+    document.addEventListener('consent:granted', loadAdsense, { once: true });
+  })();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#fa5d29" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://ssl.google-analytics.com https://pagead2.googlesyndication.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://api.web3forms.com https://pagead2.googlesyndication.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'" />
+    <title>Chrome Extension — Crop Images into Shapes on Any Page | Change Image Shape</title>
+    <meta name="description" content="Free Chrome extension to crop images into circles, hearts, stars, and 50+ shapes. Right-click any image on any page and change its shape. 100% private, no data leaves your browser." />
+    <meta name="author" content="Change Image Shape" />
+    <meta name="google-adsense-account" content="ca-pub-4377503151512133" />
+    <meta name="robots" content="index, follow" />
+    <meta name="yandex-verification" content="1c557689ea7ee85e" />
+    <link rel="canonical" href="https://changeimageshape.com/extension/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Open Graph -->
+    <meta property="fb:app_id" content="1631404411269545" />
+    <meta property="og:title" content="Chrome Extension — Crop Images into Shapes on Any Page | Change Image Shape" />
+    <meta property="og:description" content="Free Chrome extension to crop images into circles, hearts, stars, and 50+ shapes. Right-click any image on any page and change its shape. 100% private, no data leaves your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://changeimageshape.com/extension/" />
+    <meta property="og:image" content="https://changeimageshape.com/og-image.png?v=3" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Change Image Shape editor showing circle crop, heart cutout, and star shape masking tools" />
+    <meta property="og:site_name" content="Change Image Shape" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@changeimageshape" />
+    <meta name="twitter:creator" content="@gobinda3113" />
+    <meta name="twitter:title" content="Chrome Extension — Crop Images into Shapes on Any Page | Change Image Shape" />
+    <meta name="twitter:description" content="Free Chrome extension to crop images into circles, hearts, stars, and 50+ shapes. Right-click any image on any page and change its shape. 100% private, no data leaves your browser." />
+    <meta name="twitter:image" content="https://changeimageshape.com/og-image.png?v=3" />
+    <meta name="twitter:image:alt" content="Change Image Shape editor showing circle crop, heart cutout, and star shape masking tools" />
+
+    <!-- Favicon / PWA -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="llms.txt" href="/llms.txt" />
+    <link rel="llms-full" href="/llms-full.txt" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ImgShape" />
+
+    <!-- Preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" /></noscript>
+
+
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Change Image Shape",
+      "description": "Transform photos with shape masks, real-time editing, and custom SVG support. 100% client-side.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Organization", "name": "Change Image Shape" },
+      "image": "https://changeimageshape.com/og-image.png?v=3"
+    }
+    </script>
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Change Image Shape",
+      "url": "https://changeimageshape.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://changeimageshape.com/favicon-192x192.png",
+        "width": 192,
+        "height": 192
+      },
+      "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy.",
+      "founder": {
+        "@type": "Person",
+        "name": "Gobinda Adhikari",
+        "url": "https://gobindaadhikari.com.np/",
+        "sameAs": ["https://github.com/gobinda3113"]
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "url": "https://changeimageshape.com/contact",
+        "contactType": "customer support"
+      },
+      "sameAs": [
+        "https://github.com/gobinda3113",
+        "https://gobindaadhikari.com.np/",
+        "https://www.producthunt.com/@changeimageshape"
+      ]
+    }
+    </script>
+
+    <!-- Speakable Specification -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Crop Picture Into Circle & Custom Shapes Free",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".hero-title", ".hero-sub", ".display-md"]
+      },
+      "url": "https://changeimageshape.com"
+    }
+    </script>
+
+    <!-- Hide skip-link before CSS loads -->
+    <style>.skip-link { position: absolute; top: -100%; left: 8px; }</style>
+    <style>
+      .app-loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--color-bg, #fafafa); z-index: 9999; transition: opacity 300ms; }
+      .app-spinner { width: 32px; height: 32px; border: 3px solid #e0e0e0; border-top-color: #fa5d29; border-radius: 50%; animation: spin 700ms linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+
+    <!-- WebSite Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Change Image Shape",
+      "url": "https://changeimageshape.com",
+      "description": "Free online image shape editor. Crop photos into circles, hearts, stars, and custom shapes. 100% client-side, no uploads."
+    }
+    </script>
+
+    <!-- Google Consent Mode v2 — default denied -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    analytics_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500,
+  });
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'ads_data_redaction', true);
+</script>
+
+    <!-- Google tag (gtag.js) - deferred until user interaction -->
+<script>
+  (function() {
+    function load() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZJ8DX0S51E';
+      document.head.appendChild(s);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-ZJ8DX0S51E', { send_page_view: false });
+    document.addEventListener('scroll', load, { once: true });
+    document.addEventListener('touchstart', load, { once: true });
+    document.addEventListener('click', load, { once: true });
+  })();
+</script>
+
+    <!-- Prevent FOUC for theme -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('oisc_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.classList.add('preload');
+        } catch(e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BEcZP16i.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-2Sbf6FZG.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-t2_HwAQ1.css">
+  <style>.prerender-h1,.prerender-p,.prerender-h2,.prerender-ul{display:block}.prerender-h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;margin:2rem auto 1rem;max-width:800px;text-align:center;line-height:1.3}.prerender-p{font-size:1rem;color:#666;max-width:640px;margin:0 auto 1rem;text-align:center;line-height:1.6}.prerender-h2{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:600;margin:1.5rem auto 0.75rem;max-width:640px;text-align:center;line-height:1.4}.prerender-ul{max-width:600px;margin:0 auto 1.5rem;padding-left:2rem;font-size:0.95rem;color:#555;line-height:1.7}</style></head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="root"><div class="prerender-body" style="padding:60px 20px"><h1 class="prerender-h1">Chrome Extension — Crop Images into Shapes on Any Page</h1><p class="prerender-p">A lightweight Chrome extension that brings the same shape masking engine to every page you visit. Right-click any image, pick "Change Shape of this Image," and the editor opens with your image loaded. Circle, heart, star, hexagon, or 45+ presets. No uploads, no tabs to switch — 100% private, everything runs in your browser.</p></div><div class="app-loader"><div class="app-spinner"></div><span style="margin-top: 20px; font-size: 14px; color: #888; font-family: Inter, sans-serif;">Please wait…</span></div></div>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2729be77e6f5f32',t:'MTc4NjA2NzIwMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
