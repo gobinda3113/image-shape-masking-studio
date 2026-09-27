@@ -2,23 +2,36 @@ import { readFileSync, writeFileSync } from 'fs';
 
 const staticRoutes = JSON.parse(readFileSync('./src/meta.json', 'utf-8'));
 
-const blogContent = readFileSync('./src/pages/blog/data.tsx', 'utf-8');
-const blogSlugs = [...blogContent.matchAll(/slug: '([^']+)'/g)].map(m => m[1]);
-const blogTitles = [...blogContent.matchAll(/title: '([^']+)'/g)].map(m => m[1]);
-const blogDescs = [...blogContent.matchAll(/desc: '([^']+)'/g)].map(m => m[1]);
+function extractRoutes(fileContent, pathPrefix, titleSuffix = '') {
+  const totalSlugs = (fileContent.match(/slug:\s*'/g) || []).length;
+  const regex = /slug:\s*'((?:\\'|[^'])+)'(?:(?!\bslug:).)*?title:\s*'((?:\\'|[^'])+)'(?:(?!\bslug:).)*?desc:\s*'((?:\\'|[^'])+)'/gs;
+  
+  let match;
+  let count = 0;
+  
+  while ((match = regex.exec(fileContent)) !== null) {
+    const slug = match[1].replace(/\\'/g, "'");
+    const title = match[2].replace(/\\'/g, "'");
+    const desc = match[3].replace(/\\'/g, "'");
+    
+    staticRoutes[`${pathPrefix}${slug}`] = { 
+      title: titleSuffix ? `${title}${titleSuffix}` : title, 
+      desc 
+    };
+    count++;
+  }
+  
+  if (count !== totalSlugs) {
+    console.error(`ERROR: Extracted ${count} routes, but found ${totalSlugs} slug declarations. Mismatch implies broken regex or bad data formatting.`);
+    process.exit(1);
+  }
+}
 
-blogSlugs.forEach((slug, i) => {
-  staticRoutes[`/blog/${slug}`] = { title: `${blogTitles[i]} | Change Image Shape`, desc: blogDescs[i] };
-});
+const blogContent = readFileSync('./src/pages/blog/data.tsx', 'utf-8');
+extractRoutes(blogContent, '/blog/', ' | Change Image Shape');
 
 const useCaseContent = readFileSync('./src/pages/usecases/data.ts', 'utf-8');
-const ucSlugs = [...useCaseContent.matchAll(/slug: '([^']+)'/g)].map(m => m[1]);
-const ucTitles = [...useCaseContent.matchAll(/title: '([^']+)'/g)].map(m => m[1]);
-const ucDescs = [...useCaseContent.matchAll(/desc: '([^']+)'/g)].map(m => m[1]);
-
-ucSlugs.forEach((slug, i) => {
-  staticRoutes[`/tools/${slug}`] = { title: ucTitles[i], desc: ucDescs[i] };
-});
+extractRoutes(useCaseContent, '/tools/');
 
 // Write it back to a unified meta.json!
-writeFileSync('./src/meta.json', JSON.stringify(staticRoutes, null, 2));
+writeFileSync('./src/meta.json', JSON.stringify(staticRoutes, null, 2) + '\n');
