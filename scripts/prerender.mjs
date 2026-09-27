@@ -17,7 +17,7 @@ const BASE_URL = 'https://changeimageshape.com';
 // Page body content for non-JS crawlers (injected into <div id="root">)
 // Dynamically built — add manual entries below, then auto-generated from use-case/blog routes
 const _PAGE_CONTENT_MANUAL = {
-  '/': '<h1 class="prerender-h1">Change Image Shape Online — Crop Into Circles, Hearts & More</h1><p class="prerender-p">The easiest way to change image shape into a circle, heart, star, or any custom mask — right in your browser. No signups, 100% private. Need to change image shape for your profile pic, product shots, or art projects? Use our free tool to crop a photo into a circle, heart, star, or any shape you want.</p>',
+  '/': '<h1 class="prerender-h1">Change Image Shape Online — Crop Into Circles, Hearts & More</h1><p class="prerender-p">The easiest way to change image shape into a circle, heart, star, or any custom mask. Use this free photo shape editor and image shaper to perfectly crop your pictures in seconds — right in your browser. No signups, 100% private. Need to change image shape for your profile pic, product shots, or art projects? Use our free tool to crop a photo into a circle, heart, star, or any shape you want.</p>',
   '/shapes/square': '<h1 class="prerender-h1">Crop Image to Square — Free Square Photo Cropper &amp; Crop into Square Tool</h1><p class="prerender-p">Crop image to square online free — square photo cropper and crop into square tool. Crop square image for Instagram, Etsy, and Amazon. Change photo to square. 100% private.</p>',
   '/shapes/star': '<h1 class="prerender-h1">Change Image Shape to Star — Free Star Photo Editor</h1><p class="prerender-p">Want to change image shape to star? Our free tool crops your photos into beautiful star shapes. Ideal for highlights, badges, stickers, and standout social media content.</p>',
   '/shapes/hexagon': '<h1 class="prerender-h1">Change Image Shape to Hexagon — Free Hexagon Cropper</h1><p class="prerender-p">Need to change image shape to hexagon? Our free tool crops your photos into perfect hexagons. Ideal for badges, geometric designs, and modern branding.</p>',
@@ -159,6 +159,19 @@ for (const [path, html] of Object.entries(_PAGE_CONTENT_MANUAL)) {
   if (!PAGE_CONTENT[path]) PAGE_CONTENT[path] = html;
 }
 
+
+// Inject FAQ HTML into /faq PAGE_CONTENT
+const faqCodeTop = readFileSync('./src/pages/Faq.tsx', 'utf-8');
+const matchTop = faqCodeTop.match(/const FAQS = (\[[\s\S]+?\]);/);
+if (matchTop && PAGE_CONTENT['/faq']) {
+  const faqs = eval(matchTop[1]);
+  PAGE_CONTENT['/faq'] += '<h2 class="prerender-h2">Frequently Asked Questions</h2><div class="faq-list">';
+  for (const faq of faqs) {
+    PAGE_CONTENT['/faq'] += `<div class="faq-item"><h3 class="faq-q">${esc(faq.q)}</h3><div class="faq-a">${esc(faq.a)}</div></div>`;
+  }
+  PAGE_CONTENT['/faq'] += '</div>';
+}
+
 function parseSitemap() {
   if (!existsSync(SITEMAP)) {
     console.log('  ⚠ sitemap.xml not found, skipping prerender');
@@ -224,6 +237,43 @@ function generateHtml(baseHtml, pathname) {
       /<meta name="twitter:description" content="[^"]*"/,
       `<meta name="twitter:description" content="${safeDesc}"`
     );
+
+    // Check for custom og:image for shapes and tools
+    let customImage = 'https://changeimageshape.com/og-image.webp?v=3';
+    let imageFile = '';
+    
+    if (pathname.startsWith('/shapes/')) {
+      const slug = pathname.replace('/shapes/', '').replace(/\/$/, '');
+      if (existsSync(join(DIST, '..', 'public', slug + '.webp'))) {
+        imageFile = slug + '.webp';
+      }
+    } else if (pathname.startsWith('/tools/')) {
+      const slug = pathname.replace('/tools/', '').replace(/\/$/, '');
+      const toolMap = {
+        'make-logo-circle': 'circle.webp',
+        'crop-image-heart-shape': 'heart.webp',
+        'crop-image-hexagon': 'hexagon.webp',
+        'crop-image-star-shape': 'star.webp',
+        'crop-image-square-instagram': 'square.webp',
+        'crop-photo-into-circle': 'circle.webp',
+        'crop-into-square': 'square.webp'
+      };
+      if (toolMap[slug] && existsSync(join(DIST, '..', 'public', toolMap[slug]))) {
+        imageFile = toolMap[slug];
+      }
+    }
+    
+    if (imageFile) {
+      customImage = 'https://changeimageshape.com/' + imageFile;
+      html = html.replace(
+        /<meta property="og:image" content="[^"]*"/,
+        `<meta property="og:image" content="${customImage}"`
+      );
+      html = html.replace(
+        /<meta name="twitter:image" content="[^"]*"/,
+        `<meta name="twitter:image" content="${customImage}"`
+      );
+    }
   } else {
     // At minimum update canonical and og:url for unknown routes
     html = html.replace(

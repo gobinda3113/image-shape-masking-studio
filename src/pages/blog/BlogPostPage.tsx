@@ -137,6 +137,23 @@ export function BlogPostPage({ slug }: Props) {
             {post.content}
           </div>
 
+          {post.related && post.related.length > 0 && (
+            <div style={{ marginTop: 40, padding: 24, background: 'var(--color-bg-elevated)', borderRadius: 12 }}>
+              <h3 style={{ fontSize: 16, marginBottom: 14 }}>Related tools & shapes</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {post.related.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Post footer */}
           <div style={{ marginTop: 48, paddingTop: 32, borderTop: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
             <div style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>

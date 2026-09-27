@@ -120,9 +120,36 @@ function getLastMod(path) {
   return today;
 }
 
+import fs from 'fs';
+
+function getCustomImage(path) {
+  let customImage = ogImage;
+  if (path.startsWith('/shapes/')) {
+    const slug = path.replace('/shapes/', '').replace(/\/$/, '');
+    if (fs.existsSync(join(PUBLIC, slug + '.webp'))) {
+      customImage = `${BASE}/${slug}.webp`;
+    }
+  } else if (path.startsWith('/tools/')) {
+    const slug = path.replace('/tools/', '').replace(/\/$/, '');
+    const toolMap = {
+      'make-logo-circle': 'circle.webp',
+      'crop-image-heart-shape': 'heart.webp',
+      'crop-image-hexagon': 'hexagon.webp',
+      'crop-image-star-shape': 'star.webp',
+      'crop-image-square-instagram': 'square.webp',
+      'crop-photo-into-circle': 'circle.webp',
+      'crop-into-square': 'square.webp'
+    };
+    if (toolMap[slug] && fs.existsSync(join(PUBLIC, toolMap[slug]))) {
+      customImage = `${BASE}/${toolMap[slug]}`;
+    }
+  }
+  return customImage;
+}
+
 function urlEntry({ path, priority, freq }) {
   const title = titleFor(path);
-  const imgPath = path === '/' ? `${ogImage}` : `${ogImage}`;
+  const imgPath = getCustomImage(path);
   const lastmod = getLastMod(path);
   return `  <url>
     <loc>${BASE}${path === '/' ? '/' : path}</loc>
@@ -130,7 +157,7 @@ function urlEntry({ path, priority, freq }) {
     <changefreq>${freq}</changefreq>
     <priority>${priority}</priority>
     <image:image>
-      <image:loc>${ogImage}</image:loc>
+      <image:loc>${imgPath}</image:loc>
       <image:title>${escapeXml(title)}</image:title>
     </image:image>
   </url>`;

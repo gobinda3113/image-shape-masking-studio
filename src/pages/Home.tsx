@@ -225,7 +225,7 @@ export function HomePage({ onNavigate }: Props) {
               Change Image Shape Online Free: Crop Into <span className="accent">Circles, Hearts & More</span>
             </h1>
             <p className="hero-sub">
-              Crop your photo into a circle, heart, star, or custom mask using this browser-based image shape cutter. Change the shape of a picture or image in seconds. All processing stays on your device.
+              Crop your photo into a circle, heart, star, or custom mask using this browser-based image shape cutter. Use this free photo shape editor and image shaper to change the shape of a picture in seconds. All processing stays on your device.
             </p>
             <div className="hero-cta">
               <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>

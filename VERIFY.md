@@ -80,3 +80,31 @@ This document tracks all fixes implemented during the `seo-fixes-2026-09` effort
 *   **What changed**: Removed the unused `puppeteer` dependency from `package.json` to speed up installs and reduce vulnerabilities. Added a clarifying note to `analyse.txt` regarding broad-match inflated search volumes.
 *   **Location**: `package.json`, `analyse.txt`
 *   **How to verify**: Run `npm ls puppeteer`. It should return empty. Review `analyse.txt` to see the added disclaimer.
+
+
+## Round 3 Fixes
+
+### 16. Contextual Internal Linking (Breadcrumbs & Related Links)
+*   **What changed**: Added static BreadcrumbList components to all shape pages (`/shapes/*`), and injected a "Related tools & shapes" internal linking section on blog posts, use-case tools, and shape pages to improve link flow to priority pages (like `/tools/make-logo-circle`).
+*   **Location**: `src/pages/shapes/*.tsx` (breadcrumbs), `src/components/ShapeLinks.tsx` (links), `src/pages/usecases/UseCasePage.tsx` and `data.ts`, `src/pages/blog/BlogPostPage.tsx` and `data.tsx`.
+*   **How to verify**: View the source of `/tools/make-logo-circle`, `/shapes/circle`, or a blog post to confirm `<a>` tags point contextually to related URLs without JS.
+
+### 17. Per-Route Open Graph Images
+*   **What changed**: Configured the build process to dynamically inject `<meta property="og:image">` tags referencing existing `.webp` assets tailored for each shape and specific tools (e.g. `circle.webp`, `heart.webp`), rather than using the generic `og-image.webp` everywhere. Sitemap `<image:image>` refs updated to match.
+*   **Location**: `scripts/prerender.mjs` and `scripts/generate-sitemap.mjs`.
+*   **How to verify**: Inspect the `<head>` on `https://changeimageshape.com/shapes/circle` to confirm `og:image` is `circle.webp`. Verify `<image:loc>` in `sitemap.xml` aligns with these overrides.
+
+### 18. Expanded Thin Metadata
+*   **What changed**: Expanded short meta titles (under 30 characters) for 11 specific tool pages (e.g. `/tools/svg-mask-photo`, `/tools/etsy-shop-icon-size`) and beefed up the description for `/tools/svg-mask-photo`.
+*   **Location**: `src/meta.json`
+*   **How to verify**: Use a SERP simulator or inspect the source of `/tools/svg-mask-photo` to verify the new, expanded `<title>` and `<meta name="description">` tags.
+
+### 19. FAQ Schema Parity
+*   **What changed**: Updated the build process to render the `FAQPage` items visibly into the raw `PAGE_CONTENT` HTML of the `/faq` route during prerender, ensuring the injected JSON-LD schema perfectly matches the visible content.
+*   **Location**: `scripts/prerender.mjs`
+*   **How to verify**: Disable JavaScript and visit `https://changeimageshape.com/faq`. The list of questions and answers should be readable directly in the raw HTML response.
+
+### 20. Homepage Natural Keyword Coverage
+*   **What changed**: Injected the keywords "photo shape editor" and "image shaper" naturally into the homepage hero paragraph text to capture long-tail search intent without design disruption or keyword stuffing.
+*   **Location**: `src/pages/Home.tsx` and `scripts/prerender.mjs`
+*   **How to verify**: Check the raw HTML of `https://changeimageshape.com/` and confirm the hero paragraph contains the terms "photo shape editor" and "image shaper".

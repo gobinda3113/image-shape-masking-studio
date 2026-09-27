@@ -75,6 +75,13 @@ export function SquircleShapePage({ onNavigate }: Props) {
     <main>
       <section className="page-section">
         <div className="container">
+          <nav aria-label="Breadcrumb" style={{ fontSize: 13, marginBottom: 20, color: 'var(--color-text-muted)' }}>
+            <a href="/" onClick={(e) => nav(e, '/')} style={{ color: 'var(--color-text-muted)' }}>Home</a>
+            {' / '}
+            <a href="/shapes" onClick={(e) => nav(e, '/shapes')} style={{ color: 'var(--color-text-muted)' }}>Shapes</a>
+            {' / '}
+            <span style={{ color: 'var(--color-text)', fontWeight: 500 }}>Squircle Shape</span>
+          </nav>
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Squircle Shape: Free Squircle Image Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>

@@ -8,11 +8,13 @@ export interface BlogPost {
   readTime: string;
   shapeId?: string;
   content: React.ReactNode;
+  related?: { label: string; url: string; }[];
 }
 
 export const POSTS: BlogPost[] = [
   {
     slug: 'best-image-shape-changing-tool',
+    related: [{"label":"Image shape changer tools","url":"/tools"},{"label":"Crop photo into circle","url":"/shapes/circle"},{"label":"Free image shape editor","url":"/editor"}],
     title: 'Why Change Image Shape Is the Best Image Shape Changing Tool',
     desc: 'Change Image Shape packs 50+ masks, works fully in your browser, and never asks for an account. Here is why it beats the other free image shape changers.',
     date: 'August 16, 2026',
@@ -100,6 +102,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'resize-image-online-free',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'How to Resize an Image Online Free — in Pixels or KB',
     desc: 'Resize any image online free, in exact pixels or to a target file size — without losing quality and with no sign up. Works entirely in your browser.',
     date: 'June 8, 2026',
@@ -169,6 +172,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'compress-image-to-50kb',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'Compress Image to 50KB Online Free — No Quality Loss',
     desc: 'Compress any image to 50KB, 100KB, or 20KB online free without losing quality. Works in your browser — no uploads, no sign up, completely private.',
     date: 'June 7, 2026',
@@ -245,6 +249,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'image-shape-changer',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'Image Shape Changer — Change a Photo Shape to Circle Free',
     desc: 'Free online image shape changer and photo shape cutter. Change any photo into a circle, heart, star, or square shape online — no sign up, no watermark, 100% private.',
     date: 'June 6, 2026',
@@ -318,6 +323,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-circle',
+    related: [{"label":"Circle image cropper tool","url":"/shapes/circle"},{"label":"Crop photo into circle shape","url":"/tools/crop-photo-into-circle"},{"label":"Make logo circle","url":"/tools/make-logo-circle"}],
     title: 'How to Crop an Image into a Circle — Free Online Tool',
     desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. Completely private, no uploads.',
     date: 'June 15, 2026',
@@ -382,6 +388,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-heart',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'How to Crop an Image into a Heart — Free Online Tool',
     desc: 'Crop any photo into a heart shape for Valentine\'s, weddings, and romantic social media posts. Free browser-based tool.',
     date: 'June 5, 2026',
@@ -440,6 +447,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-star',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'How to Crop an Image into a Star — Free Online Tool',
     desc: 'Crop any photo into a star shape for thumbnails, awards, badges, and holiday content. Free browser-based tool.',
     date: 'May 28, 2026',
@@ -499,6 +507,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-hexagon',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'How to Crop an Image into a Hexagon — Free Online Tool',
     desc: 'Crop any photo into a hexagon shape for badges, geometric designs, avatars, and team grids. Free browser-based tool.',
     date: 'May 20, 2026',
@@ -557,6 +566,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-triangle',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'How to Crop an Image into a Triangle — Free Online Tool',
     desc: 'Crop any photo into a triangle shape for geometric art, pyramid designs, and creative social media. Free browser-based tool.',
     date: 'May 12, 2026',
@@ -613,6 +623,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-diamond',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'How to Crop an Image into a Diamond — Free Online Tool',
     desc: 'Crop any photo into a diamond shape for elegant designs, luxury logos, wedding content, and premium branding.',
     date: 'May 5, 2026',
@@ -670,6 +681,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'geometric-shapes',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'Geometric Shape Designs — 15 Creative Image Cropping Ideas',
     desc: 'Explore 15 creative ways to use geometric shape masks for your photos. From hexagons to diamonds, find inspiration for your next design.',
     date: 'April 25, 2026',
@@ -768,6 +780,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
   },
   {
     slug: 'free-image-shape-editor',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'Best Free Image Shape Editors — A Complete Comparison',
     desc: 'Compare the top free tools for cropping images into shapes. Edit photo shape, convert picture to shape online, or crop to circle, heart, star, hexagon, and more.',
     date: 'June 10, 2026',
@@ -842,6 +855,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
   },
   {
     slug: 'squircle-vs-rounded-square',
+    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
     title: 'Squircle vs Rounded Square — Key Differences and When to Use Each',
     desc: 'Squircle and rounded square are often confused. Learn the difference between these two shapes and when to use each for app icons, profile pictures, and UI design.',
     date: 'July 17, 2026',

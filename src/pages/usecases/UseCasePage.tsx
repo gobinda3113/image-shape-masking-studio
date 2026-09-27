@@ -231,30 +231,18 @@ export function UseCasePage({ slug, onNavigate }: Props) {
 
           {/* Internal links to other use-case pages */}
           <div style={{ marginTop: 40 }}>
-            <h3 style={{ fontSize: 16, marginBottom: 14 }}>Related Tools</h3>
+            <h3 style={{ fontSize: 16, marginBottom: 14 }}>Related shapes & tools</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              {USE_CASE_PAGES.filter((p) => p.slug !== slug).filter((p) => p.shape === page.shape).slice(0, 4).length > 0
-                ? USE_CASE_PAGES.filter((p) => p.slug !== slug).filter((p) => p.shape === page.shape).slice(0, 4).map((p) => (
-                    <a
-                      key={p.slug}
-                      href={`/tools/${p.slug}`}
-                      className="btn btn-secondary btn-sm"
-                      onClick={(e) => nav(e, `/tools/${p.slug}`)}
-                    >
-                      {p.h1}
-                    </a>
-                  ))
-                : USE_CASE_PAGES.filter((p) => p.slug !== slug).slice(0, 4).map((p) => (
-                    <a
-                      key={p.slug}
-                      href={`/tools/${p.slug}`}
-                      className="btn btn-secondary btn-sm"
-                      onClick={(e) => nav(e, `/tools/${p.slug}`)}
-                    >
-                      {p.h1}
-                    </a>
-                  ))
-              }
+              {page.related && page.related.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  className="btn btn-secondary btn-sm"
+                  onClick={(e) => nav(e, link.url)}
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
         </div>

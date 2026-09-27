@@ -25,11 +25,13 @@ export interface UseCasePage {
   faq: Array<{ q: string; a: string }>;
   cta: string;
   sizes?: PlatformSize[];
+  related?: { label: string; url: string; }[];
 }
 
 export const USE_CASE_PAGES: UseCasePage[] = [
   {
     slug: 'crop-image-circle-profile-picture',
+    related: [{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Photo Into Circle","url":"/tools/crop-photo-into-circle"},{"label":"Compress Image","url":"/tools/compress"}],
     title: 'Crop Image into Circle for Profile Picture Free — Change Image Shape',
     h1: 'Crop Image into Circle for Profile Picture',
     desc: 'Free online tool to crop any photo into a circle profile picture. Works for Instagram, Twitter, LinkedIn, Discord, and YouTube. Private browser-based processing.',
@@ -63,6 +65,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'make-logo-circle',
+    related: [{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Photo Into Circle","url":"/tools/crop-photo-into-circle"},{"label":"Compress Image","url":"/tools/compress"}],
     title: 'Make a Logo Circle Online Free — No Signup, 100% Private',
     h1: 'Make a Logo Circle Online Free',
     desc: 'Make a logo circle instantly. Turn any logo or brand icon into a perfect circle shape online. Free, 100% private, no signup, with transparent PNG output.',
@@ -95,6 +98,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-image-heart-shape',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Crop Image into Heart Shape Online Free | Change Image Shape',
     h1: 'Crop Image into Heart Shape Online',
     desc: 'Heart photo cutout free online — cut any photo into a romantic heart shape for Valentine\'s Day cards, wedding invites, gifts, and social media. Instant download.',
@@ -127,6 +131,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-image-hexagon',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Crop Image into Hexagon Shape Free — Hex Avatar Maker | Change Image Shape',
     h1: 'Crop Image into Hexagon Shape Free',
     desc: 'Free online hexagon image cropper. Create geometric hex avatars, portfolio tiles, and honeycomb grids. Export as PNG or WebP. Client-side processing.',
@@ -159,6 +164,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-image-star-shape',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Crop Image into Star Shape Free — Star Photo Frame | Change Image Shape',
     h1: 'Crop Image into Star Shape Free',
     desc: 'Free online star-shaped image cropper. Cut photos into 5-point stars for ratings graphics, award badges, stickers, and social media. Instant download.',
@@ -191,6 +197,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-image-square-instagram',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Crop Image to Square for Instagram Free — 1:1 Photo Cropper | Change Image Shape',
     h1: 'Crop Image to Square for Instagram',
     desc: 'Free online tool to crop any photo into a perfect 1:1 square for Instagram posts. Resize to 1080×1080 px. Works on any device.',
@@ -224,6 +231,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'remove-background-shape-mask',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'PNG with Transparent Background — Crop Images into Shapes | Change Image Shape',
     h1: 'PNG with Transparent Background',
     desc: 'Free online shape masking tool — export PNG with transparent background. Crop photos into circles, stars, hearts, and 50+ shapes.',
@@ -256,6 +264,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'discord-avatar-size',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Discord Avatar Size',
     h1: 'Discord Avatar Size',
     desc: 'Create the perfect Discord avatar at the exact 512×512 px size. Crop any photo into a circle, add a transparent background, and download ready to upload.',
@@ -291,6 +300,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'social-media-profile-picture-sizes',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Social Media Profile Picture Sizes',
     h1: 'Social Media Profile Picture Sizes',
     desc: 'Crop your photo to social media profile picture sizes for every platform. Instagram, Facebook, LinkedIn, Twitter, Discord, YouTube — all in one tool.',
@@ -333,6 +343,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'linkedin-profile-picture-size',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'LinkedIn Profile Picture Size',
     h1: 'LinkedIn Profile Picture Size',
     desc: 'Crop your photo to the exact LinkedIn profile picture size of 400x400 px. Professional circular headshot with transparent background for your LinkedIn profile.',
@@ -369,6 +380,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'linkedin-photo-crop',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'LinkedIn Photo Crop',
     h1: 'LinkedIn Photo Crop',
     desc: 'Crop any photo into a professional LinkedIn circular headshot. Circle crop to 400x400 px with transparent background. No software required, works in your browser.',
@@ -404,6 +416,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'instagram-profile-picture-size',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Instagram Profile Picture Size',
     h1: 'Instagram Profile Picture Size',
     desc: 'Crop your photo to the recommended Instagram profile size of 320x320 px. Circular avatar with transparent background for your Instagram profile.',
@@ -438,6 +451,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'instagram-avatar-dimensions',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Instagram Avatar Dimensions',
     h1: 'Instagram Avatar Dimensions',
     desc: 'Reference guide for Instagram avatar dimensions with a built-in cropping tool. Set your profile photo to the correct 320x320 px circle size.',
@@ -473,6 +487,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'photoshop-circle-crop',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Photoshop Circle Crop',
     h1: 'Photoshop Circle Crop',
     desc: 'Crop any photo into a perfect circle online — no Photoshop needed. A circle crop tool with transparent PNG export. Works in your browser.',
@@ -509,6 +524,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'etsy-product-photo-tips',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Etsy Product Photo Tips',
     h1: 'Etsy Product Photo Tips',
     desc: 'Crop product photos to Etsy square format at 1000x1000 px or larger. Includes photo tips for better Etsy listings. Browser-based, privacy-focused.',
@@ -545,6 +561,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'etsy-listing-image-size',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Etsy Listing Image Size',
     h1: 'Etsy Listing Image Size',
     desc: 'Crop to the correct Etsy listing image size. Square format at 1000x1000 to 3000x3000 px. Works for main listing photos and detail images.',
@@ -581,6 +598,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'etsy-shop-icon-size',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Etsy Shop Icon Size',
     h1: 'Etsy Shop Icon Size',
     desc: 'Crop the perfect Etsy shop icon at 500×500 px. Circular shop avatar with transparent background for your Etsy store.',
@@ -616,6 +634,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'best-free-image-editor-no-upload',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Best Free Image Editor That Doesn\'t Upload Your Photos',
     h1: 'Best Free Image Editor That Doesn\'t Upload Your Photos',
     desc: 'Free image editor no upload needed — edit photos completely in your browser with no uploads, no servers, no signup. Crop, resize, compress, and apply shape masks. 100% private.',
@@ -648,6 +667,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'avatar-dimensions-all-platforms',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Avatar Dimensions All Platforms',
     h1: 'Avatar Dimensions All Platforms',
     desc: 'Complete guide to avatar dimensions all platforms. Instagram, Facebook, LinkedIn, Twitter, Discord, YouTube, TikTok, and more. Free tool with exact size presets.',
@@ -687,6 +707,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'svg-cut-file-cricut',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'SVG Cut File Cricut',
     h1: 'SVG Cut File Cricut',
     desc: 'Create a SVG cut file for Cricut projects from any photo. Convert your images to SVG shapes with transparent backgrounds.',
@@ -719,6 +740,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'export-image-svg-online',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Export Image SVG Online',
     h1: 'Export Image SVG Online',
     desc: 'Export image as SVG online. Apply a shape mask and download as a clean SVG vector file with transparent background. Works in your browser.',
@@ -751,6 +773,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'svg-mask-photo',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'SVG Mask Photo',
     h1: 'SVG Mask Photo',
     desc: 'Mask any photo with an SVG shape online. Apply circle, heart, star, or custom SVG masks to your images. Export as SVG with clip path.',
@@ -783,6 +806,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-irregular-shape',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Crop Irregular Shape Online Free — Custom SVG Mask Image Cutter',
     h1: 'Crop Irregular Shape Online Free',
     desc: 'Crop any photo into an irregular shape online free. Use custom SVG masks to cut images into any outline — blobs, silhouettes, or your own path.',
@@ -816,6 +840,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-photo-into-circle',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Crop Photo into Circle — Free Circle Crop Image Online | Change Image Shape',
     h1: 'Crop Photo into Circle',
     desc: 'Circle crop image online free. Apply circle masks to photos for round avatars, stamps, or badge-style images. Transparent PNG output. Private browser-based tool.',
@@ -852,6 +877,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-into-square',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Crop into Square — Free Square Crop Image Online | Change Image Shape',
     h1: 'Crop into Square',
     desc: 'Crop into square online free — square crop image tool for photos. Crop any image to a perfect square for Instagram, Etsy, Amazon, and social media.',
@@ -891,6 +917,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'cut-out-shape-from-image',
+    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
     title: 'Cut Out Shape from Image Free — Online Shape Cutout Tool | Change Image Shape',
     h1: 'Cut Out Shape from Image Free',
     desc: 'Cut out shape from image free online. Cut pictures into circles, hearts, stars, and custom shapes. Shape cutout tool with transparent background export.',
