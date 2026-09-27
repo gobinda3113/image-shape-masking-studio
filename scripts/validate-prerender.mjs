@@ -52,6 +52,18 @@ for (const check of CHECKS) {
     continue;
   }
 
+  if (!content.includes('<meta name="description"')) {
+    console.error(`✗ NO DESCRIPTION  ${check.path}  →  missing meta description`);
+    failed++;
+    continue;
+  }
+
+  if (!content.includes('class="prerender-h1"')) {
+    console.error(`✗ NO H1  ${check.path}  →  missing prerender-h1`);
+    failed++;
+    continue;
+  }
+
   console.log(`✓  ${check.path}  (${(size / 1024).toFixed(1)} KB)`);
 }
 
