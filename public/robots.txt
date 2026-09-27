@@ -35,5 +35,3 @@ Disallow: /legal
 
 Sitemap: https://changeimageshape.com/sitemap.xml
 
-# LLM discovery
-LLMs.txt: https://changeimageshape.com/llms.txt
