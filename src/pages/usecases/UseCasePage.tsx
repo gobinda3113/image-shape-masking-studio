@@ -4,7 +4,7 @@
  * Each page targets a distinct search intent (e.g. "crop image into circle for profile picture").
  */
 import { useEffect } from 'react';
-import { getUseCasePage, USE_CASE_PAGES } from './data';
+import { getUseCasePage } from './data';
 import { getShapeById } from '../../shapes';
 import ShapeLinks from '../../components/ShapeLinks';
 import { ArrowRightIcon } from '../../Icons';

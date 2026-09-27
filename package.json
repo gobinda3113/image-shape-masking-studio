@@ -6,7 +6,7 @@
   "homepage": "https://changeimageshape.com",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-meta.mjs && vite build",
     "typecheck": "tsc --noEmit",
     "postbuild": "node scripts/build-meta.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-og-image.mjs && node scripts/prerender.mjs && node scripts/validate-prerender.mjs",
     "preview": "vite preview",

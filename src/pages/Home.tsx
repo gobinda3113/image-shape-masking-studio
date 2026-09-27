@@ -287,16 +287,16 @@ export function HomePage({ onNavigate }: Props) {
             <div className="bento-top-section">
               {/* Large Circle Card */}
               <a href="/shapes/circle" className="bento-card-main" onClick={(e) => nav(e, '/shapes/circle')} aria-label="Circle shape cutout">
-                <img src="/circle-small.webp" srcSet="/circle-small.webp 300w, /circle.webp 1024w" sizes="(max-width:560px) 120px, 220px" width="220" height="220" alt="Crop photo into circle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                <img src="/circle-small.webp" srcSet="/circle-small.webp 300w, /circle-480w.webp 480w, /circle.webp 1024w" sizes="(max-width:560px) 120px, 220px" width="220" height="220" alt="Crop photo into circle shape - free online tool" fetchPriority="high" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
               </a>
 
               {/* Right Column (Rounded Rect & Squircle) */}
               <div className="bento-right-col">
-                <a href="/shapes/roundedSquare" className="bento-card-sm" onClick={(e) => nav(e, '/shapes/roundedSquare')} aria-label="Rounded square shape cutout">
-                  <img src="/rounded-square-small.webp" srcSet="/rounded-square-small.webp 300w, /rounded-square.webp 1024w" sizes="(max-width:560px) 90px, 140px" width="140" height="140" alt="Crop photo into rounded square shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                <a href="/shapes/rounded-square" className="bento-card-sm" onClick={(e) => nav(e, '/shapes/rounded-square')} aria-label="Rounded square shape cutout">
+                  <img src="/rounded-square-small.webp" srcSet="/rounded-square-small.webp 300w, /rounded-square-480w.webp 480w, /rounded-square.webp 1024w" sizes="(max-width:560px) 90px, 140px" width="140" height="140" alt="Crop photo into rounded square shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
                 </a>
                 <a href="/shapes/squircle" className="bento-card-sm" onClick={(e) => nav(e, '/shapes/squircle')} aria-label="Squircle shape cutout">
-                  <img src="/squircle-small.webp" srcSet="/squircle-small.webp 300w, /squircle.webp 1024w" sizes="(max-width:560px) 90px, 140px" width="140" height="140" alt="Crop photo into squircle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                  <img src="/squircle-small.webp" srcSet="/squircle-small.webp 300w, /squircle-480w.webp 480w, /squircle.webp 1024w" sizes="(max-width:560px) 90px, 140px" width="140" height="140" alt="Crop photo into squircle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
                 </a>
               </div>
             </div>
@@ -304,13 +304,13 @@ export function HomePage({ onNavigate }: Props) {
             {/* Bottom Row (Triangle, Star, Hexagon) */}
             <div className="bento-bottom-row">
               <a href="/shapes/triangle" className="bento-card-mini" onClick={(e) => nav(e, '/shapes/triangle')} aria-label="Triangle shape cutout">
-                <img src="/triangle-small.webp" srcSet="/triangle-small.webp 300w, /triangle.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into triangle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                <img src="/triangle-small.webp" srcSet="/triangle-small.webp 300w, /triangle-480w.webp 480w, /triangle.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into triangle shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
               </a>
               <a href="/shapes/star" className="bento-card-mini" onClick={(e) => nav(e, '/shapes/star')} aria-label="Star shape cutout">
-                <img src="/star-small.webp" srcSet="/star-small.webp 300w, /star.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into star shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                <img src="/star-small.webp" srcSet="/star-small.webp 300w, /star-480w.webp 480w, /star.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into star shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
               </a>
               <a href="/shapes/hexagon" className="bento-card-mini" onClick={(e) => nav(e, '/shapes/hexagon')} aria-label="Hexagon shape cutout">
-                <img src="/hexagon-small.webp" srcSet="/hexagon-small.webp 300w, /hexagon.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into hexagon shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                <img src="/hexagon-small.webp" srcSet="/hexagon-small.webp 300w, /hexagon-480w.webp 480w, /hexagon.webp 1024w" sizes="(max-width:560px) 60px, 90px" width="90" height="90" alt="Crop photo into hexagon shape - free online tool" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
               </a>
             </div>
           </div>

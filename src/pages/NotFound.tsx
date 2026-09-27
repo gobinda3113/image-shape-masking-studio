@@ -11,7 +11,7 @@ export function NotFoundPage({ onNavigate }: { onNavigate: (r: string) => void }
     <main>
       <section className="page-section">
         <div className="container" style={{ textAlign: 'center', paddingTop: 80 }}>
-          <div style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, color: 'var(--color-accent)', marginBottom: 16 }}>404</div>
+          <div style={{ fontSize: 96, fontWeight: 800, lineHeight: 1, color: 'var(--color-accent)', marginBottom: 16 }}>404</div>
           <h1 className="display-lg" style={{ marginBottom: 12 }}>Page not found.</h1>
           <p className="text-muted" style={{ fontSize: 18, maxWidth: 480, margin: '0 auto 32px' }}>
             The page you're looking for doesn't exist or has been moved.

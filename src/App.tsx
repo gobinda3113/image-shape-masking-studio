@@ -4,8 +4,6 @@ import { useTheme } from './hooks';
 import { Header, Footer, ToastHost } from './components/Layout';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { CookieConsent } from './components/CookieConsent';
-import { POSTS } from './pages/blog/data';
-import { USE_CASE_PAGES } from './pages/usecases/data';
 
 const HomePage = lazy(() => import('./pages/Home').then(m => ({ default: m.HomePage })));
 const TemplatesPage = lazy(() => import('./pages/Templates').then(m => ({ default: m.TemplatesPage })));
@@ -41,23 +39,9 @@ const ToolsIndexPage = lazy(() => import('./pages/Tools/Index').then(m => ({ def
 const UseCasePageComponent = lazy(() => import('./pages/usecases/UseCasePage').then(m => ({ default: m.UseCasePage })));
 const ShapesIndexPage = lazy(() => import('./pages/shapes/ShapesIndex').then(m => ({ default: m.ShapesIndexPage })));
 
-// Build ROUTE_META entries for blog posts
 import staticRoutes from './meta.json';
 
-function buildRouteMeta(): Record<string, { title: string; desc: string }> {
-  const base: Record<string, { title: string; desc: string }> = { ...staticRoutes };
-  for (const p of POSTS) {
-    base[`/blog/${p.slug}`] = { title: p.title, desc: p.desc };
-  }
-
-  // Long-tail use-case pages
-  for (const p of USE_CASE_PAGES) {
-    base[`/tools/${p.slug}`] = { title: p.title, desc: p.desc };
-  }
-  return base;
-}
-
-const ROUTE_META = buildRouteMeta();
+const ROUTE_META: Record<string, { title: string; desc: string }> = staticRoutes;
 
 
 

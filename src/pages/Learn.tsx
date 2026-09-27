@@ -64,8 +64,8 @@ export function LearnPage() {
         "name": t.title,
         "description": t.desc,
         "tool": { "@type": "HowToTool", "name": "Change Image Shape" },
-        "step": (STEPS_BY_TUTORIAL[t.num] || []).map((s, i) => ({
-          "@type": "HowToStep", "position": i + 1, "name": s.name, "text": s.text,
+        "step": (t.content || []).map((s, i) => ({
+          "@type": "HowToStep", "position": i + 1, "name": s.heading, "text": s.text,
         })),
       }));
       script.textContent = JSON.stringify(schemas);
