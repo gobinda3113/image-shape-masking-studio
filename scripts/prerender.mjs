@@ -263,26 +263,107 @@ function generateHtml(baseHtml, pathname) {
       try {
         const schema = JSON.parse(jsonString);
         schema.url = `${BASE_URL}${pathname === '/' ? '' : pathname}`;
-        if (pathname.startsWith('/blog/')) {
+        
+        if (pathname.startsWith('/blog/') && pathname.length > 6) {
           schema['@type'] = 'Article';
           if (meta) schema.headline = meta.title;
           delete schema.applicationCategory;
           delete schema.browserRequirements;
           delete schema.operatingSystem;
           delete schema.offers;
-        } else if (pathname.startsWith('/tools/')) {
+          schema.breadcrumb = {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://changeimageshape.com/blog' },
+              { '@type': 'ListItem', position: 3, name: meta ? meta.title.split('|')[0].trim() : 'Post', item: schema.url },
+            ],
+          };
+        } else if (pathname.startsWith('/tools/') && pathname.length > 7) {
           schema['@type'] = 'WebApplication';
           if (meta) schema.name = meta.title;
+          const slug = pathname.replace('/tools/', '').replace(/\/$/, '');
+          const page = USE_CASE_MAP[slug];
+          schema.breadcrumb = {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://changeimageshape.com/tools' },
+              { '@type': 'ListItem', position: 3, name: page ? page.h1 : (meta ? meta.title : 'Tool'), item: schema.url },
+            ],
+          };
+          
+          // Also append FAQ schema if this use-case page has FAQs
+          if (page && page.faq && page.faq.length > 0) {
+            const faqSchema = {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": page.faq.map(f => ({
+                "@type": "Question",
+                "name": f.q,
+                "acceptedAnswer": { "@type": "Answer", "text": f.a }
+              }))
+            };
+            schema._faqSchemaRaw = `<script type="application/ld+json" id="usecase-faq-schema-${page.slug}">\n${JSON.stringify(faqSchema, null, 2)}\n</script>`;
+          }
+        } else if (pathname.startsWith('/shapes/') && pathname.length > 8) {
+          schema['@type'] = 'WebApplication';
+          if (meta) schema.name = meta.title;
+          const slug = pathname.replace('/shapes/', '').replace(/\/$/, '');
+          const title = slug.charAt(0).toUpperCase() + slug.slice(1).replace('-', ' ');
+          schema.breadcrumb = {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Shapes', item: 'https://changeimageshape.com/shapes' },
+              { '@type': 'ListItem', position: 3, name: title, item: schema.url },
+            ],
+          };
         } else {
           schema['@type'] = 'SoftwareApplication';
           if (meta) schema.name = meta.title;
         }
-        return `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n</script>`;
+        
+        let out = `<script type="application/ld+json">\n${JSON.stringify(schema, (k, v) => k === '_faqSchemaRaw' ? undefined : v, 2)}\n</script>`;
+        if (schema._faqSchemaRaw) {
+          out += '\n' + schema._faqSchemaRaw;
+        }
+        return out;
       } catch (e) {
         return match;
       }
     }
   );
+
+  // FAQ Page specific schemas
+  if (pathname === '/faq' || pathname === '/faq/') {
+    const faqCode = readFileSync('./src/pages/Faq.tsx', 'utf-8');
+    const match = faqCode.match(/const FAQS = (\[[\s\S]+?\]);/);
+    if (match) {
+      const faqs = eval(match[1]);
+      const faqSchema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      };
+      const breadcrumb = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
+          { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://changeimageshape.com/faq' },
+        ],
+      };
+      const scripts = `
+<script type="application/ld+json" id="faq-schema">\n${JSON.stringify(faqSchema, null, 2)}\n</script>
+<script type="application/ld+json" id="faq-breadcrumb-schema">\n${JSON.stringify(breadcrumb, null, 2)}\n</script>`;
+      html = html.replace('</head>', scripts + '\n</head>');
+    }
+  }
 
   return html;
 }
