@@ -5,6 +5,12 @@ import { Header, Footer, ToastHost } from './components/Layout';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { CookieConsent } from './components/CookieConsent';
 
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
+
 const HomePage = lazy(() => import('./pages/Home').then(m => ({ default: m.HomePage })));
 const TemplatesPage = lazy(() => import('./pages/Templates').then(m => ({ default: m.TemplatesPage })));
 const LearnPage = lazy(() => import('./pages/Learn').then(m => ({ default: m.LearnPage })));
@@ -91,6 +97,16 @@ export default function App() {
       }
     }
   }, [route]);
+
+  // Track page_view on location change for GA4
+  useEffect(() => {
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: location.pathname + location.search,
+        page_title: document.title,
+      });
+    }
+  }, [location]);
 
   const isEditor = route === '/editor';
 
