@@ -26,7 +26,7 @@ export function PrivacyPage() {
             <div className="eyebrow" style={{ marginBottom: 12 }}>Legal</div>
             <h1 className="display-lg" style={{ marginBottom: 12 }}>Privacy Policy</h1>
             <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.6 }}>
-              Last updated: July 18, 2026
+              Last updated: October 4, 2026
             </p>
           </div>
 

@@ -95,16 +95,38 @@ import { execSync } from 'child_process';
 
 function getLastMod(path) {
   let fileToTrack = 'src/meta.json';
-  if (path.startsWith('/blog/')) {
+  if (path.startsWith('/editor')) {
+    fileToTrack = 'src/pages/Editor.tsx';
+  } else if (path.startsWith('/blog/')) {
     fileToTrack = 'src/pages/blog/data.tsx';
-  } else if (path.startsWith('/shapes/')) {
+  } else if (path === '/shapes' || path === '/shapes/') {
     fileToTrack = 'src/pages/shapes/ShapesIndex.tsx';
+  } else if (path.startsWith('/shapes/')) {
+    const slug = path.replace('/shapes/', '').replace(/\/$/, '');
+    const pascal = slug.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+    fileToTrack = `src/pages/shapes/${pascal}.tsx`;
+  } else if (path.includes('compress')) {
+    fileToTrack = 'src/pages/Tools/Compress.tsx';
+  } else if (path.includes('resize')) {
+    fileToTrack = 'src/pages/Tools/Resize.tsx';
   } else if (path.startsWith('/tools/') || path.startsWith('/tools')) {
-    if (path.includes('compress')) fileToTrack = 'src/pages/tools/Compress.tsx';
-    else if (path.includes('resize')) fileToTrack = 'src/pages/tools/Resize.tsx';
-    else fileToTrack = 'src/pages/usecases/data.ts';
+    fileToTrack = 'src/pages/usecases/data.ts';
   } else if (path.startsWith('/learn/')) {
     fileToTrack = 'src/pages/learn/data.tsx';
+  } else if (path.startsWith('/privacy')) {
+    fileToTrack = 'src/pages/Privacy.tsx';
+  } else if (path.startsWith('/terms')) {
+    fileToTrack = 'src/pages/Terms.tsx';
+  } else if (path.startsWith('/about')) {
+    fileToTrack = 'src/pages/About.tsx';
+  } else if (path.startsWith('/contact')) {
+    fileToTrack = 'src/pages/Contact.tsx';
+  } else if (path.startsWith('/faq')) {
+    fileToTrack = 'src/pages/Faq.tsx';
+  } else if (path.startsWith('/templates')) {
+    fileToTrack = 'src/pages/Templates.tsx';
+  } else if (path.startsWith('/extension')) {
+    fileToTrack = 'src/pages/Extension.tsx';
   } else if (path === '/') {
     fileToTrack = 'src/pages/Home.tsx';
   }
