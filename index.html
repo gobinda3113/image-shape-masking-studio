@@ -6,7 +6,7 @@
     var _loaded = false;
     function loadAdsense() {
       if (_loaded) return;
-      if (window.location.pathname === '/editor' || window.location.pathname.startsWith('/editor?')) return;
+      if (window.location.pathname.startsWith('/editor')) return;
       _loaded = true;
       var s = document.createElement('script');
       s.async = true;
