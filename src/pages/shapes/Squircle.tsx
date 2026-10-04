@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What's the difference between a squircle and a rounded square?",
+    "a": "A rounded square has straight edges with quarter-circle corners — you can see where the straight section ends. A squircle uses continuous curvature across the entire perimeter. The squircle looks softer and more organic, while a rounded square keeps more of the square's original structure."
+  },
+  {
+    "q": "What size should I export a squircle for iOS app icons?",
+    "a": "Export at 1024×1024 px as a transparent PNG. Apple applies its own squircle mask overlay, so uploading a pre-masked squircle at the right resolution gives you full control over the final appearance."
+  },
+  {
+    "q": "Can I use a squircle for Android adaptive icons?",
+    "a": "Yes. Android adaptive icons use a squircle-like shape as one of the available mask options. Export at 512×512 px with transparency and the platform will apply its own masking layer."
+  },
+  {
+    "q": "Does the squircle shape work for web profile pictures?",
+    "a": "Yes. Many modern websites and web apps use squircle-shaped profile pictures for a contemporary look. Export as a 400×400 px PNG with transparency and apply CSS border-radius: 30% for a similar effect on the web."
+  },
+  {
+    "q": "What's the best way to export a squircle for web use?",
+    "a": "Export as WebP at 400×400 px for the best balance of quality and file size. WebP compression handles the continuous squircle curve efficiently. For maximum compatibility, export as PNG with transparency."
+  },
+  {
+    "q": "What is the best resolution for squircle app icons?",
+    "a": "For iOS App Store, export at 1024x1024 px. For Android, export at 512x512 px for adaptive icons. For web PWA icons, 192x192 px and 512x512 px cover all device sizes. Always export as PNG with transparency for maximum compatibility."
+  }
+];
+
 export function SquircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function SquircleShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What's the difference between a squircle and a rounded square?", "acceptedAnswer": { "@type": "Answer", "text": "A rounded square has straight edges with quarter-circle corners — you can see where the straight section ends. A squircle uses continuous curvature across the entire perimeter. The squircle looks softer and more organic, while a rounded square keeps more of the square's original structure." } },
-          { "@type": "Question", "name": "What size should I export a squircle for iOS app icons?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 1024×1024 px as a transparent PNG. Apple applies its own squircle mask overlay, so uploading a pre-masked squircle at the right resolution gives you full control over the final appearance." } },
-          { "@type": "Question", "name": "Can I use a squircle for Android adaptive icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Android adaptive icons use a squircle-like shape as one of the available mask options. Export at 512×512 px with transparency and the platform will apply its own masking layer." } },
-          { "@type": "Question", "name": "Does the squircle shape work for web profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Many modern websites and web apps use squircle-shaped profile pictures for a contemporary look. Export as a 400×400 px PNG with transparency and apply CSS border-radius: 30% for a similar effect on the web." } },
-          { "@type": "Question", "name": "What's the best way to export a squircle for web use?", "acceptedAnswer": { "@type": "Answer", "text": "Export as WebP at 400×400 px for the best balance of quality and file size. WebP compression handles the continuous squircle curve efficiently. For maximum compatibility, export as PNG with transparency." } },
-          { "@type": "Question", "name": "What is the best resolution for squircle app icons?", "acceptedAnswer": { "@type": "Answer", "text": "For iOS App Store, export at 1024x1024 px. For Android, export at 512x512 px for adaptive icons. For web PWA icons, 192x192 px and 512x512 px cover all device sizes. Always export as PNG with transparency for maximum compatibility." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -161,7 +185,17 @@ identities and UI elements.
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

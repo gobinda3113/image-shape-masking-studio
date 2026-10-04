@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What's the best rectangle aspect ratio for social media?",
+    "a": "16:9 is the most versatile — it works for YouTube thumbnails, Facebook cover photos, Twitter headers, and blog featured images. The editor includes 16:9, 4:3, and 3:2 as preset options."
+  },
+  {
+    "q": "Can I crop a portrait photo into a landscape rectangle?",
+    "a": "Yes. Upload any photo and use the Scale and Position controls to choose which part of the image fills the rectangle frame. Add a background color or gradient for portrait source images that don't fill the 16:9 width naturally."
+  },
+  {
+    "q": "What size should I use for a YouTube banner?",
+    "a": "YouTube channel art requires 2560×1440 px. The safe area where text and logos won't be cropped is 1546×423 px centered. Export at the full resolution and let YouTube handle the responsive scaling."
+  },
+  {
+    "q": "Is there a recommended resolution for print rectangles?",
+    "a": "For print, export at 300 DPI. A 6×4 inch print needs 1800×1200 px. The editor supports custom dimensions up to 4000 px, which covers most standard print sizes."
+  },
+  {
+    "q": "Can I add a background color to fill empty space in a rectangle crop?",
+    "a": "Yes. The editor includes solid and gradient background options. When your source image doesn't fill the full rectangle dimensions, a matching background color ties the image together. This is useful for product banners and social media headers."
+  },
+  {
+    "q": "Can I resize a rectangle image to a different aspect ratio?",
+    "a": "Yes. The editor lets you set custom width and height values. Switch from 16:9 to 4:3 or any custom ratio. Use the aspect ratio lock to maintain proportions, or unlock it to crop freely. Common sizes like 1200x630 px for Open Graph are available as presets."
+  }
+];
+
 export function RectangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function RectangleShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What's the best rectangle aspect ratio for social media?", "acceptedAnswer": { "@type": "Answer", "text": "16:9 is the most versatile — it works for YouTube thumbnails, Facebook cover photos, Twitter headers, and blog featured images. The editor includes 16:9, 4:3, and 3:2 as preset options." } },
-          { "@type": "Question", "name": "Can I crop a portrait photo into a landscape rectangle?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upload any photo and use the Scale and Position controls to choose which part of the image fills the rectangle frame. Add a background color or gradient for portrait source images that don't fill the 16:9 width naturally." } },
-          { "@type": "Question", "name": "What size should I use for a YouTube banner?", "acceptedAnswer": { "@type": "Answer", "text": "YouTube channel art requires 2560×1440 px. The safe area where text and logos won't be cropped is 1546×423 px centered. Export at the full resolution and let YouTube handle the responsive scaling." } },
-          { "@type": "Question", "name": "Is there a recommended resolution for print rectangles?", "acceptedAnswer": { "@type": "Answer", "text": "For print, export at 300 DPI. A 6×4 inch print needs 1800×1200 px. The editor supports custom dimensions up to 4000 px, which covers most standard print sizes." } },
-          { "@type": "Question", "name": "Can I add a background color to fill empty space in a rectangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor includes solid and gradient background options. When your source image doesn't fill the full rectangle dimensions, a matching background color ties the image together. This is useful for product banners and social media headers." } },
-          { "@type": "Question", "name": "Can I resize a rectangle image to a different aspect ratio?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you set custom width and height values. Switch from 16:9 to 4:3 or any custom ratio. Use the aspect ratio lock to maintain proportions, or unlock it to crop freely. Common sizes like 1200x630 px for Open Graph are available as presets." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -166,7 +190,17 @@ export function RectangleShapePage({ onNavigate }: Props) {
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

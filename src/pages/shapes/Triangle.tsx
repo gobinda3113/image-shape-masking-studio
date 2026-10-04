@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What's the best way to position a face inside a triangle crop?",
+    "a": "Position faces in the upper-center area where the triangle is widest. The triangle narrows to a point at the bottom, so keep important content in the top half. Use the scale slider to zoom in or out for perfect framing."
+  },
+  {
+    "q": "Can I use triangle crops for logo design?",
+    "a": "Yes. Upward-pointing triangles suggest growth, stability, and forward momentum. They work well for business logos, tech branding, and creative agency marks. Add a bold border to emphasize the triangular silhouette."
+  },
+  {
+    "q": "What background works best with triangle images?",
+    "a": "Gradient backgrounds in brand colors create modern, presentation-ready compositions. Solid dark backgrounds make the triangle shape pop. The editor supports solid, gradient, and transparent backgrounds."
+  },
+  {
+    "q": "Can I export a triangle image for print?",
+    "a": "Yes. Export as PNG at high resolution (up to 4000 px) for posters, stickers, and printed materials. For 300 DPI print, a 3000×3000 px export gives you a 10×10 inch print-ready triangle image."
+  },
+  {
+    "q": "What type of photos look best in a triangle crop?",
+    "a": "Landscape photos with strong horizontal lines like horizons or architecture pair well with the triangle's flat base. Portraits work when faces stay in the upper-center. Abstract photos and mountain scenes also complement the triangular shape naturally."
+  },
+  {
+    "q": "Can I add a background gradient to a triangle crop?",
+    "a": "Yes. The editor has solid and gradient background options. A gradient that matches your brand colors creates a modern, polished look around the triangle. Dark gradients make the triangle shape stand out, while light gradients keep the look minimal."
+  }
+];
+
 export function TriangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function TriangleShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What's the best way to position a face inside a triangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Position faces in the upper-center area where the triangle is widest. The triangle narrows to a point at the bottom, so keep important content in the top half. Use the scale slider to zoom in or out for perfect framing." } },
-          { "@type": "Question", "name": "Can I use triangle crops for logo design?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upward-pointing triangles suggest growth, stability, and forward momentum. They work well for business logos, tech branding, and creative agency marks. Add a bold border to emphasize the triangular silhouette." } },
-          { "@type": "Question", "name": "What background works best with triangle images?", "acceptedAnswer": { "@type": "Answer", "text": "Gradient backgrounds in brand colors create modern, presentation-ready compositions. Solid dark backgrounds make the triangle shape pop. The editor supports solid, gradient, and transparent backgrounds." } },
-          { "@type": "Question", "name": "Can I export a triangle image for print?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export as PNG at high resolution (up to 4000 px) for posters, stickers, and printed materials. For 300 DPI print, a 3000×3000 px export gives you a 10×10 inch print-ready triangle image." } },
-          { "@type": "Question", "name": "What type of photos look best in a triangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Landscape photos with strong horizontal lines like horizons or architecture pair well with the triangle's flat base. Portraits work when faces stay in the upper-center. Abstract photos and mountain scenes also complement the triangular shape naturally." } },
-          { "@type": "Question", "name": "Can I add a background gradient to a triangle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor has solid and gradient background options. A gradient that matches your brand colors creates a modern, polished look around the triangle. Dark gradients make the triangle shape stand out, while light gradients keep the look minimal." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -166,7 +190,17 @@ export function TriangleShapePage({ onNavigate }: Props) {
             <li>100% free, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

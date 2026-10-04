@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What makes hexagon crops different from circle crops?",
+    "a": "Hexagons have six distinct edges that create a structured, geometric look compared to the smooth curve of a circle. They tile together in honeycomb patterns without gaps, making them ideal for team grids and badge collections."
+  },
+  {
+    "q": "Can I switch between flat-top and pointy-top hexagon orientation?",
+    "a": "Yes. Use the rotation control to switch between flat-top (horizontal edge on top) and pointy-top (corner pointing up) orientations. Flat-top works better for landscape photos, pointy-top for portraits."
+  },
+  {
+    "q": "What size should I use for a hexagon badge?",
+    "a": "For web badges and team avatars, 300×300 px works well. For print badges, export at 600×600 px or higher. The editor supports custom dimensions up to 4000 px for high-resolution output."
+  },
+  {
+    "q": "What export format should I use for hexagon images?",
+    "a": "PNG with transparency is essential for hexagon badges and avatars — the areas outside the six sides need to be invisible. WebP is ideal for web-based gaming avatars. SVG preserves the hexagon mask as a vector for design software."
+  },
+  {
+    "q": "Can I create a honeycomb grid with hexagon crops?",
+    "a": "Yes. Hexagons tile without gaps, making them ideal for honeycomb layouts. Crop each image at the same scale setting, export as transparent PNGs, then arrange them in a design tool so the flat edges line up. Alternate colors for a checkerboard effect."
+  },
+  {
+    "q": "What orientation works best for hexagon profile pictures?",
+    "a": "Flat-top hexagons work well for landscape photos and team grids where names sit below the image. Pointy-top hexagons suit portrait photos and gaming avatars. Try both orientations using the rotation control to see which frames your subject better."
+  }
+];
+
 export function HexagonShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function HexagonShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What makes hexagon crops different from circle crops?", "acceptedAnswer": { "@type": "Answer", "text": "Hexagons have six distinct edges that create a structured, geometric look compared to the smooth curve of a circle. They tile together in honeycomb patterns without gaps, making them ideal for team grids and badge collections." } },
-          { "@type": "Question", "name": "Can I switch between flat-top and pointy-top hexagon orientation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the rotation control to switch between flat-top (horizontal edge on top) and pointy-top (corner pointing up) orientations. Flat-top works better for landscape photos, pointy-top for portraits." } },
-          { "@type": "Question", "name": "What size should I use for a hexagon badge?", "acceptedAnswer": { "@type": "Answer", "text": "For web badges and team avatars, 300×300 px works well. For print badges, export at 600×600 px or higher. The editor supports custom dimensions up to 4000 px for high-resolution output." } },
-          { "@type": "Question", "name": "What export format should I use for hexagon images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is essential for hexagon badges and avatars — the areas outside the six sides need to be invisible. WebP is ideal for web-based gaming avatars. SVG preserves the hexagon mask as a vector for design software." } },
-          { "@type": "Question", "name": "Can I create a honeycomb grid with hexagon crops?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Hexagons tile without gaps, making them ideal for honeycomb layouts. Crop each image at the same scale setting, export as transparent PNGs, then arrange them in a design tool so the flat edges line up. Alternate colors for a checkerboard effect." } },
-          { "@type": "Question", "name": "What orientation works best for hexagon profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "Flat-top hexagons work well for landscape photos and team grids where names sit below the image. Pointy-top hexagons suit portrait photos and gaming avatars. Try both orientations using the rotation control to see which frames your subject better." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -161,7 +185,17 @@ export function HexagonShapePage({ onNavigate }: Props) {
             <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

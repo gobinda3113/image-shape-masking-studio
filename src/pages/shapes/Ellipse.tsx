@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What's the difference between an ellipse and a circle crop?",
+    "a": "An ellipse is a stretched circle — wider horizontally or taller vertically. A circle is perfectly symmetrical. Use an ellipse when you want to fit more of a landscape or group photo into the frame without cutting off edges. Use a circle for symmetrical profile pictures and logos."
+  },
+  {
+    "q": "What aspect ratio does the ellipse crop use?",
+    "a": "The default ellipse mask uses a 3:2 width-to-height ratio, which matches standard landscape photography proportions. You can adjust this with the scale slider to stretch or compress the oval to fit your image."
+  },
+  {
+    "q": "Can I export an ellipse image with a transparent background?",
+    "a": "Yes. Select the Transparent background option and export as PNG or WebP. The area outside the oval will be fully transparent, letting the ellipse float on any background color or image."
+  },
+  {
+    "q": "Is the ellipse crop free to use?",
+    "a": "Yes. The ellipse crop tool is completely free with no watermarks, no signups, and no usage limits. All processing happens in your browser."
+  },
+  {
+    "q": "What are common uses for ellipse crop images?",
+    "a": "Ellipse crops work well for Facebook cover photos, landscape profile pictures, wide product badges, award seals, and artistic photo frames. The oval shape creates a softer alternative to rectangles while fitting more content than a circle crop."
+  },
+  {
+    "q": "Can I rotate the ellipse crop to create a diagonal oval?",
+    "a": "Yes. Use the rotation slider to angle the oval crop. A slight rotation creates a dynamic, off-axis look for modern designs. For product badges and labels, a 45-degree rotated oval adds visual interest compared to a standard horizontal frame."
+  }
+];
+
 export function EllipseShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function EllipseShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What's the difference between an ellipse and a circle crop?", "acceptedAnswer": { "@type": "Answer", "text": "An ellipse is a stretched circle — wider horizontally or taller vertically. A circle is perfectly symmetrical. Use an ellipse when you want to fit more of a landscape or group photo into the frame without cutting off edges. Use a circle for symmetrical profile pictures and logos." } },
-          { "@type": "Question", "name": "What aspect ratio does the ellipse crop use?", "acceptedAnswer": { "@type": "Answer", "text": "The default ellipse mask uses a 3:2 width-to-height ratio, which matches standard landscape photography proportions. You can adjust this with the scale slider to stretch or compress the oval to fit your image." } },
-          { "@type": "Question", "name": "Can I export an ellipse image with a transparent background?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the Transparent background option and export as PNG or WebP. The area outside the oval will be fully transparent, letting the ellipse float on any background color or image." } },
-          { "@type": "Question", "name": "Is the ellipse crop free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The ellipse crop tool is completely free with no watermarks, no signups, and no usage limits. All processing happens in your browser." } },
-          { "@type": "Question", "name": "What are common uses for ellipse crop images?", "acceptedAnswer": { "@type": "Answer", "text": "Ellipse crops work well for Facebook cover photos, landscape profile pictures, wide product badges, award seals, and artistic photo frames. The oval shape creates a softer alternative to rectangles while fitting more content than a circle crop." } },
-          { "@type": "Question", "name": "Can I rotate the ellipse crop to create a diagonal oval?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the rotation slider to angle the oval crop. A slight rotation creates a dynamic, off-axis look for modern designs. For product badges and labels, a 45-degree rotated oval adds visual interest compared to a standard horizontal frame." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -170,7 +194,17 @@ export function EllipseShapePage({ onNavigate }: Props) {
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

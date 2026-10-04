@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What type of photos work best with a heart crop?",
+    "a": "Close-up portraits and centered subjects work best. The heart's upper lobes naturally frame faces and eyes. Couple photos, engagement shots, and pet portraits also look great inside a heart mask."
+  },
+  {
+    "q": "Can I add a border to my heart-shaped image?",
+    "a": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. Pink, red, rose-gold, and white borders give the image a warm, romantic feel. Drop shadows add depth for print projects."
+  },
+  {
+    "q": "What formats support transparent backgrounds for heart images?",
+    "a": "PNG and WebP support full transparency. Export as PNG for the best quality with the area around the heart invisible. SVG export preserves the heart mask as a vector for design software."
+  },
+  {
+    "q": "Can I use heart-shaped images for commercial projects?",
+    "a": "Yes. All exports are free of watermarks and attribution requirements. Use them for Valentine's Day cards, wedding invitations, social media content, print materials, or any commercial project."
+  },
+  {
+    "q": "What resolution should I use for printing heart-shaped images?",
+    "a": "For print, export at 300 DPI equivalent. A 5x5 inch heart image needs at least 1500x1500 px. The editor supports custom dimensions up to 4000 px, which covers standard print sizes for cards, invitations, and posters."
+  },
+  {
+    "q": "What border colors work best for heart-shaped images?",
+    "a": "Pink, red, and rose-gold borders complement the heart shape naturally. White borders create a clean, classic look for wedding content. Silver borders work well for anniversary projects. The editor supports any color with adjustable border width."
+  }
+];
+
 export function HeartShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function HeartShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What type of photos work best with a heart crop?", "acceptedAnswer": { "@type": "Answer", "text": "Close-up portraits and centered subjects work best. The heart's upper lobes naturally frame faces and eyes. Couple photos, engagement shots, and pet portraits also look great inside a heart mask." } },
-          { "@type": "Question", "name": "Can I add a border to my heart-shaped image?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. Pink, red, rose-gold, and white borders give the image a warm, romantic feel. Drop shadows add depth for print projects." } },
-          { "@type": "Question", "name": "What formats support transparent backgrounds for heart images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG and WebP support full transparency. Export as PNG for the best quality with the area around the heart invisible. SVG export preserves the heart mask as a vector for design software." } },
-          { "@type": "Question", "name": "Can I use heart-shaped images for commercial projects?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All exports are free of watermarks and attribution requirements. Use them for Valentine's Day cards, wedding invitations, social media content, print materials, or any commercial project." } },
-          { "@type": "Question", "name": "What resolution should I use for printing heart-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "For print, export at 300 DPI equivalent. A 5x5 inch heart image needs at least 1500x1500 px. The editor supports custom dimensions up to 4000 px, which covers standard print sizes for cards, invitations, and posters." } },
-          { "@type": "Question", "name": "What border colors work best for heart-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "Pink, red, and rose-gold borders complement the heart shape naturally. White borders create a clean, classic look for wedding content. Silver borders work well for anniversary projects. The editor supports any color with adjustable border width." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -163,7 +187,17 @@ export function HeartShapePage({ onNavigate }: Props) {
             <li>100% free, no watermarks, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

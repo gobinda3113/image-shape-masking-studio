@@ -258,16 +258,177 @@ const SHAPE_RELATIONS = {
   ],
 };
 
+const SHAPE_FILES = {
+  '/shapes/circle': 'Circle.tsx',
+  '/shapes/heart': 'Heart.tsx',
+  '/shapes/star': 'Star.tsx',
+  '/shapes/hexagon': 'Hexagon.tsx',
+  '/shapes/triangle': 'Triangle.tsx',
+  '/shapes/diamond': 'Diamond.tsx',
+  '/shapes/square': 'Square.tsx',
+  '/shapes/rounded-square': 'RoundedSquare.tsx',
+  '/shapes/squircle': 'Squircle.tsx',
+  '/shapes/rectangle': 'Rectangle.tsx',
+  '/shapes/ellipse': 'Ellipse.tsx',
+  '/shapes/vertical-ellipse': 'VerticalEllipse.tsx',
+  '/shapes/vertical-rectangle': 'VerticalRectangle.tsx',
+};
+
+function extractShapeContent(tsxContent) {
+  const mainMatch = tsxContent.match(/<main>([\s\S]*?)<\/main>/);
+  if (!mainMatch) return null;
+  let html = mainMatch[1];
+
+  html = html
+    .replace(/className="display-lg"/g, 'class="prerender-h1"')
+    .replace(/className="text-muted"/g, 'class="prerender-p"')
+    .replace(/className="([^"]+)"/g, 'class="$1"')
+    .replace(/style=\{\{[^}]*\}\}/g, '')
+    .replace(/onClick=\{[^}]*\}/g, '')
+    .replace(/\{'\s*\/\s*'\}/g, ' / ')
+    .replace(/\{'\s*'\}/g, ' ')
+    .replace(/<ArrowRightIcon[^>]*\/>/g, '')
+    .replace(/<div class="author-card"[\s\S]*?<\/div>\s*<\/div>/g, '')
+    .replace(/<ShapeLinks[^>]*\/>/g, '');
+
+  const faqMatch = tsxContent.match(/const FAQS = (\[[\s\S]*?\]);/);
+  if (faqMatch) {
+    try {
+      const faqs = eval(faqMatch[1]);
+      const faqHtml = faqs.map(f =>
+        `<div class="faq-item" style="margin-bottom:1.5rem"><h3 class="faq-q" style="font-size:1.15rem;font-weight:600;margin-bottom:0.5rem">${esc(f.q)}</h3><div class="faq-a" style="font-size:0.95rem;color:#555;line-height:1.6">${esc(f.a)}</div></div>`
+      ).join('\n');
+      html = html.replace(/\{FAQS\.map\([\s\S]*?\)\}/, faqHtml);
+    } catch (e) {}
+  }
+
+  html = html.replace(/\{[^}]+\}/g, '');
+  return html.trim();
+}
+
 for (const [path, rels] of Object.entries(SHAPE_RELATIONS)) {
+  const file = SHAPE_FILES[path];
+  let bodyContent = '';
+  if (file) {
+    try {
+      const tsx = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'shapes', file), 'utf8');
+      bodyContent = extractShapeContent(tsx) || '';
+    } catch (e) {}
+  }
+  if (!bodyContent && PAGE_CONTENT[path]) {
+    bodyContent = PAGE_CONTENT[path];
+  }
   const slug = path.replace('/shapes/', '');
   const title = slug.charAt(0).toUpperCase() + slug.slice(1).replace('-', ' ');
   const bcHtml = `<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <a href="/shapes">Shapes</a> &rsaquo; <span>${esc(title)}</span></nav>`;
   const relHtml = `<div class="prerender-related"><h2 class="prerender-h2">Related Shapes &amp; Tools</h2><ul class="prerender-ul">${rels.map(r => `<li><a href="${r.path}">${esc(r.label)}</a></li>`).join('')}</ul></div>`;
   
-  if (PAGE_CONTENT[path]) {
-    PAGE_CONTENT[path] = `${bcHtml}${PAGE_CONTENT[path]}${relHtml}`;
-  }
+  PAGE_CONTENT[path] = `${bcHtml}${bodyContent}${relHtml}`;
 }
+
+// Extract rich editor guide for /editor prerender
+try {
+  const editorTsx = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'Editor.tsx'), 'utf8');
+  const guideMatch = editorTsx.match(/<section className="editor-guide-section"[\s\S]*?<\/section>/);
+  if (guideMatch) {
+    let guideHtml = guideMatch[0]
+      .replace(/className="display-lg"/g, 'class="prerender-h1"')
+      .replace(/className="text-muted"/g, 'class="prerender-p"')
+      .replace(/className="([^"]+)"/g, 'class="$1"')
+      .replace(/style=\{\{[^}]*\}\}/g, '')
+      .replace(/onClick=\{[^}]*\}/g, '')
+      .replace(/\{[^}]+\}/g, '');
+    PAGE_CONTENT['/editor'] = `<h1 class="prerender-h1">Free Online Image Shape Editor</h1><p class="prerender-p">Crop, cutout, and mask photos into custom shapes — circle, heart, star, hexagon, squircle, and 50+ vector presets. 100% free, client-side, and private.</p>${guideHtml}<div class="prerender-related"><h2 class="prerender-h2">Related Tools &amp; Shapes</h2><ul class="prerender-ul"><li><a href="/shapes/circle/">Circle Shape Mask</a></li><li><a href="/shapes/heart/">Heart Cutout</a></li><li><a href="/shapes/star/">Star Mask</a></li><li><a href="/tools/compress/">Compress Image</a></li><li><a href="/tools/resize/">Resize Image</a></li><li><a href="/shapes/">All 13 Shape Masks</a></li></ul></div>`;
+  }
+} catch (e) {}
+
+// Extract full privacy policy for /privacy prerender
+try {
+  const privacyTsx = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'Privacy.tsx'), 'utf8');
+  const privMatch = privacyTsx.match(/<main>([\s\S]*?)<\/main>/);
+  if (privMatch) {
+    let privHtml = privMatch[1]
+      .replace(/className="display-lg"/g, 'class="prerender-h1"')
+      .replace(/className="text-muted"/g, 'class="prerender-p"')
+      .replace(/className="([^"]+)"/g, 'class="$1"')
+      .replace(/style=\{\{[^}]*\}\}/g, '')
+      .replace(/onClick=\{[^}]*\}/g, '')
+      .replace(/\{'\s*\/\s*'\}/g, ' / ')
+      .replace(/\{'\s*'\}/g, ' ')
+      .replace(/\{[^}]+\}/g, '');
+    PAGE_CONTENT['/privacy'] = privHtml;
+  }
+} catch (e) {}
+
+// Extract full about us content for /about prerender
+try {
+  const aboutTsx = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'About.tsx'), 'utf8');
+  const aboutMatch = aboutTsx.match(/<main>([\s\S]*?)<\/main>/);
+  if (aboutMatch) {
+    let aboutHtml = aboutMatch[1]
+      .replace(/className="display-lg"/g, 'class="prerender-h1"')
+      .replace(/className="text-muted"/g, 'class="prerender-p"')
+      .replace(/className="([^"]+)"/g, 'class="$1"')
+      .replace(/style=\{\{[^}]*\}\}/g, '')
+      .replace(/onClick=\{[^}]*\}/g, '')
+      .replace(/<Link to="([^"]+)">/g, '<a href="$1">')
+      .replace(/<\/Link>/g, '</a>')
+      .replace(/\{[^}]+\}/g, '');
+    PAGE_CONTENT['/about'] = aboutHtml;
+  }
+} catch (e) {}
+
+// Extract full terms for /terms prerender
+try {
+  const termsTsx = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'Terms.tsx'), 'utf8');
+  const termsMatch = termsTsx.match(/<main>([\s\S]*?)<\/main>/);
+  if (termsMatch) {
+    let termsHtml = termsMatch[1]
+      .replace(/className="display-lg"/g, 'class="prerender-h1"')
+      .replace(/className="text-muted"/g, 'class="prerender-p"')
+      .replace(/className="([^"]+)"/g, 'class="$1"')
+      .replace(/style=\{\{[^}]*\}\}/g, '')
+      .replace(/onClick=\{[^}]*\}/g, '')
+      .replace(/\{[^}]+\}/g, '');
+    PAGE_CONTENT['/terms'] = termsHtml;
+  }
+} catch (e) {}
+
+// Build rich content for /shapes directory page
+try {
+  const shapesTsx = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'shapes', 'ShapesIndex.tsx'), 'utf8');
+  const cardsMatch = shapesTsx.match(/const SHAPE_PAGES = (\[[\s\S]*?\]);/);
+  if (cardsMatch) {
+    const shapePages = eval(cardsMatch[1]);
+    let shapesHtml = `<nav aria-label="Breadcrumb" class="prerender-bc"><a href="/">Home</a> &rsaquo; <span>Shapes</span></nav>`;
+    shapesHtml += `<h1 class="prerender-h1">Image Shape Select — Browse All 13 Shape Masks</h1>`;
+    shapesHtml += `<p class="prerender-p">Pick the right photo shape for your project — circle, heart, star, hexagon, and more. Select from 13 dedicated shape tools below or open the full editor with 50+ shapes. Every pixel stays in your browser — free, no signup, and 100% private.</p>`;
+    shapesHtml += `<div class="prerender-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:30px 0">`;
+    for (const s of shapePages) {
+      shapesHtml += `<div class="prerender-card" style="padding:20px;border:1px solid #e2e8f0;border-radius:12px">`;
+      shapesHtml += `<h3 style="margin:0 0 8px 0;font-size:1.2rem"><a href="${s.path}">${esc(s.label)} Cropper</a></h3>`;
+      shapesHtml += `<p style="margin:0 0 8px 0;color:#475569;font-size:0.95rem">${esc(s.desc)}</p>`;
+      shapesHtml += `<p style="margin:0;color:#64748b;font-size:0.85rem"><strong>Common uses:</strong> ${esc(s.useCase)}</p>`;
+      shapesHtml += `</div>`;
+    }
+    shapesHtml += `</div>`;
+    shapesHtml += `<div style="padding:24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin:30px 0;text-align:center">`;
+    shapesHtml += `<h2 class="prerender-h2" style="margin-top:0">Need a Different Shape?</h2>`;
+    shapesHtml += `<p class="prerender-p">The full editor includes 50+ shapes including polygons, organic blobs, stars, symbols, and a random shape generator. Everything is processed client-side with zero data uploads.</p>`;
+    shapesHtml += `<p><a href="/editor/" class="btn btn-primary" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Open Full Shape Editor</a></p>`;
+    shapesHtml += `</div>`;
+    shapesHtml += `<h2 class="prerender-h2">Frequently Asked Questions About Shape Masking</h2>`;
+    shapesHtml += `<div class="faq-list">`;
+    shapesHtml += `<div class="faq-item" style="margin-bottom:1.5rem"><h3 class="faq-q" style="font-size:1.15rem;font-weight:600;margin-bottom:0.5rem">Which shapes can I crop images into?</h3><div class="faq-a" style="font-size:0.95rem;color:#555;line-height:1.6">Circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse are available as dedicated tools. The full editor has 50+ additional shapes including pentagons, octagons, blobs, shields, and more.</div></div>`;
+    shapesHtml += `<div class="faq-item" style="margin-bottom:1.5rem"><h3 class="faq-q" style="font-size:1.15rem;font-weight:600;margin-bottom:0.5rem">Are all the shape croppers free?</h3><div class="faq-a" style="font-size:0.95rem;color:#555;line-height:1.6">Yes — all shape tools are completely free with no watermarks, no signup, and no usage limits. All processing happens in your browser.</div></div>`;
+    shapesHtml += `<div class="faq-item" style="margin-bottom:1.5rem"><h3 class="faq-q" style="font-size:1.15rem;font-weight:600;margin-bottom:0.5rem">Which shape is best for a profile picture?</h3><div class="faq-a" style="font-size:0.95rem;color:#555;line-height:1.6">Circle is the standard for most platforms (Instagram, Twitter, LinkedIn, Discord). Rounded square and squircle are ideal for iOS app icons and modern UI profiles.</div></div>`;
+    shapesHtml += `<div class="faq-item" style="margin-bottom:1.5rem"><h3 class="faq-q" style="font-size:1.15rem;font-weight:600;margin-bottom:0.5rem">Can I export with a transparent background?</h3><div class="faq-a" style="font-size:0.95rem;color:#555;line-height:1.6">Yes — select Transparent background in the editor and export as PNG or WebP. The area outside the shape will be fully transparent.</div></div>`;
+    shapesHtml += `</div>`;
+    shapesHtml += `<div class="prerender-related"><h2 class="prerender-h2">Related Tools &amp; Features</h2><ul class="prerender-ul"><li><a href="/editor/">Free Online Shape Editor</a></li><li><a href="/tools/compress/">Compress Image Online</a></li><li><a href="/tools/resize/">Resize Image Online</a></li><li><a href="/learn/">Image Masking Tutorials</a></li></ul></div>`;
+    PAGE_CONTENT['/shapes'] = shapesHtml;
+  }
+} catch (e) {}
+
 
 // Add breadcrumbs and related links for blog posts
 const blogSource = readFileSync('./src/pages/blog/data.tsx', 'utf-8');

@@ -6,6 +6,33 @@ interface Props { onNavigate: (r: string) => void; }
 
 const SHAPE_PATH = 'M50,5 L95,50 L50,95 L5,50 Z';
 
+const FAQS = [
+  {
+    "q": "What kind of photos work best with a diamond crop?",
+    "a": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom points. Square source images fit naturally inside the diamond. Jewelry and luxury product photos pair well with the diamond shape."
+  },
+  {
+    "q": "What border color complements diamond-shaped images?",
+    "a": "Gold and silver borders give diamond-shaped images a premium, gem-like finish. A thin metallic border (2-4 px) combined with a subtle drop shadow creates a polished presentation that works well for jewelry branding and wedding content."
+  },
+  {
+    "q": "Can I create different diamond variations?",
+    "a": "Yes. Beyond the classic diamond (rotated square), the editor offers Rhombus, Kite, and Parallelogram variations in the Geometric category. Each creates a slightly different diamond-like shape with unique proportions."
+  },
+  {
+    "q": "What's the best export format for diamond images?",
+    "a": "PNG with transparency is essential — the diamond needs to float cleanly without visible bounding boxes. For luxury branding and wedding content, export at the highest available resolution for print-ready quality."
+  },
+  {
+    "q": "Can I use diamond crops for social media profile pictures?",
+    "a": "Yes. A diamond crop makes your profile stand out from standard circles and squares. Export at 400×400 px for LinkedIn and Twitter, or 1080×1080 px for Instagram. Use a thin gold border for a premium look on luxury brand profiles."
+  },
+  {
+    "q": "What type of photos look best in a diamond crop?",
+    "a": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom. Jewelry and luxury product photos pair naturally with the diamond shape. Square source images fill the diamond without awkward cropping at the points."
+  }
+];
+
 export function DiamondShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -60,14 +87,11 @@ export function DiamondShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What kind of photos work best with a diamond crop?", "acceptedAnswer": { "@type": "Answer", "text": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom points. Square source images fit naturally inside the diamond. Jewelry and luxury product photos pair well with the diamond shape." } },
-          { "@type": "Question", "name": "What border color complements diamond-shaped images?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and silver borders give diamond-shaped images a premium, gem-like finish. A thin metallic border (2-4 px) combined with a subtle drop shadow creates a polished presentation that works well for jewelry branding and wedding content." } },
-          { "@type": "Question", "name": "Can I create different diamond variations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Beyond the classic diamond (rotated square), the editor offers Rhombus, Kite, and Parallelogram variations in the Geometric category. Each creates a slightly different diamond-like shape with unique proportions." } },
-          { "@type": "Question", "name": "What's the best export format for diamond images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is essential — the diamond needs to float cleanly without visible bounding boxes. For luxury branding and wedding content, export at the highest available resolution for print-ready quality." } },
-          { "@type": "Question", "name": "Can I use diamond crops for social media profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A diamond crop makes your profile stand out from standard circles and squares. Export at 400×400 px for LinkedIn and Twitter, or 1080×1080 px for Instagram. Use a thin gold border for a premium look on luxury brand profiles." } },
-          { "@type": "Question", "name": "What type of photos look best in a diamond crop?", "acceptedAnswer": { "@type": "Answer", "text": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom. Jewelry and luxury product photos pair naturally with the diamond shape. Square source images fill the diamond without awkward cropping at the points." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -166,7 +190,17 @@ export function DiamondShapePage({ onNavigate }: Props) {
             <li>100% free, no hidden costs, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

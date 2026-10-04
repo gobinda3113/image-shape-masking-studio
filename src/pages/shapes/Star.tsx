@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "Can I choose how many points the star has?",
+    "a": "Yes. The editor includes 8 star variations: 4, 5, 6, 7, 8, 10, 12, and 16 points. The 5-point star is the default. More points create a more detailed silhouette — 4-point stars look like diamonds while 16-point stars resemble starbursts."
+  },
+  {
+    "q": "What's the best use for a star-shaped image?",
+    "a": "Star crops work great for Instagram story highlights, award badges, achievement certificates, holiday content, and children's projects. The star shape naturally signals celebration and excellence."
+  },
+  {
+    "q": "Can I export a star image with a transparent background?",
+    "a": "Yes. Select the Transparent background and export as PNG or WebP. The areas between the star points will be fully transparent, which is essential for clean overlays on any background color."
+  },
+  {
+    "q": "What border color works best with star crops?",
+    "a": "Gold and yellow borders pair naturally with star crops. For award badges, metallic gold works well. For holiday content, red or silver borders complement the star shape. White borders create a clean, modern look."
+  },
+  {
+    "q": "Can I use star images for Instagram story highlights?",
+    "a": "Yes. Star-shaped images work well as Instagram story highlight covers. Export at 180x180 px as a PNG with transparency. Use a 5-point star for a classic icon look or a 4-point star for a more minimalist highlight cover."
+  },
+  {
+    "q": "What file format should I use for star-shaped profile pictures?",
+    "a": "PNG with transparency is best so the star points float over any background. For web use, WebP offers smaller file sizes with the same transparency. Avoid JPEG since it does not support transparency and will fill the area between star points with white."
+  }
+];
+
 export function StarShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function StarShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Can I choose how many points the star has?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor includes 8 star variations: 4, 5, 6, 7, 8, 10, 12, and 16 points. The 5-point star is the default. More points create a more detailed silhouette — 4-point stars look like diamonds while 16-point stars resemble starbursts." } },
-          { "@type": "Question", "name": "What's the best use for a star-shaped image?", "acceptedAnswer": { "@type": "Answer", "text": "Star crops work great for Instagram story highlights, award badges, achievement certificates, holiday content, and children's projects. The star shape naturally signals celebration and excellence." } },
-          { "@type": "Question", "name": "Can I export a star image with a transparent background?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the Transparent background and export as PNG or WebP. The areas between the star points will be fully transparent, which is essential for clean overlays on any background color." } },
-          { "@type": "Question", "name": "What border color works best with star crops?", "acceptedAnswer": { "@type": "Answer", "text": "Gold and yellow borders pair naturally with star crops. For award badges, metallic gold works well. For holiday content, red or silver borders complement the star shape. White borders create a clean, modern look." } },
-          { "@type": "Question", "name": "Can I use star images for Instagram story highlights?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Star-shaped images work well as Instagram story highlight covers. Export at 180x180 px as a PNG with transparency. Use a 5-point star for a classic icon look or a 4-point star for a more minimalist highlight cover." } },
-          { "@type": "Question", "name": "What file format should I use for star-shaped profile pictures?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency is best so the star points float over any background. For web use, WebP offers smaller file sizes with the same transparency. Avoid JPEG since it does not support transparency and will fill the area between star points with white." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -162,7 +186,17 @@ export function StarShapePage({ onNavigate }: Props) {
             <li>100% free, no limits, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

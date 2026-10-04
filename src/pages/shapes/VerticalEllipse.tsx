@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What's the difference between a vertical ellipse and a regular ellipse?",
+    "a": "A vertical ellipse is taller than it is wide (portrait orientation), while a regular ellipse is wider than it is tall (landscape). Use vertical ellipse for portrait photos, profile badges, and full-body shots. Use horizontal ellipse for landscape photos, banners, and wide group shots."
+  },
+  {
+    "q": "What size should I export a vertical ellipse for a profile badge?",
+    "a": "For profile badges and forum avatars, 400×500 px or 200×250 px work well. For gaming profiles and membership badges where the oval format is standard, export at 512×640 px for crisp rendering on Retina displays."
+  },
+  {
+    "q": "Can I add a border to my vertical ellipse crop?",
+    "a": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. A thin dark border helps define the oval edge against light backgrounds, while a gold or white border adds an elegant frame for profile badges."
+  },
+  {
+    "q": "Does the vertical ellipse crop work for printed invitations?",
+    "a": "Yes. Export at 300 DPI equivalent resolution using the custom dimensions up to 4000 px. The vertical oval is a classic shape for wedding invitations, save-the-date cards, and formal announcement framing."
+  },
+  {
+    "q": "Can I use vertical ellipse crops for social media avatars?",
+    "a": "Yes. Vertical ellipse avatars stand out from standard circle profiles on platforms like LinkedIn and Twitter. Export at 400×500 px for a distinctive oval profile badge. Add a thin border to define the oval edge clearly against any background."
+  },
+  {
+    "q": "What border style works best for vertical ellipse images?",
+    "a": "A thin dark or metallic border defines the vertical oval edge clearly on light backgrounds. Gold borders add an elegant feel for formal badges. White borders create a clean look on dark profile pages. The editor supports adjustable border width and any color."
+  }
+];
+
 export function VerticalEllipseShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What's the difference between a vertical ellipse and a regular ellipse?", "acceptedAnswer": { "@type": "Answer", "text": "A vertical ellipse is taller than it is wide (portrait orientation), while a regular ellipse is wider than it is tall (landscape). Use vertical ellipse for portrait photos, profile badges, and full-body shots. Use horizontal ellipse for landscape photos, banners, and wide group shots." } },
-          { "@type": "Question", "name": "What size should I export a vertical ellipse for a profile badge?", "acceptedAnswer": { "@type": "Answer", "text": "For profile badges and forum avatars, 400×500 px or 200×250 px work well. For gaming profiles and membership badges where the oval format is standard, export at 512×640 px for crisp rendering on Retina displays." } },
-          { "@type": "Question", "name": "Can I add a border to my vertical ellipse crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width (1-30 px) and any color. A thin dark border helps define the oval edge against light backgrounds, while a gold or white border adds an elegant frame for profile badges." } },
-          { "@type": "Question", "name": "Does the vertical ellipse crop work for printed invitations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export at 300 DPI equivalent resolution using the custom dimensions up to 4000 px. The vertical oval is a classic shape for wedding invitations, save-the-date cards, and formal announcement framing." } },
-          { "@type": "Question", "name": "Can I use vertical ellipse crops for social media avatars?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vertical ellipse avatars stand out from standard circle profiles on platforms like LinkedIn and Twitter. Export at 400×500 px for a distinctive oval profile badge. Add a thin border to define the oval edge clearly against any background." } },
-          { "@type": "Question", "name": "What border style works best for vertical ellipse images?", "acceptedAnswer": { "@type": "Answer", "text": "A thin dark or metallic border defines the vertical oval edge clearly on light backgrounds. Gold borders add an elegant feel for formal badges. White borders create a clean look on dark profile pages. The editor supports adjustable border width and any color." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -174,7 +198,17 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

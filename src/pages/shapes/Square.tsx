@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What size should I use for Instagram square posts?",
+    "a": "Instagram feed posts display at 1080×1080 px. Export at this resolution for the best quality on all devices. The editor has this as a preset option in the export panel."
+  },
+  {
+    "q": "Can I crop a rectangular photo into a square without cropping content?",
+    "a": "Use the Scale slider to zoom out until your content fits, then add a background color or gradient to fill the empty areas. This is called a square fit picture — the editor handles it with the background fill option."
+  },
+  {
+    "q": "What's the best format for Etsy square product photos?",
+    "a": "Etsy listing photos need at least 1000×1000 px for the zoom feature. JPEG at 90% quality gives good results with manageable file sizes. Use consistent square crops across all listings for a professional storefront."
+  },
+  {
+    "q": "Can I add a white border to my square image?",
+    "a": "Yes. The editor's border effect adds a configurable-width border in any color. A thin white border around square images creates a classic Polaroid-style look. Dark borders work well for brand identity graphics."
+  },
+  {
+    "q": "What's the best square size for product listings?",
+    "a": "Most e-commerce platforms recommend 2000×2000 px square images. Etsy, Amazon, and Shopify all support this resolution for zoom features. Export as JPEG at 90% quality for fast loading without visible compression artifacts."
+  },
+  {
+    "q": "Can I add rounded corners to a square crop?",
+    "a": "Yes. The editor includes a rounded square mask that softens the corners of your square crop. Adjust the corner radius to your preference. For iOS-style app icons, use the dedicated Rounded Square shape preset which applies a 20% corner radius."
+  }
+];
+
 export function SquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function SquareShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What size should I use for Instagram square posts?", "acceptedAnswer": { "@type": "Answer", "text": "Instagram feed posts display at 1080×1080 px. Export at this resolution for the best quality on all devices. The editor has this as a preset option in the export panel." } },
-          { "@type": "Question", "name": "Can I crop a rectangular photo into a square without cropping content?", "acceptedAnswer": { "@type": "Answer", "text": "Use the Scale slider to zoom out until your content fits, then add a background color or gradient to fill the empty areas. This is called a square fit picture — the editor handles it with the background fill option." } },
-          { "@type": "Question", "name": "What's the best format for Etsy square product photos?", "acceptedAnswer": { "@type": "Answer", "text": "Etsy listing photos need at least 1000×1000 px for the zoom feature. JPEG at 90% quality gives good results with manageable file sizes. Use consistent square crops across all listings for a professional storefront." } },
-          { "@type": "Question", "name": "Can I add a white border to my square image?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor's border effect adds a configurable-width border in any color. A thin white border around square images creates a classic Polaroid-style look. Dark borders work well for brand identity graphics." } },
-          { "@type": "Question", "name": "What's the best square size for product listings?", "acceptedAnswer": { "@type": "Answer", "text": "Most e-commerce platforms recommend 2000×2000 px square images. Etsy, Amazon, and Shopify all support this resolution for zoom features. Export as JPEG at 90% quality for fast loading without visible compression artifacts." } },
-          { "@type": "Question", "name": "Can I add rounded corners to a square crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor includes a rounded square mask that softens the corners of your square crop. Adjust the corner radius to your preference. For iOS-style app icons, use the dedicated Rounded Square shape preset which applies a 20% corner radius." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -174,7 +198,17 @@ export function SquareShapePage({ onNavigate }: Props) {
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

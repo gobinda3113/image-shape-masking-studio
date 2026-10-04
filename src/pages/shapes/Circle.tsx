@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What's the best way to crop a square photo into a circle?",
+    "a": "Square photos fit perfectly inside a circle mask with no empty space. Upload your image, select Circle in the Shapes panel, and adjust the position with drag and scale controls. Export as PNG for a transparent background around the circle."
+  },
+  {
+    "q": "Can I crop a rectangular photo into a circle without losing content?",
+    "a": "Yes. Use the scale slider to zoom out until the important content fits inside the circle. Add a background color or gradient for the areas outside the circle to create a polished composition. The editor also has a background fill option."
+  },
+  {
+    "q": "What size should I use for a circular profile picture?",
+    "a": "Export at 400×400 px to cover most platforms: Instagram and Twitter display at 320×320 px, LinkedIn at 400×400 px, and Discord at 128×128 px (upload at 512×512 px for Retina). The editor supports custom dimensions up to 4000 px."
+  },
+  {
+    "q": "Does the circle crop work for YouTube channel icons?",
+    "a": "Yes. YouTube channel icons are displayed as circles. Export at 800×800 px for the best quality across all devices. Use a centered close-up portrait with a simple background for the most recognizable icon."
+  },
+  {
+    "q": "Can I add a border to my circle crop?",
+    "a": "Yes. The editor lets you add borders with adjustable width and any color. A thin white border around a circle creates a classic profile picture look. Dark borders work well for brand logos. Drop shadows add depth for overlaying on cover photos."
+  },
+  {
+    "q": "Can I export a circle image with a solid background color?",
+    "a": "Yes. Select the Background option in the editor and choose a solid color or gradient. This is useful when you need a circular image for a presentation slide, social media post, or thumbnail where transparency is not required."
+  }
+];
+
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function CircleShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What's the best way to crop a square photo into a circle?", "acceptedAnswer": { "@type": "Answer", "text": "Square photos fit perfectly inside a circle mask with no empty space. Upload your image, select Circle in the Shapes panel, and adjust the position with drag and scale controls. Export as PNG for a transparent background around the circle." } },
-          { "@type": "Question", "name": "Can I crop a rectangular photo into a circle without losing content?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the scale slider to zoom out until the important content fits inside the circle. Add a background color or gradient for the areas outside the circle to create a polished composition. The editor also has a background fill option." } },
-          { "@type": "Question", "name": "What size should I use for a circular profile picture?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 400×400 px to cover most platforms: Instagram and Twitter display at 320×320 px, LinkedIn at 400×400 px, and Discord at 128×128 px (upload at 512×512 px for Retina). The editor supports custom dimensions up to 4000 px." } },
-          { "@type": "Question", "name": "Does the circle crop work for YouTube channel icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. YouTube channel icons are displayed as circles. Export at 800×800 px for the best quality across all devices. Use a centered close-up portrait with a simple background for the most recognizable icon." } },
-          { "@type": "Question", "name": "Can I add a border to my circle crop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor lets you add borders with adjustable width and any color. A thin white border around a circle creates a classic profile picture look. Dark borders work well for brand logos. Drop shadows add depth for overlaying on cover photos." } },
-          { "@type": "Question", "name": "Can I export a circle image with a solid background color?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the Background option in the editor and choose a solid color or gradient. This is useful when you need a circular image for a presentation slide, social media post, or thumbnail where transparency is not required." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -184,7 +208,17 @@ export function CircleShapePage({ onNavigate }: Props) {
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What corner radius does the rounded square use?",
+    "a": "The rounded square mask uses a 20% corner radius, which matches Apple's iOS app icon guidelines. This gives soft, polished corners while keeping the square's clean structure."
+  },
+  {
+    "q": "What's the difference between a rounded square and a squircle?",
+    "a": "A rounded square has straight edges with quarter-circle corners. A squircle uses continuous curvature across the entire perimeter. The rounded square keeps more of the square's original shape while softening the corners."
+  },
+  {
+    "q": "What size should I use for iOS app icons?",
+    "a": "Export at 1024×1024 px as a PNG with transparency. iOS applies its own rounded square mask overlay, so uploading at the full resolution gives you control over the final look on all device sizes."
+  },
+  {
+    "q": "Can I use rounded square images for PWA icons?",
+    "a": "Yes. Progressive web apps commonly use rounded square icons at 192×192 px and 512×512 px. Export with transparency and the platform will display the rounded corners correctly."
+  },
+  {
+    "q": "What border style works best with rounded square crops?",
+    "a": "A thin border (2-4 px) in a contrasting color defines the rounded square edges clearly. White borders on dark images and dark borders on light images both work well. For app icons, consider a gradient border that matches your brand colors."
+  },
+  {
+    "q": "Can I use rounded square images for Android adaptive icons?",
+    "a": "Yes. Android adaptive icons use a rounded square as the default mask shape. Export your image as a transparent PNG at 512x512 px with the subject centered. Android will apply its own masking layer on top, so the rounded corners will align with the platform standard."
+  }
+];
+
 export function RoundedSquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What corner radius does the rounded square use?", "acceptedAnswer": { "@type": "Answer", "text": "The rounded square mask uses a 20% corner radius, which matches Apple's iOS app icon guidelines. This gives soft, polished corners while keeping the square's clean structure." } },
-          { "@type": "Question", "name": "What's the difference between a rounded square and a squircle?", "acceptedAnswer": { "@type": "Answer", "text": "A rounded square has straight edges with quarter-circle corners. A squircle uses continuous curvature across the entire perimeter. The rounded square keeps more of the square's original shape while softening the corners." } },
-          { "@type": "Question", "name": "What size should I use for iOS app icons?", "acceptedAnswer": { "@type": "Answer", "text": "Export at 1024×1024 px as a PNG with transparency. iOS applies its own rounded square mask overlay, so uploading at the full resolution gives you control over the final look on all device sizes." } },
-          { "@type": "Question", "name": "Can I use rounded square images for PWA icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Progressive web apps commonly use rounded square icons at 192×192 px and 512×512 px. Export with transparency and the platform will display the rounded corners correctly." } },
-          { "@type": "Question", "name": "What border style works best with rounded square crops?", "acceptedAnswer": { "@type": "Answer", "text": "A thin border (2-4 px) in a contrasting color defines the rounded square edges clearly. White borders on dark images and dark borders on light images both work well. For app icons, consider a gradient border that matches your brand colors." } },
-          { "@type": "Question", "name": "Can I use rounded square images for Android adaptive icons?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Android adaptive icons use a rounded square as the default mask shape. Export your image as a transparent PNG at 512x512 px with the subject centered. Android will apply its own masking layer on top, so the rounded corners will align with the platform standard." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -192,7 +216,17 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>

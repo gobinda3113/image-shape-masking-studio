@@ -4,6 +4,33 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate: (r: string) => void; }
 
+const FAQS = [
+  {
+    "q": "What aspect ratio should I use for Instagram Stories with a vertical rectangle?",
+    "a": "Instagram Stories use a 9:16 aspect ratio (1080×1920 px). This fills the entire phone screen without black bars. The editor has this as a preset option."
+  },
+  {
+    "q": "Can I crop a horizontal photo into a vertical rectangle?",
+    "a": "Yes. Upload any photo and the vertical rectangle mask clips your image. Use the Scale and Position controls to choose which part of the image shows. For horizontal source images, you may want to add a background color or gradient to fill the empty areas."
+  },
+  {
+    "q": "What size should I use for fashion product photos?",
+    "a": "Fashion product photos on Etsy and Shopify typically use 4:5 aspect ratio (1000×1250 px or 2000×2500 px). This vertical format shows full outfits naturally and performs well on mobile shopping apps."
+  },
+  {
+    "q": "Does the vertical rectangle crop work for TikTok thumbnails?",
+    "a": "Yes. TikTok video covers use a 9:16 portrait format. Export at 1080×1920 px for the best quality on all devices. The vertical rectangle mask keeps your subject centered."
+  },
+  {
+    "q": "What's the best export format for vertical rectangle images?",
+    "a": "PNG with transparency works well for mobile banners and app splash screens. JPEG at high quality is best for Instagram Stories and TikTok covers where file size matters. WebP offers the best compression for web-based portrait displays."
+  },
+  {
+    "q": "What orientation works best for vertical rectangle photos?",
+    "a": "Portrait-oriented source photos fit the vertical rectangle naturally. Full-body shots, fashion product photos, and mobile photography work best. For best results, match the subject orientation to the vertical frame so there is minimal empty space at the top and bottom."
+  }
+];
+
 export function VerticalRectangleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
@@ -58,14 +85,11 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
       fScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What aspect ratio should I use for Instagram Stories with a vertical rectangle?", "acceptedAnswer": { "@type": "Answer", "text": "Instagram Stories use a 9:16 aspect ratio (1080×1920 px). This fills the entire phone screen without black bars. The editor has this as a preset option." } },
-          { "@type": "Question", "name": "Can I crop a horizontal photo into a vertical rectangle?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upload any photo and the vertical rectangle mask clips your image. Use the Scale and Position controls to choose which part of the image shows. For horizontal source images, you may want to add a background color or gradient to fill the empty areas." } },
-          { "@type": "Question", "name": "What size should I use for fashion product photos?", "acceptedAnswer": { "@type": "Answer", "text": "Fashion product photos on Etsy and Shopify typically use 4:5 aspect ratio (1000×1250 px or 2000×2500 px). This vertical format shows full outfits naturally and performs well on mobile shopping apps." } },
-          { "@type": "Question", "name": "Does the vertical rectangle crop work for TikTok thumbnails?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. TikTok video covers use a 9:16 portrait format. Export at 1080×1920 px for the best quality on all devices. The vertical rectangle mask keeps your subject centered." } },
-          { "@type": "Question", "name": "What's the best export format for vertical rectangle images?", "acceptedAnswer": { "@type": "Answer", "text": "PNG with transparency works well for mobile banners and app splash screens. JPEG at high quality is best for Instagram Stories and TikTok covers where file size matters. WebP offers the best compression for web-based portrait displays." } },
-          { "@type": "Question", "name": "What orientation works best for vertical rectangle photos?", "acceptedAnswer": { "@type": "Answer", "text": "Portrait-oriented source photos fit the vertical rectangle naturally. Full-body shots, fashion product photos, and mobile photography work best. For best results, match the subject orientation to the vertical frame so there is minimal empty space at the top and bottom." } },
-        ]
+        "mainEntity": FAQS.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       });
       document.head.appendChild(fScript);
     }
@@ -166,7 +190,17 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             <li>100% free, no signups, all processing stays in your browser</li>
           </ul>
 
-          <div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <h2>Frequently Asked Questions</h2>
+          <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
+            {FAQS.map((faq, i) => (
+              <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{faq.q}</h3>
+                <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+<div className="author-card" style={{ marginTop: 48, padding: '24px 28px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 12, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
