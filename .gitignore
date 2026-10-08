@@ -23,6 +23,10 @@ implementation.md
 image-shape-tools.txt
 Queries_Organic_Google_Search_query.csv
 content-plan.txt
+keywords.txt
+
+# Cloudflare Wrangler
+.wrangler/
 
 # opencode configuration
 .opencode/

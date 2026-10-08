@@ -8,7 +8,7 @@ const FAQS = [
   { cat: 'Getting Started', q: 'Which browsers are supported?', a: 'The latest versions of Chrome, Firefox, Safari, and Edge — on desktop, tablet, and mobile.' },
 
   { cat: 'Privacy', q: 'Where are my images stored?', a: 'Nowhere except your own device. All processing happens in your browser via Canvas APIs. We never see, store, or transmit your images.' },
-  { cat: 'Privacy', q: 'Do you use analytics or tracking?', a: 'No third-party tracking, no analytics scripts, no cookies — by design.' },
+  { cat: 'Privacy', q: 'Do you use analytics or tracking?', a: 'Your images are processed 100% locally on your device — no photos are ever uploaded, inspected, or tracked. For general website performance metrics and optional advertising, non-essential cookies and analytics (such as Google Analytics and Google AdSense) are strictly optional and managed directly through our cookie preference banner.' },
   { cat: 'Privacy', q: 'Can I use Change Image Shape offline?', a: 'Once the page is loaded, most features work without an internet connection. Fonts may degrade gracefully to system defaults.' },
 
   { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 50 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic.' },
