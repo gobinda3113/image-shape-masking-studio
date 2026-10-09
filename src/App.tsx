@@ -142,7 +142,7 @@ export default function App() {
         </Suspense>
         </ErrorBoundary>
       </div>
-      <Footer onNavigate={navigate} />
+      {!isEditor && <Footer onNavigate={navigate} />}
       <CookieConsent />
       <ToastHost />
     </>
