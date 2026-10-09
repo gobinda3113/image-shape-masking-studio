@@ -125,7 +125,7 @@ export const SHAPE_CATEGORIES = ['Popular', 'Basic', 'Geometric', 'Stars', 'Symb
 export type CategoryName = typeof SHAPE_CATEGORIES[number];
 
 export function getShapeById(id: string): ShapeDef | undefined {
-  return SHAPES.find(s => s.id === id);
+  if (id === 'rounded-square') id = 'roundedSquare'; return SHAPES.find(s => s.id === id);
 }
 
 export function generateBlobPath(seed: number, complexity = 6): string {

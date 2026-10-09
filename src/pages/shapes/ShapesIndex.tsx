@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRightIcon } from '../../Icons';
-import { SHAPES } from '../../shapes';
+import { getShapeById } from '../../shapes';
 
 interface Props { onNavigate: (r: string) => void; }
 
@@ -148,7 +148,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
           <div className="feature-grid" style={{ marginBottom: 48 }}>
             {SHAPE_PAGES.map((s) => {
               const shapeId = s.path.replace('/shapes/', '');
-              const shape = SHAPES.find((sh) => sh.id === shapeId);
+              const shape = getShapeById(shapeId);
               return (
                 <a
                   key={s.path}
