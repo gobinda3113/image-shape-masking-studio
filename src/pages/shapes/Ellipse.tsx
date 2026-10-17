@@ -113,7 +113,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -127,74 +127,62 @@ export function EllipseShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Ellipse Crop Tool: How It Works</h2>
+          <h2>Horizontal Ellipse Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong>. Drag & drop or click to browse. Landscape photos fit the horizontal oval naturally.</li>
-             <li><strong>Position inside the oval</strong>. Drag to center your subject, use the scale slider to zoom, and rotate for alignment. The preview updates live.</li>
-             <li><strong>Export with transparency</strong>. Download as transparent PNG to overlay the oval on any background, or WebP for web use.</li>
+             <li><strong>Load your landscape photo</strong>. Drag &amp; drop standard 3:2, 4:3, or 16:9 images. Wide proportions align naturally with horizontal oval curves.</li>
+             <li><strong>Position the horizontal meridian</strong>. Center subjects along the wide major axis, adjusting scale to give lateral subjects breathing room near curved ends.</li>
+             <li><strong>Download with alpha transparency</strong>. Export as 32-bit PNG or WebP to allow the smooth oval curves to float on any website backdrop without white boxes.</li>
            </ol>
 
-          <h2>Use Cases for Ellipse Images</h2>
+          <h2>Why Horizontal Oval Framing Outperforms Symmetrical Circles</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Human binocular field-of-view is wider than it is tall. While symmetrical circles force severe lateral
+            cropping on panoramic shots and multi-person portraits, a horizontal ellipse accommodates side-by-side subjects,
+            horizon expanses, and elongated automotive or travel badges without cutting off key context. The curved oval
+            perimeter removes aggressive rectangular corner angles while preserving the natural horizontal narrative of
+            landscape photography.
+          </p>
+
+          <h2>Creative &amp; Commercial Uses for Horizontal Ovals</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Banners & Headers</strong> — wide oval frames for website banners and blog headers</li>
-            <li><strong>Photo Frames</strong> — artistic oval frames for portraits and landscape photography</li>
-            <li><strong>Badges & Labels</strong> — oval name badges, price tags, and product labels</li>
-            <li><strong>Profile Pictures</strong> — horizontal oval avatars for forums and creative platforms</li>
+            <li><strong>Dual-Subject &amp; Couple Cameos</strong> — Romantic anniversary portraits, wedding celebration cards, and family duo keepsakes</li>
+            <li><strong>Automotive &amp; Travel Decals</strong> — Retro Euro-style oval country bumper stickers, classic car club badges, and rally plaques</li>
+            <li><strong>Website Hero &amp; Feature Vignettes</strong> — Soft horizontal image pills bridging section transitions in modern landing page design</li>
+            <li><strong>Vintage Seals &amp; Product Badges</strong> — Apothecary packaging, craft beer labels, and artisanal certified stamp graphics</li>
           </ul>
 
-          <h2>Ellipse vs Circle: Key Differences</h2>
+          <h2>Composition Strategies for Wide Oval Framing</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            An ellipse is a stretched circle — wider horizontally (landscape) or taller vertically
-            (portrait). The horizontal ellipse works best for landscape and wide-format images,
-            fitting more of the scene into the frame than a circle would. Use a circle when you
-            want a perfectly symmetrical frame, and use an ellipse when you need to match
-            the proportions of a rectangular image without cropping as much of the edges.
-            The horizontal ellipse is also called an "oval" and is a classic shape in
-            portrait photography, particularly for vintage and formal portrait styles.
+            Maintain an eccentricity ratio near 3:2 or 16:10 to prevent the top and bottom arcs from flattening
+            into industrial capsule shapes. Align primary eye-lines or horizon vistas strictly along the horizontal
+            center line. Allow at least 12–15% lateral margin on the left and right extremities so the curving oval
+            arcs do not bisect shoulders, companion subjects, or outer typography.
           </p>
 
-          <h2>Tips for Ellipse Crops</h2>
+          <h2>Export Formats for Smooth Oval Curves</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Start with a landscape-oriented photo for the best fit — the horizontal oval naturally
-            matches wide images.             For group photos, the ellipse frame captures more people than a
-            circle. Center the subject horizontally and leave space on the sides. For
-            vintage-style portraits, pair the ellipse mask with a warm filter preset and a
-            soft vignette effect. For product badges, export at a consistent size like
-            300×200 px for uniform placement across a product line. For social media cover
-            images, an ellipse crop fits more of the scene into the visible area than a
-            circle — useful for Facebook banners and YouTube channel art where full width
-            matters.
+            Always export oval graphics in <strong>PNG</strong> or <strong>WebP</strong> format. These deliver
+            lossless 32-bit alpha transparency along the mathematically continuous curved perimeter, ensuring the
+            smooth oval contour blends cleanly across dark mode themes and patterned surfaces. Use <strong>SVG</strong>
+            export when generating vector clipping paths for responsive CSS <code>clip-path: ellipse()</code> layouts.
           </p>
 
-          <h2>Platform Sizes for Ellipse Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For Facebook cover photos, export at 851×315 px and the ellipse frames the central
-            area naturally. YouTube channel banners at 2560×1440 px draw focus to the center
-            of the image while softening the edges. For product badges and labels, 300×200 px
-            gives a consistent horizontal oval format across packaging and listings. LinkedIn
-            banner images at 1584×396 px keep the subject centered and avoid important content
-            getting cropped at the edges on mobile displays.
+          <p style={{ marginBottom: 32 }}>
+            Looking for different geometric frames? Compare with our{' '}
+            <a href="/shapes/circle">circle shape editor</a>,{' '}
+            <a href="/shapes/vertical-ellipse">vertical oval portrait tool</a>, or explore{' '}
+            <a href="/tools/social-media-profile-picture-sizes">social media image dimensions</a>.
           </p>
 
-          <h2>Best Export Formats for Ellipse Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>PNG</strong> with transparency is standard for oval images — the area outside
-            the ellipse stays invisible on any background. <strong>WebP</strong> offers the same
-            transparency with smaller file sizes. <strong>JPEG</strong> works when a solid
-            background color is acceptable. <strong>SVG</strong> export preserves the ellipse
-            as a vector clip-path for design software imports.
-          </p>
-
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>3:2 default aspect ratio matches standard landscape photography proportions</li>
-            <li>Wide oval fits group photos, banners, and landscapes better than a circle crop</li>
-            <li>Platform sizes: 851×315 px for Facebook covers, 300×200 px for product badges</li>
-            <li>Pair with warm filter presets and vignette effects for vintage-style portrait framing</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+          <h2>Key Ellipse Tool Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>Mathematical Bezier curvature: Zero raster stairstepping or jagged oval boundaries</li>
+            <li>Proportional landscape framing: Optimized for 3:2 and 16:9 widescreen photography</li>
+            <li>Custom stroke border ring: Highlight oval decals with gold, chrome, or solid color outlines</li>
+            <li>Private browser rendering: All image resampling executes locally with zero cloud uploads</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
