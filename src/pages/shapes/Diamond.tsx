@@ -115,7 +115,7 @@ export function DiamondShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -133,46 +133,42 @@ export function DiamondShapePage({ onNavigate }: Props) {
 
           <h2>Diamond Shape Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong>. Drag & drop onto the canvas. Square source images fit the diamond naturally.</li>
-             <li><strong>Center in the middle section</strong>. The diamond is narrow at the top and bottom points. Position faces or key elements in the wider center. Use scale and drag for precise framing.</li>
-             <li><strong>Add a gold or silver border and export</strong>. Thin metallic borders give a premium, gem-like finish. Export as transparent PNG for floating on any background, WebP for web, or SVG for vector masking.</li>
+             <li><strong>Upload your source image</strong>. Drag &amp; drop any product photo or emblem. High-resolution square originals provide the cleanest rhombic framing.</li>
+             <li><strong>Align within the central rhombus</strong>. The diamond mask narrows sharply at all four corners. Position focal elements strictly within the central horizontal meridian.</li>
+             <li><strong>Apply metallic border &amp; export</strong>. Add a 2–3 px gold or silver stroke to define edge angles, then download as a transparent PNG or modern WebP.</li>
            </ol>
 
-          <h2>Use Cases for Diamond Images</h2>
+          <h2>Why Choose a Diamond Rhombus Over Standard Rectangular Framing</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            The 45-degree rotated diamond (equilateral rhombus) introduces dynamic diagonal tension that immediately
+            distinguishes graphics from mundane grid-aligned squares. While rectangular boxes feel static and utilitarian,
+            the sharp upward and outward vertices of a diamond symbolize luxury, alertness, precision, and high status.
+            This makes diamond masks the premier aesthetic choice for premium boutique labels, certified emblems, and
+            standout badge assets.
+          </p>
+
+          <h2>High-Impact Design Use Cases for Diamond Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Jewelry Branding</strong> — diamond-shaped product photos and logos</li>
-            <li><strong>Wedding Content</strong> — elegant diamond frames for save-the-dates and invites</li>
-            <li><strong>Premium Badges</strong> — diamond-shaped award badges and recognition marks</li>
-            <li><strong>Fashion</strong> — stylish diamond crop for lookbooks and portfolios</li>
+            <li><strong>Luxury &amp; Fine Jewelry Branding</strong> — Gemstone showcase cards, watch face vignettes, and perfume bottle badges</li>
+            <li><strong>Warning &amp; Industrial Signage</strong> — Safety compliance hazard symbols, road caution icons, and quality seals</li>
+            <li><strong>Athletic &amp; Sports Crests</strong> — Baseball diamond field graphics, martial arts tournament emblems, and club patches</li>
+            <li><strong>Playing Card &amp; Gaming Art</strong> — Custom suit iconography, fantasy tabletop cards, and collectible gaming tokens</li>
           </ul>
 
-          <h2>Tips for Elegant Diamond Crops</h2>
+          <h2>Composition Strategies for Rhombic Masks</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The diamond shape conveys luxury, precision, and elegance. Center your subject carefully — the diamond
-            is narrow at the top and bottom points, so key elements like faces should sit in the wider middle
-            section. For jewelry and luxury product photography, pair the diamond mask with a thin gold or silver
-            border and a subtle drop shadow for a premium, gem-like presentation. The diamond shape works
-            exceptionally well for engagement announcements and wedding content. For brand logos, the diamond
-            crop creates a distinctive, memorable silhouette that stands out from common circle and square icons.
+            A geometric diamond mask discards exactly 50% of the area of an enclosing 1:1 bounding box. Because the
+            top, bottom, and lateral points taper rapidly, critical elements such as faces, brand lettering, or product
+            details must remain clustered within the central 50% core. When framing portraits, align the eyes along the
+            widest lateral axis to prevent the top vertex from slicing through hair or forehead contours.
           </p>
 
-          <h2>Diamond Shape Variations</h2>
+          <h2>Export Specifications for Diagonal Diamond Graphics</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Beyond the classic diamond (rotated square), the editor offers related geometric variations in the
-            Geometric category. The <strong>Rhombus</strong> is a diamond with sharper angles and perfect symmetry,
-            ideal for modern, edgy designs. The <strong>Kite</strong> shape has one longer axis, creating an
-            elegant, flowing silhouette that works well for premium product displays. The <strong>Parallelogram</strong>
-            offers a slanted diamond-like shape that conveys motion and direction. Each variation gives you
-            a slightly different diamond aesthetic while maintaining the same premium feel.
-          </p>
-
-          <h2>Best Export Formats for Diamond Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For luxury branding and wedding content, <strong>PNG</strong> with transparency is essential — the
-            diamond shape needs to float cleanly on any background without visible bounding boxes.
-            <strong>WebP</strong> offers excellent compression for web-based portfolios and social media.
-            <strong>SVG</strong> export preserves the diamond mask as a precise vector for print and
-            professional design use. For high-end print materials, always use PNG at maximum resolution.
+            Always export diamond-cropped assets in <strong>PNG</strong> format with 32-bit alpha transparency. Because
+            the four corners of the container are transparent, PNG guarantees the acute rhombic points sit cleanly on
+            top of textured web pages, colored hero banners, or patterned packaging without white corner boxes. For web
+            developers using CSS, export as <strong>SVG</strong> to preserve mathematical vector clipping paths.
           </p>
 
           <p style={{ marginBottom: 32 }}>
@@ -181,16 +177,15 @@ export function DiamondShapePage({ onNavigate }: Props) {
             <a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a> tutorial.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Narrow top and bottom points require careful centering. Position faces in the wider middle section.</li>
-            <li>Gold and silver borders give diamond crops a premium, gem-like finish for jewelry branding</li>
-            <li>Creates distinctive brand silhouettes that stand out from common circle and square icons</li>
-            <li>Pair with drop shadow for a gem-like, premium presentation</li>
-            <li>100% free, no hidden costs, all processing stays in your browser</li>
+          <h2>Key Diamond Mask Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>Flawless 45-degree rhombic geometry: Mathematically balanced diagonal vertices</li>
+            <li>Inscribed subject guide: Live visual feedback to keep details clear of narrow corner zones</li>
+            <li>Metallic border styling: Add gold, silver, or neon edge accents to elevate luxury badges</li>
+            <li>100% browser-based security: Zero file uploads, zero cloud rendering, total confidentiality</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
