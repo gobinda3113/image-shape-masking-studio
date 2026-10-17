@@ -114,7 +114,7 @@ export function HeartShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -128,48 +128,45 @@ export function HeartShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Heart Shape Editor: How It Works</h2>
+          <h2>Heart Photo Cutter: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-              <li><strong>Upload a portrait or close-up</strong> using drag and drop or the file browser. Faces naturally fit the heart's upper lobes</li>
-              <li><strong>Position within the heart</strong> by dragging to center your subject in the widest area (upper lobes). Use the scale slider to fill and rotate for the right angle</li>
-              <li><strong>Add effects and export</strong> with a pink or rose-gold border, drop shadow, or glow. Download as transparent PNG for cards, WebP for web, or SVG for vector masking</li>
+              <li><strong>Upload a portrait or couple photograph</strong>. Drag &amp; drop family memories, engagement photos, or pet portraits into the browser canvas.</li>
+              <li><strong>Anchor faces in the upper twin lobes</strong>. The heart is widest across its top lobes. Drag to position eyes and smiles within these rounded chambers.</li>
+              <li><strong>Select high-res transparent export</strong>. Download in 32-bit PNG format for greeting cards, or choose modern WebP for romantic digital social posts.</li>
            </ol>
 
-          <h2>Use Cases for Heart Shaped Images</h2>
+          <h2>Why the Heart Mask Commands Instant Emotional Connection</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Unlike cold geometric polygons or utilitarian rectangles, the heart silhouette carries profound universal
+            symbolism. It immediately communicates love, tenderness, deep affection, and cherished memory. When
+            applied to portraiture, the twin rounded lobes naturally embrace the human face, transforming standard
+            camera snapshots into deeply sentimental keepsakes and celebration assets.
+          </p>
+
+          <h2>High-Touch Occasions for Heart-Cutout Photos</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Valentine&apos;s Day Cards</strong> — romantic photo collages and gifts</li>
-            <li><strong>Wedding Decor</strong> — heart-shaped guest photos and signage</li>
-            <li><strong>Social Media</strong> — Instagram stories and profile pictures for personal brands</li>
-            <li><strong>Photography</strong> — artistic heart-shaped prints and albums</li>
+            <li><strong>Wedding &amp; Anniversary Keepsakes</strong> — Save-the-date cards, reception welcome boards, and couple photo guestbook collages</li>
+            <li><strong>Valentine's Day &amp; Mother's Day Gifts</strong> — Custom photo chocolates, personalized greeting cards, and floral tribute frames</li>
+            <li><strong>Pet Adoptions &amp; Memorial Dedications</strong> — Cherished pet headshots for memory albums, locket inserts, and adoption announcements</li>
+            <li><strong>Charity &amp; Community Causes</strong> — Non-profit donor thank-you spotlights, volunteer appreciation awards, and humanitarian campaigns</li>
           </ul>
 
-          <h2>Tips for Beautiful Heart Crop Results</h2>
+          <h2>Mastering the Cusp and Cleft: Framing Secrets</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Heart-shaped crops work best with close-up portraits and centered subjects. Position the face in the
-            upper-center area of the heart where the shape is widest — the two upper lobes naturally frame eyes
-            and facial features. Use a pink, red, or rose-gold border around the heart edge. This gives the
-            heart a warm, romantic feel. Try pairing the heart mask with a warm
-            filter preset and a soft glow effect for Valentine's or wedding content. Export as PNG with transparency to float the heart image
-            over colored card backgrounds for printable greeting cards or digital invitations.
+            The anatomical heart mask features two critical geometry constraints: the deep inward V-notch at the top
+            (the cleft) and the sharp tapered point at the bottom (the cusp). Never position a face directly along the
+            top-center vertical axis, as the cleft will split forehead contours. Instead, align single subjects slightly
+            off-center into one of the twin lobes, or position couple portraits side-by-side so each face occupies an
+            individual lobe chamber.
           </p>
 
-          <h2>Best Export Formats for Heart Images</h2>
+          <h2>Print Resolution &amp; Card Making Export Guidance</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>PNG</strong> is ideal for heart-shaped images — the transparent background around the heart
-            lets it sit naturally on any colored surface. <strong>WebP</strong> delivers excellent quality at
-            smaller file sizes for web and social media use. <strong>SVG</strong> export preserves the heart
-            mask as a vector, useful for professional design software. For printed materials like cards and
-            invitations, always use PNG at the highest resolution setting (up to 4000 px).
-          </p>
-
-          <h2>Occasion-Based Design Ideas</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For <strong>Valentine's Day</strong>, use a red gradient background with a thin gold border and warm
-            filter preset. For <strong>weddings</strong>, a white border with soft glow creates elegant save-the-date
-            imagery. For <strong>Mother's Day</strong>, pastel pink backgrounds with flower-toned borders work
-            beautifully. For <strong>anniversary posts</strong>, combine the heart mask with the vintage filter
-            preset for a timeless, nostalgic feel. Each occasion benefits from different background and border
-            color combinations that you can preview in real time before exporting.
+            For physical stationery and greeting cards (such as 4×6 inch or 5×7 inch photographic prints), screen
+            resolutions look soft and pixelated. Export your heart mask at high resolutions (at least 2400×2400 px)
+            in <strong>PNG</strong> format. The lossless 32-bit alpha transparency guarantees the outer boundary remains
+            completely invisible, allowing the heart silhouette to overlay textured cardstocks, watercolor washes, or
+            metallic foil backgrounds without white rectangular boundary halos.
           </p>
 
           <p style={{ marginBottom: 32 }}>
@@ -178,16 +175,15 @@ export function HeartShapePage({ onNavigate }: Props) {
             <a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a> tutorial.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Upper lobes naturally frame faces and couples — ideal for engagement and Valentine's crops</li>
-            <li>Pink, red, or rose-gold borders give heart crops a warm, romantic look for cards and invitations</li>
-            <li>Soft glow effect adds a dreamy quality to heart-shaped portraits</li>
-            <li>Transparent PNG export for floating the heart over colored card backgrounds</li>
-            <li>100% free, no watermarks, all processing stays in your browser</li>
+          <h2>Key Heart Tool Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>Harmonized cardioid curves: Eliminates sharp vector pinch flaws along lobe arches</li>
+            <li>Romantic border styling: Apply soft blush, rose gold, or crisp white contour rings</li>
+            <li>Couple composition assistance: Dual-lobe positioning designed for companion headshots</li>
+            <li>Zero server transmission: Private family and wedding photos stay strictly inside your browser</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
