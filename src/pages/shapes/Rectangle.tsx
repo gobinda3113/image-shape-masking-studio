@@ -114,7 +114,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -128,50 +128,43 @@ export function RectangleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Rectangle Crop Tool: How It Works</h2>
+          <h2>Landscape Rectangle Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong>. Drag & drop or click to browse. JPG, PNG, WebP, and GIF all supported.</li>
-             <li><strong>Frame within the rectangle</strong>. Drag to reposition, use the scale slider to zoom, and rotate for alignment. The preview updates live.</li>
-             <li><strong>Set dimensions and export</strong>. Choose from preset aspect ratios (16:9, 4:3, 3:2) or set custom dimensions. Download as PNG, WebP, or JPEG.</li>
+             <li><strong>Upload any camera or digital image</strong>. Drag &amp; drop RAW, JPEG, PNG, or WebP captures onto the browser surface.</li>
+             <li><strong>Lock your target aspect ratio</strong>. Select standard 16:9 widescreen, 3:2 camera native, or 4:3 display presets, then reposition your focal subject.</li>
+             <li><strong>Download high-speed web or print assets</strong>. Export directly as optimized JPEG for lightning-fast web delivery, or lossless PNG for presentation graphics.</li>
            </ol>
 
-          <h2>Use Cases for Rectangle Images</h2>
+          <h2>Why the Landscape Rectangle Remains the Foundation of Digital Media</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Despite the popularity of vertical smartphone video, landscape rectangles remain the dominant format for
+            desktop web navigation, cinematic video streaming, and corporate presentations. The human ocular field is
+            horizontally expansive, allowing landscape rectangles to present subjects within rich environmental contexts
+            without sacrificing horizon breadth or rule-of-thirds compositional depth.
+          </p>
+
+          <h2>Core Digital Channels for Rectangular Imagery</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Product Banners</strong> — landscape product shots for Amazon and eBay listings</li>
-            <li><strong>Social Media Headers</strong> — Facebook cover photos, YouTube banners, and Twitter headers</li>
-            <li><strong>Blog Images</strong> — featured images and in-article graphics at standard aspect ratios</li>
-            <li><strong>Print Layouts</strong> — flyers, brochures, and presentation slides</li>
+            <li><strong>YouTube HD Video Thumbnails (16:9 · 1280×720 px)</strong> — The critical click-through driver for video search feeds</li>
+            <li><strong>Social Open Graph Previews (1.91:1 · 1200×630 px)</strong> — Rich preview metadata cards for Twitter, Facebook, and LinkedIn links</li>
+            <li><strong>Website Hero &amp; Feature Banners (2:1 to 16:9)</strong> — Wide desktop banners establishing brand storytelling</li>
+            <li><strong>Keynote &amp; Slide Decks (16:9 · 1920×1080 px)</strong> — Professional presentation imagery formatted for conference projectors</li>
           </ul>
 
-          <h2>Tips for Perfect Rectangle Crops</h2>
+          <h2>Safe-Zone Guidelines &amp; Composition Tactics</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Match the aspect ratio to where the image will display. Facebook cover photos use
-            16:9 (820×312 px display, 851×315 px upload). YouTube banners use 16:9 at 2560×1440 px.
-            Blog featured images work at 1200×630 px (1.91:1 ratio). For product photos, keep a
-            consistent aspect ratio across listings — 4:3 or 16:9 work for most e-commerce
-            platforms. Center your subject and leave breathing room on the edges since some
-            platforms crop the edges on mobile views. For print, match the rectangle crop to
-            your document dimensions at 300 DPI for sharp results.
+            When designing wide rectangular headers (such as LinkedIn company banners at 1128×191 px or YouTube channel
+            art at 2560×1440 px), different devices crop peripheral edges unpredictably. Keep focal subjects, text,
+            and logos within the central 70% safe zone. Position faces along the left or right vertical third lines,
+            leaving generous negative space for marketing copy and search-friendly visual hierarchy.
           </p>
 
-          <h2>Rectangle Aspect Ratios for Different Platforms</h2>
+          <h2>Export Formats for Rectangular Web Assets</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Facebook cover photos display at 820×312 px on desktop (upload at 851×315 px). YouTube
-            channel art requires 2560×1440 px with a safe area of 1546×423 px. Twitter header photos
-            use 1500×500 px. LinkedIn banner images display at 1584×396 px. Etsy and Amazon listing
-            photos use a 4:5 aspect ratio for better mobile visibility. For presentation slides,
-            standard 16:9 (1920×1080 px) matches most projector and display formats. Blog featured
-            images at 1200×630 px display properly across social share previews and search result
-            cards. The editor's custom dimension controls let you set any size up to 4000 px.
-          </p>
-
-          <h2>Best Export Formats for Rectangle Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>JPEG</strong> is the best choice for social media headers and banners — small file
-            size with good quality at 80–90% compression. <strong>PNG</strong> is better for product photos
-            where you need maximum quality or transparency. <strong>WebP</strong> offers the best balance
-            of quality and file size for web use. For print materials, always export as PNG or high-quality
-            JPEG at the target print resolution (typically 300 DPI).
+            For expansive web headers and photography, <strong>JPEG</strong> encoded at 82–85% quality provides the
+            ideal balance between crisp gradient fidelity and minimal kilobyte weight. For modern web architectures,
+            <strong>WebP</strong> cuts payload sizes by an additional 25–30%, directly improving Google Core Web Vitals
+            and Largest Contentful Paint (LCP) benchmarks. Use <strong>PNG</strong> when graphics contain sharp text overlays.
           </p>
 
           <p style={{ marginBottom: 32 }}>
@@ -181,16 +174,15 @@ export function RectangleShapePage({ onNavigate }: Props) {
             and <a href="/tools/youtube-banner-size">YouTube banner dimensions</a>.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Preset aspect ratios: 16:9 for YouTube and Facebook, 4:3 for print, 3:2 for photography</li>
-            <li>Facebook covers at 851×315 px, YouTube banners at 2560×1440 px, blog images at 1200×630 px</li>
-            <li>Custom dimensions up to 4000 px for print layouts like flyers and brochures</li>
-            <li>JPEG at 80-90% compression for social media, PNG for print-quality output</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+          <h2>Key Rectangle Cropping Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>Rigid aspect ratio locking: 16:9, 4:3, 3:2, and custom widescreen proportions without distortion</li>
+            <li>Lossless bicubic resampling: Smooth downscaling preserving fine hair and text sharpness</li>
+            <li>Preset platform dimensions: Instant output scaling for YouTube, LinkedIn, and Open Graph cards</li>
+            <li>In-memory canvas operations: Zero server uploads, guaranteeing total commercial confidentiality</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
