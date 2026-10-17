@@ -653,6 +653,11 @@ function generateHtml(baseHtml, pathname) {
     );
   }
 
+  // Remove AdSense tag on editor routes so served HTML has it absent
+  if (pathname.startsWith('/editor')) {
+    html = html.replace(/<script>[\s\S]*?pagead2\.googlesyndication\.com[\s\S]*?<\/script>\s*/, '');
+  }
+
   // Preload LCP hero image for homepage
   if (pathname === '/') {
     const lcpPreload = '<link rel="preload" as="image" href="/circle-small.webp" imagesrcset="/circle-small.webp 300w, /circle-480w.webp 480w, /circle.webp 1024w" imagesizes="(max-width:560px) 120px, 220px" fetchpriority="high">';

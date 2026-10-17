@@ -3,24 +3,12 @@
   <head>
 <script>
   (function() {
-    var _loaded = false;
-    function loadAdsense() {
-      if (_loaded) return;
-      if (window.location.pathname.startsWith('/editor')) return;
-      _loaded = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377503151512133';
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-      document.removeEventListener('scroll', loadAdsense);
-      document.removeEventListener('touchstart', loadAdsense);
-      document.removeEventListener('click', loadAdsense);
-    }
-    document.addEventListener('scroll', loadAdsense, { once: true });
-    document.addEventListener('touchstart', loadAdsense, { once: true });
-    document.addEventListener('click', loadAdsense, { once: true });
-    document.addEventListener('consent:granted', loadAdsense, { once: true });
+    if (window.location.pathname.startsWith('/editor')) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377503151512133';
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
   })();
 </script>
     <meta charset="UTF-8" />
