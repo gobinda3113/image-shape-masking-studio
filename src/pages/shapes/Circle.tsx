@@ -115,7 +115,7 @@ export function CircleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -131,27 +131,27 @@ export function CircleShapePage({ onNavigate }: Props) {
 
           <h2>Circle Image Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-              <li><strong>Upload your image</strong>. Drag & drop or click to browse. JPG, PNG, WebP, and GIF all supported.</li>
-              <li><strong>Position inside the circle</strong>. Drag to place your subject at center, use the scale slider to zoom, and rotate for alignment. The preview updates live.</li>
-              <li><strong>Export with transparent background</strong>. Choose PNG to keep the area around the circle invisible. WebP for web-optimized transparency. JPEG for solid backgrounds.</li>
+              <li><strong>Upload your source image</strong>. Drag &amp; drop any portrait or logo file. JPG, PNG, WebP, and GIF formats are processed locally in your browser memory.</li>
+              <li><strong>Center the radial focal point</strong>. Pan the canvas to align eyes along the upper third, use the zoom slider to fill 60–70% of the circle, and verify hairline clearance.</li>
+              <li><strong>Export with alpha transparency</strong>. Download as a 32-bit PNG to keep the area outside the circle completely transparent, or choose WebP for lightweight site delivery.</li>
            </ol>
 
-          <h2>Use Cases for Circular Images</h2>
-          <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Profile Pictures</strong> — Instagram, Twitter, LinkedIn, and Discord avatars</li>
-            <li><strong>Logos & Brand Marks</strong> — circular brand icons and badges</li>
-            <li><strong>Stickers</strong> — round sticker designs for print and digital</li>
-            <li><strong>Thumbnails</strong> — circular YouTube and social media thumbnails</li>
-          </ul>
-
-          <h2>Square to Circle: Turn Any Square Photo into a Round Image</h2>
+          <h2>Why the Circle Beats Other Shapes for Avatars &amp; Badges</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Need to turn a square photo into a circle? The circle crop tool works with any source
-            aspect ratio — square images fill the circle naturally without empty space. Upload a square
-            picture, select the circle mask, and crop into a round image in one click. For rectangular
-            photos, use the Scale slider to zoom in or add a background color to fill the gaps. Common
-            use cases include turning square profile pictures into circular avatars and converting
-            square logos into round brand icons.
+            The circle is the undisputed standard for modern user identity across the web. While squares and
+            polygons introduce harsh 90-degree or faceted corners that compete with facial contours, radial symmetry
+            naturally pulls human visual attention directly inward toward eyes and smiles. Furthermore, circular
+            masks eliminate awkward peripheral backgrounds (like cluttered office walls or uneven horizons) while
+            maintaining identical visual weight regardless of device orientation.
+          </p>
+
+          <h2>Square to Circle: Framing Guidelines &amp; Platform Nuances</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Most smartphones capture rectangular 4:3 or 16:9 shots. Converting a photo into a circular frame
+            discards roughly 21.5% of a 1:1 bounding box area at the corners. When positioning your photo, keep
+            the subject's chin well above the lower curve and leave 10–15% headroom above the hair to prevent
+            accidental clipping. If you are converting a square corporate logo into a circular emblem, add 12–15%
+            interior padding so brand lettering does not collide with the curved boundary.
           </p>
 
           <p style={{ marginBottom: 32 }}>
@@ -166,49 +166,35 @@ export function CircleShapePage({ onNavigate }: Props) {
             <a href="/tools/avatar-dimensions-all-platforms">full avatar dimensions guide</a>.
           </p>
 
-          <h2>Tips for Perfect Circle Crops &amp; Round Photo Edits</h2>
+          <h2>Platform-Specific Sizing &amp; Composition Rules</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For the best circle crop results, start with a square source image — it fills the circle mask
-            naturally without awkward empty spaces. When you crop a round photo, center your subject's face
-            or focal point in the middle of the frame since the circle draws the eye inward. Turn a square
-            picture into a circle by uploading it directly — the square-to-circle conversion is instant.
-            Export with a transparent PNG background if you plan to overlay the circular image on colored
-            backgrounds or social media banners. For print projects, set the export resolution to at least
-            300 DPI by using a high source image and the custom dimensions up to 4000 px.
-            A thin white or dark border around the circle edge works well
-            for profile avatars and brand icons.
+            Every social network processes circular profile graphics differently. Follow these target export dimensions:
           </p>
-
-          <h2>Best Export Formats for Circle Images &amp; Round Photos</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>PNG</strong> is the best choice for circle crop images — it preserves full transparency
-            around the circle edge and delivers lossless quality. <strong>WebP</strong> offers the same transparency support
-            with significantly smaller file sizes for web use. <strong>JPEG</strong> works for solid-background round image crops
-            where file size matters most. <strong>SVG</strong> export creates a vector container with the circular mask,
-            ideal for importing into design tools like Figma, Illustrator, or Photoshop for further editing.
-            For a complete guide to circle photo editing, see our{' '}
-            <a href="/tools/crop-photo-into-circle">crop photo into circle tool</a>.
-          </p>
-
-          <h2>Platform-Size Guide for Circular Profile Photos</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Different platforms display circular avatars at different resolutions. Instagram and Twitter display
-            profile photos at 320×320 px and 400×400 px respectively — exporting at 400×400 px covers both.
-            LinkedIn uses 400×400 px for profile photos. Discord avatars display at 128×128 px but uploading
-            at 512×512 px ensures crisp rendering on Retina displays. For YouTube channel icons, export at
-            800×800 px for the best quality across all devices.
-          </p>
-
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Export at 400×400 px to cover Instagram, LinkedIn, and Twitter avatars in one go</li>
-            <li>Square source images fill the circle naturally with no empty space</li>
-            <li>Transparent PNG export for overlaying circular avatars on any banner or cover photo</li>
-            <li>White or dark border around the circle edge for a polished profile picture look</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+          <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
+            <li><strong>LinkedIn Profile (400×400 px)</strong>: Keep formal attire visible in the lower arc; maintain neutral backdrops.</li>
+            <li><strong>Instagram Avatar (320×320 px)</strong>: Mobile feeds render small (110×110 px); zoom tightly on facial features.</li>
+            <li><strong>Discord Server &amp; User Avatar (512×512 px)</strong>: Retina upload ensures sharpness at 128×128 px in dense chat lists.</li>
+            <li><strong>YouTube Channel Icon (800×800 px)</strong>: High-resolution raster ensures crisp rendering on 4K smart TV apps.</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Best Export Formats for Circular Assets</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Always export circular headshots and badges as <strong>PNG</strong> or <strong>WebP</strong>. These
+            two formats support true 32-bit alpha channel transparency, ensuring the outer pixel perimeter is
+            completely invisible. This prevents unsightly white or black rectangular corner artifacts when your
+            circular avatar is rendered on dark mode themes or colored profile banners. Use SVG export when you
+            require vector path wrappers for CSS <code>clip-path</code> styling in web applications.
+          </p>
+
+          <h2>Key Circle Tool Capabilities</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>Zero corner fringing: Crisp mathematical anti-aliased radial boundary clipping</li>
+            <li>Custom border stroke: Add a 2–4 px solid ring to contrast dark hair against dark mode interfaces</li>
+            <li>Native platform presets: One-click dimension scaling for LinkedIn, Instagram, Discord, and YouTube</li>
+            <li>Local browser processing: Zero image uploads, zero server storage, total privacy</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
