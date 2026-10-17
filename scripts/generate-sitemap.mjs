@@ -14,7 +14,7 @@ const ogImage = `${BASE}/og-image.webp`;
 import { readFileSync } from 'fs';
 const ROUTE_META = JSON.parse(readFileSync('./src/meta.json', 'utf-8'));
 const USE_CASE_SLUGS = Object.keys(ROUTE_META)
-  .filter(r => r.startsWith('/tools/') && r !== '/tools/compress' && r !== '/tools/resize')
+  .filter(r => r.startsWith('/tools/') && r !== '/tools/compress' && r !== '/tools/resize' && r !== '/tools/crop-photo-into-circle')
   .map(r => r.replace('/tools/', ''));
 
 function withSlash(path) {
@@ -70,10 +70,7 @@ const ROUTES = [
   { path: withSlash('/blog/resize-image-online-free'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/compress-image-to-50kb'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/image-shape-changer'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/crop-image-to-circle'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/crop-image-to-heart'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/crop-image-to-star'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/crop-image-to-hexagon'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/crop-image-to-triangle'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/crop-image-to-diamond'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/geometric-shapes'), priority: '0.7', freq: 'weekly' },

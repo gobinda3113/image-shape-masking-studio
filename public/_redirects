@@ -1,6 +1,16 @@
 # Redirect www to non-www (301 permanent)
 https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 
+# 301 redirects for duplicate shape clones
+/blog/crop-image-to-circle       /shapes/circle/    301
+/blog/crop-image-to-circle/      /shapes/circle/    301
+/tools/crop-photo-into-circle    /shapes/circle/    301
+/tools/crop-photo-into-circle/   /shapes/circle/    301
+/blog/crop-image-to-hexagon      /shapes/hexagon/   301
+/blog/crop-image-to-hexagon/     /shapes/hexagon/   301
+/blog/crop-image-to-heart        /shapes/heart/     301
+/blog/crop-image-to-heart/       /shapes/heart/     301
+
 # Route groups — serve prerendered HTML for sub-paths
 /tools/*    /tools/:splat/index.html   200
 /shapes/*   /shapes/:splat/index.html  200
@@ -9,7 +19,6 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 
 # Individual routes without trailing slashes (fix GSC redirect errors by serving 200 directly)
 /tools                      /tools/index.html                      200
-/blog/crop-image-to-circle  /blog/crop-image-to-circle/index.html  200
 /shapes/squircle            /shapes/squircle/index.html            200
 /shapes/diamond             /shapes/diamond/index.html             200
 
