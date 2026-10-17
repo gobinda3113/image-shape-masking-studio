@@ -113,7 +113,7 @@ export function TriangleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -129,68 +129,58 @@ export function TriangleShapePage({ onNavigate }: Props) {
 
           <h2>Triangle Shape Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload any photo</strong>. Drag & drop or click to browse. Portraits and landscapes both work well.</li>
-             <li><strong>Position within the triangle</strong>. Drag faces to the upper-center where the triangle is widest, or align landscape horizons with the flat base. Use scale and rotation for fine control.</li>
-             <li><strong>Export with effects</strong>. A bold border emphasizes the triangular silhouette. Gradient backgrounds create modern compositions. Export as transparent PNG, WebP, or SVG.</li>
+             <li><strong>Upload your photo or artwork</strong>. Drag &amp; drop any creative visual. Pyramidal portraits and wide landscapes align naturally.</li>
+             <li><strong>Align with the triangular baseline</strong>. Align broad subjects along the horizontal bottom third, letting single vertical focal elements rise toward the apex.</li>
+             <li><strong>Export transparent vector or raster files</strong>. Download in 32-bit PNG format for sharp vertices, or export SVG code for geometric CSS polygon clipping.</li>
            </ol>
 
-          <h2>Use Cases for Triangle Images</h2>
+          <h2>Why the Triangle Is the Most Dynamic Polygon in Visual Design</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            In physics and structural architecture, the triangle is the only geometric polygon that cannot deform without
+            breaking its joints. In graphic communication, an equilateral triangle resting on its horizontal base conveys
+            absolute structural stability, ascension, hierarchy, and forward ambition. Inverted on its vertex, it introduces
+            intense kinetic momentum, warning alerts, and visual tension.
+          </p>
+
+          <h2>Creative &amp; Industrial Applications for Triangular Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Geometric Art</strong> — abstract compositions and pyramid designs</li>
-            <li><strong>Logo Design</strong> — triangular brand marks and symbols</li>
-            <li><strong>Photo Collages</strong> — triangular tiles for creative layouts</li>
-            <li><strong>Stickers</strong> — unique triangular sticker shapes</li>
+            <li><strong>Music &amp; Album Cover Artwork</strong> — Geometric synthwave album covers, electronic music festival posters, and vinyl sleeve prints</li>
+            <li><strong>Infographic &amp; Hierarchy Pyramids</strong> — Corporate organizational tiers, food and fitness pyramid charts, and Maslow-style infographics</li>
+            <li><strong>Directional Wayfinding &amp; Safety Signage</strong> — Dynamic directional arrows, navigational indicators, and industrial hazard symbols</li>
+            <li><strong>Tessellated Mosaic Murals</strong> — Alternating upward and inverted triangular photo tiles assembled into modern kaleidoscopic wall art</li>
           </ul>
 
-          <h2>Tips for Perfect Triangle Crops</h2>
+          <h2>Composition Strategies for 3-Point Triangular Canvases</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The triangle is the most directional geometric shape — its upward point draws the eye
-            upward. For portrait photos, position faces in the
-            upper-center area where the triangle is widest. Landscape photos work well when the horizon aligns
-            with the triangle's flat base. For abstract geometric art, try off-centering the subject so the
-            triangle creates dynamic negative space. A bold, thick border accentuates the triangular silhouette,
-            while a gradient background in brand colors creates modern, presentation-ready compositions.
-            Upward-pointing triangles suggest growth and optimism — they work well for
-            business branding and inspirational content. Music festival and event graphics pair triangle crops
-            with bold typography for striking poster designs. The geometric precision of the triangular mask
-            also works well with high-contrast black and white filter presets.
+            A standard triangle mask discards over 50% of an enclosing square bounding box. Because the top apex narrows
+            to an acute point, single-subject portraits must position eyes and chins comfortably below the upper third.
+            Take advantage of the wide horizontal base to anchor broad elements like shoulders, musical instruments,
+            mountain ridges, or architectural foundations.
           </p>
 
-          <h2>Triangle Shape Variations</h2>
+          <h2>Export Guidance for Crisp Triangular Vertices</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Beyond the classic equilateral triangle, the editor offers related geometric variations. The
-            <strong> Chevron</strong> shape creates a V-shaped crop for directional arrows and modern
-            minimalist designs. The <strong>Upward Arrow</strong> extends the triangle into a pointed
-            directional graphic ideal for call-to-action badges. <strong>Polygon</strong> shapes with 5 to
-            12 sides offer more complex geometric crop options. Each variation gives you a different visual
-            feel while maintaining the same sharp, angular aesthetic.
-          </p>
-
-          <h2>Best Export Formats for Triangle Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>PNG</strong> with transparency is recommended for most triangle crop use cases — the
-            transparent background outside the triangle is essential for clean integration into layouts.
-            <strong>WebP</strong> provides excellent web optimization. <strong>SVG</strong> export captures
-            the exact triangular mask as a vector for professional design software. For printed materials
-            like posters and stickers, export as high-resolution PNG at 300 DPI equivalent dimensions.
+            Always export triangular crops in <strong>PNG</strong> format with 32-bit alpha transparency. This prevents
+            unsightly white corner triangles when embedding the graphic into dark mode interfaces or vibrant slide decks.
+            For web designers, export as <strong>SVG</strong> to obtain clean 3-point <code>&lt;polygon&gt;</code> code
+            ready for hardware-accelerated CSS <code>clip-path</code> styling.
           </p>
 
           <p style={{ marginBottom: 32 }}>
             For a dedicated step-by-step workflow, see the{' '}
-            <a href="/editor?shape=triangle">triangle crop tool</a>. Also check out our{' '}
+            <a href="/tools/crop-image-triangle">triangle crop guide</a>. Also check out our{' '}
             <a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a> tutorial.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Upward-pointing triangle suggests growth and optimism — works well for business branding</li>
-            <li>Position faces in the upper-center where the triangle is widest for portraits</li>
-            <li>Bold, thick border emphasizes the triangular silhouette for striking designs</li>
-            <li>Gradient backgrounds in brand colors create modern, presentation-ready compositions</li>
-            <li>100% free, all processing stays in your browser</li>
+          <h2>Key Triangle Tool Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+             <li>Mathematical equilateral symmetry: Flawless 60-degree internal angle calculations</li>
+             <li>Sub-pixel diagonal anti-aliasing: Eliminates stair-stepped pixel edges along sloped sides</li>
+             <li>Perimeter stroke contouring: Add solid or neon borders to define vertices against low-contrast backdrops</li>
+             <li>Private client-side processing: Graphic concepts and client photo assets never leave your computer</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
