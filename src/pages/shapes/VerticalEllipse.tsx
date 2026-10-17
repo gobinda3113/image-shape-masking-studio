@@ -114,7 +114,7 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -128,77 +128,59 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Vertical Ellipse Crop Tool: How It Works</h2>
+          <h2>Vertical Ellipse Editor: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your photo</strong>. Drag & drop or click to browse. Portrait-oriented photos work best for the tall oval frame.</li>
-             <li><strong>Position inside the oval</strong>. Drag to center your subject, use the scale slider to zoom, and rotate for alignment. The preview updates live.</li>
-             <li><strong>Export with transparency</strong>. Download as transparent PNG to overlay the oval image on any background, or WebP for web use.</li>
+             <li><strong>Upload portrait or vertical subject photography</strong>. Select individual portraits, jewelry engravings, or slender architectural shots.</li>
+             <li><strong>Align the vertical cranial axis</strong>. Position eyes along the upper focal ellipse meridian, leaving the lower curve to embrace necklines and shoulders.</li>
+             <li><strong>Export transparent cameo assets</strong>. Download 32-bit transparent PNGs for antique lockets, or export SVG vector paths for laser-cutting medallions.</li>
            </ol>
 
-          <h2>Use Cases for Vertical Ellipse Images</h2>
+          <h2>The Anatomical Harmony of the Tall Oval (Portrait Ellipse)</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            While circular crops force human portraits into rigid 1:1 boundaries—frequently severing tall hairstyles,
+            neck ties, or collarbones—the vertical ellipse naturally mirrors the elongated proportion of the human head
+            and neck. Historically celebrated in Renaissance cameo portraiture, Victorian locket miniatures, and fine
+            intaglio gemstones, the vertical oval frames solitary human subjects with regal, timeless grace.
+          </p>
+
+          <h2>Boutique &amp; Heritage Applications for Vertical Oval Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Profile Badges</strong> — tall oval avatars for forums, gaming profiles, and membership badges</li>
-            <li><strong>Artistic Portraits</strong> — creative portrait crops with an elegant, elongated frame</li>
-            <li><strong>Design Elements</strong> — decorative oval shapes for invitations, certificates, and branding</li>
-            <li><strong>Product Badges</strong> — oval stickers and labels for product packaging and merchandise</li>
+            <li><strong>Locket Jewelry &amp; Cameo Pendants</strong> — Scaled photographic inserts for oval keepsake necklaces, memorial brooches, and pocket watches</li>
+            <li><strong>Artisanal Wine &amp; Spirit Labels</strong> — Classical estate vineyard seals, botanical tincture bottles, and heritage apothecary jars</li>
+            <li><strong>Museum Cataloging &amp; Ancestral Trees</strong> — Archival genealogy medallions, family tree heraldry, and historical portrait reproductions</li>
+            <li><strong>Editorial Book Jacket &amp; Poetry Vignettes</strong> — Literary author headshots, frontispiece illustrations, and gothic romance volume covers</li>
           </ul>
 
-          <h2>Ellipse Shapes: Vertical vs Horizontal</h2>
+          <h2>Composition Strategies for Elongated Radial Framing</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The vertical ellipse (tall oval) is ideal for portrait-oriented images — it frames faces
-            and full-body shots naturally since it mirrors the proportions of a portrait photograph.
-            A horizontal ellipse works better for landscape photos, group shots, and wide banners.
-            Both are available in the full editor. The vertical ellipse is sometimes called a
-            "portrait oval" and is commonly used in vintage-inspired portrait framing, academic
-            profile badges, and ornamental design work.
+            Because the ellipse narrows substantially toward the top and bottom apices, avoid positioning wide focal points
+            near the vertical extrema. Place eye levels approximately 30% down from the summit, centering the nose and mouth
+            along the vertical major axis. The wider equatorial waist comfortably accommodates shoulders, epaulets, or
+            decorative floral wreaths.
           </p>
 
-          <h2>Tips for Vertical Ellipse Crops</h2>
+          <h2>Export Guidelines for Heirloom Printing &amp; Vector Cutting</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Start with a portrait-oriented photo for the best fit — the tall oval naturally matches
-            the proportions of vertical images. Center the subject's face in the upper-middle area
-            of the oval where the shape is widest. For profile badges, export at 400×500 px or
-            200×250 px depending on the platform.             Add a thin border around the oval edge to define
-            the shape against light or busy backgrounds. The vertical ellipse pairs well with
-            vintage design themes — try it with a warm filter preset and a soft
-            shadow effect for a classic portrait look. For full-body fashion shots, position the
-            subject so their head falls in the upper third and the body extends through the
-            wider middle section of the oval. The tall proportions also work for
-            smartphone wallpapers — export at 1080×1920 px for a full-screen oval crop
-            with the subject centered.
+            For physical jewelry inserts or miniature framing, export at maximum 4000 px resolution to guarantee 300+ DPI
+            micro-print clarity under magnifying jeweler loupes. Choose <strong>PNG</strong> or <strong>WebP</strong> with
+            lossless alpha transparency so outer perimeter corners render 100% invisible. For CNC machining, vinyl die-cutting,
+            or laser engraving, export clean <strong>SVG</strong> vector paths.
           </p>
 
-          <h2>Platform Sizes for Vertical Ellipse Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For Discord and gaming profile badges, 512×640 px gives a tall oval that stands out
-            in circular avatar grids. For forum profile pictures that use oval frames,
-            400×500 px is a common size. Instagram story highlights can use the tall oval
-            as a custom cover icon at 180×320 px. For membership cards and
-            digital ID badges, 300×400 px at 300 DPI gives a clean oval badge
-            layout. Academic institutions and professional organizations often use the
-            vertical oval for official profile badges — export at the highest available
-            resolution (up to 4000 px) for print-ready quality.
+          <p style={{ marginBottom: 32 }}>
+            Looking for horizontal oval crops instead? Check out our{' '}
+            <a href="/shapes/ellipse">Horizontal Ellipse Cropper</a> for landscape panoramic framing.
           </p>
 
-          <h2>Best Export Formats for Vertical Ellipse Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>PNG</strong> with transparency is the standard for oval images — the transparent
-            area outside the ellipse lets it sit cleanly on any background. <strong>WebP</strong>
-            offers the same transparency with smaller file sizes for web use. <strong>JPEG</strong>
-            works for solid-background uses like badges on white cards. <strong>SVG</strong> export
-            preserves the ellipse as a vector clip-path for design software imports.
-          </p>
-
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Tall oval format mirrors portrait photo proportions for natural subject framing</li>
-            <li>Discord and gaming badges at 512×640 px, forum profiles at 400×500 px</li>
-            <li>Academic and professional organizations use the vertical oval for official profile badges</li>
-            <li>Export at 300 DPI for print-ready membership cards and official identification badges</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+          <h2>Key Vertical Ellipse Tool Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+             <li>Calibrated 3:4 portrait ratio: Mathematically harmonized eccentricity for human facial anatomy</li>
+             <li>Lossless alpha edge blending: Sub-pixel antialiasing eliminates jagged curves on miniature physical prints</li>
+             <li>Concentric ornamental border styling: Add gold, silver, or customizable colored borders to frame heirloom portraits</li>
+             <li>Zero-knowledge client processing: Intimate family portraits and heirloom photos stay 100% on your machine</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
