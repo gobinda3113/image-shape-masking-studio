@@ -113,7 +113,7 @@ export function StarShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -127,48 +127,43 @@ export function StarShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Star Shape Editor: How It Works</h2>
+          <h2>Star Photo Masking Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong>. Drag & drop or browse any photo. Supports JPG, PNG, WebP, and GIF.</li>
-             <li><strong>Pick a point count and position</strong>. Choose from 5-point (default), 4, 6, 7, 8, 10, 12, or 16 points. Drag to center your subject, scale to fill, and rotate for alignment.</li>
-             <li><strong>Export with transparent background</strong>. PNG keeps the star points floating cleanly on any surface. WebP for web use. SVG preserves the star as a vector.</li>
+             <li><strong>Upload your image or graphic</strong>. Drag &amp; drop portraits, award graphics, holiday snapshots, or promotional banners.</li>
+             <li><strong>Select star geometry &amp; center subject</strong>. Choose 5-point classic, 4-point compass, or multi-point bursts. Cluster the focal subject strictly within the circular core.</li>
+             <li><strong>Export transparent vector or raster assets</strong>. Download in 32-bit PNG format for seamless graphic overlays, or export SVG cut paths for Cricut machines.</li>
            </ol>
 
-          <h2>Use Cases for Star Shaped Images</h2>
+          <h2>The Visual Psychology of Star Framing: Why Points Command Attention</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Star silhouettes break standard web grids through alternating acute radial peaks and inward valleys. In visual
+            psychology, radiating vertices act as optical directional pointers, naturally drawing peripheral attention
+            straight into the center. Stars carry universal connotations of supreme quality (5-star ratings), celebration,
+            official authority, and festive magic, making them the most dynamic shape mask for promotional and reward graphics.
+          </p>
+
+          <h2>High-Impact Design Applications for Star Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Instagram Highlights</strong> — star-shaped cover icons for story highlights</li>
-            <li><strong>Badges & Awards</strong> — achievement badges, certificates, and recognitions</li>
-            <li><strong>Kids Content</strong> — fun star-shaped photos for children&apos;s projects</li>
-            <li><strong>Stickers & Embellishments</strong> — digital stickers for messaging and design</li>
+            <li><strong>Customer Testimonial &amp; 5-Star Review Badges</strong> — Highlighting client success quotes and verified buyer ratings on e-commerce storefronts</li>
+            <li><strong>Flash-Sale &amp; Promotional Burst Stickers</strong> — "Limited Deal", "Best Value", and seasonal discount callouts on retail landing pages</li>
+            <li><strong>Employee of the Month &amp; Reward Insignias</strong> — Academic honor rolls, gamified mobile app milestones, and club achievements</li>
+            <li><strong>Holiday &amp; Festival Digital Collages</strong> — Christmas tree photo ornaments, New Year celebration cards, and July 4th patriotic graphics</li>
           </ul>
 
-          <h2>Tips for Stunning Star Crop Results</h2>
+          <h2>Composition Tactics for Multi-Point Star Masks</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Star crops are naturally attention-grabbing, making them ideal for highlight reels, achievement badges,
-            and celebratory content. Center your subject within the star — the points radiate outward and naturally
-            frame the subject. For a more subtle look, try the 4-point or 6-point star variants which have softer
-            silhouettes. The classic 5-point star works best for award badges and holiday content.
-            A gold or yellow border enhances the star aesthetic, while a glow effect makes the star shape pop
-            against dark backgrounds. For Instagram story highlights, export at 180×180 px with a transparent
-            background to make the icon work on any surface.
+            The deep inward valleys (clefts) between star points discard over 60% of the peripheral canvas area.
+            When framing portraits or logos, maintain the primary subject strictly within the inscribed central 40%
+            circle. If facial features or typography cross into the radiating point corridors, they will be severed by
+            the acute inward angles. Use the scale slider to pull the subject inward until eyes and text fit comfortably.
           </p>
 
-          <h2>Star Variations Available in the Editor</h2>
+          <h2>Export Formats for Physical Crafting &amp; Web Stickers</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The editor includes 8 star variations beyond the classic 5-point star. Choose from 4-point, 6-point,
-            7-point, 8-point, 10-point, 12-point, and 16-point starburst options. More points create a more
-            detailed star silhouette — 4-point stars have a clean, diamond-like appearance while
-            12-point stars resemble decorative compass shapes. The starburst variant with 16 points creates
-            a dramatic, explosive frame effect ideal for awards and celebratory graphics.
-          </p>
-
-          <h2>Best Export Formats for Star Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>PNG</strong> with transparency is the top choice for star-shaped images — the transparent
-            areas around the star points are essential for clean overlays. <strong>WebP</strong> offers the
-            same transparency with smaller file sizes for web use. <strong>SVG</strong> export gives you a
-            vector star mask for use in design software. For printed badges and stickers, export at maximum
-            resolution (4000 px) as PNG for crisp, professional results.
+            For web stickers and e-commerce badges, export in <strong>PNG</strong> format with 32-bit alpha transparency.
+            This guarantees that the spaces between the sharp star vertices remain completely transparent, preventing ugly
+            white bounding rectangles. For vinyl crafters using Cricut Design Space or Silhouette Studio, export as
+            <strong>SVG</strong> to preserve mathematical cut paths for decal cutting and heat-transfer vinyl.
           </p>
 
           <p style={{ marginBottom: 32 }}>
@@ -177,16 +172,15 @@ export function StarShapePage({ onNavigate }: Props) {
             <a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a> tutorial.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>8 point variations from classic 5-point to dramatic 16-point starburst</li>
-            <li>Gold and yellow borders pair naturally with star crops for award badges and recognition graphics</li>
-            <li>Transparent areas between star points let the icon sit cleanly on any background color</li>
-            <li>Glow effect makes the star shape pop against dark backgrounds for holiday and celebration content</li>
-            <li>100% free, no limits, all processing stays in your browser</li>
+          <h2>Key Star Masking Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>Multiple point configurations: 5-point classic, 4-point diamond, 8-point compass, and 16-point burst</li>
+            <li>Metallic border styling: Add gold, bronze, or neon yellow outlines to elevate achievement seals</li>
+            <li>Cricut &amp; vinyl cutter ready: Export clean vector SVG clipping paths for physical sticker cutting</li>
+            <li>Client-side browser processing: Zero image uploads, zero telemetry, 100% private execution</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
