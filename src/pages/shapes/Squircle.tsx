@@ -113,7 +113,7 @@ export function SquircleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -127,65 +127,62 @@ export function SquircleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Squircle Editor: How It Works</h2>
+          <h2>Squircle Image Cropper: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong>. Drag & drop any photo onto the canvas. All standard image formats supported.</li>
-             <li><strong>Position within the continuous curve</strong>. The squircle uses a super-ellipse with no visible corner joints. Drag to center your subject, scale to control the fill, and rotate for the perfect composition.</li>
-             <li><strong>Export for app stores</strong>. Download as transparent PNG at 1024×1024 px (iOS) or 512×512 px (Google Play). WebP for web use. SVG preserves the squircle as a vector for design systems.</li>
+             <li><strong>Upload your master asset</strong>. Drag &amp; drop app iconography, vector branding, or portrait graphics onto the canvas.</li>
+             <li><strong>Align with continuous curvature</strong>. The superellipse formula bows outwards from the center. Position focal artwork with ~18% interior breathing space.</li>
+             <li><strong>Download high-DPI asset masters</strong>. Export crisp 1024×1024 px PNG files for Apple Store submissions, or scalable SVG vector masks for UI development.</li>
            </ol>
 
-          <h2>Use Cases for Squircle Images</h2>
+          <h2>The Mathematical Superiority of the Lamé Superellipse</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            While a common rounded rectangle simply welds straight tangent lines to circular arcs (producing an abrupt
+            change in curvature derivative where lines meet), a true squircle is governed by Gabriel Lamé's continuous
+            formula: <code>|x/a|^n + |y/b|^n = 1</code> (typically with an exponent <code>n ≈ 4.5</code>). Curvature
+            initiates subtly from the exact midpoint of each side and flows uninterrupted into the corners. This absence
+            of optical tangent seams is why Apple made the squircle the foundational design token of iOS and macOS Big Sur.
+          </p>
+
+          <h2>Where Squircles Excel in High-End Interface Design</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>App Icons</strong> — modern iOS-style squircle app icons</li>
-            <li><strong>Profile Pictures</strong> — contemporary avatars for websites and platforms</li>
-            <li><strong>Badges & Labels</strong> — sleek badges for products and branding</li>
-            <li><strong>UI Design</strong> — modern interface elements with soft continuous curves</li>
+            <li><strong>Apple Ecosystem App Launcher Icons</strong> — High-definition 1024×1024 px icon deliverables for iOS, iPadOS, and watchOS</li>
+            <li><strong>Premium Tech &amp; Fintech Brand Marks</strong> — Sophisticated visual identities for developer tools, cryptocurrency wallets, and modern SaaS</li>
+            <li><strong>Executive Portfolio Avatars</strong> — Distinctive personal branding for product designers and software architects seeking a refined alternative to circles</li>
+            <li><strong>Automotive Cockpit UI Touchpoints</strong> — Digital instrument cluster widgets and touchscreen infotainment buttons</li>
           </ul>
 
-          <h2>What Is a Squircle?</h2>
+          <h2>Composition Tactics for Superellipse Containers</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            A squircle (square + circle) is a super-ellipse shape that smoothly transitions between a square and
-            a circle. Unlike a rounded square which has distinct straight edges with circular corners, a squircle
-            uses continuous curvature — the entire perimeter is a single smooth curve. This gives it a softer,
-            more organic appearance. Apple popularized the squircle with iOS 7
-  and it has since become the standard shape for app icons across major platforms. The squircle's
-continuous curve also has no visible corner joints — a clean look for brand
-identities and UI elements.
+            Because the perimeter curves outward earlier along its edges than a traditional rounded box, keep internal
+            focal elements centered with generous breathing room (roughly 18% interior padding). Avoid adding thin
+            perimeter border strokes around squircles; high-contrast strokes can exaggerate minute raster rounding
+            variances. Instead, let the continuous organic curve float cleanly against solid or multi-stop gradient surfaces.
           </p>
 
-          <h2>Squircle vs Rounded Square: Key Differences</h2>
+          <h2>Best Export Formats for Superellipse Geometry</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The main difference is mathematical. A rounded square has straight edges connected by quarter-circle
-            corners — you can see where the straight section ends and the curve begins. A squircle's curvature
-            is continuous across the entire perimeter, transitioning seamlessly from edge to corner without any
-            inflection points. This makes the squircle appear softer. For iOS app icons,
-            Apple specifically requires a squircle mask. For Android adaptive icons, a squircle fits the
-            platform's modern design language. The editor supports both shapes so you can choose based on your platform
-            requirements and design preferences. For web UI profile pictures, a squircle
-            with border-radius: 30% in CSS closely approximates the shape. For app icon
-            templates in Figma or Sketch, the squircle is typically defined as a super-ellipse
-            with a corner radius of about 22-25% of the icon size.
+            Export in <strong>PNG</strong> format with 32-bit alpha transparency for official App Store bundles and
+            Figma UI component assets. When styling responsive websites, export as <strong>SVG</strong> to capture
+            the exact cubic Bezier path control points for seamless CSS <code>mask-image</code> implementation across
+            desktop and mobile browsers.
           </p>
 
-          <h2>Best Export Formats for Squircle Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For app store submissions, <strong>PNG</strong> is required — export at 1024×1024 px for iOS App Store
-            and 512×512 px for Google Play. <strong>WebP</strong> is suitable for web and in-app icon usage where
-            file size matters. <strong>SVG</strong> export preserves the squircle mask as a vector, which is
-            useful for design systems and responsive web applications. For any platform-specific submission,
-            always verify the latest icon guidelines and export at the recommended resolution.
+          <p style={{ marginBottom: 32 }}>
+            Curious how squircles compare to other soft shapes? Read our in-depth{' '}
+            <a href="/blog/squircle-vs-rounded-square">Squircle vs Rounded Square guide</a>, or explore the{' '}
+            <a href="/shapes/rounded-square">rounded square crop tool</a> and{' '}
+            <a href="/shapes/circle">circle image cropper</a>.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Continuous super-ellipse curve — no visible corner joints for a smooth, organic silhouette</li>
-            <li>iOS-style squircle shape for app icons, matching Apple's standard since iOS 7</li>
-            <li>Export at 1024×1024 px for iOS App Store submissions with full control over the final look</li>
-            <li>CSS border-radius: 30% approximates the squircle shape for web UI implementations</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+          <h2>Key Squircle Studio Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>True Lamé curve modeling: Mathematically continuous G2 curvature with zero tangent seams</li>
+            <li>Apple App Store ready: Direct 1024×1024 px master export with lossless alpha transparency</li>
+            <li>Sub-pixel anti-aliasing: Razor-sharp perimeter rendering on high-DPI Retina screens</li>
+            <li>100% in-browser security: Confidential app concepts and prototype icons never touch cloud servers</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
