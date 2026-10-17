@@ -114,7 +114,7 @@ export function SquareShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -128,77 +128,62 @@ export function SquareShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Square Crop Tool: How It Works</h2>
+          <h2>1:1 Square Crop Studio: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong>. Drag & drop any rectangular or square photo onto the canvas.</li>
-             <li><strong>Frame within the square</strong>. Drag to reposition, use the scale slider to zoom, and add a solid or gradient background fill for rectangular images that don't naturally fill the 1:1 bounds.</li>
-             <li><strong>Set exact dimensions and export</strong>. Choose platform presets: 1080×1080 for Instagram, 1000×1000 for Etsy, 400×400 for profile pictures. Download as JPEG, PNG, or WebP.</li>
+             <li><strong>Upload your source photography</strong>. Drag &amp; drop rectangular camera captures, product catalog files, or social posts.</li>
+             <li><strong>Enforce mathematical 1:1 symmetry</strong>. Pan to center the primary subject, use the scale slider to eliminate dead borders, or toggle background fills.</li>
+             <li><strong>Export at marketplace specifications</strong>. Download directly at 1600×1600 px for Amazon zoom or 1080×1080 px for Instagram feeds.</li>
            </ol>
 
-          <h2>Use Cases for Square Images</h2>
+          <h2>Why the 1:1 Square Is the Universal Metric of Commerce &amp; Social Feeds</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            The 1:1 equilateral square is the most visually balanced container in geometry. Because it possesses zero
+            horizontal or vertical bias, square framing creates an orderly, clean aesthetic that allows products and
+            subjects to be evaluated on their own merits. Major marketplaces (Amazon, Etsy, Shopify, Google Shopping)
+            enforce square product framing because it tiles with uniform consistency across mobile screens and desktop
+            grids, eliminating jagged uneven product catalog lists.
+          </p>
+
+          <h2>Mandatory Commercial &amp; Social Channels for Square Imagery</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Product Photos</strong> — consistent square shots for Etsy, eBay, and Amazon</li>
-            <li><strong>Profile Pictures</strong> — square avatars for LinkedIn, Facebook, and Slack</li>
-            <li><strong>Social Media Posts</strong> — Instagram feed posts and carousels</li>
-            <li><strong>Thumbnails</strong> — square YouTube video thumbnails</li>
+            <li><strong>Amazon &amp; E-Commerce Product Listings</strong> — Minimum 1000×1000 px (ideally 1600×1600 px) to trigger high-resolution cursor hover zoom</li>
+            <li><strong>Instagram Feed Posts &amp; Carousels</strong> — Standard 1080×1080 px format for flawless grid profile curation</li>
+            <li><strong>Podcast &amp; Album Cover Artwork</strong> — Apple Podcasts and Spotify require strictly square 3000×3000 px master graphics</li>
+            <li><strong>QR Codes &amp; Scannable Barcode Badges</strong> — High-contrast 1:1 visual matrix containers for product packaging</li>
           </ul>
 
-          <h2>Tips for Perfect Square Crops: Square Fit Picture Online</h2>
+          <h2>E-Commerce Product Framing Tactics</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Square images are the standard format for social media and e-commerce. When you crop a square
-            image, keep your product centered at 70–80% scale for consistent listing thumbnails.
-            For LinkedIn and Facebook profile pictures, position your face in the center
-            with some headroom above. Instagram feed posts perform best at 1080×1080 px when the main subject
-            fills the frame. To square fit picture online, use the Scale slider and add a matching background
-            for rectangular source images. The square crop also works well for YouTube video thumbnails.
-            For a dedicated step-by-step guide, see our{' '}
-            <a href="/tools/crop-into-square">crop into square tool</a>.
-          </p>
-
-          <h2>Square Shape Variations</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Beyond the standard square, the editor offers related variations. The <strong>Rounded Square</strong>
-            softens the corners for a polished, modern look that works well for app icons and social media
-            avatars. The <strong>Squircle</strong> blends square and circle aesthetics with continuously
-            curved edges — popular for iOS-style app icons and modern UI elements. Each variation keeps the
-            balanced 1:1 aspect ratio of a square but with a different visual personality.
-          </p>
-
-          <h2>Recommended Sizes for Different Platforms</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Each platform has specific square image requirements. Instagram feed posts display at
-            1080×1080 px. Etsy listing photos need at least 1000×1000 px for zoom capability. Amazon
-            product images require 1000×1000 px minimum for the zoom feature. eBay listing photos work
-            well at 1600×1600 px. For Slack and Microsoft Teams avatars, 512×512 px is sufficient. The
-            editor's custom dimension controls let you set any size up to 4000 px for perfect platform
-            compliance.
-          </p>
-
-          <h2>Best Export Formats for Square Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>JPEG</strong> is the most practical format for square social media posts — small file size
-            with good quality at 80% compression. <strong>PNG</strong> is better when you need a transparent
-            background or maximum quality for product photos. <strong>WebP</strong> offers the best balance
-            of quality and file size for web use. For e-commerce listings where image quality directly impacts
-            sales, export as JPEG at maximum resolution and 90%+ quality.
+            For maximum conversion in online stores, your product should occupy between 75% and 85% of the total
+            square frame. Leave uniform 10–12% neutral or pure white padding around all four sides. Center the product
+            both vertically and horizontally so thumbnail grids look uniform and catalog-ready. If starting from wide
+            rectangular shots, use the Scale slider to zoom in or add a matching pure white (#FFFFFF) background fill.
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            For a dedicated step-by-step workflow, see the{' '}
-            <a href="/tools/crop-image-square-instagram">square crop guide for Instagram</a> or the{' '}
+            For a dedicated step-by-step workflow, see our{' '}
+            <a href="/tools/crop-into-square">crop into square tool</a>,{' '}
+            <a href="/tools/crop-image-square-instagram">square crop guide for Instagram</a>, or the{' '}
             <a href="/tools/etsy-product-photo-tips">Etsy product photo guide</a>.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Platform presets: 1080×1080 for Instagram, 1000×1000 for Etsy, 400×400 for profile pictures</li>
-            <li>Background fill options for rectangular source images that don't fill the 1:1 bounds</li>
-            <li>Consistent square format across all product listings builds a professional storefront look</li>
-            <li>JPEG at 90%+ quality for e-commerce listing photos where image quality drives sales</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+          <h2>Optimal Export Formats for Square Commerce Media</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            For massive e-commerce product catalogs where fast CDN loading is critical, <strong>JPEG</strong> encoded
+            at 85–90% quality provides the optimal compromise between featherweight kilobyte size and crisp product
+            detail. For brand logos, icon graphics, and apparel cutouts requiring transparent backdrops, export in
+            <strong>PNG</strong> or <strong>WebP</strong> format.
+          </p>
+
+          <h2>Key Square Cropping Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+            <li>Strict 1:1 aspect constraint: Enforces mathematically equal width and height dimensions</li>
+            <li>Lossless e-commerce zoom ready: Export up to 4000×4000 px for ultra-sharp catalog magnification</li>
+            <li>Background color filling: Instantly pad rectangular photos with solid white, black, or custom tints</li>
+            <li>Zero server transmission: Private product launches and unreleased catalog photos stay 100% confidential</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
