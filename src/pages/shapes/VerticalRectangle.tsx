@@ -114,7 +114,7 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated July 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -128,69 +128,59 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             </div>
           </div>
 
-          <h2>Vertical Rectangle Crop Tool: How It Works</h2>
+          <h2>Vertical Rectangle Cropper: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
-             <li><strong>Upload your image</strong>. Drag & drop or click to browse. Portrait-oriented photos work best.</li>
-             <li><strong>Frame within the tall rectangle</strong>. Drag to position your subject, use the scale slider to zoom, and rotate for alignment.</li>
-             <li><strong>Set dimensions and export</strong>. Choose from preset aspect ratios (9:16, 4:5, 3:4) or set custom dimensions. Download as PNG, WebP, or JPEG.</li>
+             <li><strong>Upload full-length or vertical photography</strong>. Import smartphone portraits, fashion lookbooks, or vertical video stills.</li>
+             <li><strong>Align with mobile platform safe zones</strong>. Keep primary faces and logos inside the central 60% vertical safe zone, clear of top headers and bottom UI overlays.</li>
+             <li><strong>Export calibrated mobile deliverables</strong>. Download in high-efficiency WebP or JPEG for instant mobile web rendering with zero compression artifacts.</li>
            </ol>
 
-          <h2>Use Cases for Vertical Rectangle Images</h2>
+          <h2>Why the Vertical Rectangle Dominates Modern Mobile Screens</h2>
+          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
+            Over 80% of global web traffic originates from handheld smartphones held in portrait orientation. While
+            traditional 16:9 landscape rectangles occupy less than 35% of a mobile screen—leaving the rest as dead space—a
+            vertical rectangle commands the user's entire visual field. From high-converting Pinterest pins to TikTok video
+            backdrops, vertical framing stops the thumb scroll and drives engagement.
+          </p>
+
+          <h2>Mobile Platform Aspect Ratios &amp; Safe Zone Standards</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Portrait Photos</strong> — full-length and three-quarter portrait crops</li>
-            <li><strong>Mobile Banners</strong> — vertical ad formats and app store screenshots</li>
-            <li><strong>Instagram Stories</strong> — 9:16 full-screen story content</li>
-            <li><strong>Product Listings</strong> — tall product photos for fashion and apparel</li>
+            <li><strong>9:16 Vertical Video &amp; Stories (1080×1920 px)</strong> — Instagram Stories, Reels, TikTok, and YouTube Shorts. Keep key focal points 250 px below top bars and 380 px above bottom captions</li>
+            <li><strong>2:3 Pinterest Viral Pins (1000×1500 px)</strong> — The gold-standard aspect ratio for Pinterest discovery, generating higher click-through rates than square pins</li>
+            <li><strong>4:5 Instagram Portrait Feed (1080×1350 px)</strong> — Maximizes vertical feed real estate on iOS and Android feeds without triggering algorithmic auto-cropping</li>
+            <li><strong>Apparel &amp; Fashion E-Commerce (1200×1800 px)</strong> — Full-length garment framing displaying headwear, tailoring, and footwear in a single uninterrupted view</li>
           </ul>
 
-          <h2>Tips for Vertical Rectangle Crops</h2>
+          <h2>Composition Strategies for Portrait-Oriented Canvases</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Vertical rectangles work best for portrait-oriented content. Instagram Stories use
-            9:16 (1080×1920 px). Fashion product photos typically use 4:5 (1000×1250 px) on
-            platforms like Etsy and Shopify. For mobile app store screenshots, use 6.5-inch
-            display proportions (1242×2688 px for iOS, 1080×2340 px for Android). Center your
-            subject vertically and leave breathing room at the top and bottom since some
-            platforms overlay text or buttons over the image. For apparel photography, frame
-            the model from head to toe with minimal cropping at the ankles and crown.
+            Human eyesight naturally scans horizontally, but vertical framing forces a dramatic top-to-bottom cognitive
+            journey. Position the primary focal hook (a facial expression, headline, or product detail) along the upper
+            horizontal third line. Use leading vertical lines—such as architectural pillars, roadway lanes, or full-length
+            silhouettes—to guide the viewer's gaze downward to your secondary branding elements.
           </p>
 
-          <h2>Vertical vs Horizontal Rectangle: When to Use Each</h2>
+          <h2>Export Guidelines for Fast Mobile Page Delivery</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Use a vertical rectangle for mobile-first content: Instagram Stories, TikTok
-            covers, portrait photography, and mobile ad units. Use a horizontal rectangle
-            for desktop content: YouTube thumbnails, blog featured images, and Facebook
-            cover photos. Both are available in the editor with preset aspect ratios.
-            For e-commerce, vertical product photos work better on mobile — shoppers scroll
-            vertically and a tall image fills more of the screen. App store
-            screenshots also use vertical rectangles because they preview better on
-            phone screens during search.
-          </p>
-
-          <h2>Best Export Formats for Vertical Rectangle Images</h2>
-          <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            <strong>JPEG</strong> works well for Instagram Stories and social media — good quality
-            at small file sizes. <strong>PNG</strong> is better for product photos where you need
-            maximum quality and sharpness. <strong>WebP</strong> balances quality and file size for
-            mobile web use. For print, export at 300 DPI at your target output dimensions.
+            Because high-resolution vertical images (such as 1080×1920 px) can exceed several megabytes, export in
+            <strong>WebP</strong> format at 80–85% quality to reduce file sizes by 35% compared to standard JPEGs.
+            This ensures rapid Largest Contentful Paint (LCP) scores on mobile cellular connections. If your design features
+            rounded card corners or floating transparent stickers, export in 32-bit alpha <strong>PNG</strong>.
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            See the <a href="/tools/crop-image-vertical-rectangle">vertical rectangle crop guide</a>{' '}
-            for a step-by-step walkthrough, or check the{' '}
-            <a href="/tools/instagram-story-size">Instagram story size guide</a>{' '}
-            and <a href="/tools/mobile-ad-dimensions">mobile ad dimensions</a>.
+            Need widescreen horizontal framing instead? Check out our{' '}
+            <a href="/shapes/rectangle">Landscape Rectangle Cropper</a> for desktop banners and YouTube thumbnails.
           </p>
 
-          <h2>Features</h2>
-          <ul style={{ lineHeight: 1.8 }}>
-            <li>Mobile-first formats: 9:16 for Instagram Stories and TikTok, 4:5 for fashion, 3:4 for portraits</li>
-            <li>Instagram Stories at 1080×1920 px, fashion product photos at 1000×1250 px for Etsy and Shopify</li>
-            <li>Center subjects vertically with breathing room at top and bottom for platform overlays</li>
-            <li>JPEG for social media posts, PNG for product photo quality where detail matters</li>
-            <li>100% free, no signups, all processing stays in your browser</li>
+          <h2>Key Vertical Rectangle Tool Features</h2>
+          <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
+             <li>Mobile aspect ratio presets: Instant 9:16, 4:5, 2:3, and 3:4 cropping presets</li>
+             <li>Safe-zone margin guides: Visual alignment boundaries preventing overlay collisions on TikTok and Instagram</li>
+             <li>Edge rounding &amp; card styling: Add custom corner radiuses for modern mobile app card UI layouts</li>
+             <li>Completely private client execution: High-resolution lookbooks and personal photos process locally with zero server uploads</li>
           </ul>
 
-                    <h2>Frequently Asked Questions</h2>
+          <h2>Frequently Asked Questions</h2>
           <div className="faq-list" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 32 }}>
             {FAQS.map((faq, i) => (
               <div key={i} style={{ padding: '18px 22px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 10 }}>
