@@ -16,7 +16,7 @@ const CHECKS = [
   { path: '/tools/compress', file: 'tools/compress/index.html', minBytes: 2000 },
   { path: '/tools/resize', file: 'tools/resize/index.html', minBytes: 2000 },
   { path: '/faq', file: 'faq/index.html', minBytes: 2000 },
-  { path: '/blog/crop-image-to-circle', file: 'blog/crop-image-to-circle/index.html', minBytes: 2000 },
+  { path: '/blog/image-shape-changer', file: 'blog/image-shape-changer/index.html', minBytes: 2000 },
   { path: '/learn/getting-started', file: 'learn/getting-started/index.html', minBytes: 1000 },
   { path: '/shapes', file: 'shapes/index.html', minBytes: 2000 },
   { path: '/tools', file: 'tools/index.html', minBytes: 1000 },
