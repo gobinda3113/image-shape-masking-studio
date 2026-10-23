@@ -174,7 +174,7 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             step-by-step walkthrough, or check the{' '}
             <a href="/tools/app-icon-size-guide">app icon size guide</a>,{' '}
             <a href="/tools/ios-app-icon-sizes">iOS app icon dimensions</a>, and{' '}
-            <a href="/tools/android-adaptive-icon-guide">Android adaptive icon guide</a>.
+            <a href="/tools/make-logo-circle/">Android adaptive icon guide</a>.
           </p>
 
           <h2>Key Rounded Square Tool Features</h2>

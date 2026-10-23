@@ -46,6 +46,9 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 /tools/youtube-banner-size        /tools/                      301
 /Change                           /                            301
 /tools/app-icon-size-guide        /tools/make-logo-circle/     301
+/tools/android-adaptive-icon-guide    /tools/make-logo-circle/     301
+/tools/android-adaptive-icon-guide/   /tools/make-logo-circle/     301
+/tools/app-icon-size-guide/           /tools/make-logo-circle/     301
 /tools/crop-image-rounded-square  /shapes/rounded-square/      301
 /compress                         /tools/compress/             301
 /compress/                        /tools/compress/             301
