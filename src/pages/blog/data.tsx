@@ -591,59 +591,100 @@ export const POSTS: BlogPost[] = [
     slug: 'crop-image-to-triangle',
     related: [{"label":"Triangle Shape Editor","url":"/shapes/triangle"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes"},{"label":"Diamond Crop Guide","url":"/blog/crop-image-to-diamond"}],
     title: 'How to Crop an Image into a Triangle — Free Online Tool',
-    desc: 'Crop any photo into a triangle shape for geometric art, pyramid designs, and creative social media. Free browser-based tool.',
+    desc: 'Crop any photo into an upward, inverted, or angled triangle online free. Safe-zone composition tips, transparent PNG, and clean SVG export in browser.',
     date: 'May 12, 2026',
-    readTime: '3 min read',
+    readTime: '5 min read',
     shapeId: 'triangle',
     content: (
       <>
         <p>
-          Triangle-shaped images work well for modern branding, music festival graphics, travel content with mountain themes, and abstract photo art. The triangle shape conveys direction and stability. This
-          <a href="/editor">free browser-based tool</a> crops images into triangles in your browser.
+          Triangle cutouts bring sharp diagonal energy to poster grids, outdoor travel headers, album covers, and UI
+          cards where rectangles feel flat. Because a triangle removes half the corner area of a square frame, picking
+          the right orientation and safe zone keeps faces and peaks intact. Our{' '}
+          <a href="/editor?shape=triangle">browser-based triangle editor</a> runs completely locally with zero watermarks.
         </p>
 
-        <h2>Composition Tips for Triangle Crops</h2>
+        <h2>Triangle Orientation &amp; Safe-Zone Framing Table</h2>
         <p>
-          The triangle shape has a wide top and narrow bottom, which affects how subjects appear inside it.
+          An equilateral triangle places only one-third of its area in the pointed half and two-thirds near the flat
+          base. Match your composition to the mask direction or adjust the shape rotation control inside the editor:
         </p>
-        <ul>
-          <li><strong>Keep subjects in the upper half</strong> where the triangle is widest and has the most room</li>
-          <li><strong>Use landscape photos</strong> — align the horizon with the triangle's base for clean results</li>
-          <li><strong>Portrait photos</strong> — keep faces in the upper-center area. The narrow bottom section naturally guides the eye upward</li>
-          <li><strong>Combine with circle crops</strong> in layouts for dynamic visual contrast</li>
-        </ul>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Orientation</th>
+                <th>Widest Safe Zone</th>
+                <th>Best Photo Subject</th>
+                <th>Visual Signal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Upward Triangle (Default)</strong></td>
+                <td>Lower-center third above base</td>
+                <td>Mountain summits, buildings, seated portraits</td>
+                <td>Stability, upward growth, peak focus</td>
+              </tr>
+              <tr>
+                <td><strong>Inverted (180&deg; Rotate)</strong></td>
+                <td>Upper-center third below top edge</td>
+                <td>Shoulder-up headshots, product close-ups, collars</td>
+                <td>Movement, drop-down callout, dynamic energy</td>
+              </tr>
+              <tr>
+                <td><strong>Side Arrow / Right Angle</strong></td>
+                <td>Opposite flat edge</td>
+                <td>Hero banners, split collage panels, process steps</td>
+                <td>Directional flow toward next heading or CTA</td>
+              </tr>
+              <tr>
+                <td><strong>Mosaic Alternating Pair</strong></td>
+                <td>Center inscribed circle (~58% width)</td>
+                <td>Festival lineups, team walls, gallery tiles</td>
+                <td>Tessellated rhythm without dead gaps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <h2>Crop a Photo into a Triangle</h2>
+        <h2>How to Crop a Photo Into a Triangle in Four Steps</h2>
+        <ol>
+          <li>
+            Launch the <a href="/editor?shape=triangle">Triangle mask preset</a> and drop in any JPG, PNG, WebP, or GIF
+            file up to 25 MB.
+          </li>
+          <li>
+            Drag the photo inside the boundary so wide horizons sit parallel to the base—or open <strong>Adjust</strong>{' '}
+            to rotate the frame if an inverted triangle suits portraits better.
+          </li>
+          <li>
+            Use zoom to keep key facial features or spires inside the inner inscribed circle so tight 60-degree corners
+            do not clip ears or text.
+          </li>
+          <li>
+            Add a subtle 2–4 px contrasting stroke or drop shadow under <strong>Design</strong>, then export as
+            transparent <strong>PNG</strong>, <strong>WebP</strong>, or vector <strong>SVG</strong>.
+          </li>
+        </ol>
+
+        <h2>Using Diagonal Convergence in Architecture &amp; Landscapes</h2>
         <p>
-          Go to the <a href="/editor">editor</a> and upload your image. Click Triangle in the Popular category. Your image clips into an upward-pointing triangle shape immediately. Drag to position your subject. For portraits, keep faces in the upper-center area. Landscape photos work well when the horizon aligns with the triangle's base.
+          Triangles feel deliberate when lines inside the photograph echo the triangle edges. Roads narrowing into the
+          distance, bridge cables, pitched rooftops, and pine silhouettes fit upward triangles cleanly when the vanishing
+          point lines up right underneath the top apex.
         </p>
         <p>
-          Border effects outline the triangle edges clearly. Drop shadows create a floating effect. A gradient background that matches your brand colors adds a polished finish. Export as PNG with transparency or as SVG for a vector triangle mask.
+          For editorial collages, alternating one upward cutout next to a mirrored downward triangle creates a tight
+          interlocking mosaic. Keeping borders identical in thickness and color binds both frames together over light or
+          dark backgrounds.
         </p>
 
-        <h2>Psychology of Directional Shapes in Design</h2>
+        <h2>Preventing Soft Slanted Edges on Export</h2>
         <p>
-          In visual semiotics, triangles are the most dynamic geometric shape. While circles represent inclusion and warmth,
-          and squares convey dependable foundation, triangles communicate movement, hierarchy, and purpose.
-        </p>
-        <p>
-          How triangle orientation shapes viewer perception:
-        </p>
-        <ul>
-          <li><strong>Equilateral Upward Triangle:</strong> Evokes ambition, spiritual elevation, stability, and growth (frequently used in tech leadership, peak performance, and outdoors branding)</li>
-          <li><strong>Inverted Triangle (Downward Apex):</strong> Creates urgency, action, and dynamic risk (common in warning indicators, sales alerts, and directional UI pointers)</li>
-          <li><strong>Right-Angle Triangle:</strong> Guides the eye diagonally across a webpage hero banner toward call-to-action buttons</li>
-        </ul>
-
-        <h2>Framing Architectural & Landscape Photography</h2>
-        <p>
-          Triangle masking shines when paired with natural converging lines. Mountain summits, suspension bridge cables,
-          pyramidal rooftops, and towering redwoods naturally taper toward an apex.
-        </p>
-        <p>
-          When framing landscape shots inside our editor, zoom until the physical horizon sits parallel to the triangle's
-          bottom baseline. Align the vertical vanishing point directly beneath the top apex. This alignment creates a
-          hypnotic, forced-perspective composition that pulls the viewer straight into the depth of the image.
+          Unlike horizontal or vertical crops, 60-degree edges rely heavily on canvas anti-aliasing. Export at{' '}
+          <strong>1200 px or wider</strong> for web banners—or <strong>SVG</strong> for UI badges—so diagonal edges stay
+          clean without stair-step aliasing.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -651,21 +692,6 @@ export const POSTS: BlogPost[] = [
             Crop Your Image to Triangle Now <ArrowRightIcon size={16} />
           </a>
         </p>
-
-        <h2>Triangle Crop Tips</h2>
-        <ul>
-          <li><strong>Subjects in the upper half</strong> look best — the triangle is widest at the top</li>
-          <li><strong>Horizon alignment</strong> — match the photo's horizon with the triangle base for clean geometry</li>
-          <li><strong>Bold borders</strong> emphasize the triangular silhouette</li>
-          <li><strong>Pair with circle crops</strong> for dynamic contrast in layouts</li>
-        </ul>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/shapes/hexagon">Hexagon Image Cropper Tool</a></li>
-          <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
-          <li><a href="/shapes/triangle">Triangle Image Cropper</a> — dedicated tool</li>
-        </ul>
       </>
     ),
   },
