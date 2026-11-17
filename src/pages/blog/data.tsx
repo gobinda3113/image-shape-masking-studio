@@ -92,7 +92,7 @@ export const POSTS: BlogPost[] = [
     slug: 'best-image-shape-changing-tool',
     related: [{"label":"Getting Started Tutorial","url":"/learn/getting-started"},{"label":"Image shape changer tools","url":"/tools"},{"label":"Free image shape editor","url":"/editor"}],
     title: 'Why Change Image Shape Is the Best Image Shape Changing Tool',
-    desc: 'Change Image Shape packs 50+ masks, works fully in your browser, and never asks for an account. Here is why it beats the other free image shape changers.',
+    desc: 'Change Image Shape packs 47+ masks plus custom drawing, works fully in your browser, and never asks for an account. See how it compares.',
     date: 'August 16, 2026',
     readTime: '4 min read',
     shapeId: 'circle',
@@ -116,12 +116,13 @@ export const POSTS: BlogPost[] = [
           Those are the requirements we built against. Every point below is what the editor does, not a slogan.
         </p>
 
-        <h2>Over 50 masks, and the ones people search for</h2>
+        <h2>47+ preset masks, plus custom drawing and SVG support</h2>
         <p>
           Circle is the default mask and the one most people need for profile pictures and logos. Beyond that, the
           panel covers hearts, stars in eight point counts, hexagons, triangles, diamonds, squares, and squircles,
-          plus a geometric set with pentagons, octagons, and chevrons. Organic masks generate random blobs. Every
-          shape is free; none of it is a premium unlock.
+          plus a geometric set with pentagons, octagons, and chevrons. Organic masks generate random blobs, and you
+          can draw Polygon or Freehand outlines or upload any custom SVG mask. Every shape is free; none of it is a
+          premium unlock.
         </p>
         <p>
           Switching between masks is live. Pick a shape, drag the photo, scale it, rotate it, then switch again if
@@ -170,7 +171,7 @@ export const POSTS: BlogPost[] = [
         <ul>
           <li><a href="/blog/image-shape-changer">Image Shape Changer — Change a Photo Shape to Circle Free</a></li>
           <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors — a Complete Comparison</a></li>
-          <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
+          <li><a href="/shapes/circle">Crop Image into Circle Tool</a></li>
           <li><a href="/editor">Free Online Image Shape Editor</a></li>
         </ul>
       </>
@@ -178,7 +179,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'resize-image-online-free',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Resize Image Tool","url":"/tools/resize"},{"label":"Compress Image to 50KB","url":"/blog/compress-image-to-50kb"},{"label":"All Image Tools","url":"/tools"}],
     title: 'How to Resize an Image Online Free — in Pixels or KB',
     desc: 'Resize any image online free, in exact pixels or to a target file size — without losing quality and with no sign up. Works entirely in your browser.',
     date: 'June 8, 2026',
@@ -248,7 +249,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'compress-image-to-50kb',
-    related: [{"label":"Export & Quality Guide","url":"/learn/export-quality"},{"label":"Compress Image Online","url":"/tools/compress"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Compress Image Online","url":"/tools/compress"},{"label":"Resize Image Online","url":"/blog/resize-image-online-free"},{"label":"Export & Quality Guide","url":"/learn/export-quality"}],
     title: 'Compress Image to 50KB Online Free — No Quality Loss',
     desc: 'Compress any image to 50KB, 100KB, or 20KB online free without losing quality. Works in your browser — no uploads, no sign up, completely private.',
     date: 'June 7, 2026',
@@ -351,7 +352,7 @@ export const POSTS: BlogPost[] = [
 
         <h2>Change a Photo Into Any Shape</h2>
         <p>
-          Beyond circles, our shape changer includes 50+ masks across six categories:
+          Beyond circles, our shape changer includes 47+ preset masks across six categories:
         </p>
         <ul>
           <li><strong>Popular</strong> — circle, heart, star, hexagon</li>
@@ -419,187 +420,16 @@ export const POSTS: BlogPost[] = [
 
         <h2>Related Guides</h2>
         <ul>
-          <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-          <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
+          <li><a href="/shapes/circle">Crop Image into Circle Tool</a></li>
+          <li><a href="/shapes/heart">Make Photo Heart Shaped Tool</a></li>
           <li><a href="/blog/resize-image-online-free">How to Resize an Image Online Free</a></li>
         </ul>
       </>
     ),
   },
   {
-    slug: 'crop-image-to-circle',
-    related: [{"label":"Circle image cropper tool","url":"/shapes/circle"},{"label":"Crop photo into circle shape","url":"/tools/crop-photo-into-circle"},{"label":"Make logo circle","url":"/tools/make-logo-circle"}],
-    title: 'How to Crop an Image into a Circle — Free Online Tool',
-    desc: 'Learn how to crop any photo into a perfect circle using our free browser-based tool. Completely private, no uploads.',
-    date: 'June 15, 2026',
-    readTime: '3 min read',
-    shapeId: 'circle',
-    content: (
-      <>
-        <p>
-          Cropping an image into a perfect circle is one of the most common photo editing tasks. You might need a circular
-          profile picture for social media, a round logo for your brand, or circular product photos for your store. This
-          <a href="/editor"> free online editor</a> handles it in your browser.
-        </p>
-
-        <h2>Circle Crop Size Guide by Platform</h2>
-        <p>
-          Different platforms display circular images at different sizes. Here is a quick reference:
-        </p>
-        <ul>
-          <li><strong>Instagram profile:</strong> 320x320 px stored, 110x110 px displayed in feeds</li>
-          <li><strong>LinkedIn profile:</strong> 400x400 px stored, 200x200 px in search results</li>
-          <li><strong>Twitter/X avatar:</strong> 400x400 px recommended</li>
-          <li><strong>Discord avatar:</strong> 512x512 px for server icons, 128x128 px displayed</li>
-          <li><strong>YouTube channel icon:</strong> 800x800 px recommended</li>
-          <li><strong>App icon (iOS/Android):</strong> 1024x1024 px</li>
-        </ul>
-
-        <h2>Crop a Photo into a Circle</h2>
-        <p>
-          Go to the <a href="/editor">Shape Editor</a>. Upload your image by clicking the upload button or dragging a file onto the canvas. The Circle mask is selected by default. Your image clips into a perfect circle immediately.
-        </p>
-        <p>
-          Drag the image to position it within the circle. Use the scale slider to zoom in or out. The rotation control lets you angle the image if needed. All adjustments update in real time.
-        </p>
-        <p>
-          Add borders, drop shadows, or glow effects to the circular crop. A white border around a circle creates a classic profile picture look. Click Export and choose PNG for transparent backgrounds or JPEG for solid backgrounds.
-        </p>
-
-        <h2>Square to Circle Conversion: Why It Matters</h2>
-        <p>
-          Most cameras and smartphones capture rectangular (4:3 or 16:9) photos, while social media avatars
-          require a 1:1 square image cropped into a circle. If you upload an uncropped rectangle directly to
-          platforms like LinkedIn or Instagram, the automated uploader frequently chops off foreheads, chins,
-          or shoulder lines. Using our dedicated editor, you can zoom and position your focal point precisely,
-          apply a 2 px high-contrast border stroke, and verify that your profile picture displays cleanly
-          across both mobile app feeds and desktop web headers.
-        </p>
-
-        <h2>Exporting Circular Logos with Alpha Transparency</h2>
-        <p>
-          For brand logos, favicon badges, and website graphics, always export in <strong>PNG</strong> or
-          <strong>WebP</strong> format. These formats preserve full 32-bit alpha channel transparency, ensuring
-          the pixels outside the circle boundary remain 100% transparent. This prevents unsightly white rectangular
-          boxes when overlaying your circular brand mark on dark mode website headers, colored product banners,
-          or presentation slides.
-        </p>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/editor" className="btn btn-dark">
-            Crop Your Image to Circle Now <ArrowRightIcon size={16} />
-          </a>
-        </p>
-
-        <h2>Tips for Better Circle Crops</h2>
-        <ul>
-          <li><strong>Square images fit best</strong> — they fill the circle mask without gaps</li>
-          <li><strong>Center faces for profile pictures</strong> — position eyes in the upper third of the circle</li>
-          <li><strong>Export as PNG</strong> to keep the area outside the circle transparent</li>
-          <li><strong>Use high resolution</strong> — set custom dimensions up to 4000 px for retina displays</li>
-        </ul>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
-          <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
-          <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
-          <li><a href="/shapes/circle">Crop Image into Circle — dedicated tool</a></li>
-          <li><a href="/tools/crop-image-circle-profile-picture">Circle Profile Picture Guide</a></li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    slug: 'crop-image-to-heart',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
-    title: 'How to Crop an Image into a Heart — Free Online Tool',
-    desc: 'Crop any photo into a heart shape for Valentine\'s, weddings, and romantic social media posts. Free browser-based tool.',
-    date: 'June 5, 2026',
-    readTime: '3 min read',
-    shapeId: 'heart',
-    content: (
-      <>
-        <p>
-          Heart-shaped images work well for Valentine's Day cards, wedding invitations, anniversary posts, and Mother's Day content. Cropping a photo into a heart shape creates an immediate emotional connection. This
-          <a href="/editor">free online editor</a> handles the crop in your browser with no uploads.
-        </p>
-
-        <h2>Occasion Guide: Heart Crop Colors and Effects</h2>
-        <p>
-          The right border and background colors can match a heart crop to any occasion:
-        </p>
-        <ul>
-          <li><strong>Valentine's Day:</strong> Red gradient background, thin gold border, warm filter preset</li>
-          <li><strong>Weddings:</strong> White border, soft glow effect, pastel background</li>
-          <li><strong>Mother's Day:</strong> Pink or rose-gold border, soft blur background</li>
-          <li><strong>Anniversary:</strong> Vintage filter preset, cream background, drop shadow</li>
-          <li><strong>Engagement:</strong> Silver border, light gradient background, no filter</li>
-        </ul>
-
-        <h2>Crop a Photo into a Heart</h2>
-        <p>
-          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. In the Shapes panel, click on Heart. The mask applies instantly. Drag the image to position the subject inside the heart. For portraits, keep faces in the upper lobes of the heart where the shape is widest.
-        </p>
-        <p>
-          Add a pink or red border around the heart to enhance the romantic feel. Drop shadows add depth for print projects. Export as PNG for a transparent background around the heart or as WebP for smaller file sizes.
-        </p>
-
-        <h2>Print Resolution & Aspect Ratios for Romantic Keepsakes</h2>
-        <p>
-          If you are printing your heart-cropped photos for physical greeting cards, framed keepsakes, or wedding guestbooks,
-          screen-resolution graphics (72–96 DPI) will look blurry or pixelated. Professional photo labs and desktop photo
-          printers require 300 DPI (dots per inch) for crisp, gallery-quality results.
-        </p>
-        <p>
-          Calculate your target export dimensions before cropping:
-        </p>
-        <ul>
-          <li><strong>4×6 inch photo prints:</strong> Set custom canvas size to at least 1200×1800 px (300 DPI)</li>
-          <li><strong>5×7 inch wedding invitations:</strong> Set canvas dimensions to 1500×2100 px (300 DPI)</li>
-          <li><strong>8×10 inch framed portraits:</strong> Export at 2400×3000 px for ultra-sharp edge definition</li>
-          <li><strong>Square scrapbook stickers:</strong> Export at 1200×1200 px to preserve smooth heart curvatures</li>
-        </ul>
-
-        <h2>Photo Collage Layouts with Heart Masks</h2>
-        <p>
-          Heart crops work beautifully as focal points within larger multi-photo collages. A popular scrapbook technique
-          is to place a large heart-cropped couple portrait in the center of the canvas, flanked by smaller circular or
-          square supporting photos (such as wedding rings, flowers, and venue shots).
-        </p>
-        <p>
-          Because our editor exports in 32-bit transparent PNG format, you can layer the heart cutout directly on top of
-          textured watercolor papers, wooden background patterns, or festive pastel gradients in Canva, Photoshop, or Figma
-          without any white fringing around the curves.
-        </p>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/editor?shape=heart" className="btn btn-dark">
-            Crop Your Image to Heart Now <ArrowRightIcon size={16} />
-          </a>
-        </p>
-
-        <h2>Heart Crop Tips</h2>
-        <ul>
-          <li><strong>Close-up portraits work best</strong> — the heart naturally frames faces and upper bodies</li>
-          <li><strong>Use a white or pink border</strong> for a polished, gift-like presentation</li>
-          <li><strong>Export as PNG</strong> so the heart floats on any background</li>
-          <li><strong>Square source images</strong> give the most control over positioning</li>
-        </ul>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
-          <li><a href="/blog/crop-image-to-star">How to Crop an Image into a Star</a></li>
-          <li><a href="/shapes/heart">Crop Photo into Heart</a> — dedicated heart tool</li>
-          <li><a href="/tools/crop-image-heart-shape">Heart Shape Crop Guide</a></li>
-        </ul>
-      </>
-    ),
-  },
-  {
     slug: 'crop-image-to-star',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Star Shape Editor","url":"/shapes/star"},{"label":"Star Shape Guide","url":"/tools/crop-image-star-shape"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes"}],
     title: 'How to Crop an Image into a Star — Free Online Tool',
     desc: 'Crop any photo into a star shape for thumbnails, awards, badges, and holiday content. Free browser-based tool.',
     date: 'May 28, 2026',
@@ -643,7 +473,7 @@ export const POSTS: BlogPost[] = [
           To make award graphics look professional:
         </p>
         <ul>
-          <li><strong>Add a dual-tone border:</strong> Apply a 3 px gold stroke (`#d97706`) with an outer warm glow to mimic polished metal</li>
+          <li><strong>Add a dual-tone border:</strong> Apply a 3 px gold stroke (<code>#d97706</code>) with an outer warm glow to mimic polished metal</li>
           <li><strong>Center portrait focal points:</strong> Keep eyes slightly above the star's geometric centroid for natural visual balance</li>
           <li><strong>Export high-resolution master files:</strong> Use 2000×2000 px resolution so the medal remains crisp when printed on parchment certificates</li>
         </ul>
@@ -675,8 +505,8 @@ export const POSTS: BlogPost[] = [
 
         <h2>Related Guides</h2>
         <ul>
-          <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
-          <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
+          <li><a href="/shapes/heart">Make Photo Heart Shaped Tool</a></li>
+          <li><a href="/shapes/hexagon">Hexagon Image Cropper Tool</a></li>
           <li><a href="/shapes/star">Star Shape Image Editor</a> — all star variations</li>
           <li><a href="/tools/crop-image-star-shape">Star Shape Crop Guide</a></li>
         </ul>
@@ -684,93 +514,8 @@ export const POSTS: BlogPost[] = [
     ),
   },
   {
-    slug: 'crop-image-to-hexagon',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
-    title: 'How to Crop an Image into a Hexagon — Free Online Tool',
-    desc: 'Crop any photo into a hexagon shape for badges, geometric designs, avatars, and team grids. Free browser-based tool.',
-    date: 'May 20, 2026',
-    readTime: '3 min read',
-    shapeId: 'hexagon',
-    content: (
-      <>
-        <p>
-          Hexagon-shaped images are used in tech branding, gaming avatars, and contemporary web layouts. The six-sided shape offers a distinctive alternative to circles and squares. This
-          <a href="/editor">free online tool</a> crops images into hexagons with transparent backgrounds.
-        </p>
-
-        <h2>Building Hexagon Grid Layouts</h2>
-        <p>
-          Hexagons tile together without gaps, making them ideal for grid layouts. Here is how to build a honeycomb grid:
-        </p>
-        <ul>
-          <li>Crop each image with the hexagon mask at the same scale setting</li>
-          <li>Export each hex as a transparent PNG so they overlap cleanly</li>
-          <li>Import the hex images into a design tool like Canva or Figma</li>
-          <li>Line up the flat edges of adjacent hexagons to create a seamless honeycomb</li>
-          <li>Use alternating colors or images for a dynamic checkerboard effect</li>
-        </ul>
-
-        <h2>Crop a Photo into a Hexagon</h2>
-        <p>
-          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. Click Hexagon in the Popular shapes section. The mask applies instantly. Drag to position your subject within the hexagon. The flat-top orientation works well for landscape photos. Scale to control how much of the image fills the six-sided shape.
-        </p>
-        <p>
-          A subtle border highlights the hexagonal edges. Shadow effects add depth for badge designs. Try a gradient background for a modern tech aesthetic. Export as PNG with transparency for overlaying hex images or SVG to preserve the hex mask as a vector.
-        </p>
-
-        <h2>Web3, Gaming & Discord Hexagonal Avatars</h2>
-        <p>
-          Hexagonal profile pictures gained widespread popularity with Web3 verification badges (such as verified NFT avatars on X/Twitter)
-          and competitive gaming ranks on Discord and Steam. Unlike generic round avatars, a hexagonal silhouette communicates
-          cutting-edge tech culture, tactical gaming prowess, or digital craftsmanship.
-        </p>
-        <p>
-          Recommended avatar sizing specs:
-        </p>
-        <ul>
-          <li><strong>Discord Role & Bot Icons:</strong> Export at 512×512 px PNG with transparent background</li>
-          <li><strong>Web3 & Tech Avatars:</strong> Export at 800×800 px to preserve crisp 6-corner geometry across 4K displays</li>
-          <li><strong>Gamer Tag Badges:</strong> Apply a 3 px neon cyan (`#06b6d4`) or violet border with a subtle outer glow</li>
-        </ul>
-
-        <h2>Honeycomb Mathematics & Pixel Alignment</h2>
-        <p>
-          Regular hexagons have interior angles of 120 degrees, allowing them to tessellate infinitely across a 2D plane without
-          overlapping or leaving empty dead space. When laying out team member profiles or product matrices in web CSS or Figma:
-        </p>
-        <ul>
-          <li><strong>Pointy-topped vs. Flat-topped:</strong> Our editor uses flat-topped orientation, which aligns naturally with horizontal eye tracking and portrait eye lines</li>
-          <li><strong>Vertical Offset:</strong> In a multi-row layout, offset every second column vertically by 50% of the hexagon height (`h / 2`)</li>
-          <li><strong>Horizontal Spacing:</strong> Space adjacent column centers by 75% of the hexagon width (`0.75 * w`) to lock edges perfectly</li>
-        </ul>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/editor?shape=hexagon" className="btn btn-dark">
-            Crop Your Image to Hexagon Now <ArrowRightIcon size={16} />
-          </a>
-        </p>
-
-        <h2>Hexagon Crop Tips</h2>
-        <ul>
-          <li><strong>Center subjects carefully</strong> — hexagon angles can crop edges of wider images</li>
-          <li><strong>Use for team grids</strong> — hexagons tile together without gaps</li>
-          <li><strong>Thin borders</strong> (2-3 px) define the hexagonal edge clearly</li>
-          <li><strong>Square source images</strong> give the best fit inside the hexagon mask</li>
-        </ul>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a></li>
-          <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
-          <li><a href="/shapes/hexagon">Hexagon Image Cropper</a> — dedicated tool</li>
-          <li><a href="/tools/crop-image-hexagon">Hexagon Crop Guide</a></li>
-        </ul>
-      </>
-    ),
-  },
-  {
     slug: 'crop-image-to-triangle',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Triangle Shape Editor","url":"/shapes/triangle"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes"},{"label":"Diamond Crop Guide","url":"/blog/crop-image-to-diamond"}],
     title: 'How to Crop an Image into a Triangle — Free Online Tool',
     desc: 'Crop any photo into a triangle shape for geometric art, pyramid designs, and creative social media. Free browser-based tool.',
     date: 'May 12, 2026',
@@ -843,7 +588,7 @@ export const POSTS: BlogPost[] = [
 
         <h2>Related Guides</h2>
         <ul>
-          <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
+          <li><a href="/shapes/hexagon">Hexagon Image Cropper Tool</a></li>
           <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
           <li><a href="/shapes/triangle">Triangle Image Cropper</a> — dedicated tool</li>
         </ul>
@@ -852,7 +597,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-diamond',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Diamond Shape Editor","url":"/shapes/diamond"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes"},{"label":"Triangle Crop Guide","url":"/blog/crop-image-to-triangle"}],
     title: 'How to Crop an Image into a Diamond — Free Online Tool',
     desc: 'Crop any photo into a diamond shape for elegant designs, luxury logos, wedding content, and premium branding.',
     date: 'May 5, 2026',
@@ -928,7 +673,7 @@ export const POSTS: BlogPost[] = [
         <h2>Related Guides</h2>
         <ul>
           <li><a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a></li>
-          <li><a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a></li>
+          <li><a href="/shapes/hexagon">Hexagon Image Cropper Tool</a></li>
           <li><a href="/shapes/diamond">Diamond Image Cropper</a> — dedicated tool</li>
         </ul>
       </>
@@ -936,7 +681,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'geometric-shapes',
-    related: [{"label":"Mastering 50+ Shape Presets","url":"/learn/mastering-shapes"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Mastering Shape Presets","url":"/learn/mastering-shapes"},{"label":"All Shape Masks","url":"/shapes"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'Geometric Shape Designs — 15 Creative Image Cropping Ideas',
     desc: 'Explore 15 creative ways to use geometric shape masks for your photos. From hexagons to diamonds, find inspiration for your next design.',
     date: 'April 25, 2026',
@@ -1026,7 +771,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
 
         <h2>Related Guides</h2>
         <ul>
-          <li><a href="/blog/crop-image-to-circle">How to Crop an Image into a Circle</a></li>
+          <li><a href="/shapes/circle">Crop Image into Circle Tool</a></li>
           <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
           <li><a href="/learn">All Tutorials</a> — effects, batch export, and more</li>
         </ul>
@@ -1035,7 +780,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
   },
   {
     slug: 'free-image-shape-editor',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"No-Upload Image Editor","url":"/tools/best-free-image-editor-no-upload"},{"label":"All Shape Tools","url":"/tools"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'Best Free Image Shape Editors — A Complete Comparison',
     desc: 'Compare the top free tools for cropping images into shapes. Edit photo shape, convert picture to shape online, or crop to circle, heart, star, hexagon, and more.',
     date: 'June 10, 2026',
@@ -1051,8 +796,9 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
 
         <h2>1. Change Image Shape — Best Overall</h2>
         <p>
-          <strong>Our tool</strong> (<a href="/">Change Image Shape</a>) offers 50+ built-in shapes including
-          circle, heart, star, hexagon, triangle, diamond, and organic blobs. Key advantages:
+          <strong>Our tool</strong> (<a href="/">Change Image Shape</a>) offers 47+ built-in shapes including
+          circle, heart, star, hexagon, triangle, diamond, and organic blobs, plus freehand/polygon drawing and
+          custom SVG upload. Key advantages:
         </p>
         <ul>
           <li><strong>100% free</strong> — no watermarks, no limits, no signups</li>
@@ -1085,7 +831,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
         <h2>Why Choose Change Image Shape?</h2>
         <p>
           For a dedicated shape masking tool, Change Image Shape wins on <strong>privacy</strong>
-          (no uploads), <strong>variety</strong> (50+ shapes), and <strong>price</strong> (completely free with
+          (no uploads), <strong>variety</strong> (47+ presets + custom SVG &amp; freehand), and <strong>price</strong> (completely free with
           no hidden tiers). If you need full graphic design with templates, Canva is a better fit. But for pure
           shape masking — especially with privacy in mind — our tool is unmatched.
         </p>
@@ -1112,7 +858,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
           Quick comparison of shape masking capabilities across popular platforms:
         </p>
         <ul>
-          <li><strong>Built-in Shape Presets:</strong> Change Image Shape (50+) vs Canva (15+ free) vs Fotor (10+ free)</li>
+          <li><strong>Built-in Shape Presets:</strong> Change Image Shape (47+ &amp; custom draw/SVG) vs Canva (15+ free) vs Fotor (10+ free)</li>
           <li><strong>Account / Login Required:</strong> Change Image Shape (None) vs Adobe Express (Mandatory) vs Canva (Mandatory)</li>
           <li><strong>Maximum Export Resolution:</strong> Change Image Shape (Up to 4000 px) vs Fotor (Capped on free tier)</li>
           <li><strong>Watermark on Free Exports:</strong> Change Image Shape (0% Watermarks) vs Free trials (Frequent watermarks)</li>
@@ -1139,7 +885,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
   },
   {
     slug: 'squircle-vs-rounded-square',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
+    related: [{"label":"Squircle Image Cropper","url":"/shapes/squircle"},{"label":"Rounded Square Crop","url":"/shapes/rounded-square"},{"label":"Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms"}],
     title: 'Squircle vs Rounded Square — Differences & When to Use',
     desc: 'Squircle and rounded square are often confused. Learn the difference between these two shapes and when to use each for app icons, profile pictures, and UI design.',
     date: 'July 17, 2026',
@@ -1208,7 +954,7 @@ with sharper angles than a diamond. Both work well in jewelry branding and premi
           <li><a href="/shapes/squircle">Squircle Image Cropper</a> — dedicated squircle tool</li>
           <li><a href="/shapes/rounded-square">Rounded Square Crop</a> — dedicated rounded square tool</li>
           <li><a href="/shapes/square">Square Image Cropper</a> — classic square crop</li>
-          <li><a href="/tools/app-icon-size-guide">App Icon Size Guide</a> — platform-specific dimensions</li>
+          <li><a href="/tools/avatar-dimensions-all-platforms">All Platform Avatar &amp; Icon Sizes</a> — platform-specific dimensions</li>
         </ul>
       </>
     ),

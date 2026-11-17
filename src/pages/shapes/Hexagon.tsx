@@ -171,7 +171,7 @@ export function HexagonShapePage({ onNavigate }: Props) {
           <p style={{ marginBottom: 32 }}>
             For a dedicated step-by-step workflow, see the{' '}
             <a href="/tools/crop-image-hexagon">hexagon crop guide</a>. Also check out our{' '}
-            <a href="/blog/crop-image-to-hexagon">How to Crop an Image into a Hexagon</a> tutorial.
+            <a href="/blog/geometric-shapes">Geometric Shape Designs</a> guide.
           </p>
 
           <h2>Key Hexagon Tool Features</h2>

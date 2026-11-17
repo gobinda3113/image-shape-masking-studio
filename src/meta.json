@@ -117,7 +117,7 @@
   },
   "/blog/best-image-shape-changing-tool": {
     "title": "Why Change Image Shape Is the Best Image Shape Changing Tool",
-    "desc": "Change Image Shape packs 50+ masks, works fully in your browser, and never asks for an account. Here is why it beats the other free image shape changers."
+    "desc": "Change Image Shape packs 47+ masks plus custom drawing, works fully in your browser, and never asks for an account. See how it compares."
   },
   "/blog/resize-image-online-free": {
     "title": "How to Resize an Image Online Free — in Pixels or KB",
@@ -131,21 +131,9 @@
     "title": "Image Shape Changer — Change a Photo Shape to Circle Free",
     "desc": "Free online image shape changer and photo shape cutter. Change any photo into a circle, heart, star, or square shape online — no sign up, no watermark, 100% private."
   },
-  "/blog/crop-image-to-circle": {
-    "title": "How to Crop an Image into a Circle — Free Online Tool",
-    "desc": "Learn how to crop any photo into a perfect circle using our free browser-based tool. Completely private, no uploads."
-  },
-  "/blog/crop-image-to-heart": {
-    "title": "How to Crop an Image into a Heart — Free Online Tool",
-    "desc": "Crop any photo into a heart shape for Valentine's, weddings, and romantic social media posts. Free browser-based tool."
-  },
   "/blog/crop-image-to-star": {
     "title": "How to Crop an Image into a Star — Free Online Tool",
     "desc": "Crop any photo into a star shape for thumbnails, awards, badges, and holiday content. Free browser-based tool."
-  },
-  "/blog/crop-image-to-hexagon": {
-    "title": "How to Crop an Image into a Hexagon — Free Online Tool",
-    "desc": "Crop any photo into a hexagon shape for badges, geometric designs, avatars, and team grids. Free browser-based tool."
   },
   "/blog/crop-image-to-triangle": {
     "title": "How to Crop an Image into a Triangle — Free Online Tool",
@@ -189,11 +177,11 @@
   },
   "/tools/crop-image-square-instagram": {
     "title": "Crop Image to Square for Instagram Free — 1:1 Cropper",
-    "desc": "Free online tool to crop any photo into a perfect 1:1 square for Instagram posts. Resize to 1080×1080 px. Works on any device."
+    "desc": "Crop any photo into a crisp 1:1 square for Instagram feed posts and grid previews online free. Resize to 1080×1080 px privately in your browser."
   },
   "/tools/remove-background-shape-mask": {
     "title": "PNG with Transparent Background — Shape Mask Cropper",
-    "desc": "Free online shape masking tool — export PNG with transparent background. Crop photos into circles, stars, hearts, and 50+ shapes."
+    "desc": "Cut out photos into custom shapes and export PNGs with transparent backgrounds online free. Choose circles, hearts, stars, or custom SVG masks."
   },
   "/tools/discord-avatar-size": {
     "title": "Discord Avatar Size & Crop — Free Profile Editor",
@@ -233,11 +221,11 @@
   },
   "/tools/etsy-shop-icon-size": {
     "title": "Etsy Shop Icon Size — Make Logos & Avatars Online",
-    "desc": "Crop the perfect Etsy shop icon at 500×500 px. Circular shop avatar with transparent background for your Etsy store."
+    "desc": "Resize and crop a crisp 500×500 px Etsy shop icon online free. Export circular or custom-shaped brand avatars with transparent PNG backgrounds."
   },
   "/tools/best-free-image-editor-no-upload": {
     "title": "Best Free Image Editor That Doesn't Upload Your Photos",
-    "desc": "Free image editor no upload needed — edit photos completely in your browser with no uploads, no servers, no signup. Crop, resize, compress, and apply shape masks. 100% private."
+    "desc": "Free browser-based image editor that never uploads your photos. Crop shapes, draw custom cutouts, resize, and compress locally with zero signup."
   },
   "/tools/avatar-dimensions-all-platforms": {
     "title": "Avatar Dimensions All Platforms",
@@ -245,7 +233,7 @@
   },
   "/tools/svg-cut-file-cricut": {
     "title": "SVG Cut File Cricut Generator — Free Online Tool",
-    "desc": "Create a SVG cut file for Cricut projects from any photo. Convert your images to SVG shapes with transparent backgrounds."
+    "desc": "Create SVG cut files for Cricut and Silhouette from any photo online free. Export clean vector clipping masks and high-res transparent PNG cutouts."
   },
   "/tools/export-image-svg-online": {
     "title": "Export Image to SVG Online — Free Vector Mask Tool",
@@ -253,7 +241,7 @@
   },
   "/tools/svg-mask-photo": {
     "title": "SVG Mask Photo Online — Apply Custom Shape Cutouts",
-    "desc": "Mask any photo with an SVG shape online. Apply circle, heart, star, or custom SVG masks to your images with our free editor. Export as high-quality PNG or SVG with clip path preserving full transparency. No signup required."
+    "desc": "Mask any photo with an SVG shape online free. Apply circle, heart, star, or custom SVG clip paths in your browser and export transparent PNG or SVG."
   },
   "/tools/crop-irregular-shape": {
     "title": "Crop Irregular Shape Online Free — Custom SVG Mask",

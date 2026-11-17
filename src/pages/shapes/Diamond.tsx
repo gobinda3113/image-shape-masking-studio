@@ -172,9 +172,9 @@ export function DiamondShapePage({ onNavigate }: Props) {
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            For a dedicated step-by-step workflow, see the{' '}
-            <a href="/tools/crop-image-to-diamond">diamond crop guide</a>. Also check out our{' '}
-            <a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a> tutorial.
+            For safe-zone sizing and jewelry showcase tips, read our{' '}
+            <a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a> guide or open the{' '}
+            <a href="/editor?shape=diamond">diamond shape editor</a>.
           </p>
 
           <h2>Key Diamond Mask Features</h2>

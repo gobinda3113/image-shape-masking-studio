@@ -168,10 +168,10 @@ export function RectangleShapePage({ onNavigate }: Props) {
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            See the <a href="/tools/crop-image-rectangle">rectangle crop guide</a> for a
-            step-by-step walkthrough, or check the{' '}
-            <a href="/tools/facebook-cover-photo-size">Facebook cover photo size guide</a>{' '}
-            and <a href="/tools/youtube-banner-size">YouTube banner dimensions</a>.
+            Need exact pixel presets or responsive layouts? Open the{' '}
+            <a href="/tools/resize">image resize tool</a>, browse{' '}
+            <a href="/tools/social-media-profile-picture-sizes">social media image dimensions</a>, or jump straight into the{' '}
+            <a href="/editor?shape=rectangle">rectangle shape editor</a>.
           </p>
 
           <h2>Key Rectangle Cropping Features</h2>

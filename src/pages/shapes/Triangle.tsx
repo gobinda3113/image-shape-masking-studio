@@ -167,9 +167,9 @@ export function TriangleShapePage({ onNavigate }: Props) {
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            For a dedicated step-by-step workflow, see the{' '}
-            <a href="/tools/crop-image-triangle">triangle crop guide</a>. Also check out our{' '}
-            <a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a> tutorial.
+            For composition tips and orientation guidance, read our{' '}
+            <a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a> guide or open the{' '}
+            <a href="/editor?shape=triangle">triangle shape editor</a>.
           </p>
 
           <h2>Key Triangle Tool Features</h2>

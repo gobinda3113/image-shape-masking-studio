@@ -5,25 +5,37 @@ const staticRoutes = JSON.parse(readFileSync('./src/meta.json', 'utf-8'));
 function extractRoutes(fileContent, pathPrefix, titleSuffix = '') {
   const totalSlugs = (fileContent.match(/slug:\s*'/g) || []).length;
   const regex = /slug:\s*'((?:\\'|[^'])+)'(?:(?!\bslug:).)*?title:\s*'((?:\\'|[^'])+)'(?:(?!\bslug:).)*?desc:\s*'((?:\\'|[^'])+)'/gs;
-  
+  const foundKeys = new Set();
+
   let match;
   let count = 0;
-  
+
   while ((match = regex.exec(fileContent)) !== null) {
     const slug = match[1].replace(/\\'/g, "'");
     const title = match[2].replace(/\\'/g, "'");
     const desc = match[3].replace(/\\'/g, "'");
-    
-    staticRoutes[`${pathPrefix}${slug}`] = { 
-      title: titleSuffix ? `${title}${titleSuffix}` : title, 
-      desc 
+    const key = `${pathPrefix}${slug}`;
+
+    staticRoutes[key] = {
+      title: titleSuffix ? `${title}${titleSuffix}` : title,
+      desc,
     };
+    foundKeys.add(key);
     count++;
   }
-  
+
   if (count !== totalSlugs) {
     console.error(`ERROR: Extracted ${count} routes, but found ${totalSlugs} slug declarations. Mismatch implies broken regex or bad data formatting.`);
     process.exit(1);
+  }
+
+  // Prune stale routes for /blog/ when redirected/removed from blog/data.tsx
+  if (pathPrefix === '/blog/') {
+    for (const k of Object.keys(staticRoutes)) {
+      if (k.startsWith('/blog/') && !foundKeys.has(k)) {
+        delete staticRoutes[k];
+      }
+    }
   }
 }
 

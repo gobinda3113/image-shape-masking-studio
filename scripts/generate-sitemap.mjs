@@ -13,9 +13,21 @@ const ogImage = `${BASE}/og-image.webp`;
 
 import { readFileSync } from 'fs';
 const ROUTE_META = JSON.parse(readFileSync('./src/meta.json', 'utf-8'));
+const REDIRECTED_PATHS = new Set(
+  readFileSync('./public/_redirects', 'utf-8')
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(l => l && !l.startsWith('#'))
+    .map(l => l.split(/\s+/))
+    .filter(parts => parts.length >= 3 && parts[2] === '301')
+    .map(parts => parts[0].replace(/\/+$/, '') || '/')
+);
 const USE_CASE_SLUGS = Object.keys(ROUTE_META)
-  .filter(r => r.startsWith('/tools/') && r !== '/tools/compress' && r !== '/tools/resize' && r !== '/tools/crop-photo-into-circle')
+  .filter(r => r.startsWith('/tools/') && r !== '/tools/compress' && r !== '/tools/resize' && !REDIRECTED_PATHS.has(r))
   .map(r => r.replace('/tools/', ''));
+const BLOG_SLUGS = Object.keys(ROUTE_META)
+  .filter(r => r.startsWith('/blog/') && !REDIRECTED_PATHS.has(r))
+  .map(r => r.replace('/blog/', ''));
 
 function withSlash(path) {
   return path === '/' ? path : path + '/';
@@ -67,17 +79,7 @@ const ROUTES = [
   { path: withSlash('/shapes/vertical-ellipse'), priority: '0.7', freq: 'daily' },
   { path: withSlash('/shapes/vertical-rectangle'), priority: '0.7', freq: 'daily' },
   { path: withSlash('/blog'), priority: '0.8', freq: 'daily' },
-  { path: withSlash('/blog/resize-image-online-free'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/compress-image-to-50kb'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/image-shape-changer'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/crop-image-to-star'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/crop-image-to-triangle'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/crop-image-to-diamond'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/geometric-shapes'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/free-image-shape-editor'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/squircle-vs-rounded-square'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/best-image-shape-changing-tool'), priority: '0.7', freq: 'weekly' },
-  { path: withSlash('/blog/crop-irregular-shape-online'), priority: '0.7', freq: 'weekly' },
+  ...BLOG_SLUGS.map(slug => ({ path: withSlash(`/blog/${slug}`), priority: '0.7', freq: 'weekly' })),
   { path: withSlash('/learn/getting-started'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/mastering-shapes'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/adjustments-fine-tuning'), priority: '0.7', freq: 'weekly' },

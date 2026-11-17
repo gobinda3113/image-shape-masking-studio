@@ -172,7 +172,7 @@ export function HeartShapePage({ onNavigate }: Props) {
           <p style={{ marginBottom: 32 }}>
             For a dedicated step-by-step workflow, see the{' '}
             <a href="/tools/crop-image-heart-shape">heart shape crop guide</a>. Also check out our{' '}
-            <a href="/blog/crop-image-to-heart">How to Crop an Image into a Heart</a> tutorial.
+            <a href="/learn/mastering-shapes">Mastering Shapes guide</a>.
           </p>
 
           <h2>Key Heart Tool Features</h2>

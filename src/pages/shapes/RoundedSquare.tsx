@@ -170,11 +170,10 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            See the <a href="/tools/crop-image-rounded-square">rounded square crop guide</a> for a
-            step-by-step walkthrough, or check the{' '}
-            <a href="/tools/app-icon-size-guide">app icon size guide</a>,{' '}
-            <a href="/tools/ios-app-icon-sizes">iOS app icon dimensions</a>, and{' '}
-            <a href="/tools/make-logo-circle/">Android adaptive icon guide</a>.
+            Compare corner curvature in our{' '}
+            <a href="/blog/squircle-vs-rounded-square">squircle vs rounded square guide</a>, check{' '}
+            <a href="/tools/avatar-dimensions-all-platforms">platform avatar dimensions</a>, or format a clean icon in{' '}
+            <a href="/tools/make-logo-circle">the logo icon tool</a>.
           </p>
 
           <h2>Key Rounded Square Tool Features</h2>
