@@ -2176,98 +2176,97 @@ export const POSTS: BlogPost[] = [
     slug: 'geometric-shapes',
     related: [{"label":"Mastering Shape Presets","url":"/learn/mastering-shapes"},{"label":"All Shape Masks","url":"/shapes"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'Geometric Shape Designs — 15 Creative Image Cropping Ideas',
-    desc: 'Explore 15 creative ways to use geometric shape masks for your photos. From hexagons to diamonds, find inspiration for your next design.',
+    desc: 'Explore geometric photo masks—pentagon, octagon, parallelogram, trapezoid, chevron, and rhombus—with design use cases and free PNG or SVG export.',
     date: 'April 25, 2026',
     readTime: '5 min read',
     shapeId: 'octagon',
     content: (
       <>
         <p>
-          Circles, hearts, and stars get all the attention — but geometric shapes offer a whole world of creative
-          possibilities that most photo editors overlook. From pentagons to parallelograms, these underused masks
-          can give your designs a distinctive, polished look that stands out from the crowd.
+          Circles and squares cover daily profile avatars cleanly, yet angular geometric shapes add architectural focus
+          to hero collages, sports graphics, and badge systems where rounded thumbnails look predictable. Inside the
+          Geometric category of the <a href="/editor">Change Image Shape editor</a>, you get octagons, pentagons,
+          parallelograms, trapezoids, chevrons, kites, and rhombuses with live pan, scale, borders, and transparent PNG
+          or SVG output.
         </p>
 
-        <h2>Why Geometric Shapes Matter</h2>
+        <h2>Geometric Mask Selection Table</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Geometric Mask</th>
+                <th>Key Visual Signal</th>
+                <th>Best Creative Use</th>
+                <th>Safe-Zone Advice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pentagon</strong></td>
+                <td>Balanced 5-sided shield feel</td>
+                <td>Team member badges, school awards, SaaS perks</td>
+                <td>Center faces slightly above horizontal midline</td>
+              </tr>
+              <tr>
+                <td><strong>Octagon</strong></td>
+                <td>Nearly circular with crisp facets</td>
+                <td>Command callouts, motorsport seals, editorial quotes</td>
+                <td>Retains ~83% of square width safely</td>
+              </tr>
+              <tr>
+                <td><strong>Parallelogram</strong></td>
+                <td>Forward speed &amp; slanted motion</td>
+                <td>Athletic banners, festival lineups, split carousels</td>
+                <td>Leave 15% horizontal margin near slanted ends</td>
+              </tr>
+              <tr>
+                <td><strong>Trapezoid</strong></td>
+                <td>3D depth &amp; ground perspective</td>
+                <td>Architecture showcases, stage mockups, hero tiles</td>
+                <td>Match wide base to wide photo horizons</td>
+              </tr>
+              <tr>
+                <td><strong>Kite &amp; Rhombus</strong></td>
+                <td>Sharp luxury jewelry balance</td>
+                <td>Gemstone features, watches, monogram seals</td>
+                <td>Zoom out 15–20% for pointed extremities</td>
+              </tr>
+              <tr>
+                <td><strong>Chevron &amp; Arrow</strong></td>
+                <td>Strong directional reading flow</td>
+                <td>Next-step walkthrough cards, club crests, jerseys</td>
+                <td>Point right or downward toward key headlines</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Pairing Contrast Shapes in Editorial Grids</h2>
         <p>
-          Geometric shapes bring structure, balance, and visual interest to compositions. Unlike organic shapes
-          (blobs, clouds) or popular cuts (circle, heart), geometric shapes feel intentional and architectural.
-          They're perfect for modern branding, abstract art, tech interfaces, and any project where you want
-          precise, clean lines.
+          Repeating six tilted parallelograms across a team row looks chaotic if tilt angles clash. Instead, pair one
+          hero geometric cutout (such as an octagon portrait or slanted parallelogram product card) alongside quiet{' '}
+          <a href="/shapes/rounded-square">rounded-square</a> or circle supporting thumbnails so the eye lands directly
+          on your primary focal element.
         </p>
 
-        <h2>Best Geometric Shapes and Their Uses</h2>
-
-        <h3>Pentagon</h3>
-        <p>
-          The five-sided pentagon is a versatile shape that works well for badge designs, achievement graphics,
-          and educational content. Its balanced proportions make it less aggressive than a triangle but more
-          dynamic than a circle. Use it for team member badges or subject-specific icon frames.
-        </p>
-
-        <h3>Octagon</h3>
-        <p>
-          Most recognizable from stop signs, the octagon brings authority and attention value. Use octagonal
-          crops for warning graphics, announcement features, or any content where you want to signal
-          "important — look here." The eight sides create a nearly-circular appearance with distinct edges.
-        </p>
-
-        <h3>Parallelogram</h3>
-        <p>
-          The slanted edges of a parallelogram create motion and direction. Perfect for dynamic layouts,
-          sports graphics, music festival posters, and any design where you want to convey speed or
-          forward momentum. Tilted parallelogram crops add energy to otherwise static photos.
-        </p>
-
-        <h3>Trapezoid</h3>
-        <p>
-          A trapezoid creates perspective and depth. Wider at the top or bottom, it mimics how objects
-          appear in three-dimensional space. Use trapezoid crops for architectural photography, product
-          showcase images, or creating the illusion of depth in flat designs.
-        </p>
-
-        <h3>Kite and Rhombus</h3>
-        <p>
-          These diamond-adjacent shapes offer subtle variations on the classic diamond. The kite shape
-has one longer axis with an elegant, flowing silhouette. The rhombus offers perfect symmetry
-with sharper angles than a diamond. Both work well in jewelry branding and premium product displays.
-        </p>
-
-        <h3>Chevron</h3>
-        <p>
-          The chevron shape creates a strong directional arrow. Use it for indicating progress, forward
-          movement, or highlighting specific content. Chevron crops work exceptionally well in military-style
-          badges, sports team graphics, and wayfinding designs.
-        </p>
-
-        <h2>How to Apply Geometric Masks</h2>
-        <p>
-          Using any of these geometric shapes is just as easy as cropping to a circle. Open the <a href="/editor">Change Image Shape editor</a>,
-          upload your photo, and select the shape from the <strong>Geometric</strong> category. All the same
-          controls apply: position, scale, rotation, effects, and export options.
-        </p>
+        <h2>Consistent Borders &amp; Export Scaling</h2>
+        <ul>
+          <li>
+            <strong>Sharpen faceted outlines:</strong> Add a thin 2–3 px uniform stroke under <strong>Design</strong>{' '}
+            so crisp polygonal corners remain unmistakable over bright white pages.
+          </li>
+          <li>
+            <strong>Prevent diagonal jaggedness:</strong> Export geometric masks at <strong>1200 px or wider</strong>{' '}
+            in PNG/WebP—or download vector <strong>SVG</strong> for UI icons—so slanted polygon lines render cleanly.
+          </li>
+        </ul>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
           <a href="/editor" className="btn btn-dark">
             Try Geometric Shape Crops Now <ArrowRightIcon size={16} />
           </a>
         </p>
-
-        <h2>Design Tips for Geometric Crops</h2>
-        <ul>
-          <li><strong>Match shape to mood</strong> — sharp angles for energetic content, more sides for softer looks</li>
-          <li><strong>Use consistent borders</strong> — geometric shapes benefit from defined edges</li>
-          <li><strong>Grid layouts</strong> — mix different geometric shapes in a grid for a dynamic collage</li>
-          <li><strong>Transparent export</strong> — always export PNG with transparency for maximum flexibility</li>
-          <li><strong>Color coordination</strong> — match border colors to your brand palette for cohesion</li>
-        </ul>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/shapes/circle">Crop Image into Circle Tool</a></li>
-          <li><a href="/blog/crop-image-to-diamond">How to Crop an Image into a Diamond</a></li>
-          <li><a href="/learn">All Tutorials</a> — effects, batch export, and more</li>
-        </ul>
       </>
     ),
   },
