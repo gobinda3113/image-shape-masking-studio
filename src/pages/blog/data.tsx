@@ -2413,75 +2413,89 @@ export const POSTS: BlogPost[] = [
     slug: 'squircle-vs-rounded-square',
     related: [{"label":"Squircle Image Cropper","url":"/shapes/squircle"},{"label":"Rounded Square Crop","url":"/shapes/rounded-square"},{"label":"Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms"}],
     title: 'Squircle vs Rounded Square — Differences & When to Use',
-    desc: 'Squircle and rounded square are often confused. Learn the difference between these two shapes and when to use each for app icons, profile pictures, and UI design.',
+    desc: 'Compare squircles and rounded squares for iOS icons, Android adaptive masks, and web CSS border-radius—plus free transparent PNG and SVG export.',
     date: 'July 17, 2026',
-    readTime: '4 min read',
+    readTime: '5 min read',
     shapeId: 'squircle',
     content: (
       <>
         <p>
-          App icons, profile pictures, and UI elements come in two similar shapes: the squircle and the
-          rounded square. They look almost identical, but the choice affects whether your icon follows
-          iOS guidelines, how it renders on Android, and how it fits with web design systems. Here is
-          how they compare and when to pick one over the other.
+          At thumbnail scale, a <a href="/shapes/squircle">squircle</a> and a{' '}
+          <a href="/shapes/rounded-square">rounded square</a> appear nearly identical—yet iOS home screens, Android
+          adaptive launchers, and modern CSS interfaces handle their corner curves differently. Choosing the matching
+          silhouette keeps product cards and app icons aligned with native system grids instead of showing subtle corner
+          flats against neighboring icons.
         </p>
 
-        <h2>What Is a Rounded Square?</h2>
+        <h2>Corner Geometry &amp; Platform Comparison Table</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Squircle (Superellipse)</th>
+                <th>Rounded Square (CSS border-radius)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Curve Math</strong></td>
+                <td>Continuous superellipse with changing curvature</td>
+                <td>Straight sides joined to fixed quarter-circle arcs</td>
+              </tr>
+              <tr>
+                <td><strong>Corner Transition Joint</strong></td>
+                <td>Smooth G2/G3 continuity with zero visible seam</td>
+                <td>Sudden tangent jump where straight meets arc</td>
+              </tr>
+              <tr>
+                <td><strong>Native Platform Home</strong></td>
+                <td>iOS 7+ / iPadOS / visionOS app icon mask</td>
+                <td>Android launchers, Windows cards, CSS UI tiles</td>
+              </tr>
+              <tr>
+                <td><strong>Visual Presence</strong></td>
+                <td>Slightly fuller body (~3–4% wider diagonal)</td>
+                <td>Tighter, crisper architectural rectangle</td>
+              </tr>
+              <tr>
+                <td><strong>Web Export Best Choice</strong></td>
+                <td>Pre-cropped PNG, WebP, or vector SVG mask</td>
+                <td>Native CSS <code>border-radius</code> or transparent PNG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Why CSS border-radius Cannot Replicate a True Squircle Alone</h2>
         <p>
-          A rounded square is exactly what it sounds like: a square with its corners replaced by quarter-circles.
-          The straight edges stay straight, and the corners curve at a fixed radius. If you look closely at a
-          rounded square, you can see the exact point where the straight edge meets the curved corner. This is
-          the shape used for most web UI elements — CSS border-radius of 8 px to 20 px typically produces rounded
-          squares, not squircles.
+          Writing <code>border-radius: 22%</code> on an image creates circular corner quadrants attached to flat edges—so
+          under bright borders or large Retina hero cards, your eye catches the exact point where the straight side ends
+          and the circular arc starts. Apple solves this in SwiftUI via continuous corner curves that begin bending gently
+          well before reaching the corner.
         </p>
 
-        <h2>What Is a Squircle?</h2>
-        <p>
-          A squircle (square + circle) is a super-ellipse. Instead of straight edges with curved corners, the
-          entire perimeter is one continuous curve. There is no visible joint where a straight section ends and
-          a curve begins. The curvature gradually increases from the center of each side toward the corners,
-          creating a softer, more organic shape. Apple introduced the squircle with iOS 7, and it has since
-          become the standard for iOS app icons and many modern UI systems.
-        </p>
-
-        <h2>Key Differences</h2>
-        <ul>
-          <li><strong>Mathematics:</strong> A rounded square uses straight lines + quarter-circles. A squircle uses a continuous super-ellipse formula across the entire boundary.</li>
-          <li><strong>Corner joint:</strong> Rounded squares have a visible inflection point where straight meets curve. Squircles have no inflection point — the curvature changes smoothly.</li>
-          <li><strong>Visual feel:</strong> Rounded squares look structured and geometric. Squircles look softer, more organic, and more premium.</li>
-          <li><strong>Platform support:</strong> iOS uses squircle masks for app icons. Most web frameworks default to rounded squares via border-radius.</li>
-        </ul>
-
-        <h2>When to Use Each</h2>
-        <p>
-          Use a <a href="/shapes/squircle">squircle</a> for iOS app icons, brand identities, and
-          contemporary UI elements. Use a <a href="/shapes/rounded-square">rounded square</a> when
-          you need broad platform compatibility — web interfaces, Android adaptive icons, and most
-          design systems. Both are available in the <a href="/editor">Change Image Shape editor</a>,
-          so you can try both and pick the one that fits.
-        </p>
+        <h2>How to Test and Export Both Masks Free</h2>
+        <ol>
+          <li>
+            Drop your portrait, logo, or UI screenshot into the{' '}
+            <a href="/editor?shape=squircle">Change Image Shape editor</a> with <strong>Squircle</strong> active.
+          </li>
+          <li>
+            Click back and forth between <strong>Squircle</strong> and <strong>Rounded Square</strong> inside the Basic
+            shape panel—pan and zoom stay locked so corner silhouettes compare immediately.
+          </li>
+          <li>
+            Export transparent <strong>PNG</strong> for App Store mockups and deck graphics, light <strong>WebP</strong>{' '}
+            for fast website avatars, or clean <strong>SVG</strong> vector clip paths for developer handoff.
+          </li>
+        </ol>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
           <a href="/editor?shape=squircle" className="btn btn-dark">
             Try Squircle Crop Now <ArrowRightIcon size={16} />
           </a>
         </p>
-
-        <h2>How to Create Both Shapes</h2>
-        <p>
-          The <a href="/editor">Change Image Shape editor</a> includes both squircle and rounded square masks.
-          Upload your image, select either shape from the panel, and the mask applies instantly. Both support
-          the same controls: position, scale, rotation, effects, and multiple export formats. The only
-          difference is the shape math — the editor handles it so you can focus on your design.
-        </p>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/shapes/squircle">Squircle Image Cropper</a> — dedicated squircle tool</li>
-          <li><a href="/shapes/rounded-square">Rounded Square Crop</a> — dedicated rounded square tool</li>
-          <li><a href="/shapes/square">Square Image Cropper</a> — classic square crop</li>
-          <li><a href="/tools/avatar-dimensions-all-platforms">All Platform Avatar &amp; Icon Sizes</a> — platform-specific dimensions</li>
-        </ul>
       </>
     ),
   },
