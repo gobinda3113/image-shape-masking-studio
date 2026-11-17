@@ -298,5 +298,9 @@
   "/blog/crop-irregular-shape-online": {
     "title": "Crop Irregular Shape Online — Freehand & Custom SVG",
     "desc": "Cut photos into any irregular shape in your browser. Draw freehand or polygon outlines, adjust organic blobs, or upload a custom SVG mask with zero uploads."
+  },
+  "/blog/crop-image-in-canva-vs-online-shape-editor": {
+    "title": "Canva Frame vs Dedicated Shape Editor: Honest Comparison",
+    "desc": "Compare Canva photo frames against a dedicated browser shape editor for transparent PNG cutouts, custom SVG masks, local privacy, and free batch export."
   }
 }

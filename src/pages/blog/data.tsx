@@ -13,6 +13,124 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'crop-image-in-canva-vs-online-shape-editor',
+    related: [{"label":"No-Upload Image Editor","url":"/tools/best-free-image-editor-no-upload"},{"label":"Best Free Shape Editors","url":"/blog/free-image-shape-editor"},{"label":"Open Shape Editor","url":"/editor"}],
+    title: 'Canva Frame vs Dedicated Shape Editor: Honest Comparison',
+    desc: 'Compare Canva photo frames against a dedicated browser shape editor for transparent PNG cutouts, custom SVG masks, local privacy, and free batch export.',
+    date: 'November 17, 2026',
+    readTime: '5 min read',
+    shapeId: 'squircle',
+    content: (
+      <>
+        <p>
+          If you already keep flyers and pitch decks inside Canva, dropping a headshot into a Canva frame is an easy
+          habit. The friction shows up the moment all you want is a standalone circle PNG with a transparent background,
+          an SVG cut file, or five matching badges without opening a full layout canvas and paying for transparent export.
+          Comparing the two workflows clears up when to open Canva and when a single-purpose{' '}
+          <a href="/editor">browser shape editor</a> finishes the job faster.
+        </p>
+
+        <h2>Where Canva Photo Frames Hit Limits</h2>
+        <p>
+          Canva excels at multi-element posters, yet its Frames feature was designed to hold photos inside larger slide
+          layouts—not to act as a standalone geometric cutter:
+        </p>
+        <ul>
+          <li>
+            <strong>Transparent PNGs require Canva Pro:</strong> Exporting a standalone circle or star badge on free
+            tiers leaves a solid white square around the mask unless you run it through a background remover afterward.
+          </li>
+          <li>
+            <strong>No freehand or arbitrary SVG masking:</strong> You pick from Canva&apos;s built-in frame library;
+            uploading an exact Illustrator path as a clip mask is not supported the same way.
+          </li>
+          <li>
+            <strong>Account and cloud uploads required:</strong> Every test photo must be uploaded to cloud media
+            storage before clipping begins, which creates friction for ID cards, client NDA drafts, or quick local tasks.
+          </li>
+        </ul>
+
+        <h2>Side-by-Side Workflow Comparison</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task or Requirement</th>
+                <th>Canva Free Tier</th>
+                <th>Change Image Shape</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Account &amp; Sign-In</strong></td>
+                <td>Mandatory login</td>
+                <td>None — opens straight to canvas</td>
+              </tr>
+              <tr>
+                <td><strong>Transparent PNG Cutout</strong></td>
+                <td>Pro subscription only</td>
+                <td>Free on every export</td>
+              </tr>
+              <tr>
+                <td><strong>SVG Vector Clip Export</strong></td>
+                <td>Pro subscription only</td>
+                <td>Included free</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Freehand &amp; Polygon Draw</strong></td>
+                <td>Not available for frame masks</td>
+                <td>Built-in click polygon &amp; lasso modes</td>
+              </tr>
+              <tr>
+                <td><strong>File Upload Privacy</strong></td>
+                <td>Sent to remote cloud storage</td>
+                <td>Processed locally in browser RAM</td>
+              </tr>
+              <tr>
+                <td><strong>Full Flyer &amp; Typography Templates</strong></td>
+                <td>Best-in-class library</td>
+                <td>Single-image focus only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Get Canva-Free Transparent Cutouts in 30 Seconds</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor">Change Image Shape editor</a> and drop your JPG, PNG, WebP, or GIF image straight
+            from your folder.
+          </li>
+          <li>
+            Choose Circle, Squircle, Hexagon, or any of the 47 preset masks—or switch to <strong>Polygon</strong>,{' '}
+            <strong>Freehand</strong>, or <strong>Custom SVG</strong> when fixed frames feel too rigid.
+          </li>
+          <li>
+            Scroll or drag inside the boundary to dial framing, then open <strong>Design</strong> to add optional
+            colored borders, outer glow, or drop shadows.
+          </li>
+          <li>
+            Leave <strong>Transparent</strong> active and download clean PNG, WebP, or SVG—or load up to five photos and
+            grab one zipped bundle.
+          </li>
+        </ol>
+
+        <h2>Combining Both Tools Smoothly</h2>
+        <p>
+          Even teams subscribed to Canva often keep a dedicated browser cutter bookmarked for raw asset prep: clip
+          sensitive customer portraits into clean circles locally first, download a crisp transparent PNG or SVG, and
+          upload only the finished cropped badges into shared team presentations.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Cut Transparent Shapes Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'crop-irregular-shape-online',
     related: [{"label":"Crop Irregular Shape Tool","url":"/tools/crop-irregular-shape"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo"},{"label":"Geometric Shape Ideas","url":"/blog/geometric-shapes"},{"label":"Open Shape Editor","url":"/editor?shape=blob1&mode=polygon"}],
     title: 'Crop Irregular Shape Online — Freehand & Custom SVG',
