@@ -699,83 +699,105 @@ export const POSTS: BlogPost[] = [
     slug: 'crop-image-to-diamond',
     related: [{"label":"Diamond Shape Editor","url":"/shapes/diamond"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes"},{"label":"Triangle Crop Guide","url":"/blog/crop-image-to-triangle"}],
     title: 'How to Crop an Image into a Diamond — Free Online Tool',
-    desc: 'Crop any photo into a diamond shape for elegant designs, luxury logos, wedding content, and premium branding.',
+    desc: 'Crop any photo into a crisp diamond shape free in your browser. See 45-degree safe-zone ratios, luxury showcase tips, transparent PNG, and SVG export.',
     date: 'May 5, 2026',
-    readTime: '3 min read',
+    readTime: '5 min read',
     shapeId: 'diamond',
     content: (
       <>
         <p>
-          Diamond-shaped images create a sense of premium quality. Use them for jewelry brand profiles, engagement announcements, luxury product photography, and wedding content. This
-          <a href="/editor">free online editor</a> crops images into diamond shapes in your browser.
+          Diamond cutouts bring unmistakable structure to jewelry catalogs, wedding save-the-dates, fragrance banners,
+          and milestone certificates. Visually, a diamond is a square turned 45 degrees—which cuts away all four outer
+          corners and narrows your usable vertical margin near the top and bottom tips. Our{' '}
+          <a href="/editor?shape=diamond">browser-based diamond editor</a> lets you inspect framing live before
+          exporting crisp transparent PNG or SVG files.
         </p>
 
-        <h2>Using Diamond Crops for Premium Branding</h2>
+        <h2>45-Degree Safe-Zone &amp; Bounding Area Reference</h2>
         <p>
-          The diamond shape naturally draws the eye to the center and signals refinement. Here are specific uses:
+          Rotating a square mask clips away 50% of the outer bounding area. Use these dimensions to keep earrings, faces,
+          and serif typography inside the diamond boundary:
         </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Zone Inside Diamond</th>
+                <th>Usable Span (% of Canvas)</th>
+                <th>At 1000&times;1000 px</th>
+                <th>What Fits Safely</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Outer Vertex-to-Vertex</strong></td>
+                <td>100% height &amp; width</td>
+                <td>1000 px peak-to-peak</td>
+                <td>Outer border stroke, sky gradient, negative space</td>
+              </tr>
+              <tr>
+                <td><strong>Inscribed Safe Circle</strong></td>
+                <td>~70.7% center diameter</td>
+                <td>~707 px across center</td>
+                <td>Heads, watch dials, rings, central logos</td>
+              </tr>
+              <tr>
+                <td><strong>Upper/Lower 20% Tips</strong></td>
+                <td>0% to 40% horizontal width</td>
+                <td>0 to 400 px strip width</td>
+                <td>Hair tops, collarbones, soft bokeh background</td>
+              </tr>
+              <tr>
+                <td><strong>Recommended Min Margin</strong></td>
+                <td>15% zoom-out buffer</td>
+                <td>~150 px edge cushion</td>
+                <td>Prevents shoulder and text clipping along 45&deg; edges</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Frame and Export a Diamond Cutout</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor?shape=diamond">Diamond editor preset</a> and upload any JPG, PNG, WebP, or GIF
+            photo up to 25 MB.
+          </li>
+          <li>
+            Keep critical subjects inside the central 70% inscribed zone; zoom out by 15–25% if hair volume or product
+            handles brush the slanted walls.
+          </li>
+          <li>
+            Under <strong>Design</strong>, test a thin 2–3 px gold, silver, or warm ivory outline plus a soft outer drop
+            shadow so the 45-degree points lift cleanly off cards and hero backgrounds.
+          </li>
+          <li>
+            Download as transparent <strong>PNG</strong> (at 1000 px+ for web cards) or vector <strong>SVG</strong> for
+            retina emblems and print invitations.
+          </li>
+        </ol>
+
+        <h2>Jewelry, Watch, and Wedding Styling Tips</h2>
         <ul>
-          <li><strong>Jewelry brand logos:</strong> The diamond silhouette reinforces the product category visually</li>
-          <li><strong>Luxury product photos:</strong> A diamond frame suggests exclusivity and high quality</li>
-          <li><strong>Wedding invitations:</strong> Diamond-shaped engagement photos add elegance to save-the-dates</li>
-          <li><strong>Upscale profile pictures:</strong> For executives in luxury industries, a diamond frame signals sophistication</li>
-          <li><strong>Award certificates:</strong> Diamond-shaped badges convey achievement and prestige</li>
+          <li>
+            <strong>Pair lighting with symmetry:</strong> Overhead softbox shots of rings and watches echo facets cleanly
+            when the gemstone or crown sits right on the vertical centerline.
+          </li>
+          <li>
+            <strong>Mind tiny avatar sizes:</strong> Diamond outlines look much smaller than squares at 40 px icon
+            scale; reserve diamond frames for 120 px cards, email headers, and hero badges.
+          </li>
+          <li>
+            <strong>Combine diamond grids cleanly:</strong> Stagger two rows of diamond tiles offset by half a width to
+            create a classic checkerboard diamond mosaic with even gutters.
+          </li>
         </ul>
-
-        <h2>Crop a Photo into a Diamond</h2>
-        <p>
-          Open the <a href="/editor">Change Image Shape editor</a> and upload your photo. Click Diamond in the shapes panel. Your image transforms into a rotated square. Center your subject carefully. The diamond is narrow at the top and bottom points, so scale to ensure faces or key elements fit within the wider middle section.
-        </p>
-        <p>
-          A thin gold or silver border enhances the diamond aesthetic. Glow effects add a gem-like radiance. Drop shadows help the diamond shape stand out. Export as PNG with transparency or SVG for a vector diamond mask.
-        </p>
-
-        <h2>Rotated Square Scaling & Focal Safe Zones</h2>
-        <p>
-          Mathematically, a diamond mask is a square rotated by 45 degrees. However, rotating a square cuts away approximately
-          50% of the usable bounding area compared to an unrotated box. The four sharp corners (top, bottom, left, and right)
-          significantly restrict horizontal and vertical width near the extremities.
-        </p>
-        <p>
-          To avoid awkward crops:
-        </p>
-        <ul>
-          <li><strong>Identify the circular safe zone:</strong> Keep critical facial features, brand logotypes, or watch faces inside the inscribed inner circle of the diamond (approx. 70% of canvas width)</li>
-          <li><strong>Zoom out by 15–25%:</strong> If cropping headshots, ensure hair volume and shoulder edges don't intersect the steep 45-degree angle boundaries</li>
-          <li><strong>Check thumbnail visibility:</strong> Diamond silhouettes can look tiny in small UI badges; export at 800×800 px or higher so delicate borders remain crisp</li>
-        </ul>
-
-        <h2>High-End Jewelry & Watch Showcase Guidelines</h2>
-        <p>
-          For luxury eCommerce and boutique jewelry stores, diamond crops provide a thematic framing device that reinforces
-          gemstone cuts (brilliant, princess, emerald).
-        </p>
-        <p>
-          Pair your diamond crop with a subtle drop shadow (10% opacity, 12 px blur) and export as a transparent PNG.
-          This technique allows luxury rings, necklaces, and Swiss timepieces to float seamlessly over clean white catalogs
-          or midnight black landing pages without harsh rectangular image boundaries.
-        </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
           <a href="/editor?shape=diamond" className="btn btn-dark">
             Crop Your Image to Diamond Now <ArrowRightIcon size={16} />
           </a>
         </p>
-
-        <h2>Diamond Crop Tips</h2>
-        <ul>
-          <li><strong>Center faces carefully</strong> — diamond points at top and bottom require precise positioning</li>
-          <li><strong>Gold borders</strong> reinforce the diamond jewelry aesthetic</li>
-          <li><strong>Square images</strong> fit naturally inside the diamond shape</li>
-          <li><strong>Transparent backgrounds</strong> let the diamond float elegantly on any surface</li>
-        </ul>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/blog/crop-image-to-triangle">How to Crop an Image into a Triangle</a></li>
-          <li><a href="/shapes/hexagon">Hexagon Image Cropper Tool</a></li>
-          <li><a href="/shapes/diamond">Diamond Image Cropper</a> — dedicated tool</li>
-        </ul>
       </>
     ),
   },
