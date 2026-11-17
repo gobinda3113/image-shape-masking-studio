@@ -13,6 +13,98 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'square-image-cropper-without-cutting-edges',
+    related: [{"label":"Square Image Cropper","url":"/shapes/square"},{"label":"Crop Into Square Tool","url":"/tools/crop-into-square"},{"label":"Instagram Square Crop","url":"/tools/crop-image-square-instagram"}],
+    title: 'Square Image Cropper: Tight 1:1 Crop vs Uncropped Square Fit',
+    desc: 'Compare tight 1:1 cropping with padded square framing for Instagram, Amazon, and Etsy. Keep full photos uncropped with crisp borders in your browser.',
+    date: 'December 1, 2026',
+    readTime: '5 min read',
+    shapeId: 'square',
+    content: (
+      <>
+        <p>
+          Turning a 16:9 landscape shot or a tall portrait into a 1:1 square usually leaves an unpleasant choice: slice
+          off someone&apos;s elbow on the sides, or clip hairlines near the top. Knowing when to use a tight{' '}
+          <strong>1:1 fill crop</strong> versus an <strong>uncropped square fit</strong> keeps product edges intact
+          for Amazon zoom thumbnails, Instagram grids, and portfolio tiles without stretching pixels. Inside our{' '}
+          <a href="/shapes/square">Square Image Cropper</a>, switching between both takes one drag on the Scale slider.
+        </p>
+
+        <h2>1:1 Square Dimensions &amp; Framing Guide</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Destination</th>
+                <th>Target Pixels</th>
+                <th>Crop vs. Padded Fit</th>
+                <th>Export Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Amazon Main Listing</strong></td>
+                <td>1600&times;1600 to 2000&times;2000 px</td>
+                <td>Padded 1:1 on pure <code>#ffffff</code> white (~85% product fill)</td>
+                <td>JPEG or PNG</td>
+              </tr>
+              <tr>
+                <td><strong>Etsy Storefront Grid</strong></td>
+                <td>1080&times;1080 to 2000&times;2000 px</td>
+                <td>Tight 1:1 fill or warm soft pastel frame</td>
+                <td>JPEG (90%) or WebP</td>
+              </tr>
+              <tr>
+                <td><strong>Instagram Profile &amp; Feed</strong></td>
+                <td>1080&times;1080 px</td>
+                <td>Padded white/blur borders preserve tall 4:5 or wide 16:9 photos</td>
+                <td>JPEG or PNG</td>
+              </tr>
+              <tr>
+                <td><strong>US Visa &amp; ID Print Photo</strong></td>
+                <td>600&times;600 px (2&times;2 in)</td>
+                <td>Tight centered portrait with clean off-white fill</td>
+                <td>JPEG under KB cap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Method A: Tight 1:1 Edge-to-Edge Square Crop</h2>
+        <p>
+          Pick a tight fill whenever empty sky or wall sits on the left and right of your subject. Drop the photo into the{' '}
+          <a href="/editor?shape=square">Square editor</a>, zoom until the shorter edge fills the frame cleanly, and drag
+          left or right to place the key subject along the center square grid.
+        </p>
+
+        <h2>Method B: Uncropped Square Fit (Zero Lost Edges)</h2>
+        <ol>
+          <li>
+            Upload your wide or vertical photo inside the <a href="/editor?shape=square">Square preset</a>.
+          </li>
+          <li>
+            Pull the <strong>Scale</strong> slider downward until all four edges of the original image sit cleanly inside
+            the square boundary—nothing gets sliced off.
+          </li>
+          <li>
+            Open <strong>Design</strong> and fill the top/bottom or left/right margins with pure solid white (
+            <code>#ffffff</code> for Polaroid &amp; Amazon listings) or a gentle matching gradient.
+          </li>
+          <li>
+            Set output width under <strong>Export &rarr; Resize</strong> (such as 1080 px for Instagram or 2000 px for
+            marketplace zoom) and download locally in seconds.
+          </li>
+        </ol>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=square" className="btn btn-dark">
+            Crop or Fit Square Image Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'circle-logo-maker-from-photo-or-square-badge',
     related: [{"label":"Make Logo Circle Tool","url":"/tools/make-logo-circle"},{"label":"Circle Shape Cropper","url":"/shapes/circle"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online"}],
     title: 'Circle Logo Maker: Turn a Square Mark or Photo Into a Badge',

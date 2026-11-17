@@ -354,5 +354,9 @@
   "/blog/circle-logo-maker-from-photo-or-square-badge": {
     "title": "Circle Logo Maker: Turn a Square Mark or Photo Into a Badge",
     "desc": "Turn any photo, monogram, or square logo into a clean circle badge free. Keep corner text unclipped with safe zoom padding and export PNG or SVG."
+  },
+  "/blog/square-image-cropper-without-cutting-edges": {
+    "title": "Square Image Cropper: Tight 1:1 Crop vs Uncropped Square Fit",
+    "desc": "Compare tight 1:1 cropping with padded square framing for Instagram, Amazon, and Etsy. Keep full photos uncropped with crisp borders in your browser."
   }
 }
