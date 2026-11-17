@@ -302,5 +302,9 @@
   "/blog/crop-image-in-canva-vs-online-shape-editor": {
     "title": "Canva Frame vs Dedicated Shape Editor: Honest Comparison",
     "desc": "Compare Canva photo frames against a dedicated browser shape editor for transparent PNG cutouts, custom SVG masks, local privacy, and free batch export."
+  },
+  "/blog/crop-photo-into-shape-word-powerpoint-google-slides": {
+    "title": "Crop Photo Into a Shape in Word, PowerPoint & Google Slides",
+    "desc": "Step-by-step guide to cropping photos into shapes inside Word, PowerPoint, and Google Slides—plus why pre-cut transparent PNGs prevent distortion."
   }
 }

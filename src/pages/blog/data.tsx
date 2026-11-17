@@ -13,6 +13,126 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'crop-photo-into-shape-word-powerpoint-google-slides',
+    related: [{"label":"Circle Shape Editor","url":"/shapes/circle"},{"label":"Batch Export ZIP Guide","url":"/learn/batch-export-zip"},{"label":"Open Shape Editor","url":"/editor"}],
+    title: 'Crop Photo Into a Shape in Word, PowerPoint & Google Slides',
+    desc: 'Step-by-step guide to cropping photos into shapes inside Word, PowerPoint, and Google Slides—plus why pre-cut transparent PNGs prevent distortion.',
+    date: 'November 18, 2026',
+    readTime: '5 min read',
+    shapeId: 'circle',
+    content: (
+      <>
+        <p>
+          Office suites include basic shape masking right inside the insert toolbar, which works fine for one slide—until
+          a rectangular portrait stretches inside an oval or Word refuses to keep crisp borders across PDF export.
+          Knowing the exact menu clicks for Word, PowerPoint, and Google Slides lets you handle quick edits inline, and
+          shows when preparing a transparent cutout in a{' '}
+          <a href="/editor">dedicated shape editor</a> saves serious formatting headaches.
+        </p>
+
+        <h2>Crop to Shape in PowerPoint and Microsoft Word</h2>
+        <p>
+          Both desktop Word and PowerPoint share the same Picture Format engine. Follow these clicks to stop faces from
+          squishing horizontally:
+        </p>
+        <ol>
+          <li>
+            Click your inserted image to reveal the top <strong>Picture Format</strong> tab.
+          </li>
+          <li>
+            Open the dropdown arrow directly underneath <strong>Crop</strong>, hover over <strong>Crop to Shape</strong>,
+            and select Circle/Oval, Triangle, Hexagon, or Callout.
+          </li>
+          <li>
+            Open the <strong>Crop</strong> dropdown a second time, click <strong>Aspect Ratio &rarr; 1:1</strong>, so an
+            oval turns into a true geometric circle rather than a stretched ellipse.
+          </li>
+          <li>
+            Click <strong>Fill</strong> under Crop if needed so the image covers the circle edge to edge without white
+            margins, drag to center the face, and press Enter.
+          </li>
+        </ol>
+
+        <h2>Mask an Image Into a Shape in Google Slides</h2>
+        <p>
+          Google Docs lacks direct photo shape masking inside documents, though Google Slides handles it cleanly and lets
+          you copy the shaped graphic across Docs or Slides:
+        </p>
+        <ol>
+          <li>
+            Select your photo on a Google Slides canvas.
+          </li>
+          <li>
+            Click the small down-arrow directly beside the toolbar <strong>Crop image</strong> icon to open{' '}
+            <strong>Mask image</strong>.
+          </li>
+          <li>
+            Choose <strong>Shapes</strong>, then pick Oval, Diamond, Pentagon, Arrow, or Callout.
+          </li>
+          <li>
+            Double-click the masked image to adjust cropping handles inside the silhouette; keep width and height equal
+            under <strong>Format options &rarr; Size &amp; Rotation</strong> for symmetric circles.
+          </li>
+        </ol>
+
+        <h2>Built-In Office Masking vs. Pre-Cut Transparent PNGs</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workflow Detail</th>
+                <th>Word / Slides Built-In Mask</th>
+                <th>Pre-Cut Transparent PNG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Circle vs. Oval Control</strong></td>
+                <td>Requires manual 1:1 aspect fix</td>
+                <td>Exact 1:1 geometry locked automatically</td>
+              </tr>
+              <tr>
+                <td><strong>Google Docs Support</strong></td>
+                <td>No direct photo shape mask</td>
+                <td>Inserts natively cleanly at any size</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Blobs, Hearts &amp; Squircles</strong></td>
+                <td>Missing squircles &amp; organic masks</td>
+                <td>47 presets + Freehand &amp; SVG paths</td>
+              </tr>
+              <tr>
+                <td><strong>Reuse Across Email &amp; Web</strong></td>
+                <td>Stays locked inside deck file</td>
+                <td>Ready standalone PNG/WebP file</td>
+              </tr>
+              <tr>
+                <td><strong>5-Person Team Slide Prep</strong></td>
+                <td>Slow one-by-one manual alignment</td>
+                <td>Batch crop &amp; ZIP export together</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Why Pre-Cut Team Badges Look Cleaner in Presentations</h2>
+        <p>
+          When inserting five speaker portraits on an intro slide, tiny differences in Slide mask zoom make people appear
+          larger or smaller inside adjacent circles. Dropping those five portraits into the{' '}
+          <a href="/editor">Change Image Shape workspace</a> lets you dial identical circle frames, matched 2 px brand
+          borders, and consistent drop shadows—then unpack one clean ZIP of uniform PNGs straight into Word, PowerPoint,
+          Google Slides, or Google Docs with zero squished ovals.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Prepare Clean Slide Cutouts Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'crop-image-in-canva-vs-online-shape-editor',
     related: [{"label":"No-Upload Image Editor","url":"/tools/best-free-image-editor-no-upload"},{"label":"Best Free Shape Editors","url":"/blog/free-image-shape-editor"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'Canva Frame vs Dedicated Shape Editor: Honest Comparison',
