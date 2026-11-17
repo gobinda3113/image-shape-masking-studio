@@ -207,49 +207,105 @@ export const POSTS: BlogPost[] = [
     slug: 'resize-image-online-free',
     related: [{"label":"Resize Image Tool","url":"/tools/resize"},{"label":"Compress Image to 50KB","url":"/blog/compress-image-to-50kb"},{"label":"All Image Tools","url":"/tools"}],
     title: 'How to Resize an Image Online Free — in Pixels or KB',
-    desc: 'Resize any image online free, in exact pixels or to a target file size — without losing quality and with no sign up. Works entirely in your browser.',
+    desc: 'Resize any image online free in exact pixels or for 300 DPI print sizes. Includes aspect ratio lock, quality rules, and zero uploads in your browser.',
     date: 'June 8, 2026',
-    readTime: '4 min read',
+    readTime: '5 min read',
     content: (
       <>
         <p>
-          Need to resize an image online for free? Whether you have to hit an exact pixel dimension for a website,
-          shrink a photo to a specific file size in KB, or just make a picture smaller without losing quality, our
-          <a href="/tools/resize"> free image resizer</a> does it in seconds. There's no sign up, no watermark, and
-          nothing is ever uploaded — every pixel is processed right in your browser.
+          Need exact pixel dimensions for an upload form, a store thumbnail, or a 300 DPI photo print? Most web resizers
+          either queue your image on remote servers or silently distort proportions when you enter width alone. Our{' '}
+          <a href="/tools/resize">free browser image resizer</a> adjusts width and height directly in local memory with
+          aspect ratio lock, live preview, and no watermarks.
         </p>
 
-        <h2>Resize an Image in Pixels</h2>
+        <h2>Resize an Image in Pixels Without Stretching</h2>
         <p>
-          The most precise way to resize is by exact pixel width and height. Open the
-          <a href="/tools/resize"> resize tool</a>, drop in your image, then type the Width and Height you need.
-          Keep the lock icon enabled to preserve the aspect ratio so your photo never looks stretched, or unlock it
-          to set custom dimensions. Common pixel sizes:
+          Open the <a href="/tools/resize">resize tool</a>, drop your JPG, PNG, WebP, or GIF file onto the canvas, and
+          enter either Width or Height. Leaving the aspect-ratio lock enabled automatically calculates the matching side so
+          portraits and product photos stay proportional.
         </p>
         <ul>
-          <li><strong>1080×1080</strong> — the square format used across Instagram's feed and profile grids</li>
-          <li><strong>1200×630</strong> — the canvas size for Facebook link previews and Open Graph cards</li>
-          <li><strong>1920×1080</strong> — Full HD resolution for desktop wallpapers and YouTube content</li>
-          <li><strong>400×400</strong> — the ideal circle-cropped avatar size for LinkedIn and X/Twitter</li>
-          <li><strong>800×600</strong> — a compact, fast-loading size for thumbnails and preview images</li>
+          <li><strong>1080&times;1080 px</strong> — crisp square benchmark for Instagram posts and catalog grids</li>
+          <li><strong>1200&times;630 px</strong> — standard Open Graph preview card for websites and LinkedIn shares</li>
+          <li><strong>1920&times;1080 px</strong> — Full HD 16:9 widescreen frame for banners and presentation slides</li>
+          <li><strong>800&times;800 px</strong> — balanced marketplace thumbnail size for fast storefront loads</li>
+          <li><strong>400&times;400 px</strong> — clean square size before cropping into circular avatars</li>
         </ul>
 
-        <h2>Resize an Image in KB (Target File Size)</h2>
+        <h2>Print-to-Pixel Conversion Table (300 DPI)</h2>
         <p>
-          If a form or upload limit asks for a maximum file size, resize the dimensions first, then use our
-          <a href="/tools/compress"> compress tool</a> to dial in the exact KB. Smaller pixel dimensions plus a
-          lower quality setting bring almost any photo under 100 KB, 50 KB, or even 20 KB. The live size estimate
-          updates as you drag the quality slider, so you can hit your target without guessing.
+          Printers and photo labs ask for inches or centimeters, while browser editors work in pixels. Multiply physical
+          inches by <strong>300 DPI</strong> for lab-grade photo prints (or 150 DPI for large posters viewed from arms
+          length):
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Print Size (Inches)</th>
+                <th>Aspect Ratio</th>
+                <th>Minimum (150 DPI)</th>
+                <th>Sharp Photo Lab (300 DPI)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>4 &times; 6 in</strong></td>
+                <td>2:3</td>
+                <td>600 &times; 900 px</td>
+                <td>1200 &times; 1800 px</td>
+              </tr>
+              <tr>
+                <td><strong>5 &times; 7 in</strong></td>
+                <td>5:7</td>
+                <td>750 &times; 1050 px</td>
+                <td>1500 &times; 2100 px</td>
+              </tr>
+              <tr>
+                <td><strong>8 &times; 10 in</strong></td>
+                <td>4:5</td>
+                <td>1200 &times; 1500 px</td>
+                <td>2400 &times; 3000 px</td>
+              </tr>
+              <tr>
+                <td><strong>US Letter (8.5 &times; 11 in)</strong></td>
+                <td>17:22</td>
+                <td>1275 &times; 1650 px</td>
+                <td>2550 &times; 3300 px</td>
+              </tr>
+              <tr>
+                <td><strong>A4 (8.3 &times; 11.7 in)</strong></td>
+                <td>1:1.414</td>
+                <td>1240 &times; 1754 px</td>
+                <td>2480 &times; 3508 px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Resize to Hit Tight KB File Limits</h2>
+        <p>
+          Changing pixel dimensions is the fastest way to shrink file weight before compressing quality. A 4000 px phone
+          camera photo dropped down to 900 px wide removes over 90% of pixel data instantly—making it straightforward to
+          hit strict 50 KB or 100 KB form ceilings inside our <a href="/tools/compress">image compressor</a> without
+          heavy JPEG blocky artifacts.
         </p>
 
-        <h2>Resize Without Losing Quality</h2>
-        <p>
-          Quality loss usually comes from upscaling a small image or over-compressing. To keep images crisp:
-        </p>
+        <h2>Three Rules to Prevent Blurriness</h2>
         <ul>
-          <li><strong>Scale down, not up</strong> — reducing dimensions stays sharp; enlarging adds blur</li>
-          <li><strong>Use PNG or WebP</strong> for graphics and screenshots to avoid JPEG artifacts</li>
-          <li><strong>Resize once</strong> — repeated re-saves of JPEG compound quality loss</li>
+          <li>
+            <strong>Always scale down, rarely up:</strong> Shrinking a 3000 px original to 1000 px stays tack-sharp;
+            stretching a 300 px thumbnail to 1200 px forces pixel interpolation and looks soft.
+          </li>
+          <li>
+            <strong>Pick the right output format:</strong> Choose PNG or lossless WebP for UI screenshots and crisp
+            text, and JPEG or WebP for camera photography.
+          </li>
+          <li>
+            <strong>Avoid repeated re-saves:</strong> Always resize from your original source photo rather than
+            re-editing an already compressed download.
+          </li>
         </ul>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -257,19 +313,6 @@ export const POSTS: BlogPost[] = [
             Resize Your Image Free <ArrowRightIcon size={16} />
           </a>
         </p>
-
-        <h2>Free, Private, No Sign Up</h2>
-        <p>
-          Unlike most online resizers, our tool never sends your file to a server. No account or email needed — it works offline once the page has loaded. That makes it safe for personal photos,
-          ID documents, and confidential work images.
-        </p>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/blog/compress-image-to-50kb">How to Compress an Image to 50KB, 100KB or 20KB</a></li>
-          <li><a href="/blog/image-shape-changer">Image Shape Changer — Change a Photo's Shape to Circle</a></li>
-          <li><a href="/tools/resize">Free Image Resizer Tool</a></li>
-        </ul>
       </>
     ),
   },
