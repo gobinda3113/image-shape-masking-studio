@@ -13,6 +13,102 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'crop-image-into-shield-badge-crest',
+    related: [{"label":"Open Shield Mask Editor","url":"/editor?shape=shield"},{"label":"Discord Avatar Sizes","url":"/tools/discord-avatar-size"},{"label":"Make Logo Circle Online","url":"/tools/make-logo-circle"}],
+    title: 'Crop an Image Into a Shield or Crest Badge Online Free',
+    desc: 'Create crisp shield-shaped photos, esports clan crests, sports team badges, and verification seals online free as transparent PNG or vector SVG.',
+    date: 'November 23, 2026',
+    readTime: '5 min read',
+    shapeId: 'shield',
+    content: (
+      <>
+        <p>
+          Shield and crest cutouts communicate authority, security, and team identity in a single glance. Esports rosters,
+          youth sports clubs, software security pages, and Discord servers routinely turn flat banners or mascots into
+          heraldic shield badges. Our <a href="/editor?shape=shield">browser Shield editor</a> masks your artwork into a
+          clean symmetrical crest with borders and outer glow, ready to export as transparent PNG or scalable SVG.
+        </p>
+
+        <h2>Shield Geometry &amp; Badge Design Specs</h2>
+        <p>
+          Because a shield stays wide along the upper two-thirds and tapers sharply to a bottom point, visual weight
+          behaves differently than inside a circle or square:
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Project Type</th>
+                <th>Best Focal Placement</th>
+                <th>Border &amp; Glow Tip</th>
+                <th>Export Setting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Esports Clan / Discord Crest</strong></td>
+                <td>Upper-center 65% zone</td>
+                <td>4 px metallic silver/gold + dark glow</td>
+                <td>512&times;512 px transparent PNG</td>
+              </tr>
+              <tr>
+                <td><strong>Sports Club Jersey Patch</strong></td>
+                <td>Centered mascot with 12% margin</td>
+                <td>5 px team-color outline</td>
+                <td>2400 px PNG or clean SVG</td>
+              </tr>
+              <tr>
+                <td><strong>SaaS Trust &amp; Security Seal</strong></td>
+                <td>High-contrast gradient or portrait center</td>
+                <td>2 px crisp blue/slate border + soft shadow</td>
+                <td>SVG vector mask or 800 px WebP</td>
+              </tr>
+              <tr>
+                <td><strong>University &amp; Alumni Honor Roll</strong></td>
+                <td>Shoulders aligned above taper point</td>
+                <td>3 px deep navy stroke</td>
+                <td>1200 px PNG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Create a Shield Cutout in Four Quick Steps</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor?shape=shield">Shield mask preset</a> and drop your illustration, jersey graphic, or
+            portrait onto the canvas.
+          </li>
+          <li>
+            Position crests or faces slightly above vertical center so wide top shoulders of the shield carry the focal
+            subject while the tapered point holds dark background or jersey fabric.
+          </li>
+          <li>
+            Open <strong>Design</strong> to wrap the crest in a 3–5 px gold, silver, or team-color border; add a gentle
+            drop shadow so the badge lifts off hero sections cleanly.
+          </li>
+          <li>
+            Download transparent <strong>PNG</strong> for Discord/web cards or choose <strong>SVG</strong> for clean
+            scaling onto embroidery mockups, tournament brackets, and jerseys.
+          </li>
+        </ol>
+
+        <h2>Adding Custom Crest Outlines From Illustrator</h2>
+        <p>
+          Want a notched heater shield or swallowtail banner instead of the classic crest preset? Upload your own{' '}
+          <code>.svg</code> silhouette under <strong>Custom SVG Mask</strong> in the left shape panel and the editor
+          automatically frames your texture inside that exact heraldic outline.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=shield" className="btn btn-dark">
+            Mask Your Shield Crest Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'put-photo-in-speech-bubble-or-cloud-shape',
     related: [{"label":"Try Cloud Shape Editor","url":"/editor?shape=cloud"},{"label":"Try Speech Bubble Mask","url":"/editor?shape=speech"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image"}],
     title: 'Put a Photo in a Speech Bubble or Cloud Shape Online',
