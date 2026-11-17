@@ -466,62 +466,117 @@ export const POSTS: BlogPost[] = [
     slug: 'crop-image-to-star',
     related: [{"label":"Star Shape Editor","url":"/shapes/star"},{"label":"Star Shape Guide","url":"/tools/crop-image-star-shape"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes"}],
     title: 'How to Crop an Image into a Star — Free Online Tool',
-    desc: 'Crop any photo into a star shape for thumbnails, awards, badges, and holiday content. Free browser-based tool.',
+    desc: 'Crop any photo into a 4 to 16-point star or starburst online free. Export transparent PNG badges or crisp SVG files for Cricut and print with zero uploads.',
     date: 'May 28, 2026',
-    readTime: '3 min read',
+    readTime: '5 min read',
     shapeId: 'star',
     content: (
       <>
         <p>
-          Star-shaped images work for award badges, employee recognition graphics, holiday content, and kids' projects. The star shape signals celebration and draws attention. This
-          <a href="/editor">free browser-based editor</a> handles star crops completely in-browser.
+          Star cutouts work best when the mask geometry matches the message—five points feel celebratory for team awards,
+          four points read as sleek UI sparkles, and multi-point starbursts mimic embossed gold seals. Our{' '}
+          <a href="/editor?shape=star">browser-based star editor</a> includes eight distinct star point counts so you
+          never have to force a portrait into a one-size-fits-all template.
         </p>
 
-        <h2>Star Variations: Which Point Count to Use</h2>
+        <h2>Choosing the Right Star Point Count</h2>
         <p>
-          The editor includes 8 star variations. Each works best for different use cases:
+          Higher point counts open up the center safe area, which preserves more of a face or product inside the core of
+          the mask. Use this reference table to match point geometry to your project:
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Star Mask</th>
+                <th>Center Safe Area</th>
+                <th>Best Use Case</th>
+                <th>Recommended Border</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>4-Point Star</strong></td>
+                <td>Narrow diamond core</td>
+                <td>Minimalist icons, dark-mode sparkles, tech highlights</td>
+                <td>2–3 px crisp white or cyan</td>
+              </tr>
+              <tr>
+                <td><strong>5-Point Star</strong></td>
+                <td>Balanced pentagon core</td>
+                <td>Classic certificates, student prizes, holiday ornaments</td>
+                <td>3–4 px gold (<code>#d97706</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>6-Point Star</strong></td>
+                <td>Wide symmetrical center</td>
+                <td>Bakery labels, handmade tags, decorative portraits</td>
+                <td>2–4 px warm cream</td>
+              </tr>
+              <tr>
+                <td><strong>7 &amp; 8-Point Stars</strong></td>
+                <td>Broad medallion core</td>
+                <td>Course completion badges, podcast crests, civic seals</td>
+                <td>3 px metallic border + outer glow</td>
+              </tr>
+              <tr>
+                <td><strong>10 &amp; 12-Point Stars</strong></td>
+                <td>High circular retention</td>
+                <td>Compass roses, product guarantee stamps, festival decals</td>
+                <td>4 px dark stroke</td>
+              </tr>
+              <tr>
+                <td><strong>16-Point Starburst</strong></td>
+                <td>Widest usable frame</td>
+                <td>Sale callouts, limited-drop thumbnails, employee awards</td>
+                <td>5 px contrasting sticker edge</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Crop and Style a Star Photo</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor?shape=star">Star editor preset</a> and load a JPG, PNG, WebP, or GIF image up to
+            25 MB.
+          </li>
+          <li>
+            In the Shapes panel, stick with the classic 5-point Star or switch to 4, 6, 7, 8, 10, 12, or 16-point
+            Starburst to test how much of the subject stays inside the inner radius.
+          </li>
+          <li>
+            Drag the photo so faces or logos sit near the geometric centroid, placing eyes slightly above vertical center
+            on portraits.
+          </li>
+          <li>
+            Open <strong>Design</strong> to add a gold stroke (<code>#d97706</code>) or soft drop shadow, then download
+            with a transparent background.
+          </li>
+        </ol>
+
+        <h2>Cricut, Silhouette, and Die-Cut Sticker Specs</h2>
+        <p>
+          Star vertices magnify compression artifacts when cut mechanically on vinyl plotters. Low-resolution raster
+          cutouts cause blade chatter along diagonal edges and blunt tips on acute star arms.
         </p>
         <ul>
-          <li><strong>4-point star:</strong> Clean diamond-like silhouette for minimalist designs</li>
-          <li><strong>5-point star:</strong> Classic star shape for awards, badges, holiday content</li>
-          <li><strong>6-point star:</strong> Softer silhouette that works well for decorative frames</li>
-          <li><strong>7 and 8-point stars:</strong> Intricate shapes for detailed badges and emblems</li>
-          <li><strong>10 and 12-point stars:</strong> Decorative compass-like shapes for celebratory graphics</li>
-          <li><strong>16-point starburst:</strong> Dramatic frame effect for awards and announcements</li>
+          <li>
+            <strong>SVG for plotter cut lines:</strong> Export directly as <strong>SVG</strong> when importing into
+            Cricut Design Space or Silhouette Studio so vector vertices stay razor-sharp at any scale.
+          </li>
+          <li>
+            <strong>PNG at 3000 px+ for Print Then Cut:</strong> If printing laminated stickers on inkjet sheets, set{' '}
+            <strong>Export &rarr; Resize</strong> to 3000 px and add a 6–8 px solid white offset border in Design so the
+            kiss-cut blade leaves a clean halo around every point.
+          </li>
         </ul>
 
-        <h2>Crop a Photo into a Star</h2>
+        <h2>Composition Tips for Portraits Inside Stars</h2>
         <p>
-          Go to the <a href="/editor">editor</a> and upload your image. Click Star in the Shapes panel. The 5-point star applies by default. Position your subject at the center of the star where the shape is widest. Use the scale slider to control how much of the image shows through the star points.
-        </p>
-        <p>
-          A gold or yellow border enhances the star aesthetic. Glow effects make the star pop against dark backgrounds. Export as PNG for transparent backgrounds or SVG for a vector star mask.
-        </p>
-
-        <h2>Creating Custom Award Badges & Gamification Medals</h2>
-        <p>
-          Star masks are standard in employee-of-the-month certificates, leaderboard badges, educational honor rolls,
-          and gamification reward graphics. For formal awards, an 8-point star or 16-point starburst delivers an authoritative,
-          medal-like silhouette.
-        </p>
-        <p>
-          To make award graphics look professional:
-        </p>
-        <ul>
-          <li><strong>Add a dual-tone border:</strong> Apply a 3 px gold stroke (<code>#d97706</code>) with an outer warm glow to mimic polished metal</li>
-          <li><strong>Center portrait focal points:</strong> Keep eyes slightly above the star's geometric centroid for natural visual balance</li>
-          <li><strong>Export high-resolution master files:</strong> Use 2000×2000 px resolution so the medal remains crisp when printed on parchment certificates</li>
-        </ul>
-
-        <h2>Cricut & Vinyl Sticker Cutting Specifications</h2>
-        <p>
-          If you are exporting star cutouts for DIY craft projects or vinyl plotting (such as Cricut Design Space or Silhouette Studio),
-          edge sharpness is critical. Rough raster pixels cause vinyl blade chatter and ragged cuts.
-        </p>
-        <p>
-          Always export as <strong>SVG vector</strong> or high-density <strong>PNG (at least 3000 px)</strong>. SVG preserves mathematical
-          vector paths that vinyl plotting software can interpret directly as cut lines, eliminating manual tracing steps and ensuring
-          smooth, tear-resistant corners on vinyl, sticker paper, and iron-on fabric transfers.
+          Deep indents between star arms can clip ears or chin edges on tight headshots. If a 4-point or 5-point mask
+          slices too close to your subject, zoom out slightly or switch to an 8-point star or 16-point starburst—those
+          denser vertices act almost like a serrated circle and preserve twice as much background breathing room.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -529,22 +584,6 @@ export const POSTS: BlogPost[] = [
             Crop Your Image to Star Now <ArrowRightIcon size={16} />
           </a>
         </p>
-
-        <h2>Star Crop Tips</h2>
-        <ul>
-          <li><strong>Center your subject</strong> — star points radiate outward from the middle</li>
-          <li><strong>Try different point counts</strong> — 4-point stars look cleaner, 12-point feels more decorative</li>
-          <li><strong>Gold borders</strong> complement the star shape naturally</li>
-          <li><strong>Use high contrast backgrounds</strong> to make the star shape more visible</li>
-        </ul>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/shapes/heart">Make Photo Heart Shaped Tool</a></li>
-          <li><a href="/shapes/hexagon">Hexagon Image Cropper Tool</a></li>
-          <li><a href="/shapes/star">Star Shape Image Editor</a> — all star variations</li>
-          <li><a href="/tools/crop-image-star-shape">Star Shape Crop Guide</a></li>
-        </ul>
       </>
     ),
   },
