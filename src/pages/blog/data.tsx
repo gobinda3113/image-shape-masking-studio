@@ -13,6 +13,103 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'make-die-cut-stickers-from-photos',
+    related: [{"label":"Cricut SVG Cut File Guide","url":"/tools/svg-cut-file-cricut"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online"},{"label":"Draw Sticker Outline","url":"/editor?shape=blob2&mode=polygon"}],
+    title: 'Make Die-Cut Sticker Graphics From Photos Free Online',
+    desc: 'Turn pet portraits, logos, and artwork into kiss-cut or die-cut stickers online. Trace outlines, add white offset borders, and export 300 DPI PNG or SVG.',
+    date: 'November 26, 2026',
+    readTime: '5 min read',
+    shapeId: 'blob2',
+    content: (
+      <>
+        <p>
+          Whether you are pressing vinyl pet stickers for friends, uploading custom emoji packs to Discord, or setting up
+          Print-Then-Cut sheets in Cricut Design Space, clean die-cut stickers share two details: a deliberate outer
+          silhouette and a crisp white halo that protects thin edges from tearing. With our{' '}
+          <a href="/editor?shape=blob2&mode=polygon">Polygon and Freehand sticker editor</a>, you can trace or mask a
+          photo, dial in a white sticker border, and export a 300 DPI transparent PNG or clean SVG cut file right in your
+          browser.
+        </p>
+
+        <h2>Die-Cut Sticker Size &amp; Export Reference</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sticker Format</th>
+                <th>Physical Size</th>
+                <th>300 DPI Export Pixels</th>
+                <th>Border Recommendation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Laptop / Bottle Decal</strong></td>
+                <td>3 &times; 3 in</td>
+                <td>900 &times; 900 px minimum (1500 px+ ideal)</td>
+                <td>6–10 px solid <code>#ffffff</code></td>
+              </tr>
+              <tr>
+                <td><strong>Planner / Kiss-Cut Sheet</strong></td>
+                <td>1.5 &times; 1.5 in</td>
+                <td>600–900 px PNG per sticker</td>
+                <td>4–6 px white + dark inner drop shadow</td>
+              </tr>
+              <tr>
+                <td><strong>Large Bumper or Magnet</strong></td>
+                <td>5 &times; 5 in</td>
+                <td>1500–2400 px transparent PNG or SVG</td>
+                <td>8–12 px high-contrast halo</td>
+              </tr>
+              <tr>
+                <td><strong>Slack / Discord Sticker Pack</strong></td>
+                <td>320 &times; 320 px</td>
+                <td>320 px transparent PNG or WebP</td>
+                <td>3–4 px bright border for dark mode</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Create Custom Die-Cut Stickers in Four Steps</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor?shape=blob2&mode=polygon">shape editor</a> and upload a sharp portrait, pet shot,
+            or logo up to 25 MB.
+          </li>
+          <li>
+            Select <strong>Freehand</strong> to trace loosely around pets or people with automatic path smoothing, click{' '}
+            <strong>Polygon</strong> for crisp straight badge cuts, or pick a ready Blob, Heart, Starburst, or Cloud
+            preset.
+          </li>
+          <li>
+            Switch to the <strong>Design</strong> tab, leave the canvas background <strong>Transparent</strong>, and push{' '}
+            <strong>Border Width</strong> up between <strong>6 px and 12 px</strong> using pure white (<code>#ffffff</code>)
+            for that classic printed vinyl sticker outline.
+          </li>
+          <li>
+            Under <strong>Export &rarr; Resize</strong>, set your width to at least <strong>1500–3000 px</strong> so
+            inkjet printing and Cricut Print-Then-Cut blades trace smooth, stair-step-free curves—or choose{' '}
+            <strong>SVG</strong> when plotting single-color vinyl paths directly.
+          </li>
+        </ol>
+
+        <h2>Why White Offset Borders Prevent Vinyl Peeling</h2>
+        <p>
+          Sharp concave corners—like fur ears or narrow fingertips—catch quickly on phone cases and water bottles. Adding
+          a generous white stroke inside <strong>Design</strong> thickens weak bridges, hides tiny framing tolerance
+          during cutting, and makes your photo readable over both dark slate laptops and clear bottles.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=blob2&mode=polygon" className="btn btn-dark">
+            Design a Sticker Cutout Now <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'organic-blob-and-leaf-photo-frames',
     related: [{"label":"Open Leaf Mask Editor","url":"/editor?shape=leaf"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online"},{"label":"All Shape Presets","url":"/shapes"}],
     title: 'Organic Blob, Leaf & Droplet Photo Frames for Wellness',
