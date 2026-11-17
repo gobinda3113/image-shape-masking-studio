@@ -13,6 +13,94 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'put-photo-in-speech-bubble-or-cloud-shape',
+    related: [{"label":"Try Cloud Shape Editor","url":"/editor?shape=cloud"},{"label":"Try Speech Bubble Mask","url":"/editor?shape=speech"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image"}],
+    title: 'Put a Photo in a Speech Bubble or Cloud Shape Online',
+    desc: 'Mask photos into a speech bubble or soft cloud shape free online for comics, classroom printables, and video thumbnails as transparent PNG or SVG.',
+    date: 'November 22, 2026',
+    readTime: '5 min read',
+    shapeId: 'cloud',
+    content: (
+      <>
+        <p>
+          Speech bubbles and fluffy clouds turn flat photo inserts into storytelling props—whether a teacher is building
+          bulletin-board dream clouds, a YouTuber is framing reaction pop-ups, or a designer is layering memory
+          sequences inside comic panels. Inside our <a href="/editor?shape=cloud">browser shape editor</a>, both{' '}
+          <strong>Cloud</strong> and <strong>Speech Bubble</strong> come built in with instant border strokes and
+          transparent PNG export.
+        </p>
+
+        <h2>Cloud vs. Speech Bubble: Framing Differences</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Shape Option</th>
+                <th>Best Visual Zone</th>
+                <th>Strongest Border Style</th>
+                <th>Common Uses</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Speech Bubble</strong> (<code>?shape=speech</code>)</td>
+                <td>Upper oval (~80% above pointer tail)</td>
+                <td>3–4 px dark ink or crisp white stroke</td>
+                <td>Reaction thumbnails, testimonial quotes, comic dialogue</td>
+              </tr>
+              <tr>
+                <td><strong>Fluffy Cloud</strong> (<code>?shape=cloud</code>)</td>
+                <td>Center horizontal band between lobes</td>
+                <td>4–6 px white sticker edge + soft drop shadow</td>
+                <td>Daydream collages, baby showers, weather &amp; classroom boards</td>
+              </tr>
+              <tr>
+                <td><strong>Droplet / Bean Variants</strong></td>
+                <td>Lower rounded belly</td>
+                <td>2 px pastel outline</td>
+                <td>Soft editorial callouts and organic accents</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Frame a Photo Without Clipping Faces in the Tail</h2>
+        <ol>
+          <li>
+            Launch the <a href="/editor?shape=speech">Speech Bubble preset</a> (or{' '}
+            <a href="/editor?shape=cloud">Cloud preset</a>) and upload any JPG, PNG, WebP, or GIF file up to 25 MB.
+          </li>
+          <li>
+            Keep critical details—eyes, logos, or central products—in the upper oval body of the speech bubble so the
+            bottom pointer tail only captures neutral background, sky, or shoulders.
+          </li>
+          <li>
+            On Cloud cutouts, zoom out slightly (~10–15%) so curved scalloped edges frame the background comfortably
+            instead of nibbling across ears or hair edges.
+          </li>
+          <li>
+            Open <strong>Design</strong> to add a comic-style 3 px outline or soft outer shadow, then export as a{' '}
+            <strong>transparent PNG</strong> so the cutout layers cleanly over slides, comic frames, or video timelines.
+          </li>
+        </ol>
+
+        <h2>Layering Tips for YouTube Thumbnails &amp; Scrapbooks</h2>
+        <p>
+          A white 5 px border paired with a subtle 12 px drop shadow gives speech-bubble reaction clips clear separation
+          against busy gameplay screenshots. For printable baby shower wishes or classroom &ldquo;future dream&rdquo;
+          walls, batch-crop five student photos into identical Cloud masks and export them together in one ZIP for fast
+          printing on matte sticker or cardstock sheets.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=cloud" className="btn btn-dark">
+            Mask a Cloud or Speech Bubble Now <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'css-clip-path-vs-svg-mask-images',
     related: [{"label":"Export Image as SVG Online","url":"/tools/export-image-svg-online"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web',

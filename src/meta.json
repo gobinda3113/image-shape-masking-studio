@@ -318,5 +318,9 @@
   "/blog/css-clip-path-vs-svg-mask-images": {
     "title": "CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web",
     "desc": "Compare CSS clip-path, inline SVG masks, and pre-cropped transparent PNG or WebP assets for browser support, borders, drop shadows, and fast page load."
+  },
+  "/blog/put-photo-in-speech-bubble-or-cloud-shape": {
+    "title": "Put a Photo in a Speech Bubble or Cloud Shape Online",
+    "desc": "Mask photos into a speech bubble or soft cloud shape free online for comics, classroom printables, and video thumbnails as transparent PNG or SVG."
   }
 }
