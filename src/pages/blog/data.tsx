@@ -13,6 +13,107 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'css-clip-path-vs-svg-mask-images',
+    related: [{"label":"Export Image as SVG Online","url":"/tools/export-image-svg-online"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo"},{"label":"Open Shape Editor","url":"/editor"}],
+    title: 'CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web',
+    desc: 'Compare CSS clip-path, inline SVG masks, and pre-cropped transparent PNG or WebP assets for browser support, borders, drop shadows, and fast page load.',
+    date: 'November 21, 2026',
+    readTime: '5 min read',
+    shapeId: 'pentagon',
+    content: (
+      <>
+        <p>
+          Front-end developers have three clean ways to render non-rectangular photos on a webpage: apply CSS{' '}
+          <code>clip-path</code> directly to an HTML image, wrap it inside an SVG <code>&lt;clipPath&gt;</code> or{' '}
+          <code>&lt;mask&gt;</code>, or export a pre-cropped transparent PNG/WebP asset. Picking the wrong method
+          usually shows up later as clipped drop shadows, blurry mobile edges, or bloated hero downloads.
+        </p>
+
+        <h2>Technical Comparison for Production Websites</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>CSS clip-path</th>
+                <th>SVG &lt;clipPath&gt; / SVG File</th>
+                <th>Pre-Cropped WebP / PNG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Complex Curves &amp; Hearts</strong></td>
+                <td>Tricky with raw percentages; easy with <code>path()</code></td>
+                <td>Exact Bezier vector math at any viewport width</td>
+                <td>Pixel-baked smooth anti-aliasing</td>
+              </tr>
+              <tr>
+                <td><strong>Outer Box Shadows &amp; Borders</strong></td>
+                <td><code>box-shadow</code> gets clipped away unless wrapped</td>
+                <td>Requires <code>filter: drop-shadow()</code> on parent</td>
+                <td>Border &amp; shadow baked in cleanly with zero CSS hacks</td>
+              </tr>
+              <tr>
+                <td><strong>Responsive Aspect Scaling</strong></td>
+                <td>Fluid percentages with CSS variables</td>
+                <td>Needs matching <code>viewBox</code> coordinates</td>
+                <td>Native responsive image scaling &amp; <code>srcset</code></td>
+              </tr>
+              <tr>
+                <td><strong>CMS, Email &amp; RSS Support</strong></td>
+                <td>Stripped by email clients &amp; feeds</td>
+                <td>Blocked by several email clients</td>
+                <td>Works everywhere including Gmail &amp; newsletters</td>
+              </tr>
+              <tr>
+                <td><strong>Transfer File Size</strong></td>
+                <td>Original image weight only</td>
+                <td>Depends on embedded raster asset</td>
+                <td>Compact WebP with alpha transparency</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Why CSS clip-path Clips Your Borders and Shadows</h2>
+        <p>
+          The number-one CSS surprise happens when developers add <code>clip-path: polygon(...)</code> and{' '}
+          <code>box-shadow</code> on the same <code>&lt;img&gt;</code> tag: CSS clips the painted box shadow right
+          along with the corners. To restore an outer shadow around a star or hexagon, you have to wrap the element in
+          a parent container running <code>filter: drop-shadow(...)</code>—and clean colored borders still require
+          layering a second matching element behind it.
+        </p>
+
+        <h2>When Inline SVG Clip Paths Win</h2>
+        <p>
+          If you are building custom interactive cards or animated reveal transitions where the mask path scales
+          independently of the image inside, SVG vectors win cleanly. Using our{' '}
+          <a href="/tools/export-image-svg-online">SVG shape exporter</a>, you can extract a standalone SVG containing
+          your framed image and clean <code>&lt;clipPath&gt;</code> vector coordinates ready to drop straight into JSX,
+          HTML, or Figma.
+        </p>
+
+        <h2>When Pre-Cropped WebP or PNG Wins</h2>
+        <ul>
+          <li>
+            <strong>HTML emails &amp; newsletters:</strong> Email clients aggressively strip CSS <code>clip-path</code>{' '}
+            and block inline SVG, making transparent PNGs the only dependable way to ship non-rectangular cutouts.
+          </li>
+          <li>
+            <strong>CMS avatars &amp; guest author bios:</strong> Shipping pre-cropped transparent WebP badges guarantees
+            uniform borders and drop shadows across blog archives, Open Graph cards, and third-party embeds.
+          </li>
+        </ul>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Export SVG or Alpha WebP Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'crop-photo-into-shape-iphone-android',
     related: [{"label":"Heart Shape Cropper","url":"/shapes/heart"},{"label":"All Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms"},{"label":"Open Mobile Editor","url":"/editor"}],
     title: 'How to Crop Photos Into Shapes on iPhone and Android',

@@ -682,6 +682,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://changeimageshape.com/blog/css-clip-path-vs-svg-mask-images/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://changeimageshape.com/og-image.webp</image:loc>
+      <image:title>CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://changeimageshape.com/learn/getting-started/</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>weekly</changefreq>

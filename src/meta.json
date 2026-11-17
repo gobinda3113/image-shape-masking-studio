@@ -314,5 +314,9 @@
   "/blog/crop-photo-into-shape-iphone-android": {
     "title": "How to Crop Photos Into Shapes on iPhone and Android",
     "desc": "Compare built-in iOS Photos and Android cropping with mobile browser shape masking. Cut transparent circles, hearts, and stars with zero app installs."
+  },
+  "/blog/css-clip-path-vs-svg-mask-images": {
+    "title": "CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web",
+    "desc": "Compare CSS clip-path, inline SVG masks, and pre-cropped transparent PNG or WebP assets for browser support, borders, drop shadows, and fast page load."
   }
 }
