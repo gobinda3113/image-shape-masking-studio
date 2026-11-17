@@ -166,17 +166,44 @@
     <!-- Google tag (gtag.js) - deferred until user interaction -->
 <script>
   (function() {
+    var loaded = false;
     function load() {
+      if (loaded) return;
+      loaded = true;
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZJ8DX0S51E';
       document.head.appendChild(s);
     }
+    var lastPath = window.location.pathname + window.location.search;
     gtag('js', new Date());
-    gtag('config', 'G-ZJ8DX0S51E', { send_page_view: false });
-    document.addEventListener('scroll', load, { once: true });
-    document.addEventListener('touchstart', load, { once: true });
-    document.addEventListener('click', load, { once: true });
+    gtag('config', 'G-ZJ8DX0S51E', {
+      page_location: window.location.href,
+      page_path: lastPath,
+      page_title: document.title
+    });
+    function trackSpaNavigation() {
+      setTimeout(function() {
+        var nextPath = window.location.pathname + window.location.search;
+        if (nextPath === lastPath) return;
+        lastPath = nextPath;
+        gtag('event', 'page_view', {
+          page_location: window.location.href,
+          page_path: nextPath,
+          page_title: document.title
+        });
+      }, 0);
+    }
+    var origPush = history.pushState;
+    history.pushState = function() {
+      var res = origPush.apply(this, arguments);
+      trackSpaNavigation();
+      return res;
+    };
+    window.addEventListener('popstate', trackSpaNavigation);
+    ['scroll', 'touchstart', 'click', 'keydown'].forEach(function(evt) {
+      document.addEventListener(evt, load, { once: true, passive: true });
+    });
   })();
 </script>
 
