@@ -13,6 +13,94 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'crop-image-into-pill-and-ring-frames',
+    related: [{"label":"Try Pill Shape Mask","url":"/editor?shape=pill"},{"label":"Try Ring Frame Mask","url":"/editor?shape=ring"},{"label":"Rounded Square Guide","url":"/shapes/rounded-square"}],
+    title: 'Pill & Ring Image Frames: Modern UI Cutouts Without CSS',
+    desc: 'Create capsule pill thumbnails and circular ring photo frames online free. Export transparent PNG, WebP, or vector SVG for SaaS cards and avatars.',
+    date: 'November 24, 2026',
+    readTime: '5 min read',
+    shapeId: 'pill',
+    content: (
+      <>
+        <p>
+          Full-radius capsule pills and open center rings show up everywhere in modern SaaS hero sections, mobile onboarding
+          sliders, and podcast cover accents. Pills keep horizontal or tall vertical motion inside UI grids without harsh
+          90-degree corners, while rings punch a crisp cutout hole through an image—a look that takes multiple nested
+          masks in CSS or Figma. Our browser editor includes both <a href="/editor?shape=pill">Pill</a> and{' '}
+          <a href="/editor?shape=ring">Ring</a> presets with one-click transparent download.
+        </p>
+
+        <h2>Choosing Between Pill Capsules and Open Ring Frames</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Frame Mask</th>
+                <th>Geometry</th>
+                <th>Ideal Photography Style</th>
+                <th>Common Placement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pill / Capsule</strong> (<code>?shape=pill</code>)</td>
+                <td>Rectangle with full semi-circular ends</td>
+                <td>Horizons, wristwatches, editorial fashion, laptops</td>
+                <td>Hero bento grids, button-inline photos, newsletter banners</td>
+              </tr>
+              <tr>
+                <td><strong>Ring Donut</strong> (<code>?shape=ring</code>)</td>
+                <td>Hollow circle with transparent center aperture</td>
+                <td>Vibrant gradients, textured skies, vinyl labels, food rims</td>
+                <td>Podcast discs, overlapping hero badges, rotating UI spinners</td>
+              </tr>
+              <tr>
+                <td><strong>Rounded Rect</strong> (<code>?shape=rounded-rect</code>)</td>
+                <td>Subtle soft corner curve</td>
+                <td>Product screenshots and interface cards</td>
+                <td>Case study mockups and portfolio galleries</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Frame Pill &amp; Ring Cutouts Cleanly</h2>
+        <ol>
+          <li>
+            Pick <a href="/editor?shape=pill">Pill</a> for sleek horizontal/capsule crops or{' '}
+            <a href="/editor?shape=ring">Ring</a> for circular aperture cutouts.
+          </li>
+          <li>
+            Inside a Pill crop, keep key subjects centered along the horizontal midline so the left and right semi-circle
+            caps frame clean background tones.
+          </li>
+          <li>
+            Inside a Ring crop, notice that the center core stays completely transparent—position colorful textures,
+            sunbursts, or typography-free patterns around the outer donut band rather than placing faces dead center.
+          </li>
+          <li>
+            Add a thin 2–3 px outline under <strong>Design</strong> if layering over bright white UI surfaces, then download
+            transparent <strong>PNG</strong>, lightweight <strong>WebP</strong>, or clean <strong>SVG</strong>.
+          </li>
+        </ol>
+
+        <h2>Stacking Pill &amp; Ring Graphics in Marketing Decks</h2>
+        <p>
+          Try placing an ordinary headshot or square product photo in a layer underneath an exported{' '}
+          <strong>Ring</strong> frame inside Keynote, Figma, or PowerPoint—rotating only the textured outer ring creates
+          an eye-catching editorial frame without cutting extra layers by hand. Because exports preserve clean alpha
+          transparency up to 4000 px, capsule pills and open rings look tack-sharp on retina displays.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=pill" className="btn btn-dark">
+            Try Pill &amp; Ring Frames Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'crop-image-into-shield-badge-crest',
     related: [{"label":"Open Shield Mask Editor","url":"/editor?shape=shield"},{"label":"Discord Avatar Sizes","url":"/tools/discord-avatar-size"},{"label":"Make Logo Circle Online","url":"/tools/make-logo-circle"}],
     title: 'Crop an Image Into a Shield or Crest Badge Online Free',
