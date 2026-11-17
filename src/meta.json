@@ -346,5 +346,9 @@
   "/blog/3x4-and-passport-photo-crop-dimensions": {
     "title": "3x4, 2x2 & Passport Photo Crop Dimensions in Pixels",
     "desc": "Convert 2x2 inch, 3x4 vertical, and 35x45 mm passport or visa photo ratios into exact 300 DPI pixels. Crop and resize IDs privately in your browser."
+  },
+  "/blog/batch-crop-multiple-images-into-shapes": {
+    "title": "How to Batch Crop Multiple Images Into Shapes & Export ZIP",
+    "desc": "Mask up to 5 team headshots, Etsy product tiles, or sticker photos at once with matching borders and download one zipped bundle privately in your browser."
   }
 }

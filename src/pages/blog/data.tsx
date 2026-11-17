@@ -13,6 +13,101 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'batch-crop-multiple-images-into-shapes',
+    related: [{"label":"Batch Export ZIP Tutorial","url":"/learn/batch-export-zip"},{"label":"Multi-Image Workflow","url":"/learn/multi-image-workflow"},{"label":"Open Batch Shape Editor","url":"/editor"}],
+    title: 'How to Batch Crop Multiple Images Into Shapes & Export ZIP',
+    desc: 'Mask up to 5 team headshots, Etsy product tiles, or sticker photos at once with matching borders and download one zipped bundle privately in your browser.',
+    date: 'November 29, 2026',
+    readTime: '5 min read',
+    shapeId: 'hexagon',
+    content: (
+      <>
+        <p>
+          Formatting a five-person leadership row, a four-item Etsy charm pack, or a trio of client testimonial badges
+          one download at a time eats up design hours fast—especially when zoom levels drift slightly between exports.
+          Inside the <a href="/editor">Change Image Shape workspace</a>, you can queue up to five photos inside one
+          filmstrip, keep identical borders and export resolution across all slots, and pack every cutout into a single
+          ZIP download generated straight in browser memory.
+        </p>
+
+        <h2>Batch Masking Workflow Comparison</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Project Batch</th>
+                <th>Recommended Mask</th>
+                <th>Consistent Setting</th>
+                <th>ZIP Output Choice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Team Page Avatars (5 bios)</strong></td>
+                <td>Circle or Squircle</td>
+                <td>2 px light slate border + centered eyes</td>
+                <td>800&times;800 px transparent PNG or WebP</td>
+              </tr>
+              <tr>
+                <td><strong>Etsy Craft / Magnet Set</strong></td>
+                <td>Hexagon, Heart, or Diamond</td>
+                <td>6 px crisp white sticker edge</td>
+                <td>2000 px transparent PNG bundle</td>
+              </tr>
+              <tr>
+                <td><strong>Feature Section Icons</strong></td>
+                <td>Rounded Square or Pill</td>
+                <td>Matching outer drop shadow</td>
+                <td>WebP with alpha transparency</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Sticker Sheet Prep</strong></td>
+                <td>Mixed Freehand &amp; Starbursts</td>
+                <td>Uniform border width (4 px)</td>
+                <td>High-res PNG or SVG paths</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Crop Five Images and Download One ZIP</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor">browser editor</a> and select up to five images together from your folder—each
+            photo populates a clickable thumbnail slot in the bottom filmstrip.
+          </li>
+          <li>
+            Adjust each slot independently: swap shapes per photo or keep the exact same Hexagon, Circle, or Squircle
+            mask across the full row while nudging pan and zoom per portrait so faces occupy the same visual scale.
+          </li>
+          <li>
+            Match stroke thickness, border hex color, shadows, and color preset filters under <strong>Design</strong>{' '}
+            and <strong>Adjust</strong> so mismatched smartphone lighting still looks curated side by side.
+          </li>
+          <li>
+            Open the <strong>Export</strong> panel, choose PNG, WebP, JPEG, or SVG plus your target pixel width, and
+            click <strong>Download All (ZIP)</strong>—browser JSZip packages all masked assets immediately with zero
+            cloud uploads.
+          </li>
+        </ol>
+
+        <h2>Why Independent Per-Slot Panning Beats Dumb Bulk Croppers</h2>
+        <p>
+          Automated command-line scripts always crop dead center. When portrait subjects lean left or stand taller in
+          one photo than another, blind center crops clip foreheads off half your team page. Keeping five slots side by
+          side lets you combine uniform geometric dimensions with quick two-second framing checks per face—giving both
+          batch speed and studio polish before one-click ZIP packaging.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Batch Crop &amp; Export ZIP Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: '3x4-and-passport-photo-crop-dimensions',
     related: [{"label":"Vertical Rectangle Crop","url":"/shapes/vertical-rectangle"},{"label":"Resize Image Tool","url":"/tools/resize"},{"label":"Compress to 50KB Guide","url":"/blog/compress-image-to-50kb"}],
     title: '3x4, 2x2 & Passport Photo Crop Dimensions in Pixels',
