@@ -342,5 +342,9 @@
   "/blog/png-vs-webp-vs-svg-for-shape-cutouts": {
     "title": "PNG vs WebP vs SVG: Best Format for Shape-Cropped Images",
     "desc": "Compare PNG, WebP, JPEG, and SVG for transparent shape cutouts. Pick the right export format for websites, Cricut cuts, print sheets, and email."
+  },
+  "/blog/3x4-and-passport-photo-crop-dimensions": {
+    "title": "3x4, 2x2 & Passport Photo Crop Dimensions in Pixels",
+    "desc": "Convert 2x2 inch, 3x4 vertical, and 35x45 mm passport or visa photo ratios into exact 300 DPI pixels. Crop and resize IDs privately in your browser."
   }
 }

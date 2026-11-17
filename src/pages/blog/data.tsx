@@ -13,6 +13,101 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: '3x4-and-passport-photo-crop-dimensions',
+    related: [{"label":"Vertical Rectangle Crop","url":"/shapes/vertical-rectangle"},{"label":"Resize Image Tool","url":"/tools/resize"},{"label":"Compress to 50KB Guide","url":"/blog/compress-image-to-50kb"}],
+    title: '3x4, 2x2 & Passport Photo Crop Dimensions in Pixels',
+    desc: 'Convert 2x2 inch, 3x4 vertical, and 35x45 mm passport or visa photo ratios into exact 300 DPI pixels. Crop and resize IDs privately in your browser.',
+    date: 'November 28, 2026',
+    readTime: '5 min read',
+    shapeId: 'vertical-rectangle',
+    content: (
+      <>
+        <p>
+          Passport renewals, visa portals, and exam registrations list print sizes in inches or millimeters (<code>2&times;2 inches</code>,
+          <code>35&times;45 mm</code>, <code>3:4 ratio</code>), leaving you to translate those physical specs into crisp pixel dimensions—while
+          often capping final upload size at 50 KB to 240 KB. Because government ID photos contain sensitive personal
+          data, keeping the entire crop inside your browser avoids handing raw documents over to unknown web servers.
+        </p>
+
+        <h2>Passport &amp; Vertical Portrait Conversion Table (300 DPI)</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document Standard</th>
+                <th>Physical Print Size</th>
+                <th>Aspect Ratio</th>
+                <th>300 DPI Digital Pixels</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>US Passport &amp; Visa</strong></td>
+                <td>2 &times; 2 in (51 &times; 51 mm)</td>
+                <td>1:1 Square</td>
+                <td>600 &times; 600 px (up to 1200 &times; 1200 px)</td>
+              </tr>
+              <tr>
+                <td><strong>UK, EU, Schengen &amp; Australia</strong></td>
+                <td>35 &times; 45 mm</td>
+                <td>7:9 Vertical</td>
+                <td>413 &times; 531 px (or 826 &times; 1062 px at 600 DPI)</td>
+              </tr>
+              <tr>
+                <td><strong>3:4 Resume &amp; ID Portrait</strong></td>
+                <td>3 &times; 4 cm / 3:4 Ratio</td>
+                <td>3:4 Vertical</td>
+                <td>600 &times; 800 px or 900 &times; 1200 px</td>
+              </tr>
+              <tr>
+                <td><strong>Canadian Passport</strong></td>
+                <td>50 &times; 70 mm</td>
+                <td>5:7 Vertical</td>
+                <td>591 &times; 827 px (at 300 DPI)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Crop and Size ID Portraits Privately</h2>
+        <ol>
+          <li>
+            Choose a framing mask matching your requirement: open the{' '}
+            <a href="/shapes/square">Square editor</a> for 2&times;2 US visas or the{' '}
+            <a href="/shapes/vertical-rectangle">Vertical Rectangle editor</a> for 3:4 portrait layouts.
+          </li>
+          <li>
+            Under <strong>Design</strong>, switch the background fill to pure solid white (<code>#ffffff</code>) so
+            exported JPEG corners stay solid rather than transparent, keeping eyes within the upper 55–69% zone per
+            standard passport rules.
+          </li>
+          <li>
+            For exact millimeter/pixel ratios like 413&times;531 px or 600&times;600 px, finalize dimensions inside our{' '}
+            <a href="/tools/resize">pixel resizer</a> and export as clean <strong>JPEG</strong>.
+          </li>
+          <li>
+            If the upload portal rejects files over 50 KB or 240 KB, drop the JPEG into the{' '}
+            <a href="/tools/compress">local browser compressor</a> and nudge Quality down until the size readout sits
+            safely under the limit.
+          </li>
+        </ol>
+
+        <h2>Important ID Portal Check Before Uploading</h2>
+        <p>
+          Never apply decorative glow, heavy vintage filters, or rounded corners to official passport submissions—portals
+          validate neutral background flatness and biometric spacing automatically. Save creative filters and curved
+          frames strictly for LinkedIn, resumes, and portfolio cards.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/shapes/vertical-rectangle" className="btn btn-dark">
+            Crop Vertical Portrait Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'png-vs-webp-vs-svg-for-shape-cutouts',
     related: [{"label":"Export & Quality Guide","url":"/learn/export-quality"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online"},{"label":"Compress Image Online","url":"/tools/compress"}],
     title: 'PNG vs WebP vs SVG: Best Format for Shape-Cropped Images',
