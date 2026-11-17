@@ -257,7 +257,7 @@
   },
   "/tools/crop-irregular-shape": {
     "title": "Crop Irregular Shape Online Free — Custom SVG Mask",
-    "desc": "Crop any photo into an irregular shape online free. Use custom SVG masks to cut images into any outline — blobs, silhouettes, or your own path."
+    "desc": "Crop any photo into an irregular shape online free. Draw freehand or polygon outlines, generate organic blobs, or paste custom SVG masks."
   },
   "/tools/crop-photo-into-circle": {
     "title": "Crop Photo into Circle — Free Circle Crop Image Online",
@@ -306,5 +306,9 @@
   "/learn/batch-export-zip": {
     "title": "Batch Export Images with ZIP — Free Packaging Tutorial",
     "desc": "Process and download all your masked images at once in a single ZIP archive. Perfect for social media asset packs, sticker sets, and batch workflows."
+  },
+  "/blog/crop-irregular-shape-online": {
+    "title": "Crop Irregular Shape Online — Freehand & Custom SVG",
+    "desc": "Cut photos into any irregular shape in your browser. Draw freehand or polygon outlines, adjust organic blobs, or upload a custom SVG mask with zero uploads."
   }
 }

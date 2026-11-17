@@ -15,6 +15,7 @@ export interface UseCasePage {
   h1: string;
   desc: string;
   shape: string;       // shape id to pre-load in editor
+  editorMode?: 'polygon' | 'freehand' | 'svg';
   bg?: string;         // bg type: transparent | solid | gradient
   color?: string;
   eyebrow?: string;
@@ -806,19 +807,20 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-irregular-shape',
-    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
+    related: [{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo"},{"label":"How to Crop Irregular Shapes","url":"/blog/crop-irregular-shape-online"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'Crop Irregular Shape Online Free — Custom SVG Mask',
     h1: 'Crop Irregular Shape Online Free',
-    desc: 'Crop any photo into an irregular shape online free. Use custom SVG masks to cut images into any outline — blobs, silhouettes, or your own path.',
-    shape: 'circle',
+    desc: 'Crop any photo into an irregular shape online free. Draw freehand or polygon outlines, generate organic blobs, or paste custom SVG masks.',
+    shape: 'blob1',
+    editorMode: 'polygon',
     bg: 'transparent',
     eyebrow: 'Custom Shape · Free Tool',
-    intro: 'Need to crop an image into an irregular shape that doesn\'t fit a standard circle or polygon? Upload your photo, paste any SVG path as a custom mask, and export the result as a transparent PNG. All in your browser, no uploads.',
+    intro: 'Need to crop an image into an irregular shape that doesn\'t fit a standard circle or polygon? Draw a freehand lasso or click-and-drag polygon outline directly on your photo, upload or paste any SVG mask, or generate organic blobs — all in your browser.',
     steps: [
       'Upload your photo — JPG, PNG, or WebP supported.',
-      'Pick a preset irregular shape from the Organic category, or paste your own SVG path into the Custom Shape field.',
-      'Position and scale the image inside the mask.',
-      'Export as PNG with a transparent background, or SVG to keep the mask as a vector clip path.',
+      'Choose Polygon or Freehand under Draw Irregular Shape to trace your own outline, pick an Organic blob preset, or upload/paste a custom SVG under Custom SVG Mask.',
+      'Drag points to refine corners (in Polygon mode), then position and scale the photo inside the mask.',
+      'Export as PNG or WebP with a transparent background, or SVG to keep the mask as a vector clip path.',
     ],
     useCases: [
       'Custom-shaped profile pictures and avatars',
@@ -829,12 +831,12 @@ export const USE_CASE_PAGES: UseCasePage[] = [
       'Branded social media graphics with unique silhouettes',
       'Creative website image masking for hero sections',
     ],
-    tips: 'The Random Shape button in the editor generates unique organic blobs from a seed — click it until you find one you like, or fine-tune by copy-pasting your own SVG path. For clean edges on irregular shapes, export at high resolution (2000+ px) and let the browser\'s anti-aliasing smooth the mask boundary.',
+    tips: 'Use Polygon mode when you want crisp corners you can drag into place, or Freehand mode to trace curves around a subject in one stroke. You can also adjust the Complexity slider and click Random Shape for instant organic blobs, or drop any .svg file into Custom SVG Mask. Export at high resolution (2000+ px) for smooth anti-aliased edges.',
     faq: [
-      { q: 'How do I crop an image into an irregular shape?', a: 'Upload your image, select an organic blob shape from the Organic category, or paste a custom SVG path. Adjust position and export as transparent PNG.' },
-      { q: 'What SVG paths can I use as custom masks?', a: 'Any valid SVG path element works. Use paths from design tools like Figma or Illustrator, or generate them with online SVG path tools.' },
-      { q: 'Will the irregular shape have a transparent background?', a: 'Yes — set Background to Transparent in the Design tab, then export as PNG or WebP. The area outside your custom shape will be fully transparent.' },
-      { q: 'Can I use a blob generator for random shapes?', a: 'Yes — the editor includes a Random Shape button that generates unique organic blobs. Each click produces a new shape from a deterministic seed.' },
+      { q: 'How do I crop an image into an irregular shape?', a: 'Upload your image, choose Polygon or Freehand under Draw Irregular Shape to trace your own outline, pick an Organic blob, or paste/upload a custom SVG mask. Then export as transparent PNG, WebP, or SVG.' },
+      { q: 'Can I draw my own freehand or polygon crop outline?', a: 'Yes — Polygon mode lets you click to place corners and drag points to adjust them, while Freehand mode lets you draw any continuous outline directly over your photo.' },
+      { q: 'What SVG paths can I use as custom masks?', a: 'Upload any .svg file or paste full <svg> markup or a raw path "d" string into Custom SVG Mask. The editor automatically scales the viewBox to fit your canvas.' },
+      { q: 'Will the irregular shape have a transparent background?', a: 'Yes — set Background to Transparent in the Design tab, then export as PNG, WebP, or SVG. Everything outside your custom shape stays fully transparent.' },
     ],
     cta: 'Crop to Irregular Shape',
   },

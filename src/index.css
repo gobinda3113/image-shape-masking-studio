@@ -976,13 +976,63 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 .preview-tile .meta { display: flex; justify-content: space-between; width: 100%; font-size: 13px; color: var(--color-text-muted); }
 .preview-tile .meta strong { color: var(--color-text); font-variant-numeric: tabular-nums; font-size: 14px; }
 
-/* SVG dropzone */
+/* SVG dropzone & Irregular Draw Controls */
 .svg-dropzone {
   border: 2px dashed var(--color-border-strong); border-radius: 10px;
-  padding: 16px; text-align: center; font-size: 12px; color: var(--color-text-muted);
+  padding: 12px; text-align: center; font-size: 12px; color: var(--color-text-muted);
   cursor: pointer; transition: all 160ms;
 }
 .svg-dropzone:hover, .svg-dropzone.dragover { border-color: var(--color-accent); color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 5%, transparent); }
+.custom-svg-textarea {
+  margin-top: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+  min-height: 68px;
+}
+.draw-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.draw-mode-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+.draw-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.draw-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  z-index: 6;
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+}
+.draw-toolbar-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  padding: 0 4px;
+}
 
 /* Mobile editor */
 @media (max-width: 1024px) {
@@ -1120,6 +1170,12 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
   max-width: 100%;
   padding-top: 4px;
   padding-bottom: 4px;
+}
+.mobile-drawer-canvas-section .draw-toolbar {
+  position: static;
+  transform: none;
+  margin: 4px auto;
+  width: fit-content;
 }
 .mobile-drawer-panels-section {
   flex: 1;

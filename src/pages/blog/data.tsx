@@ -13,6 +13,82 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'crop-irregular-shape-online',
+    related: [{"label":"Crop Irregular Shape Tool","url":"/tools/crop-irregular-shape"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo"},{"label":"Geometric Shape Ideas","url":"/blog/geometric-shapes"},{"label":"Open Shape Editor","url":"/editor?shape=blob1&mode=polygon"}],
+    title: 'Crop Irregular Shape Online — Freehand & Custom SVG',
+    desc: 'Cut photos into any irregular shape in your browser. Draw freehand or polygon outlines, adjust organic blobs, or upload a custom SVG mask with zero uploads.',
+    date: 'November 16, 2026',
+    readTime: '3 min read',
+    shapeId: 'blob1',
+    content: (
+      <>
+        <p>
+          Circles and squares cover profile photos, but stickers, product cutouts, and collage graphics often need an
+          outline that follows your subject instead of a fixed template. With our{' '}
+          <a href="/tools/crop-irregular-shape">irregular shape cropper</a>, you can crop an irregular shape online
+          directly in your browser with no file uploads and no watermark.
+        </p>
+
+        <h2>Pick the right irregular mask method</h2>
+        <ul>
+          <li>
+            <strong>Polygon (click &amp; drag corners):</strong> Best for straight edges, buildings, paper cutouts, or
+            angular stickers. Click to drop points, drag any dot to adjust a corner, and click the orange starting dot
+            or press Enter to apply.
+          </li>
+          <li>
+            <strong>Freehand (single-stroke lasso):</strong> Best for curved, organic cutouts around people, hair, or
+            splashes. Press and drag to trace an outline; the path smooths automatically when you release.
+          </li>
+          <li>
+            <strong>Random Shape &amp; Organic presets:</strong> Pick one of eight Organic presets or dial the{' '}
+            <strong>Complexity</strong> slider (4–14) and click <strong>Random Shape</strong> to generate fluid blobs.
+          </li>
+          <li>
+            <strong>Custom SVG Mask:</strong> Best when you already have vector artwork from Figma or Illustrator.
+            Drop any <code>.svg</code> file or paste <code>&lt;svg&gt;</code> markup or a raw path <code>d</code>{' '}
+            string — the editor scales its <code>viewBox</code> automatically.
+          </li>
+        </ul>
+
+        <h2>How to crop an irregular outline in four steps</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor?shape=blob1&mode=polygon">image shape editor</a> and upload a JPG, PNG, WebP, or
+            GIF image (up to 25 MB).
+          </li>
+          <li>
+            In the left panel, trace your outline with <strong>Polygon</strong> or <strong>Freehand</strong>, generate
+            a blob, or load a file under <strong>Custom SVG Mask</strong>.
+          </li>
+          <li>
+            Drag the photo inside the mask to recenter it, scroll or pinch to zoom, and use <strong>Adjust</strong> if
+            you want to rotate or tweak brightness and contrast.
+          </li>
+          <li>
+            Keep <strong>Transparent</strong> selected under <strong>Design</strong>, then export as{' '}
+            <strong>PNG</strong> or <strong>WebP</strong> for transparent edges, or <strong>SVG</strong> for a scalable
+            vector clip path.
+          </li>
+        </ol>
+
+        <h2>Tips for clean edges and stickers</h2>
+        <p>
+          Diagonal and curved cutouts show jagged edges if exported too small. Set your export width to 1500–2000 px
+          or higher under <strong>Export &rarr; Resize</strong> so canvas anti-aliasing keeps the border smooth. For
+          die-cut stickers, switch to <strong>Design</strong> and add a 4–8 px white <strong>Border</strong> or soft{' '}
+          <strong>Shadow</strong> before downloading.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=blob1&mode=polygon" className="btn btn-dark">
+            Draw an Irregular Shape Now <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'best-image-shape-changing-tool',
     related: [{"label":"Getting Started Tutorial","url":"/learn/getting-started"},{"label":"Image shape changer tools","url":"/tools"},{"label":"Free image shape editor","url":"/editor"}],
     title: 'Why Change Image Shape Is the Best Image Shape Changing Tool',

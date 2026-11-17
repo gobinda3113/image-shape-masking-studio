@@ -121,44 +121,245 @@ const MAX_IMAGES = 5;
 
 
 
+type DrawMode = 'none' | 'polygon' | 'freehand';
+
+interface Point2D {
+  x: number;
+  y: number;
+}
+
+interface SvgMeta {
+  _svgMeta: true;
+  vbX: number;
+  vbY: number;
+  vbW: number;
+  vbH: number;
+  d: string;
+}
+
+function parseSvgMeta(rawPath: string): SvgMeta | null {
+  try {
+    const parsed = JSON.parse(rawPath);
+    if (parsed && parsed._svgMeta && typeof parsed.d === 'string') {
+      return parsed as SvgMeta;
+    }
+  } catch { /* raw SVG path string */ }
+  return null;
+}
+
+function elementToPathD(el: Element): string {
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'path') return (el.getAttribute('d') || '').trim();
+  if (tag === 'polygon' || tag === 'polyline') {
+    const raw = (el.getAttribute('points') || '').trim();
+    const nums = raw.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi);
+    if (!nums || nums.length < 4) return '';
+    const pairs: string[] = [];
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      pairs.push(`${nums[i]},${nums[i + 1]}`);
+    }
+    return `M${pairs.join('L')}${tag === 'polygon' ? 'Z' : ''}`;
+  }
+  if (tag === 'rect') {
+    const x = parseFloat(el.getAttribute('x') || '0') || 0;
+    const y = parseFloat(el.getAttribute('y') || '0') || 0;
+    const w = parseFloat(el.getAttribute('width') || '0') || 0;
+    const h = parseFloat(el.getAttribute('height') || '0') || 0;
+    if (w <= 0 || h <= 0) return '';
+    const rx = Math.min(parseFloat(el.getAttribute('rx') || '0') || 0, w / 2);
+    const ry = Math.min(parseFloat(el.getAttribute('ry') || String(rx)) || rx, h / 2);
+    if (rx <= 0 && ry <= 0) return `M${x},${y}H${x + w}V${y + h}H${x}Z`;
+    return `M${x + rx},${y}H${x + w - rx}Q${x + w},${y} ${x + w},${y + ry}V${y + h - ry}Q${x + w},${y + h} ${x + w - rx},${y + h}H${x + rx}Q${x},${y + h} ${x},${y + h - ry}V${y + ry}Q${x},${y} ${x + rx},${y}Z`;
+  }
+  if (tag === 'circle') {
+    const cx = parseFloat(el.getAttribute('cx') || '0') || 0;
+    const cy = parseFloat(el.getAttribute('cy') || '0') || 0;
+    const r = parseFloat(el.getAttribute('r') || '0') || 0;
+    if (r <= 0) return '';
+    return `M${cx - r},${cy}A${r},${r} 0 1,0 ${cx + r},${cy}A${r},${r} 0 1,0 ${cx - r},${cy}Z`;
+  }
+  if (tag === 'ellipse') {
+    const cx = parseFloat(el.getAttribute('cx') || '0') || 0;
+    const cy = parseFloat(el.getAttribute('cy') || '0') || 0;
+    const rx = parseFloat(el.getAttribute('rx') || '0') || 0;
+    const ry = parseFloat(el.getAttribute('ry') || '0') || 0;
+    if (rx <= 0 || ry <= 0) return '';
+    return `M${cx - rx},${cy}A${rx},${ry} 0 1,0 ${cx + rx},${cy}A${rx},${ry} 0 1,0 ${cx - rx},${cy}Z`;
+  }
+  return '';
+}
+
+function measureRawPathBBox(d: string): { x: number; y: number; w: number; h: number } | null {
+  try {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden;pointer-events:none';
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    document.body.appendChild(svg);
+    const bbox = path.getBBox();
+    document.body.removeChild(svg);
+    if (bbox.width > 0 && bbox.height > 0) {
+      return { x: bbox.x, y: bbox.y, w: bbox.width, h: bbox.height };
+    }
+  } catch { /* ignore invalid SVG measurement */ }
+  return null;
+}
+
+function parseCustomSvgInput(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  if (trimmed.includes('<')) {
+    const markup = /<svg[\s>]/i.test(trimmed)
+      ? trimmed
+      : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${trimmed}</svg>`;
+    const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+    if (doc.querySelector('parsererror')) return null;
+    const svgEl = doc.querySelector('svg');
+    if (!svgEl) return null;
+
+    const parts: string[] = [];
+    svgEl.querySelectorAll('path, polygon, polyline, rect, circle, ellipse').forEach((el) => {
+      if (el.closest('defs, clipPath, mask')) return;
+      const d = elementToPathD(el);
+      if (d) parts.push(d);
+    });
+    if (!parts.length) return null;
+    const d = parts.join(' ');
+
+    const vbAttr = svgEl.getAttribute('viewBox');
+    let vbX = 0, vbY = 0, vbW = 100, vbH = 100;
+    let hasBounds = false;
+    if (vbAttr) {
+      const nums = vbAttr.trim().split(/[\s,]+/).map(Number);
+      if (nums.length === 4 && nums.every(Number.isFinite) && nums[2] > 0 && nums[3] > 0) {
+        [vbX, vbY, vbW, vbH] = nums;
+        hasBounds = true;
+      }
+    }
+    if (!hasBounds) {
+      const wAttr = parseFloat(svgEl.getAttribute('width') || '');
+      const hAttr = parseFloat(svgEl.getAttribute('height') || '');
+      if (Number.isFinite(wAttr) && wAttr > 0 && Number.isFinite(hAttr) && hAttr > 0) {
+        vbW = wAttr;
+        vbH = hAttr;
+        hasBounds = true;
+      }
+    }
+    if (!hasBounds) {
+      const bbox = measureRawPathBBox(d);
+      if (bbox) {
+        vbX = bbox.x;
+        vbY = bbox.y;
+        vbW = bbox.w;
+        vbH = bbox.h;
+      }
+    }
+    const meta: SvgMeta = { _svgMeta: true, vbX, vbY, vbW, vbH, d };
+    return JSON.stringify(meta);
+  }
+
+  // Raw path "d" string
+  if (!/^[Mm]\s*-?\d/.test(trimmed)) return null;
+  const bbox = measureRawPathBBox(trimmed);
+  if (!bbox) return null;
+  // Keep 0..100 paths native; normalize larger/offset icon paths automatically
+  if (bbox.x >= -5 && bbox.y >= -5 && bbox.x + bbox.w <= 105 && bbox.y + bbox.h <= 105) {
+    return trimmed;
+  }
+  const meta: SvgMeta = { _svgMeta: true, vbX: bbox.x, vbY: bbox.y, vbW: bbox.w, vbH: bbox.h, d: trimmed };
+  return JSON.stringify(meta);
+}
+
+function pointsToSvgPath(points: Point2D[], smooth: boolean): string {
+  if (points.length < 3) return '';
+  if (!smooth) {
+    const coords = points.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`);
+    return `M${coords[0]}L${coords.slice(1).join('L')}Z`;
+  }
+  // Decimate dense freehand points while preserving silhouette
+  const pts: Point2D[] = [points[0]];
+  for (let i = 1; i < points.length; i++) {
+    const prev = pts[pts.length - 1];
+    if (Math.hypot(points[i].x - prev.x, points[i].y - prev.y) >= 2.2) {
+      pts.push(points[i]);
+    }
+  }
+  if (pts.length < 3) return pointsToSvgPath(points, false);
+  // Close seamlessly if end is very close to start
+  if (Math.hypot(pts[pts.length - 1].x - pts[0].x, pts[pts.length - 1].y - pts[0].y) < 2.0) {
+    pts.pop();
+  }
+  if (pts.length < 3) return pointsToSvgPath(points, false);
+
+  let d = `M${pts[0].x.toFixed(2)},${pts[0].y.toFixed(2)}`;
+  for (let i = 0; i < pts.length; i++) {
+    const p0 = pts[(i - 1 + pts.length) % pts.length];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % pts.length];
+    const p3 = pts[(i + 2) % pts.length];
+    const c1x = p1.x + (p2.x - p0.x) / 6;
+    const c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6;
+    const c2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`;
+  }
+  return d + ' Z';
+}
+
 // ============================================
 // HELPERS
 // ============================================
-function generateSvgBlob(canvas: HTMLCanvasElement, item: ImageItem): Blob {
+function buildSvgExportMarkup(canvas: HTMLCanvasElement, item: ImageItem): string {
   const outW = canvas.width;
   const outH = canvas.height;
   const dataUrl = canvas.toDataURL('image/png');
+  const size = Math.min(outW, outH);
+  const ox = (outW - size) / 2;
+  const oy = (outH - size) / 2;
+
   let pathD = '';
+  let transform = `translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${(size / 100).toFixed(6)})`;
+
   if (item.shapeId === 'custom' && item.customSvgPath) {
-    try {
-      const parsed = JSON.parse(item.customSvgPath);
-      pathD = parsed._svgMeta ? parsed.d : item.customSvgPath;
-    } catch { pathD = item.customSvgPath; }
+    const meta = parseSvgMeta(item.customSvgPath);
+    if (meta) {
+      pathD = meta.d;
+      const scale = size / Math.max(meta.vbW, meta.vbH);
+      const tx = ox + (size - meta.vbW * scale) / 2 - meta.vbX * scale;
+      const ty = oy + (size - meta.vbH * scale) / 2 - meta.vbY * scale;
+      transform = `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale.toFixed(6)})`;
+    } else {
+      pathD = item.customSvgPath;
+    }
   } else {
     const s = getShapeById(item.shapeId);
     pathD = s?.path || '';
   }
-  const borderPx = Math.min(outW, outH);
-  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${outW} ${outH}">` +
-    `<clipPath id="m"><path d="${pathD}" transform="scale(${borderPx / 100})"/></clipPath>` +
+
+  const safeD = pathD.replace(/"/g, '&quot;');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${outW} ${outH}">` +
+    `<clipPath id="m"><path d="${safeD}" transform="${transform}"/></clipPath>` +
     `<image href="${dataUrl}" width="${outW}" height="${outH}" clip-path="url(#m)"/></svg>`;
-  return new Blob([svgStr], { type: 'image/svg+xml' });
+}
+
+function generateSvgBlob(canvas: HTMLCanvasElement, item: ImageItem): Blob {
+  return new Blob([buildSvgExportMarkup(canvas, item)], { type: 'image/svg+xml' });
 }
 
 function applyCustomSvgPath(rawPath: string, _ctx: CanvasRenderingContext2D, size: number): Path2D {
-  try {
-    const parsed = JSON.parse(rawPath);
-    if (parsed._svgMeta) {
-      const { vbX, vbY, vbW, vbH, d } = parsed;
-      const scale = size / Math.max(vbW, vbH);
-      const offsetX = (size - vbW * scale) / 2 - vbX * scale;
-      const offsetY = (size - vbH * scale) / 2 - vbY * scale;
-      const m = new DOMMatrix().translate(offsetX, offsetY).scale(scale, scale);
-      const p = new Path2D();
-      p.addPath(new Path2D(d), m);
-      return p;
-    }
-  } catch {}
+  const meta = parseSvgMeta(rawPath);
+  if (meta) {
+    const { vbX, vbY, vbW, vbH, d } = meta;
+    const scale = size / Math.max(vbW, vbH);
+    const offsetX = (size - vbW * scale) / 2 - vbX * scale;
+    const offsetY = (size - vbH * scale) / 2 - vbY * scale;
+    const m = new DOMMatrix().translate(offsetX, offsetY).scale(scale, scale);
+    const p = new Path2D();
+    p.addPath(new Path2D(d), m);
+    return p;
+  }
   try {
     const scale = size / 100;
     const m = new DOMMatrix().scale(scale, scale);
@@ -173,9 +374,44 @@ function applyCustomSvgPath(rawPath: string, _ctx: CanvasRenderingContext2D, siz
   }
 }
 
+function drawTransformedImage(item: ImageItem, ctx: CanvasRenderingContext2D, size: number) {
+  if (!item.img) return;
+  const preset = getFilterPreset(item.adjust.filter);
+  const filters: string[] = [];
+  if (item.adjust.brightness !== 100) filters.push(`brightness(${item.adjust.brightness}%)`);
+  if (item.adjust.contrast !== 100) filters.push(`contrast(${item.adjust.contrast}%)`);
+  if (item.adjust.saturation !== 100) filters.push(`saturate(${item.adjust.saturation}%)`);
+  if (item.adjust.blur > 0) filters.push(`blur(${item.adjust.blur}px)`);
+  if (preset.filter) filters.push(preset.filter);
+  ctx.filter = filters.length ? filters.join(' ') : 'none';
+
+  const img = item.img;
+  const baseScale = Math.min(size / img.width, size / img.height);
+  const userScale = item.adjust.scale / 100;
+  const finalScale = baseScale * userScale;
+  const drawW = img.width * finalScale;
+  const drawH = img.height * finalScale;
+  const cx = size / 2 + (item.adjust.offsetX / 100) * (size / 2);
+  const cy = size / 2 + (item.adjust.offsetY / 100) * (size / 2);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((item.adjust.rotation * Math.PI) / 180);
+  ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
+
+  if (preset.overlay) {
+    ctx.filter = 'none';
+    ctx.globalCompositeOperation = preset.overlay.mode;
+    ctx.globalAlpha = preset.overlay.alpha;
+    ctx.fillStyle = preset.overlay.color;
+    ctx.fillRect(0, 0, size, size);
+  }
+}
+
 // Override renderer to use custom svg path when needed
 function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, w: number, h?: number) {
-  const size = h ?? w;
+  const size = Math.min(w, h ?? w);
   const useH = h ?? w;
   const ox = (w - size) / 2;
   const oy = (useH - size) / 2;
@@ -245,40 +481,7 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, w: number, h
   // Clip + draw image
   ctx.save();
   ctx.clip(path);
-
-  const preset = getFilterPreset(item.adjust.filter);
-  const filters: string[] = [];
-  if (item.adjust.brightness !== 100) filters.push(`brightness(${item.adjust.brightness}%)`);
-  if (item.adjust.contrast !== 100) filters.push(`contrast(${item.adjust.contrast}%)`);
-  if (item.adjust.saturation !== 100) filters.push(`saturate(${item.adjust.saturation}%)`);
-  if (item.adjust.blur > 0) filters.push(`blur(${item.adjust.blur}px)`);
-  if (preset.filter) filters.push(preset.filter);
-  ctx.filter = filters.length ? filters.join(' ') : 'none';
-
-  const img = item.img;
-  const baseScale = Math.min(size / img.width, size / img.height);
-  const userScale = item.adjust.scale / 100;
-  const finalScale = baseScale * userScale;
-  const drawW = img.width * finalScale;
-  const drawH = img.height * finalScale;
-  const cx = size / 2 + (item.adjust.offsetX / 100) * (size / 2);
-  const cy = size / 2 + (item.adjust.offsetY / 100) * (size / 2);
-
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate((item.adjust.rotation * Math.PI) / 180);
-  ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-  ctx.restore();
-
-  // Color overlay for warm/cool tints
-  if (preset.overlay) {
-    ctx.filter = 'none';
-    ctx.globalCompositeOperation = preset.overlay.mode;
-    ctx.globalAlpha = preset.overlay.alpha;
-    ctx.fillStyle = preset.overlay.color;
-    ctx.fillRect(0, 0, size, size);
-  }
-
+  drawTransformedImage(item, ctx, size);
   ctx.restore();
 
   // Border
@@ -323,6 +526,12 @@ export function EditorPage() {
   const [imgDragging, setImgDragging] = useState(false);
   const [mobileTab, setMobileTab] = useState<MobileTab | null>(null);
   const [pendingShapeId, setPendingShapeId] = useState<string>('square');
+  const [blobComplexity, setBlobComplexity] = useState<number>(6);
+  const [customSvgInput, setCustomSvgInput] = useState<string>('');
+  const [svgDragOver, setSvgDragOver] = useState<boolean>(false);
+  const [drawMode, setDrawMode] = useState<DrawMode>('none');
+  const [drawPoints, setDrawPoints] = useState<Point2D[]>([]);
+  const [hoverPoint, setHoverPoint] = useState<Point2D | null>(null);
   const [rightTab, setRightTab] = useState<'adjust' | 'design' | 'export'>('adjust');
   // Batch export progress  { done: number; total: number } | null
   const [batchProgress, setBatchProgress] = useState<{ done: number; total: number } | null>(null);
@@ -331,10 +540,27 @@ export function EditorPage() {
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
 
   const hasUnsaved = images.length > 0;
+  const hasUnsavedRef = useRef(hasUnsaved);
+  hasUnsavedRef.current = hasUnsaved;
+  const isLeavingRef = useRef(false);
+  const guardArmedRef = useRef(false);
+  const hashPushedRef = useRef(false);
+  const entryIdxRef = useRef<number>(
+    typeof window !== 'undefined' && typeof window.history.state?.idx === 'number'
+      ? window.history.state.idx
+      : 0
+  );
 
   const confirmLeave = useCallback(() => {
+    isLeavingRef.current = true;
+    guardArmedRef.current = false;
     setShowLeaveConfirm(false);
-    navigate('/');
+    const stepsBack = 2 + (hashPushedRef.current ? 1 : 0);
+    if (entryIdxRef.current > 0 || window.history.length > stepsBack) {
+      window.history.go(-stepsBack);
+    } else {
+      navigate('/', { replace: true });
+    }
   }, [navigate]);
 
   const cancelLeave = useCallback(() => {
@@ -352,6 +578,37 @@ export function EditorPage() {
     return () => window.removeEventListener('beforeunload', handler);
   }, [hasUnsaved]);
 
+  // Warn on browser / mobile Back button when editor has images
+  useEffect(() => {
+    const onPopState = () => {
+      if (isLeavingRef.current || !hasUnsavedRef.current) return;
+      if (!window.history.state?.editorGuard) {
+        const baseState =
+          window.history.state && typeof window.history.state === 'object'
+            ? window.history.state
+            : {};
+        window.history.pushState({ ...baseState, editorGuard: true }, '', window.location.href);
+        guardArmedRef.current = true;
+        setShowLeaveConfirm(true);
+      }
+    };
+    window.addEventListener('popstate', onPopState, true);
+    return () => window.removeEventListener('popstate', onPopState, true);
+  }, []);
+
+  // Close leave confirmation on Escape
+  useEffect(() => {
+    if (!showLeaveConfirm) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowLeaveConfirm(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showLeaveConfirm]);
+
   // Web Worker encoder (prevents UI freeze on large files)
   const { encode: workerEncode } = useEncodeWorker();
 
@@ -361,6 +618,8 @@ export function EditorPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const exportPreviewRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const svgFileInputRef = useRef<HTMLInputElement>(null);
+  const customSvgWrapRef = useRef<HTMLDivElement>(null);
   const canvasWrapRef = useRef<HTMLDivElement>(null);
   const drawerStageRef = useRef<HTMLDivElement>(null);
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
@@ -370,6 +629,14 @@ export function EditorPage() {
   const zoomRef = useRef(zoom);
   zoomRef.current = zoom;
   const initialSizeSet = useRef(false);
+  const draggingVertexRef = useRef<number | null>(null);
+  const dragStartPtRef = useRef<Point2D | null>(null);
+  const vertexMovedRef = useRef(false);
+  const isDrawingStrokeRef = useRef(false);
+  const drawPointsRef = useRef<Point2D[]>(drawPoints);
+  drawPointsRef.current = drawPoints;
+  const pendingDrawModeRef = useRef<DrawMode | null>(null);
+  const pendingSvgFocusRef = useRef(false);
 
   const isMobile = useMediaQuery('(max-width: 1024px)');
 
@@ -583,39 +850,95 @@ export function EditorPage() {
       canvas.height = CANVAS_SIZE;
       const item = renderCanvasRef.current;
       if (item) {
-        const shapeDef = item.shapeId === 'custom' && item.customSvgPath
-          ? { path: item.customSvgPath }
-          : getShapeById(item.shapeId);
+        if (drawMode !== 'none' && item.img) {
+          // Show full unclipped image while tracing an irregular outline
+          ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+          drawTransformedImage(item, ctx, CANVAS_SIZE);
+          ctx.filter = 'none';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+          ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
-        if (shapeDef) {
-          ctx.save();
-          const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
-          ctx.fillStyle = 'rgba(255,255,255,0.06)';
-          ctx.fill(p);
-          ctx.restore();
-        }
+          const pts = drawPoints;
+          if (pts.length > 0) {
+            const path = new Path2D();
+            path.moveTo((pts[0].x / 100) * CANVAS_SIZE, (pts[0].y / 100) * CANVAS_SIZE);
+            for (let i = 1; i < pts.length; i++) {
+              path.lineTo((pts[i].x / 100) * CANVAS_SIZE, (pts[i].y / 100) * CANVAS_SIZE);
+            }
+            if (drawMode === 'polygon' && hoverPoint && draggingVertexRef.current === null) {
+              path.lineTo((hoverPoint.x / 100) * CANVAS_SIZE, (hoverPoint.y / 100) * CANVAS_SIZE);
+            }
+            if (pts.length >= 3) {
+              const previewClose = new Path2D(path);
+              previewClose.closePath();
+              ctx.save();
+              ctx.clip(previewClose);
+              drawTransformedImage(item, ctx, CANVAS_SIZE);
+              ctx.restore();
+            }
+            ctx.save();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.stroke(path);
+            ctx.strokeStyle = '#fa5d29';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash(drawMode === 'polygon' ? [10, 6] : []);
+            ctx.stroke(path);
+            ctx.restore();
 
-        renderItem(item, ctx, CANVAS_SIZE);
+            if (drawMode === 'polygon') {
+              pts.forEach((p, idx) => {
+                const px = (p.x / 100) * CANVAS_SIZE;
+                const py = (p.y / 100) * CANVAS_SIZE;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(px, py, idx === 0 && pts.length >= 3 ? 11 : 8, 0, Math.PI * 2);
+                ctx.fillStyle = idx === 0 ? '#fa5d29' : '#ffffff';
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = idx === 0 ? '#ffffff' : '#fa5d29';
+                ctx.stroke();
+                ctx.restore();
+              });
+            }
+          }
+        } else {
+          const shapeDef = item.shapeId === 'custom' && item.customSvgPath
+            ? { path: item.customSvgPath }
+            : getShapeById(item.shapeId);
 
-        if (shapeDef) {
-          ctx.save();
-          const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
-          ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([5, 5]);
-          ctx.stroke(p);
-          ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([]);
-          ctx.stroke(p);
-          ctx.restore();
+          if (shapeDef) {
+            ctx.save();
+            const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            ctx.fill(p);
+            ctx.restore();
+          }
+
+          renderItem(item, ctx, CANVAS_SIZE);
+
+          if (shapeDef) {
+            ctx.save();
+            const p = applyCustomSvgPath(shapeDef.path, ctx, CANVAS_SIZE);
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.stroke(p);
+            ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([]);
+            ctx.stroke(p);
+            ctx.restore();
+          }
         }
       } else {
         ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
       }
     });
     return () => cancelAnimationFrame(rafRef.current);
-  }, [active, mobileTab]);
+  }, [active, mobileTab, drawMode, drawPoints, hoverPoint]);
 
   // Export preview thumbnail (RAF-throttled)
   const previewActiveRef = useRef(active);
@@ -646,21 +969,7 @@ export function EditorPage() {
 
     if (exportFormat === 'svg') {
       renderItem(active, fctx, outW, outH);
-      const dataUrl = full.toDataURL('image/png');
-      let pathD = '';
-      if (active.shapeId === 'custom' && active.customSvgPath) {
-        try {
-          const parsed = JSON.parse(active.customSvgPath);
-          pathD = parsed._svgMeta ? parsed.d : active.customSvgPath;
-        } catch { pathD = active.customSvgPath; }
-      } else {
-        const s = getShapeById(active.shapeId);
-        pathD = s?.path || '';
-      }
-      const borderPx = Math.min(outW, outH);
-      const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${outW} ${outH}">` +
-        `<clipPath id="m"><path d="${pathD}" transform="scale(${borderPx / 100})"/></clipPath>` +
-        `<image href="${dataUrl}" width="${outW}" height="${outH}" clip-path="url(#m)"/></svg>`;
+      const svgStr = buildSvgExportMarkup(full, active);
       setExportSizeEstimate(formatBytes(new Blob([svgStr]).size));
     } else {
       renderItem(active, fctx, outW, outH);
@@ -733,10 +1042,145 @@ export function EditorPage() {
     if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
   }, [addFiles]);
 
+  const getCanvasPoint = useCallback((e: React.PointerEvent | React.MouseEvent): Point2D | null => {
+    const el = canvasRef.current;
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    return { x, y };
+  }, []);
+
+  const applyCustomSvgValue = useCallback((raw: string) => {
+    const parsed = parseCustomSvgInput(raw);
+    if (!parsed) {
+      showToast('Enter valid SVG markup or a path "d" string', 'danger');
+      return false;
+    }
+    if (!activeId) {
+      showToast('Add an image first', 'info');
+      return false;
+    }
+    updateActive({ shapeId: 'custom', customSvgPath: parsed });
+    if (exportFormat === 'jpeg') setExportFormat('png');
+    setDrawMode('none');
+    setDrawPoints([]);
+    setHoverPoint(null);
+    showToast('Custom SVG mask applied', 'success');
+    return true;
+  }, [activeId, exportFormat, updateActive]);
+
+  const handleSvgFile = useCallback((file: File | undefined) => {
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.svg') && file.type !== 'image/svg+xml') {
+      showToast('Please choose an .svg file', 'danger');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = typeof reader.result === 'string' ? reader.result : '';
+      setCustomSvgInput(text);
+      applyCustomSvgValue(text);
+    };
+    reader.onerror = () => showToast('Failed to read SVG file', 'danger');
+    reader.readAsText(file);
+  }, [applyCustomSvgValue]);
+
+  const applyDrawnShape = useCallback((pts: Point2D[], smooth: boolean) => {
+    if (!activeId || pts.length < 3) return;
+    const path = pointsToSvgPath(pts, smooth);
+    if (!path) return;
+    updateActive({ shapeId: 'custom', customSvgPath: path });
+    if (exportFormat === 'jpeg') setExportFormat('png');
+    drawPointsRef.current = [];
+    setDrawPoints([]);
+    setHoverPoint(null);
+    setDrawMode('none');
+    isDrawingStrokeRef.current = false;
+    draggingVertexRef.current = null;
+    showToast('Irregular shape mask applied', 'success');
+  }, [activeId, exportFormat, updateActive]);
+
+  const startDrawMode = useCallback((mode: 'polygon' | 'freehand') => {
+    if (!active) { showToast('Add an image first', 'info'); return; }
+    if (drawMode === mode) {
+      drawPointsRef.current = [];
+      setDrawPoints([]);
+      setHoverPoint(null);
+      setDrawMode('none');
+      return;
+    }
+    drawPointsRef.current = [];
+    setDrawPoints([]);
+    setHoverPoint(null);
+    isDrawingStrokeRef.current = false;
+    draggingVertexRef.current = null;
+    setDrawMode(mode);
+  }, [active, drawMode]);
+
+  const cancelDrawMode = useCallback(() => {
+    drawPointsRef.current = [];
+    setDrawPoints([]);
+    setHoverPoint(null);
+    isDrawingStrokeRef.current = false;
+    draggingVertexRef.current = null;
+    setDrawMode('none');
+  }, []);
+
+  // Reset draw state when switching active image
+  useEffect(() => {
+    cancelDrawMode();
+  }, [activeId, cancelDrawMode]);
+
+  // Keyboard shortcuts during draw mode
+  useEffect(() => {
+    if (drawMode === 'none') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        cancelDrawMode();
+      } else if (e.key === 'Enter' && drawPointsRef.current.length >= 3) {
+        e.preventDefault();
+        applyDrawnShape(drawPointsRef.current, drawMode === 'freehand');
+      } else if ((e.key === 'Backspace' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z')) && drawMode === 'polygon' && drawPointsRef.current.length > 0) {
+        e.preventDefault();
+        const next = drawPointsRef.current.slice(0, -1);
+        drawPointsRef.current = next;
+        setDrawPoints(next);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [drawMode, cancelDrawMode, applyDrawnShape]);
+
   // Canvas interaction
   const handleCanvasPointerDown = useCallback((e: React.PointerEvent) => {
     if (!active) return;
     e.preventDefault();
+    if (drawMode !== 'none') {
+      const pt = getCanvasPoint(e);
+      if (!pt) return;
+      (e.target as HTMLElement).setPointerCapture(e.pointerId);
+      if (drawMode === 'polygon') {
+        const pts = drawPointsRef.current;
+        const nearIdx = pts.findIndex(p => Math.hypot(p.x - pt.x, p.y - pt.y) <= 3.5);
+        if (nearIdx !== -1) {
+          draggingVertexRef.current = nearIdx;
+          dragStartPtRef.current = pt;
+          vertexMovedRef.current = false;
+          return;
+        }
+        const next = [...pts, pt];
+        drawPointsRef.current = next;
+        setDrawPoints(next);
+      } else {
+        isDrawingStrokeRef.current = true;
+        drawPointsRef.current = [pt];
+        setDrawPoints([pt]);
+      }
+      return;
+    }
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
     if (pointersRef.current.size === 2) {
@@ -749,10 +1193,36 @@ export function EditorPage() {
     if (pointersRef.current.size === 1) {
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
     }
-  }, [active]);
+  }, [active, drawMode, getCanvasPoint]);
 
   const handleCanvasPointerMove = useCallback((e: React.PointerEvent) => {
     if (!active) return;
+    if (drawMode !== 'none') {
+      const pt = getCanvasPoint(e);
+      if (!pt) return;
+      if (drawMode === 'polygon') {
+        const idx = draggingVertexRef.current;
+        if (idx !== null) {
+          if (dragStartPtRef.current && Math.hypot(pt.x - dragStartPtRef.current.x, pt.y - dragStartPtRef.current.y) > 0.6) {
+            vertexMovedRef.current = true;
+          }
+          const next = drawPointsRef.current.map((p, i) => (i === idx ? pt : p));
+          drawPointsRef.current = next;
+          setDrawPoints(next);
+        } else if (e.pointerType !== 'touch') {
+          setHoverPoint(pt);
+        }
+      } else if (isDrawingStrokeRef.current) {
+        const pts = drawPointsRef.current;
+        const last = pts[pts.length - 1];
+        if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) >= 1.2) {
+          const next = [...pts, pt];
+          drawPointsRef.current = next;
+          setDrawPoints(next);
+        }
+      }
+      return;
+    }
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointersRef.current.size >= 2) {
       const pts = [...pointersRef.current.values()];
@@ -775,11 +1245,38 @@ export function EditorPage() {
     const scale = activeImg.adjust.scale / 100;
     const sensitivity = 0.5 / scale;
     updateAdjustRef.current({ offsetX: activeImg.adjust.offsetX + dx * sensitivity, offsetY: activeImg.adjust.offsetY + dy * sensitivity });
-  }, [active, imgDragging, activeId, images]);
+  }, [active, drawMode, getCanvasPoint, imgDragging, activeId, images]);
 
   const handleCanvasPointerUp = useCallback((e: React.PointerEvent) => {
+    try { (e.target as HTMLElement).releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    if (drawMode !== 'none') {
+      if (drawMode === 'polygon') {
+        if (draggingVertexRef.current === 0 && !vertexMovedRef.current && drawPointsRef.current.length >= 3) {
+          applyDrawnShape(drawPointsRef.current, false);
+        }
+        draggingVertexRef.current = null;
+        dragStartPtRef.current = null;
+        vertexMovedRef.current = false;
+      } else if (isDrawingStrokeRef.current) {
+        isDrawingStrokeRef.current = false;
+        const pts = drawPointsRef.current;
+        if (pts.length >= 4) {
+          const xs = pts.map(p => p.x);
+          const ys = pts.map(p => p.y);
+          const spanW = Math.max(...xs) - Math.min(...xs);
+          const spanH = Math.max(...ys) - Math.min(...ys);
+          if (spanW > 4 && spanH > 4) {
+            applyDrawnShape(pts, true);
+            return;
+          }
+        }
+        drawPointsRef.current = [];
+        setDrawPoints([]);
+        showToast('Draw a larger outline around your shape', 'info');
+      }
+      return;
+    }
     pointersRef.current.delete(e.pointerId);
-    (e.target as HTMLElement).releasePointerCapture(e.pointerId);
     if (pointersRef.current.size === 0) {
       setImgDragging(false);
     }
@@ -787,7 +1284,16 @@ export function EditorPage() {
       const pt = [...pointersRef.current.values()][0];
       lastPointerRef.current = { x: pt.x, y: pt.y };
     }
-  }, []);
+  }, [drawMode, applyDrawnShape]);
+
+  const handleCanvasDoubleClick = useCallback(() => {
+    if (drawMode !== 'polygon') return;
+    const pts = drawPointsRef.current;
+    const cleaned = pts.filter((p, i) => i === 0 || Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y) >= 1.0);
+    if (cleaned.length >= 3) {
+      applyDrawnShape(cleaned, false);
+    }
+  }, [drawMode, applyDrawnShape]);
 
   // Scroll wheel on canvas adjusts scale
   const updateAdjustRef = useRef(updateAdjust);
@@ -945,8 +1451,28 @@ export function EditorPage() {
   }, [images, exportFormat, exportQuality, exportWidth, exportHeight, workerEncode, persistToHistory]);
 
   // ============================================
-  // TEMPLATE LOADING (from URL hash query, once)
+  // TEMPLATE LOADING (from URL query, once)
   // ============================================
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const shape = params.get('shape');
+    const mode = params.get('mode');
+    if (shape) {
+      const def = getShapeById(shape);
+      if (def) {
+        setPendingShapeId(def.id);
+        setShapeCat(def.category as CategoryName);
+      }
+    }
+    if (mode === 'draw' || mode === 'polygon') {
+      pendingDrawModeRef.current = 'polygon';
+    } else if (mode === 'freehand') {
+      pendingDrawModeRef.current = 'freehand';
+    } else if (mode === 'svg') {
+      pendingSvgFocusRef.current = true;
+    }
+  }, []);
+
   const templateApplied = useRef(false);
   useEffect(() => {
     if (templateApplied.current || !active) return;
@@ -957,7 +1483,8 @@ export function EditorPage() {
     const color2 = params.get('color2');
     const width = params.get('width');
     const height = params.get('height');
-    if (shape || bg || color || width || height) {
+    const mode = params.get('mode');
+    if (shape || bg || color || width || height || mode) {
       templateApplied.current = true;
       const patch: Partial<ImageItem> = {};
       if (shape && getShapeById(shape)) patch.shapeId = shape;
@@ -971,24 +1498,57 @@ export function EditorPage() {
       const h = height ? parseInt(height, 10) : NaN;
       if (!isNaN(w) && w >= 50) { setExportWidth(w); setWidthInput(String(w)); }
       if (!isNaN(h) && h >= 50) { setExportHeight(h); setHeightInput(String(h)); }
-      if (window.location.hash !== '#/editor') window.location.hash = '/editor';
+      if (pendingDrawModeRef.current && pendingDrawModeRef.current !== 'none') {
+        setDrawMode(pendingDrawModeRef.current);
+        pendingDrawModeRef.current = null;
+      }
+      if (pendingSvgFocusRef.current) {
+        pendingSvgFocusRef.current = false;
+        setTimeout(() => customSvgWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+      }
+      if (window.location.hash !== '#/editor') {
+        hashPushedRef.current = true;
+        window.location.hash = '/editor';
+      }
     }
   }, [active, updateActive, updateBg]);
+
+  // Arm/disarm Back-button sentinel after template URL updates have settled
+  useEffect(() => {
+    if (isLeavingRef.current) return;
+    if (hasUnsaved) {
+      if (!window.history.state?.editorGuard) {
+        const baseState =
+          window.history.state && typeof window.history.state === 'object'
+            ? window.history.state
+            : {};
+        window.history.pushState({ ...baseState, editorGuard: true }, '', window.location.href);
+      }
+      guardArmedRef.current = true;
+    } else if (guardArmedRef.current && window.history.state?.editorGuard) {
+      guardArmedRef.current = false;
+      window.history.back();
+    }
+  }, [hasUnsaved]);
 
   // ============================================
   // RANDOM BLOB
   // ============================================
   const randomBlob = useCallback(() => {
     if (!active) { showToast('Add an image first', 'info'); return; }
-    const path = generateBlobPath(Math.floor(Math.random() * 1e6));
+    const path = generateBlobPath(Math.floor(Math.random() * 1e6), blobComplexity);
     updateActive({ shapeId: 'custom', customSvgPath: path });
+    setDrawMode('none');
+    setDrawPoints([]);
     showToast('Random blob generated', 'success');
-  }, [active, updateActive]);
+  }, [active, blobComplexity, updateActive]);
 
   // ============================================
   // Auto-close mobile sheet on shape select
   // ============================================
   const applyShape = useCallback((shapeId: string) => {
+    setDrawMode('none');
+    setDrawPoints([]);
     if (activeId) {
       updateActive({ shapeId, customSvgPath: undefined });
       if (shapeId !== 'square' && exportFormat === 'jpeg') setExportFormat('png');
@@ -1014,7 +1574,7 @@ export function EditorPage() {
   // RENDER PANELS (reusable)
   // ============================================
   const shapesPanel = (
-    <div style={{ display: 'flex', flexDirection: 'column', height: isMobile ? 'auto' : '100%', minHeight: isMobile ? 0 : undefined }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
       <button className="btn btn-dark btn-block" onClick={() => fileInputRef.current?.click()} style={{ fontSize: 14, padding: '14px 0', marginBottom: 16, flexShrink: 0 }}>
         <UploadIcon size={18} /> Upload Image
       </button>
@@ -1027,7 +1587,7 @@ export function EditorPage() {
           </button>
         ))}
       </div>
-      <div className="shape-grid" style={{ flex: isMobile ? undefined : 1, minHeight: isMobile ? undefined : 0 }}>
+      <div className="shape-grid" style={{ maxHeight: isMobile ? undefined : 220 }}>
         {SHAPES.filter(s => s.category === shapeCat).map(s => (
           <button
             key={s.id}
@@ -1043,10 +1603,118 @@ export function EditorPage() {
 
       <div style={{ flexShrink: 0, marginTop: 16 }}>
         <hr className="divider" />
-        <div className="panel-section-title">Generate</div>
+        <div className="panel-section-title">Draw Irregular Shape</div>
+        <div className="draw-mode-grid">
+          <button
+            type="button"
+            className={`btn btn-sm ${drawMode === 'polygon' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => startDrawMode('polygon')}
+            aria-pressed={drawMode === 'polygon'}
+          >
+            Polygon
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${drawMode === 'freehand' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => startDrawMode('freehand')}
+            aria-pressed={drawMode === 'freehand'}
+          >
+            Freehand
+          </button>
+        </div>
+        {drawMode !== 'none' && (
+          <>
+            <p className="draw-mode-hint">
+              {drawMode === 'polygon'
+                ? `Polygon (${drawPoints.length} pts): click canvas to add corners, drag dots to adjust, or click the orange start dot to apply.`
+                : 'Press and drag on the canvas to trace any irregular outline.'}
+            </p>
+            <div className="draw-panel-actions">
+              {drawMode === 'polygon' && (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => {
+                    const next = drawPoints.slice(0, -1);
+                    drawPointsRef.current = next;
+                    setDrawPoints(next);
+                  }}
+                  disabled={drawPoints.length === 0}
+                >
+                  Undo
+                </button>
+              )}
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  drawPointsRef.current = [];
+                  setDrawPoints([]);
+                }}
+                disabled={drawPoints.length === 0}
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => applyDrawnShape(drawPoints, drawMode === 'freehand')}
+                disabled={drawPoints.length < 3}
+              >
+                Apply
+              </button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={cancelDrawMode}>
+                Cancel
+              </button>
+            </div>
+          </>
+        )}
+
+        <hr className="divider" />
+        <div className="panel-section-title">Generate Blob</div>
+        <SliderRow label="Complexity" value={blobComplexity} min={4} max={14} unit="" onChange={setBlobComplexity} />
         <button className="btn btn-secondary btn-block btn-sm" onClick={randomBlob}>
           🎲 Random Shape
         </button>
+
+        <hr className="divider" />
+        <div ref={customSvgWrapRef}>
+          <div className="panel-section-title">Custom SVG Mask</div>
+          <div
+            className={`svg-dropzone ${svgDragOver ? 'dragover' : ''}`}
+            role="button"
+            tabIndex={0}
+            onClick={() => svgFileInputRef.current?.click()}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); svgFileInputRef.current?.click(); } }}
+            onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setSvgDragOver(true); }}
+            onDragLeave={(e) => { e.stopPropagation(); setSvgDragOver(false); }}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setSvgDragOver(false);
+              handleSvgFile(e.dataTransfer.files?.[0]);
+            }}
+          >
+            Drop or click to upload <strong>.svg</strong>
+          </div>
+          <textarea
+            className="input-base mono custom-svg-textarea"
+            rows={3}
+            value={customSvgInput}
+            onChange={(e) => setCustomSvgInput(e.target.value)}
+            placeholder={'Paste <svg>...</svg> or path "d" (e.g. M50,5 L95,50 L50,95 L5,50 Z)'}
+            aria-label="Custom SVG markup or path data"
+          />
+          <button
+            type="button"
+            className="btn btn-secondary btn-block btn-sm"
+            style={{ marginTop: 8 }}
+            onClick={() => applyCustomSvgValue(customSvgInput)}
+            disabled={!customSvgInput.trim()}
+          >
+            Apply Custom SVG
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -1318,6 +1986,50 @@ export function EditorPage() {
     </>
   );
 
+  const drawToolbar = drawMode !== 'none' && active ? (
+    <div className="draw-toolbar" role="toolbar" aria-label="Irregular shape drawing controls">
+      <span className="draw-toolbar-label">
+        {drawMode === 'polygon' ? `Polygon (${drawPoints.length} pts)` : 'Freehand'}
+      </span>
+      {drawMode === 'polygon' && (
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => {
+            const next = drawPoints.slice(0, -1);
+            drawPointsRef.current = next;
+            setDrawPoints(next);
+          }}
+          disabled={drawPoints.length === 0}
+        >
+          Undo
+        </button>
+      )}
+      <button
+        type="button"
+        className="btn btn-secondary btn-sm"
+        onClick={() => {
+          drawPointsRef.current = [];
+          setDrawPoints([]);
+        }}
+        disabled={drawPoints.length === 0}
+      >
+        Clear
+      </button>
+      <button
+        type="button"
+        className="btn btn-primary btn-sm"
+        onClick={() => applyDrawnShape(drawPoints, drawMode === 'freehand')}
+        disabled={drawPoints.length < 3}
+      >
+        Apply
+      </button>
+      <button type="button" className="btn btn-ghost btn-sm" onClick={cancelDrawMode}>
+        Cancel
+      </button>
+    </div>
+  ) : null;
+
   // ============================================
   // RENDER
   // ============================================
@@ -1352,15 +2064,17 @@ export function EditorPage() {
           <>
             {active && (
               <>
-                <div className="canvas-toolbar" role="toolbar" aria-label="Canvas controls">
-                  <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} aria-label="Zoom out"><ZoomOutIcon /></button>
-                  <span className="zoom-val">{Math.round(zoom * 100)}%</span>
-                  <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} aria-label="Zoom in"><ZoomInIcon /></button>
-                  <span className="divider" />
-                  <button onClick={() => setZoom(1)} aria-label="Fit to screen"><FitIcon /></button>
-                  <span className="divider" />
-                  <button onClick={() => fileInputRef.current?.click()} aria-label="Upload more"><UploadIcon size={16} /></button>
-                </div>
+                {drawMode !== 'none' ? drawToolbar : (
+                  <div className="canvas-toolbar" role="toolbar" aria-label="Canvas controls">
+                    <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} aria-label="Zoom out"><ZoomOutIcon /></button>
+                    <span className="zoom-val">{Math.round(zoom * 100)}%</span>
+                    <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} aria-label="Zoom in"><ZoomInIcon /></button>
+                    <span className="divider" />
+                    <button onClick={() => setZoom(1)} aria-label="Fit to screen"><FitIcon /></button>
+                    <span className="divider" />
+                    <button onClick={() => fileInputRef.current?.click()} aria-label="Upload more"><UploadIcon size={16} /></button>
+                  </div>
+                )}
                 <div
                   className="canvas-stage no-select"
                   style={{
@@ -1368,12 +2082,13 @@ export function EditorPage() {
                     height: Math.min(wrapSize.w - (isMobile ? 32 : 80), wrapSize.h - (isMobile ? 100 : 160), isMobile ? 500 : 600) * zoom,
                     maxWidth: 'calc(100% - 16px)',
                     maxHeight: 'calc(100% - 100px)',
-                    cursor: imgDragging ? 'grabbing' : (active ? 'grab' : 'default'),
+                    cursor: drawMode !== 'none' ? 'crosshair' : (imgDragging ? 'grabbing' : (active ? 'grab' : 'default')),
                   }}
                   onPointerDown={handleCanvasPointerDown}
                   onPointerMove={handleCanvasPointerMove}
                   onPointerUp={handleCanvasPointerUp}
                   onPointerCancel={handleCanvasPointerUp}
+                  onDoubleClick={handleCanvasDoubleClick}
                 >
                   <canvas
                     ref={canvasRef}
@@ -1464,15 +2179,17 @@ export function EditorPage() {
           </div>
           {active && (
             <div className="mobile-drawer-canvas-section">
-              <div className="canvas-toolbar" role="toolbar" aria-label="Canvas controls">
-                <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} aria-label="Zoom out"><ZoomOutIcon /></button>
-                <span className="zoom-val">{Math.round(zoom * 100)}%</span>
-                <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} aria-label="Zoom in"><ZoomInIcon /></button>
-                <span className="divider" />
-                <button onClick={() => setZoom(1)} aria-label="Fit to screen"><FitIcon /></button>
-                <span className="divider" />
-                <button onClick={() => fileInputRef.current?.click()} aria-label="Upload more"><UploadIcon size={16} /></button>
-              </div>
+              {drawMode !== 'none' ? drawToolbar : (
+                <div className="canvas-toolbar" role="toolbar" aria-label="Canvas controls">
+                  <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} aria-label="Zoom out"><ZoomOutIcon /></button>
+                  <span className="zoom-val">{Math.round(zoom * 100)}%</span>
+                  <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} aria-label="Zoom in"><ZoomInIcon /></button>
+                  <span className="divider" />
+                  <button onClick={() => setZoom(1)} aria-label="Fit to screen"><FitIcon /></button>
+                  <span className="divider" />
+                  <button onClick={() => fileInputRef.current?.click()} aria-label="Upload more"><UploadIcon size={16} /></button>
+                </div>
+              )}
               <div
                 className="mobile-drawer-stage-wrap"
                 ref={drawerStageRef}
@@ -1483,12 +2200,13 @@ export function EditorPage() {
                     width: '100%', height: '100%',
                     transform: `scale(${zoom})`,
                     transformOrigin: 'center center',
-                    cursor: imgDragging ? 'grabbing' : (active ? 'grab' : 'default'),
+                    cursor: drawMode !== 'none' ? 'crosshair' : (imgDragging ? 'grabbing' : (active ? 'grab' : 'default')),
                   }}
                   onPointerDown={handleCanvasPointerDown}
                   onPointerMove={handleCanvasPointerMove}
                   onPointerUp={handleCanvasPointerUp}
                   onPointerCancel={handleCanvasPointerUp}
+                  onDoubleClick={handleCanvasDoubleClick}
                 >
                   <canvas
                     ref={canvasRef}
@@ -1601,7 +2319,7 @@ export function EditorPage() {
         </div>
       )}
 
-      {/* Hidden file input */}
+      {/* Hidden file inputs */}
       <input
         ref={fileInputRef}
         type="file"
@@ -1610,19 +2328,35 @@ export function EditorPage() {
         style={{ display: 'none' }}
         onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ''; }}
       />
+      <input
+        ref={svgFileInputRef}
+        type="file"
+        accept=".svg,image/svg+xml"
+        style={{ display: 'none' }}
+        onChange={(e) => { handleSvgFile(e.target.files?.[0]); e.target.value = ''; }}
+      />
 
       {showLeaveConfirm && (
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: 99999,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(0,0,0,0.5)',
-        }}>
-          <div style={{
-            background: 'var(--color-bg-elevated)', borderRadius: 16, padding: 32,
-            maxWidth: 380, width: '90%', textAlign: 'center',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
-          }}>
-            <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the editor?</p>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="leave-editor-title"
+          onClick={cancelLeave}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 99999,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'rgba(0,0,0,0.5)',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: 'var(--color-bg-elevated)', borderRadius: 16, padding: 32,
+              maxWidth: 380, width: '90%', textAlign: 'center',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+            }}
+          >
+            <p id="leave-editor-title" style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the editor?</p>
             <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Unsaved changes will be lost.</p>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
               <button className="btn btn-secondary" onClick={cancelLeave}>Cancel</button>

@@ -77,6 +77,7 @@ const ROUTES = [
   { path: withSlash('/blog/free-image-shape-editor'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/squircle-vs-rounded-square'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/blog/best-image-shape-changing-tool'), priority: '0.7', freq: 'weekly' },
+  { path: withSlash('/blog/crop-irregular-shape-online'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/getting-started'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/mastering-shapes'), priority: '0.7', freq: 'weekly' },
   { path: withSlash('/learn/adjustments-fine-tuning'), priority: '0.7', freq: 'weekly' },

@@ -14,6 +14,12 @@ interface Props {
   onNavigate: (r: string) => void;
 }
 
+const SHAPE_PAGE_SLUGS = new Set([
+  'circle', 'heart', 'star', 'hexagon', 'triangle', 'diamond',
+  'square', 'rounded-square', 'squircle', 'ellipse', 'rectangle',
+  'vertical-ellipse', 'vertical-rectangle',
+]);
+
 export function UseCasePage({ slug, onNavigate }: Props) {
   const page = getUseCasePage(slug);
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
@@ -86,8 +92,9 @@ export function UseCasePage({ slug, onNavigate }: Props) {
   }
 
   const shape = getShapeById(page.shape);
+  const hasShapePage = SHAPE_PAGE_SLUGS.has(page.shape);
   const firstSize = page.sizes?.[0];
-  const editorUrl = `/editor?shape=${page.shape}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}${firstSize ? `&width=${firstSize.width}&height=${firstSize.height}` : ''}`;
+  const editorUrl = `/editor?shape=${page.shape}${page.editorMode ? `&mode=${page.editorMode}` : ''}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}${firstSize ? `&width=${firstSize.width}&height=${firstSize.height}` : ''}`;
 
   return (
     <main>
@@ -222,12 +229,19 @@ export function UseCasePage({ slug, onNavigate }: Props) {
 
           {/* Link to parent shape page */}
           <p className="text-muted" style={{ fontSize: 14, marginBottom: 40 }}>
-            Not the shape you need? Browse all{' '}
-            <a href={`/shapes/${page.shape}`} onClick={(e) => nav(e, `/shapes/${page.shape}`)}>shape options</a>{' '}
-            or see the <a href="/shapes" onClick={(e) => nav(e, '/shapes')}>full shape library</a>.
+            Not the shape you need?{' '}
+            {hasShapePage ? (
+              <>
+                Browse all{' '}
+                <a href={`/shapes/${page.shape}`} onClick={(e) => nav(e, `/shapes/${page.shape}`)}>shape options</a>{' '}
+                or see the <a href="/shapes" onClick={(e) => nav(e, '/shapes')}>full shape library</a>.
+              </>
+            ) : (
+              <>See the <a href="/shapes" onClick={(e) => nav(e, '/shapes')}>full shape library</a>.</>
+            )}
           </p>
 
-          <ShapeLinks exclude={`/shapes/${page.shape}`} />
+          <ShapeLinks exclude={hasShapePage ? `/shapes/${page.shape}` : undefined} />
 
           {/* Internal links to other use-case pages */}
           <div style={{ marginTop: 40 }}>
