@@ -310,5 +310,9 @@
   "/blog/crop-image-into-shape-without-photoshop": {
     "title": "How to Crop an Image Into Any Shape Without Photoshop",
     "desc": "Skip heavy desktop software and complex layer menus. Crop photos into circles, hearts, polygons, or custom SVG masks free right in your browser."
+  },
+  "/blog/crop-photo-into-shape-iphone-android": {
+    "title": "How to Crop Photos Into Shapes on iPhone and Android",
+    "desc": "Compare built-in iOS Photos and Android cropping with mobile browser shape masking. Cut transparent circles, hearts, and stars with zero app installs."
   }
 }

@@ -13,6 +13,114 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'crop-photo-into-shape-iphone-android',
+    related: [{"label":"Heart Shape Cropper","url":"/shapes/heart"},{"label":"All Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms"},{"label":"Open Mobile Editor","url":"/editor"}],
+    title: 'How to Crop Photos Into Shapes on iPhone and Android',
+    desc: 'Compare built-in iOS Photos and Android cropping with mobile browser shape masking. Cut transparent circles, hearts, and stars with zero app installs.',
+    date: 'November 20, 2026',
+    readTime: '5 min read',
+    shapeId: 'heart',
+    content: (
+      <>
+        <p>
+          Open the Photos app on an iPhone or Google Photos on Android and look closely at the Crop menu: you get fixed
+          rectangles (1:1, 16:9, 4:3) and freehand rectangle drag handles—but zero circle, heart, star, or squircle
+          masks. If you want a transparent circular avatar or a heart sticker straight on your phone without downloading
+          ad-filled App Store utilities, your mobile browser already has everything needed.
+        </p>
+
+        <h2>Built-In Phone Galleries vs. Browser Shape Masking</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mobile Option</th>
+                <th>Supported Shapes</th>
+                <th>Transparent PNG Export</th>
+                <th>Privacy / App Storage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>iOS Photos App</strong></td>
+                <td>Rectangles &amp; squares only</td>
+                <td>No (always rectangular bounds)</td>
+                <td>Built into iOS</td>
+              </tr>
+              <tr>
+                <td><strong>Android / Google Photos</strong></td>
+                <td>Rectangles &amp; squares only</td>
+                <td>No (solid opaque frame)</td>
+                <td>Built into Android</td>
+              </tr>
+              <tr>
+                <td><strong>iPhone Sticker Long-Press</strong></td>
+                <td>AI foreground subject only</td>
+                <td>Subject silhouette only</td>
+                <td>On-device iOS 16+</td>
+              </tr>
+              <tr>
+                <td><strong>Change Image Shape (Safari / Chrome)</strong></td>
+                <td>47 presets + pinch-to-zoom + Freehand</td>
+                <td>Yes — transparent PNG, WebP &amp; SVG</td>
+                <td>Zero install, runs locally in tab</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Crop Into Shapes on iPhone (iOS Safari)</h2>
+        <ol>
+          <li>
+            Visit <a href="/editor">changeimageshape.com/editor</a> in Safari or Chrome on your iPhone.
+          </li>
+          <li>
+            Tap to upload directly from your <strong>Photo Library</strong>, <strong>Take Photo</strong>, or{' '}
+            <strong>Choose Files</strong> (works with JPG, PNG, WebP, and converted Camera Roll photos).
+          </li>
+          <li>
+            Tap Circle, Heart, Star, Squircle, or Cloud in the shape strip. Use one finger to pan the subject and two
+            fingers to pinch-zoom inside the cutout.
+          </li>
+          <li>
+            Keep <strong>Transparent</strong> active in Design (or pick a colored border ring), then tap Download. In iOS
+            Safari, tap the blue download arrow &rarr; your file &rarr; Share button &rarr; <strong>Save Image</strong>{' '}
+            to drop the transparent PNG straight into Camera Roll.
+          </li>
+        </ol>
+
+        <h2>How to Save Clean Cutouts on Android (Chrome)</h2>
+        <ol>
+          <li>
+            Open <a href="/editor">the editor</a> in mobile Chrome and pick an image from your Android gallery picker.
+          </li>
+          <li>
+            Pinch-zoom and position faces toward the center of symmetric masks like Circle or Hexagon, or move upper
+            shoulders into the wider core of Hearts and Shields.
+          </li>
+          <li>
+            Tap Download to save straight into your Android <code>Downloads</code> folder—ready to upload to WhatsApp,
+            Instagram, Discord, or Canva without watermarks.
+          </li>
+        </ol>
+
+        <h2>Why iPhone &ldquo;Sticker Lift&rdquo; Does Not Replace Geometric Masks</h2>
+        <p>
+          Pressing and holding a person in iOS Photos lifts the whole silhouette cleanly, yet it always follows hair and
+          clothing outlines rather than giving you an even circle, square-cornered squircle, or framed award medallion.
+          When social platforms or store listings need uniform circles and crisp white sticker borders, touch-friendly
+          geometric masking produces consistent framing across every image.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Open Mobile Shape Editor <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'crop-image-into-shape-without-photoshop',
     related: [{"label":"Photoshop Circle Alternative","url":"/tools/photoshop-circle-crop"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'How to Crop an Image Into Any Shape Without Photoshop',
