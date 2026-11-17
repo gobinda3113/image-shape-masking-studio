@@ -306,5 +306,9 @@
   "/blog/crop-photo-into-shape-word-powerpoint-google-slides": {
     "title": "Crop Photo Into a Shape in Word, PowerPoint & Google Slides",
     "desc": "Step-by-step guide to cropping photos into shapes inside Word, PowerPoint, and Google Slides—plus why pre-cut transparent PNGs prevent distortion."
+  },
+  "/blog/crop-image-into-shape-without-photoshop": {
+    "title": "How to Crop an Image Into Any Shape Without Photoshop",
+    "desc": "Skip heavy desktop software and complex layer menus. Crop photos into circles, hearts, polygons, or custom SVG masks free right in your browser."
   }
 }

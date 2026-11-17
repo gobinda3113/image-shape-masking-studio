@@ -13,6 +13,108 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'crop-image-into-shape-without-photoshop',
+    related: [{"label":"Photoshop Circle Alternative","url":"/tools/photoshop-circle-crop"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image"},{"label":"Open Shape Editor","url":"/editor"}],
+    title: 'How to Crop an Image Into Any Shape Without Photoshop',
+    desc: 'Skip heavy desktop software and complex layer menus. Crop photos into circles, hearts, polygons, or custom SVG masks free right in your browser.',
+    date: 'November 19, 2026',
+    readTime: '5 min read',
+    shapeId: 'hexagon',
+    content: (
+      <>
+        <p>
+          Turning a square photo into a hexagon or heart in Photoshop involves creating a new layer below the photo,
+          drawing with the Custom Shape tool, adding a clipping mask (<code>Alt+Click</code> between layers), trimming transparency,
+          and hunting through Export As settings. Unless you already pay for Creative Cloud and have it open, that
+          workflow takes five minutes for a five-second job. A{' '}
+          <a href="/editor">browser-based shape editor</a> gives you identical transparent PNG or SVG cutouts with zero
+          installs and no subscription.
+        </p>
+
+        <h2>Photoshop Clipping Layers vs. Instant Browser Masking</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step in Workflow</th>
+                <th>Desktop Photoshop</th>
+                <th>Change Image Shape (Browser)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>App Startup &amp; Cost</strong></td>
+                <td>Paid subscription + desktop install</td>
+                <td>Free, loads immediately in any tab</td>
+              </tr>
+              <tr>
+                <td><strong>Masking Setup</strong></td>
+                <td>Shape layer + clipping mask order</td>
+                <td>Click any of 47 presets to preview live</td>
+              </tr>
+              <tr>
+                <td><strong>Shape Switching</strong></td>
+                <td>Rebuild shape layer per outline</td>
+                <td>Swap Circle to Shield or Blob in 1 click</td>
+              </tr>
+              <tr>
+                <td><strong>Borders &amp; Glow</strong></td>
+                <td>Layer Styles &rarr; Stroke / Drop Shadow</td>
+                <td>Sliders right inside Design tab</td>
+              </tr>
+              <tr>
+                <td><strong>Vector Clip Output</strong></td>
+                <td>Requires clean path export configuration</td>
+                <td>One-click clean SVG export included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Mask Any Photo Without Installing Software</h2>
+        <ol>
+          <li>
+            Visit the <a href="/editor">Change Image Shape editor</a> on Windows, Mac, Chromebook, or Linux—nothing
+            installs and no photos upload to remote servers.
+          </li>
+          <li>
+            Drag in your JPG, PNG, WebP, or GIF image (up to 25 MB).
+          </li>
+          <li>
+            Click any shape across Basic, Popular, Geometric, or Organic categories—or draw custom edges with{' '}
+            <strong>Polygon</strong>, trace freely with <strong>Freehand</strong>, or load a custom <code>.svg</code>{' '}
+            cutout.
+          </li>
+          <li>
+            Pan and zoom the image inside the mask boundary, toggle optional borders or shadows, and download as a
+            transparent PNG, compressed WebP, JPEG, or crisp vector SVG.
+          </li>
+        </ol>
+
+        <h2>Why Chromebooks, Shared Work PCs, and Linux Benefit Most</h2>
+        <p>
+          Adobe Photoshop still has no native desktop Linux build, and Chromebook users often hit IT blocks trying to
+          install photo utilities. Because HTML5 Canvas and WebAssembly run inside standard Chrome, Safari, Edge, and
+          Firefox tabs, teams on locked-down office laptops can still prep crisp avatars, hero cutouts, and sticker PDFs
+          without filing an IT ticket.
+        </p>
+
+        <h2>When Photoshop Still Earns Its Keep</h2>
+        <p>
+          Keep full desktop suites for frequency-separation skin retouching, multi-channel CMYK print prep with Pantone
+          spot plates, and raw camera compositing. Whenever your goal is clean geometric framing, rounded squircles, or
+          quick badge prep, working straight in the browser skips five layers of dialog boxes.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Crop Your Photo Without Photoshop <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'crop-photo-into-shape-word-powerpoint-google-slides',
     related: [{"label":"Circle Shape Editor","url":"/shapes/circle"},{"label":"Batch Export ZIP Guide","url":"/learn/batch-export-zip"},{"label":"Open Shape Editor","url":"/editor"}],
     title: 'Crop Photo Into a Shape in Word, PowerPoint & Google Slides',
