@@ -48,5 +48,22 @@ extractRoutes(useCaseContent, '/tools/');
 const learnContent = readFileSync('./src/pages/learn/data.tsx', 'utf-8');
 extractRoutes(learnContent, '/learn/');
 
+// Sync updated shape page metadata directly from component source
+function syncShapeMeta(filePath, routeKey) {
+  const src = readFileSync(filePath, 'utf-8');
+  const t = src.match(/document\.title\s*=\s*'((?:\\'|[^'])+)'/);
+  const d = src.match(/setAttribute\(\s*'content'\s*,\s*'((?:\\'|[^'])+)'\s*\)/);
+  if (!t || !d) {
+    console.error(`ERROR: Could not extract title/desc from ${filePath}`);
+    process.exit(1);
+  }
+  staticRoutes[routeKey] = {
+    title: t[1].replace(/\\'/g, "'"),
+    desc: d[1].replace(/\\'/g, "'"),
+  };
+}
+syncShapeMeta('./src/pages/shapes/Star.tsx', '/shapes/star');
+syncShapeMeta('./src/pages/shapes/Square.tsx', '/shapes/square');
+
 // Write it back to a unified meta.json!
 writeFileSync('./src/meta.json', JSON.stringify(staticRoutes, null, 2) + '\n');

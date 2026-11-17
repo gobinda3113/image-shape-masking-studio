@@ -34,9 +34,9 @@ const FAQS = [
 export function StarShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Change Image Shape to Star — Free Star Photo Editor';
+    document.title = 'Star Image Cropper — Crop Photos Into 8 Star Shapes Free';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Easily change image shape to star with our free online editor. Crop photos into beautiful star shapes for Instagram, badges, stickers, and more. 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into 4 to 16-point stars and starburst badges online free. Add borders, export transparent PNG or SVG, with 100% browser privacy.');
 
     const existing = document.getElementById('star-shape-schema');
     if (!existing) {

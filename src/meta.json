@@ -68,8 +68,8 @@
     "desc": "Make a photo heart shaped instantly online. Our free heart cutter photo tool is 100% private, requires no signup, and exports transparent PNGs."
   },
   "/shapes/star": {
-    "title": "Star Shape Image Editor — Crop Photos into Stars Free",
-    "desc": "Free online star shape photo editor. Crop your images into star shapes for Instagram, thumbnails, stickers, and more."
+    "title": "Star Image Cropper — Crop Photos Into 8 Star Shapes Free",
+    "desc": "Crop photos into 4 to 16-point stars and starburst badges online free. Add borders, export transparent PNG or SVG, with 100% browser privacy."
   },
   "/shapes/hexagon": {
     "title": "Hexagon Image Cropper — Crop Photos into Hexagons Free",
@@ -84,8 +84,8 @@
     "desc": "Free online diamond image cropper. Create diamond-shaped profile pictures, logos, and elegant designs. No signup, no watermarks."
   },
   "/shapes/square": {
-    "title": "Crop Image to Square — Free Square Photo Cropper Tool",
-    "desc": "Crop image to square online free — square photo cropper and crop into square tool. Crop square image for Instagram, Etsy, and Amazon. Change photo to square, square fit picture online. No signup, 100% private."
+    "title": "Square Image Cropper — Free 1:1 Square Photo Crop Tool",
+    "desc": "Free 1:1 square image cropper for Instagram, Etsy, and Amazon listings. Crop tight squares or add color/gradient padding with 100% browser privacy."
   },
   "/shapes/rounded-square": {
     "title": "Rounded Square Crop — Crop Photos into Soft Squares Free",
@@ -160,8 +160,8 @@
     "desc": "Free online tool to crop any photo into a circle profile picture. Works for Instagram, Twitter, LinkedIn, Discord, and YouTube. Private browser-based processing."
   },
   "/tools/make-logo-circle": {
-    "title": "Make a Logo Circle Online Free — No Signup, 100% Private",
-    "desc": "Make a logo circle instantly. Turn any logo or brand icon into a perfect circle shape online. Free, 100% private, no signup, with transparent PNG output."
+    "title": "Circle Logo Maker — Make Any Logo Round Online Free",
+    "desc": "Make any logo or photo a circle online free. Keep square corners intact with zoom padding, custom border rings, transparent PNG, and SVG export."
   },
   "/tools/crop-image-heart-shape": {
     "title": "Crop Image into Heart Shape Online Free",
@@ -184,8 +184,8 @@
     "desc": "Cut out photos into custom shapes and export PNGs with transparent backgrounds online free. Choose circles, hearts, stars, or custom SVG masks."
   },
   "/tools/discord-avatar-size": {
-    "title": "Discord Avatar Size & Crop — Free Profile Editor",
-    "desc": "Create the perfect Discord avatar at the exact 512×512 px size. Crop any photo into a circle, add a transparent background, and download ready to upload."
+    "title": "Discord Avatar Resizer & Circle Crop (512×512 PNG Free)",
+    "desc": "Resize and circle-crop Discord avatars and server icons to 512×512 or 128×128 px free. Export transparent PNG with crisp dark-mode borders."
   },
   "/tools/social-media-profile-picture-sizes": {
     "title": "Social Media Profile Picture Sizes",

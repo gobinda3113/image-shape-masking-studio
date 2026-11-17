@@ -34,9 +34,9 @@ const FAQS = [
 export function SquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Square Image Crop: Free Square Photo Cropper';
+    document.title = 'Square Image Cropper — Free 1:1 Square Photo Crop Tool';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop images to square format with this free online tool. Square photo cropper for Instagram, Etsy, and Amazon product images. Private browser-based processing.');
+    if (descEl) descEl.setAttribute('content', 'Free 1:1 square image cropper for Instagram, Etsy, and Amazon listings. Crop tight squares or add color/gradient padding with 100% browser privacy.');
 
     const existing = document.getElementById('square-shape-schema');
     if (!existing) {
@@ -107,7 +107,7 @@ export function SquareShapePage({ onNavigate }: Props) {
             <span style={{ color: 'var(--color-text)', fontWeight: 500 }}>Square Crop</span>
           </nav>
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Square Image Crop: Free Square Photo Cropper</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Square Image Cropper — Free 1:1 Photo Crop Tool</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
             Crop images to square format using this free online tool. Use for product listings,
             profile photos, or social media posts. Set exact pixel dimensions for Instagram, Etsy, LinkedIn, and Amazon.
