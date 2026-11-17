@@ -13,6 +13,101 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'organic-blob-and-leaf-photo-frames',
+    related: [{"label":"Open Leaf Mask Editor","url":"/editor?shape=leaf"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online"},{"label":"All Shape Presets","url":"/shapes"}],
+    title: 'Organic Blob, Leaf & Droplet Photo Frames for Wellness',
+    desc: 'Mask skincare, botany, and food photos into organic blobs, leaves, beans, and droplets free online. Use Complexity sliders and export transparent PNG or SVG.',
+    date: 'November 25, 2026',
+    readTime: '5 min read',
+    shapeId: 'leaf',
+    content: (
+      <>
+        <p>
+          Hard 90-degree corners clash quickly on apothecary packaging, organic food blogs, skincare lookbooks, and
+          sustainability reports. Fluid silhouettes like leaves, droplets, beans, and smooth organic blobs let portraits
+          and flat-lay ingredients sit gently across light backgrounds. Inside the{' '}
+          <a href="/editor?shape=leaf">Change Image Shape editor</a>, you get curated Organic presets plus a live{' '}
+          <strong>Random Shape</strong> generator with adjustable lobe complexity.
+        </p>
+
+        <h2>Organic Shape Library Overview</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Organic Mask</th>
+                <th>Visual Feel</th>
+                <th>Top Branding Fit</th>
+                <th>Export Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Leaf</strong> (<code>?shape=leaf</code>)</td>
+                <td>Pointed diagonal symmetry</td>
+                <td>Tea tins, herbal serums, eco blog thumbnails</td>
+                <td>Transparent PNG or SVG</td>
+              </tr>
+              <tr>
+                <td><strong>Droplet</strong> (<code>?shape=droplet</code>)</td>
+                <td>Tapered crest, weighted base</td>
+                <td>Facial oils, hydration graphics, rain conservation</td>
+                <td>PNG (1200 px+)</td>
+              </tr>
+              <tr>
+                <td><strong>Bean &amp; Cloud</strong> (<code>?shape=bean</code>)</td>
+                <td>Asymmetric pebble contour</td>
+                <td>Specialty coffee pouches, studio ceramics, portrait cards</td>
+                <td>WebP or PNG</td>
+              </tr>
+              <tr>
+                <td><strong>Random Blob Generator</strong></td>
+                <td>Custom 4–14 Complexity lobes</td>
+                <td>Editorial collages, unique landing-page hero shapes</td>
+                <td>SVG clip path or PNG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Dialing in the Random Blob Complexity Slider</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor?shape=blob1">Organic preset view</a> and upload your product flat-lay or sunlit
+            portrait.
+          </li>
+          <li>
+            Slide <strong>Complexity</strong> toward <strong>4–6</strong> for calm river-stone curves that never distract
+            from quiet minimalist typography, or push toward <strong>10–14</strong> for lively multi-lobed editorial
+            splashes.
+          </li>
+          <li>
+            Tap <strong>Random Shape</strong> until the curve follows your subject&apos;s natural outline—such as curving
+            outward around a ceramic mug handle or green stem.
+          </li>
+          <li>
+            Pair the crop with a soft cream border or subtle outer shadow under <strong>Design</strong>, then export as
+            clean transparent <strong>PNG</strong>, light <strong>WebP</strong>, or scalable <strong>SVG</strong>.
+          </li>
+        </ol>
+
+        <h2>Color Pairing &amp; Soft Filter Presets</h2>
+        <p>
+          Sharp bright borders can undo an organic feel. Try toggling the built-in <strong>Warm</strong> or{' '}
+          <strong>Vintage</strong> filter presets inside <strong>Adjust</strong> to gentle highlights, then keep
+          backgrounds transparent so muted beige, sage, or linen webpage sections show cleanly around every curved
+          edge.
+        </p>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=leaf" className="btn btn-dark">
+            Mask an Organic Leaf or Blob <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'crop-image-into-pill-and-ring-frames',
     related: [{"label":"Try Pill Shape Mask","url":"/editor?shape=pill"},{"label":"Try Ring Frame Mask","url":"/editor?shape=ring"},{"label":"Rounded Square Guide","url":"/shapes/rounded-square"}],
     title: 'Pill & Ring Image Frames: Modern UI Cutouts Without CSS',
