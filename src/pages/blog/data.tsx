@@ -13,6 +13,102 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'circle-logo-maker-from-photo-or-square-badge',
+    related: [{"label":"Make Logo Circle Tool","url":"/tools/make-logo-circle"},{"label":"Circle Shape Cropper","url":"/shapes/circle"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online"}],
+    title: 'Circle Logo Maker: Turn a Square Mark or Photo Into a Badge',
+    desc: 'Turn any photo, monogram, or square logo into a clean circle badge free. Keep corner text unclipped with safe zoom padding and export PNG or SVG.',
+    date: 'November 30, 2026',
+    readTime: '5 min read',
+    shapeId: 'circle',
+    content: (
+      <>
+        <p>
+          Most company marks and store icons start life as squares or wide horizontal wordmarks. The moment you upload a
+          square logo into LinkedIn, Slack, Discord, or an email signature circle, platforms shave off all four outer
+          corners—slicing letters and icon tips right at the edge. Using our{' '}
+          <a href="/tools/make-logo-circle">Circle Logo Maker</a>, you can zoom out into a circular safe zone, wrap the
+          emblem in a matching backdrop and border ring, and export a private transparent PNG or crisp SVG in your
+          browser.
+        </p>
+
+        <h2>Round Logo Sizes &amp; Corner Safe-Zone Chart</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform or Placement</th>
+                <th>Export Size (px)</th>
+                <th>Logo Safe Scale</th>
+                <th>Best Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Website Header &amp; Navbar</strong></td>
+                <td>512&times;512 px or Vector</td>
+                <td>~72% width inside ring</td>
+                <td>SVG or transparent WebP</td>
+              </tr>
+              <tr>
+                <td><strong>LinkedIn Company &amp; Email Sig</strong></td>
+                <td>400&times;400 px</td>
+                <td>~68–72% centered</td>
+                <td>Transparent PNG</td>
+              </tr>
+              <tr>
+                <td><strong>Discord &amp; Slack Server Icon</strong></td>
+                <td>512&times;512 px</td>
+                <td>High-contrast fill + 3 px ring</td>
+                <td>PNG (dark-mode tested)</td>
+              </tr>
+              <tr>
+                <td><strong>App Icons &amp; Favicons</strong></td>
+                <td>192&times;192 / 1024&times;1024 px</td>
+                <td>Solid fill + 12% outer cushion</td>
+                <td>PNG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Why Square Marks Clip Inside Circles (and the 70% Rule)</h2>
+        <p>
+          Inscribed inside a square, a circle only covers roughly 78.5% of the square&apos;s surface area—meaning anything
+          printed in the outer corners falls outside the round curve. If your square logo stretches all the way to the
+          border, shrink <strong>Scale</strong> down near <strong>70%</strong> and pick a matching solid color (white,
+          navy, or your brand accent) inside <strong>Design &rarr; Background</strong> so the full square mark breathes
+          inside a crisp round coin.
+        </p>
+
+        <h2>Turn a Photo or Square Mark Into a Round Logo in Four Steps</h2>
+        <ol>
+          <li>
+            Open the <a href="/editor?shape=circle">Circle editor</a> and drop your brand file, monogram, or portrait
+            onto the canvas with zero server uploads.
+          </li>
+          <li>
+            Keep <strong>Circle</strong> active and dial Scale down slightly if letters or corner flourishes touch the
+            curve.
+          </li>
+          <li>
+            Inside <strong>Design</strong>, toggle a solid or gradient circle backdrop behind transparent marks, then add a
+            2–4 px matching border ring so dark logos still pop against dark themes.
+          </li>
+          <li>
+            Keep outer canvas corners transparent on export: save as <strong>PNG</strong> for profiles and email cards,{' '}
+            <strong>WebP</strong> for lightweight pages, or <strong>SVG</strong> for clean vector embeds.
+          </li>
+        </ol>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor?shape=circle" className="btn btn-dark">
+            Make Your Logo Round Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'batch-crop-multiple-images-into-shapes',
     related: [{"label":"Batch Export ZIP Tutorial","url":"/learn/batch-export-zip"},{"label":"Multi-Image Workflow","url":"/learn/multi-image-workflow"},{"label":"Open Batch Shape Editor","url":"/editor"}],
     title: 'How to Batch Crop Multiple Images Into Shapes & Export ZIP',

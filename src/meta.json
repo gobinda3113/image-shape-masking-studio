@@ -350,5 +350,9 @@
   "/blog/batch-crop-multiple-images-into-shapes": {
     "title": "How to Batch Crop Multiple Images Into Shapes & Export ZIP",
     "desc": "Mask up to 5 team headshots, Etsy product tiles, or sticker photos at once with matching borders and download one zipped bundle privately in your browser."
+  },
+  "/blog/circle-logo-maker-from-photo-or-square-badge": {
+    "title": "Circle Logo Maker: Turn a Square Mark or Photo Into a Badge",
+    "desc": "Turn any photo, monogram, or square logo into a clean circle badge free. Keep corner text unclipped with safe zoom padding and export PNG or SVG."
   }
 }
