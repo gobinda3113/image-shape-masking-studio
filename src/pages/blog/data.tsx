@@ -352,104 +352,113 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'image-shape-changer',
-    related: [{"label":"Make logo circle online","url":"/tools/make-logo-circle"},{"label":"Image shape tools","url":"/tools"},{"label":"Circle shape crop","url":"/shapes/circle"}],
-    title: 'Image Shape Changer — Change a Photo Shape to Circle Free',
-    desc: 'Free online image shape changer and photo shape cutter. Change any photo into a circle, heart, star, or square shape online — no sign up, no watermark, 100% private.',
+    related: [{"label":"Multi-Image Workflow","url":"/learn/multi-image-workflow"},{"label":"Batch Export ZIP Guide","url":"/learn/batch-export-zip"},{"label":"Circle Shape Crop","url":"/shapes/circle"}],
+    title: 'Image Shape Changer — Multi-Shape Brand Kits & ZIP Export',
+    desc: 'Convert photos into cohesive circles, squircles, and badges for brand kits. Queue up to 5 shapes, match borders, and batch-export as a single ZIP.',
     date: 'June 6, 2026',
-    readTime: '4 min read',
+    readTime: '5 min read',
     shapeId: 'circle',
     content: (
       <>
         <p>
-          An image shape changer lets you transform a plain rectangular photo into a circle, heart, star, hexagon,
-          or square — perfect for profile pictures, logos, and social media graphics. Use this photo shape cutter to
-          edit photo shape or convert image to shape in seconds. Our
-          <a href="/editor"> free online shape changer</a> applies the mask instantly, with no sign up, no
-          watermark, and nothing uploaded to a server.
+          An image shape changer does more than clip a single headshot into a circle. Designers and storefront owners
+          regularly need five or six matching assets for the same launch—team portraits in circles, app icons in
+          squircles, and feature highlights inside hexagons. Instead of editing files one by one across desktop tabs,
+          the <a href="/editor">Change Image Shape editor</a> lets you load up to five images in one workspace, apply
+          matching borders, and export the entire set in one ZIP file.
         </p>
 
-        <h2>Change a Photo Shape to a Circle</h2>
+        <h2>Coordinating Multiple Shapes Without Clashing</h2>
         <p>
-          The most requested change is photo-to-circle. Open the <a href="/editor">editor</a>, upload your image,
-          and the Circle mask is selected by default — your photo is clipped into a perfect circle right away. Drag
-          to reposition, scale to zoom, and export as a transparent PNG so the circle floats on any background.
-          Circular crops are the standard for Instagram, LinkedIn, and Twitter avatars.
+          Mixing masks gives a landing page visual structure, as long as the crops still look like they belong to the
+          same brand. The cleanest systems hold border stroke, shadow blur, and subject scale steady even when the outer
+          silhouette changes from circle to pill or hexagon.
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Page Role</th>
+                <th>Best Shape</th>
+                <th>Recommended Border</th>
+                <th>Export Width</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Author &amp; Team Avatars</strong></td>
+                <td>Circle or Squircle</td>
+                <td>2 px brand accent stroke</td>
+                <td>400–800 px PNG</td>
+              </tr>
+              <tr>
+                <td><strong>Product Feature Callouts</strong></td>
+                <td>Rounded Square or Hexagon</td>
+                <td>None or 3 px white outline</td>
+                <td>1200 px WebP/PNG</td>
+              </tr>
+              <tr>
+                <td><strong>Promo Seals &amp; Badges</strong></td>
+                <td>Starburst or Shield</td>
+                <td>4 px contrasting stroke</td>
+                <td>1000 px PNG/SVG</td>
+              </tr>
+              <tr>
+                <td><strong>Editorial Story Thumbnails</strong></td>
+                <td>Pill or Vertical Ellipse</td>
+                <td>Subtle drop shadow</td>
+                <td>1080 px WebP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How the 5-Slot Multi-Image Queue Works</h2>
+        <p>
+          When preparing multiple social tiles or team bios, single-image converters force you to upload, tweak,
+          download, and clear repeatedly. Inside our <a href="/learn/multi-image-workflow">multi-image workspace</a>,
+          every uploaded photo gets its own filmstrip slot so you can switch shapes or dial zoom independently:
+        </p>
+        <ol>
+          <li>
+            Drop up to five photos (JPG, PNG, WebP, or GIF) into the <a href="/editor">shape editor</a> filmstrip at
+            the bottom of the canvas.
+          </li>
+          <li>
+            Click each slot to assign a mask—keep Circle for headshots, or switch individual slots to Heart, Hexagon,
+            Squircle, or any of the 47 preset masks.
+          </li>
+          <li>
+            Match stroke width, border color, shadow depth, or one-tap filters (B&amp;W, Sepia, Cool, Warm) across the
+            set so cards render with consistent tone.
+          </li>
+          <li>
+            Open <strong>Export</strong> and click <strong>Download All (ZIP)</strong> to bundle every masked asset into
+            one clean archive ready for CMS upload.
+          </li>
+        </ol>
+
+        <h2>Non-Destructive Clipping Keeps Re-Crops Sharp</h2>
+        <p>
+          Raster erasers permanently discard pixels outside your selection. If a client asks for squircles instead of
+          circles after export, you normally have to fetch the raw files and start over. Our editor applies mathematical
+          Canvas and SVG clipping paths directly above your native-resolution file in memory, so panning, zooming, and
+          swapping silhouettes never re-compress or soften details before final download.
         </p>
 
-        <h2>Change a Photo Into Any Shape</h2>
+        <h2>Picking the Right Format Before Batch Download</h2>
         <p>
-          Beyond circles, our shape changer includes 47+ preset masks across six categories:
-        </p>
-        <ul>
-          <li><strong>Popular</strong> — circle, heart, star, hexagon</li>
-          <li><strong>Basic</strong> — square, rounded square, squircle, triangle</li>
-          <li><strong>Geometric</strong> — diamond, pentagon, octagon, trapezoid</li>
-          <li><strong>Organic</strong> — blobs and random generated shapes</li>
-        </ul>
-        <p>
-          Just pick a shape from the panel and your image reshapes live. Switch between shapes as many times as you
-          like — the original photo is never altered.
+          Use transparent <strong>PNG</strong> when cards sit over colored UI panels, choose <strong>WebP</strong> for
+          lightweight web embeds with alpha transparency, or download <strong>SVG</strong> clip wrappers when icons
+          need razor-sharp scaling on retina displays. For print mockups or crisp banners, raise export dimensions up to
+          4000 px under <strong>Export &rarr; Resize</strong>.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
           <a href="/editor" className="btn btn-dark">
-            Open the Image Shape Changer <ArrowRightIcon size={16} />
+            Open the Multi-Shape Editor <ArrowRightIcon size={16} />
           </a>
         </p>
-
-        <h2>Why Use an Online Shape Changer?</h2>
-        <p>
-          Desktop editors like Photoshop can mask images, but they're slow to open, cost money, and have a learning
-          curve. An online shape changer is instant and free. Ours adds three advantages most don't:
-        </p>
-        <ul>
-          <li><strong>100% private</strong> — images are processed in your browser, never uploaded</li>
-          <li><strong>No sign up</strong> — no account, email, or watermark</li>
-          <li><strong>Effects included</strong> — borders, shadows, and glow to finish the look</li>
-        </ul>
-
-        <h2>Non-Destructive Vector Masking vs. Raster Destruction</h2>
-        <p>
-          Traditional photo editing tools often rely on destructive raster cropping: when you erase or cut away pixels
-          outside a polygon selection, those image pixels are permanently discarded from memory. If you subsequently
-          decide to adjust the subject's alignment or switch from a circle to a squircle, you must undo or reload
-          the original photo from scratch.
-        </p>
-        <p>
-          Our image shape changer uses hardware-accelerated HTML5 Canvas clipping paths and SVG vector clipping.
-          Your source image remains completely intact at its native resolution in memory. The clipping mask is calculated
-          as mathematical Bezier vectors overlaying the image canvas, allowing you to freely pan, zoom, rotate, and
-          swap through dozens of different shapes without losing a single pixel of quality or re-uploading your file.
-        </p>
-
-        <h2>Designing Multi-Shape Cohesive Brand Assets</h2>
-        <p>
-          Modern web design frequently combines contrasting geometric shapes to establish visual hierarchy across landing
-          pages and social media feeds. For example, a tech company might format customer testimonial avatars in clean
-          circles, product feature highlights inside squircles, and promotional badges in sharp hexagons.
-        </p>
-        <p>
-          To maintain aesthetic cohesion across different shapes:
-        </p>
-        <ul>
-          <li><strong>Standardize stroke widths</strong> — keep border outlines consistent (e.g., 2 px or 4 px) across all cropped assets</li>
-          <li><strong>Harmonize color palettes</strong> — use identical hex codes for background fills, borders, and drop shadow tints</li>
-          <li><strong>Match focal scale</strong> — ensure subjects occupy roughly the same optical volume within each shape frame</li>
-        </ul>
-
-        <h2>Export Your New Shape</h2>
-        <p>
-          Export as <strong>PNG</strong> for a transparent background, <strong>WebP</strong> for the smallest file,
-          or <strong>SVG</strong> for a scalable vector mask. Set a custom width and height up to 4000 px for
-          crisp, high-resolution results.
-        </p>
-
-        <h2>Related Guides</h2>
-        <ul>
-          <li><a href="/shapes/circle">Crop Image into Circle Tool</a></li>
-          <li><a href="/shapes/heart">Make Photo Heart Shaped Tool</a></li>
-          <li><a href="/blog/resize-image-online-free">How to Resize an Image Online Free</a></li>
-        </ul>
       </>
     ),
   },
