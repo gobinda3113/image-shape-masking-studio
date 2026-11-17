@@ -13,6 +13,101 @@ export interface BlogPost {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: 'png-vs-webp-vs-svg-for-shape-cutouts',
+    related: [{"label":"Export & Quality Guide","url":"/learn/export-quality"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online"},{"label":"Compress Image Online","url":"/tools/compress"}],
+    title: 'PNG vs WebP vs SVG: Best Format for Shape-Cropped Images',
+    desc: 'Compare PNG, WebP, JPEG, and SVG for transparent shape cutouts. Pick the right export format for websites, Cricut cuts, print sheets, and email.',
+    date: 'November 27, 2026',
+    readTime: '5 min read',
+    shapeId: 'squircle',
+    content: (
+      <>
+        <p>
+          Picking the wrong export format turns a crisp circle cutout into a blurry white square—or leaves a single team
+          avatar weighing 2 MB on mobile networks. Because the <a href="/editor">Change Image Shape editor</a> lets you
+          download PNG, WebP, JPEG, and SVG straight from the same canvas, matching the output format to where the image
+          will live takes one click.
+        </p>
+
+        <h2>Format Breakdown for Shape Cutouts</h2>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Transparent Background</th>
+                <th>Typical 1000 px Weight</th>
+                <th>Where It Wins</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PNG (24-bit Alpha)</strong></td>
+                <td>Yes — full smooth alpha edges</td>
+                <td>600 KB – 1.8 MB</td>
+                <td>Slides, print shops, Cricut Print-Then-Cut, HTML email</td>
+              </tr>
+              <tr>
+                <td><strong>WebP (Lossy / Alpha)</strong></td>
+                <td>Yes — crisp alpha transparency</td>
+                <td>60 KB – 220 KB</td>
+                <td>Fast websites, blog embeds, Shopify cards, Discord</td>
+              </tr>
+              <tr>
+                <td><strong>SVG (Vector Clip Wrapper)</strong></td>
+                <td>Yes — infinite vector clip edges</td>
+                <td>Varies with embedded photo</td>
+                <td>Figma imports, crisp retina icons, responsive UI cards</td>
+              </tr>
+              <tr>
+                <td><strong>JPEG</strong></td>
+                <td>No (fills corners with solid color)</td>
+                <td>70 KB – 250 KB</td>
+                <td>Solid-color cards, white product backgrounds, portal forms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Why Transparent JPEG Files Do Not Exist</h2>
+        <p>
+          The most common export confusion happens when someone sets a dark theme on screen, exports a JPEG circle, and
+          sees a solid square frame around the edges. The JPEG specification has zero transparency channel: anything outside
+          your circle must be filled with your selected canvas background color (white by default). Any time the mask must
+          float cleanly above a gradient, photo, or dark-mode card, pick <strong>PNG</strong>, <strong>WebP</strong>, or{' '}
+          <strong>SVG</strong> instead.
+        </p>
+
+        <h2>Quick Decision Rules Before You Hit Download</h2>
+        <ul>
+          <li>
+            <strong>Uploading to your website or WordPress?</strong> Pick <strong>WebP</strong>—it keeps transparent
+            edges just like PNG while shrinking page weight by roughly 60–80%, protecting Core Web Vitals.
+          </li>
+          <li>
+            <strong>Dropping into PowerPoint, Etsy digital packs, or old software?</strong> Choose <strong>PNG</strong>{' '}
+            for universal drag-and-drop support across desktop apps and print services.
+          </li>
+          <li>
+            <strong>Sending into Figma, Illustrator, or developer codebases?</strong> Export <strong>SVG</strong> so
+            mask corners and curves keep clean vector coordinates at any zoom.
+          </li>
+          <li>
+            <strong>Need a strict 50 KB upload with a white background?</strong> Set your background color under{' '}
+            <strong>Design</strong> to pure white and save as <strong>JPEG</strong> (then dial exact weight in our{' '}
+            <a href="/tools/compress">compressor</a> if needed).
+          </li>
+        </ul>
+
+        <p style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/editor" className="btn btn-dark">
+            Export PNG, WebP, or SVG Free <ArrowRightIcon size={16} />
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
     slug: 'make-die-cut-stickers-from-photos',
     related: [{"label":"Cricut SVG Cut File Guide","url":"/tools/svg-cut-file-cricut"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online"},{"label":"Draw Sticker Outline","url":"/editor?shape=blob2&mode=polygon"}],
     title: 'Make Die-Cut Sticker Graphics From Photos Free Online',
