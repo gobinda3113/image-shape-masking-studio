@@ -1,8 +1,30 @@
+import { useEffect, useState } from 'react';
 import { useConsent } from '../hooks';
+
+function hasCertifiedCmp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window as unknown as { __tcfapi?: unknown; googlefc?: unknown };
+  return Boolean(w.__tcfapi || w.googlefc);
+}
 
 export function CookieConsent() {
   const { consent, grantAll, rejectAll } = useConsent();
-  if (consent !== null) return null;
+  const [showFallback, setShowFallback] = useState(false);
+
+  useEffect(() => {
+    if (consent !== null || hasCertifiedCmp()) {
+      setShowFallback(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (!hasCertifiedCmp()) {
+        setShowFallback(true);
+      }
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [consent]);
+
+  if (consent !== null || !showFallback) return null;
 
   return (
     <div
