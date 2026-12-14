@@ -36,7 +36,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
   useEffect(() => {
     document.title = 'Ellipse Crop: Crop Photos into Oval Shapes';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop photos into ellipse (oval) shapes with this free online tool. Use for banners, badges, and artistic frames. Private browser-based processing.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into horizontal ellipse and oval shapes online free for banners, badges, and vignettes with transparent PNG export. No signup needed.');
 
     const existing = document.getElementById('ellipse-shape-schema');
     if (!existing) {

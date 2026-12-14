@@ -41,7 +41,7 @@
   },
   "/extension": {
     "title": "Chrome Extension — Image Shape Editor",
-    "desc": "Free Chrome extension to crop images into circles, hearts, stars, and 50+ shapes. Right-click any image on any page and change its shape. 100% private, no data leaves your browser."
+    "desc": "Crop images on any webpage into circles, hearts, stars, and 50+ shapes with our free Chrome extension. 100% browser-private with zero uploads."
   },
   "/legal": {
     "title": "Privacy & Terms — Change Image Shape",
@@ -61,7 +61,7 @@
   },
   "/shapes/circle": {
     "title": "Crop Image into Circle — Free Circle Crop & Round Editor",
-    "desc": "Crop image into circle free online — circle crop and round photo editor. Cut any photo into a circle shape, turn square photos into circles, and create round profile pictures. Circle cropper for logos, avatars, and social media. No signup, 100% private."
+    "desc": "Crop any photo into a perfect circle online free. Create round profile pictures, avatars, and logos with transparent PNG export. No signup needed."
   },
   "/shapes/heart": {
     "title": "Make Photo Heart Shaped Online Free — 100% Private",
@@ -97,19 +97,19 @@
   },
   "/shapes/rectangle": {
     "title": "Crop Image to Rectangle — Free Rectangle Cropper Online",
-    "desc": "Crop image to rectangle online free. Use this rectangle cropper to cut photos into landscape rectangles for banners, product photos, and social media headers. No signup, 100% private."
+    "desc": "Crop photos into landscape rectangles online free for YouTube thumbnails, banners, Open Graph cards, and product photos. Private browser processing."
   },
   "/shapes/vertical-ellipse": {
     "title": "Vertical Ellipse Crop — Crop Photos into Tall Oval Shapes",
-    "desc": "Crop photos into a vertical ellipse online free. Use this tall oval shape cropper for profile badges, portrait avatars, and artistic designs. No signup, 100% private."
+    "desc": "Crop photos into vertical ellipse and tall oval shapes online free for cameo portraits, product labels, and badges. Transparent PNG, no signup."
   },
   "/shapes/vertical-rectangle": {
     "title": "Vertical Rectangle Crop — Crop Photos into Tall Rectangles",
-    "desc": "Crop photo to vertical rectangle online free. Use this tall rectangle cropper for portrait product shots, mobile banners, and Instagram stories. No signup, 100% private."
+    "desc": "Crop photos into vertical rectangles online free for mobile banners, Pinterest pins, and portrait product shots. Client-side privacy, no signup."
   },
   "/shapes/ellipse": {
     "title": "Ellipse Crop — Crop Photos into Oval Shapes Free",
-    "desc": "Crop photo to ellipse online free. Use this oval shape cropper to make horizontal ellipse images for banners, badges, and artistic frames. No signup, 100% private."
+    "desc": "Crop photos into horizontal ellipse and oval shapes online free for banners, badges, and vignettes with transparent PNG export. No signup needed."
   },
   "/blog": {
     "title": "Free Image Cropping & Shape Masking Tutorials",
@@ -157,7 +157,7 @@
   },
   "/tools/crop-image-circle-profile-picture": {
     "title": "Crop Image into Circle for Profile Picture Free",
-    "desc": "Free online tool to crop any photo into a circle profile picture. Works for Instagram, Twitter, LinkedIn, Discord, and YouTube. Private browser-based processing."
+    "desc": "Free online tool to crop any photo into a circle profile picture for Instagram, X, LinkedIn, Discord, and YouTube. 100% private in your browser."
   },
   "/tools/make-logo-circle": {
     "title": "Circle Logo Maker — Make Any Logo Round Online Free",
@@ -165,7 +165,7 @@
   },
   "/tools/crop-image-heart-shape": {
     "title": "Crop Image into Heart Shape Online Free",
-    "desc": "Heart photo cutout free online — cut any photo into a romantic heart shape for Valentine's Day cards, wedding invites, gifts, and social media. Instant download."
+    "desc": "Free heart photo cutout online — crop any portrait or couple photo into a romantic heart shape for cards, gifts, and social media. Instant PNG."
   },
   "/tools/crop-image-hexagon": {
     "title": "Crop Image into Hexagon Shape Free — Hex Avatar Maker",
@@ -197,7 +197,7 @@
   },
   "/tools/linkedin-photo-crop": {
     "title": "LinkedIn Photo Crop Online — Fit Profile Pictures",
-    "desc": "Crop any photo into a professional LinkedIn circular headshot. Circle crop to 400x400 px with transparent background. No software required, works in your browser."
+    "desc": "Crop any headshot into a LinkedIn circular avatar online free. Preset 400×400 px output with transparent PNG background and zero software installs."
   },
   "/tools/instagram-profile-picture-size": {
     "title": "Instagram Profile Picture Size",
@@ -229,7 +229,7 @@
   },
   "/tools/avatar-dimensions-all-platforms": {
     "title": "Avatar Dimensions All Platforms",
-    "desc": "Complete guide to avatar dimensions all platforms. Instagram, Facebook, LinkedIn, Twitter, Discord, YouTube, TikTok, and more. Free tool with exact size presets."
+    "desc": "Exact social media avatar dimensions for Instagram, LinkedIn, Discord, YouTube, X, and TikTok with one-click size presets and free browser cropping."
   },
   "/tools/svg-cut-file-cricut": {
     "title": "SVG Cut File Cricut Generator — Free Online Tool",
@@ -249,7 +249,7 @@
   },
   "/tools/crop-photo-into-circle": {
     "title": "Crop Photo into Circle — Free Circle Crop Image Online",
-    "desc": "Circle crop image online free. Apply circle masks to photos for round avatars, stamps, or badge-style images. Transparent PNG output. Private browser-based tool."
+    "desc": "Circle crop images online free for round avatars, badges, and stickers. Export transparent PNG or WebP directly in your browser with zero uploads."
   },
   "/tools/crop-into-square": {
     "title": "Crop into Square — Free Square Crop Image Online",

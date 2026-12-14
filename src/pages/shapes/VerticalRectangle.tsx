@@ -36,7 +36,7 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
   useEffect(() => {
     document.title = 'Vertical Rectangle Crop: Crop Photos into Tall Rectangles';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop photos into vertical rectangles with this free online tool. Use for portrait product shots, mobile banners, and Instagram stories. Private browser-based processing.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into vertical rectangles online free for mobile banners, Pinterest pins, and portrait product shots. Client-side privacy, no signup.');
 
     const existing = document.getElementById('vertical-rectangle-shape-schema');
     if (!existing) {

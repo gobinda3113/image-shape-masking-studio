@@ -36,7 +36,7 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
   useEffect(() => {
     document.title = 'Vertical Ellipse Crop: Crop Photos into Tall Oval Shapes';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop photos into vertical ellipse (tall oval) shapes with this free online tool. Use for profile badges, portrait avatars, and artistic designs. Private browser-based processing.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into vertical ellipse and tall oval shapes online free for cameo portraits, product labels, and badges. Transparent PNG, no signup.');
 
     const existing = document.getElementById('vertical-ellipse-shape-schema');
     if (!existing) {

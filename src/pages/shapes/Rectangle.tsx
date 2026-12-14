@@ -36,7 +36,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
   useEffect(() => {
     document.title = 'Rectangle Crop: Free Rectangle Image Cropper';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Crop photos into landscape rectangles with this free online tool. Use for banners, product photos, and social media headers. Private browser-based processing.');
+    if (descEl) descEl.setAttribute('content', 'Crop photos into landscape rectangles online free for YouTube thumbnails, banners, Open Graph cards, and product photos. Private browser processing.');
 
     const existing = document.getElementById('rectangle-shape-schema');
     if (!existing) {

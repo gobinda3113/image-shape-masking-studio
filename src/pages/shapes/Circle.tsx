@@ -36,7 +36,7 @@ export function CircleShapePage({ onNavigate }: Props) {
   useEffect(() => {
     document.title = 'Circle Image Online Free — Circle Crop & Round Photo Editor';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Circle image — crop any photo into a perfect circle online free. Use this round photo editor for avatars, logos, and profile pictures. No signup, 100% private.');
+    if (descEl) descEl.setAttribute('content', 'Crop any photo into a perfect circle online free. Create round profile pictures, avatars, and logos with transparent PNG export. No signup needed.');
 
     const existing = document.getElementById('circle-shape-schema');
     if (!existing) {

@@ -23,7 +23,7 @@ export function ExtensionPage() {
           {
             "@type": "WebPage",
             "name": "Chrome Extension — Change Image Shape",
-            "description": "Free Chrome extension to crop images into circles, hearts, stars, and 50+ shapes. Right-click any image or open the popup to edit. 100% private, no data leaves your browser.",
+            "description": "Crop images on any webpage into circles, hearts, stars, and 50+ shapes with our free Chrome extension. 100% browser-private with zero uploads.",
             "url": "https://changeimageshape.com/extension",
             "mainEntity": {
               "@type": "SoftwareApplication",
