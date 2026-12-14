@@ -34,7 +34,7 @@ export function LegalPage() {
                 style={{ flex: 1, minWidth: 200, padding: '24px', borderRadius: 12, border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: 8 }}
               >
                 <strong style={{ fontSize: 18 }}>Privacy Policy</strong>
-                <span style={{ fontSize: 14, color: 'var(--color-text-muted)', lineHeight: 1.5 }}>What data we collect, how we use it, and your rights. Spoiler: we collect nothing.</span>
+                <span style={{ fontSize: 14, color: 'var(--color-text-muted)', lineHeight: 1.5 }}>How photos stay local in your browser, plus analytics, advertising, and your privacy rights.</span>
                 <span style={{ fontSize: 13, color: 'var(--color-accent)', fontWeight: 600, marginTop: 4 }}>Read Privacy Policy →</span>
               </a>
               <a

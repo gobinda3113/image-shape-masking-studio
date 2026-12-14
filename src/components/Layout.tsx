@@ -225,7 +225,7 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
             <li><a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy Policy</a></li>
             <li><a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms of Service</a></li>
             <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a></li>
+            <li><a href="mailto:gobinda3113@gmail.com">gobinda3113@gmail.com</a></li>
           </ul>
         </div>
       </div>

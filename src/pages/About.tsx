@@ -63,18 +63,18 @@ export function AboutPage() {
               <p>
                 Change Image Shape exists because <Link to="/editor">image editing</Link> should not require uploading your photos
                 to a server you do not control. This tool follows a <strong>local-first</strong> approach:
-                processing happens in your browser, works offline after the initial load, and collects no data.
+                processing happens in your browser, works offline after the initial load, and never uploads your images.
               </p>
               <p>
-Every shape mask, every adjustment, every export happens in your browser, between you
-and your device. Nothing leaves. No analytics. No tracking. No accounts.
+                Every shape mask, every adjustment, and every export happens locally on your device inside HTML5 Canvas
+                and WebAssembly. Your photos never leave your device, and no user account is required.
               </p>
 
-              <h2 style={{ marginTop: 32 }}>Privacy</h2>
+              <h2 style={{ marginTop: 32 }}>Privacy &amp; Architecture</h2>
               <p>
-                We collect no data. There is no backend. There is no analytics endpoint. The application
-                is a static bundle of HTML, CSS, and JavaScript that runs in your browser. Once loaded,
-                you could turn off your internet and most features would still work.
+                There is no image-upload server or media database—your source files never leave your browser. Once loaded,
+                you could disconnect from the internet and continue cropping and exporting images. Basic, aggregate site
+                analytics and advertising are governed by our <Link to="/privacy">Privacy Policy</Link> and your cookie consent choices.
               </p>
             </div>
           </div>

@@ -33,7 +33,7 @@
   },
   "/about": {
     "title": "About Us — Privacy-First Free Online Image Editor",
-    "desc": "Browser image editor privacy-first design. No uploads, no servers, no tracking. Built by Gobinda Adhikari."
+    "desc": "Privacy-first browser image editor built by Gobinda Adhikari. Crop photos into shapes locally with zero image uploads and full policy transparency."
   },
   "/contact": {
     "title": "Contact Us — Change Image Shape",
@@ -45,11 +45,11 @@
   },
   "/legal": {
     "title": "Privacy & Terms — Change Image Shape",
-    "desc": "Your data stays yours. Change Image Shape processes everything in your browser — no uploads, no tracking, no accounts needed."
+    "desc": "Review Change Image Shape's Privacy Policy and Terms of Service. Local-first browser photo editing with clear cookie and ad disclosures."
   },
   "/privacy": {
     "title": "Privacy Policy — Change Image Shape",
-    "desc": "Your data stays yours. Change Image Shape is a local-first application — no uploads, no tracking, no data collection."
+    "desc": "Privacy Policy for Change Image Shape: zero image uploads, client-side processing, Google Analytics & AdSense disclosures, and GDPR/CCPA rights."
   },
   "/terms": {
     "title": "Terms of Service — Change Image Shape",
@@ -57,7 +57,7 @@
   },
   "/shapes": {
     "title": "All Image Shape Masks — Crop Photos into Any Shape Free",
-    "desc": "Browse all 9 shape masks: circle, heart, star, hexagon, triangle, diamond, square, rounded square, and squircle. Free, no signup, 100% private."
+    "desc": "Browse all 13 dedicated shape masks: circle, heart, star, hexagon, triangle, diamond, square, squircle, and ovals. Free, no signup, 100% private."
   },
   "/shapes/circle": {
     "title": "Crop Image into Circle — Free Circle Crop & Round Editor",

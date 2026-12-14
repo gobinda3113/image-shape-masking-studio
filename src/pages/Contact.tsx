@@ -96,7 +96,7 @@ export function ContactPage() {
 
               <div>
                 <label htmlFor="contact-phone" style={{ display: 'block', fontSize: 14, fontWeight: 500, marginBottom: 6, color: 'var(--color-text)' }}>Phone Number</label>
-                <input id="contact-phone" name="phone" type="tel" placeholder="+977 98XXXXXXXX" style={inputStyle} />
+                <input id="contact-phone" name="phone" type="tel" placeholder="Optional phone number" style={inputStyle} />
               </div>
 
               <div>
