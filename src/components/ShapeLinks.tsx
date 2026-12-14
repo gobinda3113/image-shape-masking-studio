@@ -65,7 +65,7 @@ const SHAPE_RELATIONS: Record<string, {label: string, path: string}[]> = {
   '/shapes/vertical-ellipse': [
     { path: '/shapes/ellipse', label: 'Ellipse Shape' },
     { path: '/shapes/circle', label: 'Circle Shape' },
-    { path: '/tools/crop-photo-into-circle', label: 'Crop Photo Into Circle' },
+    { path: '/tools/crop-image-circle-profile-picture', label: 'Circle Profile Picture' },
   ],
 };
 

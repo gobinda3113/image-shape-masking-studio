@@ -880,7 +880,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-into-square',
-    related: [{"label":"Make Logo Circle","url":"/tools/make-logo-circle"},{"label":"Circle Shape","url":"/shapes/circle"},{"label":"Crop Into Square","url":"/tools/crop-into-square"}],
+    related: [{"label":"Square Shape","url":"/shapes/square"},{"label":"Instagram Square Crop","url":"/tools/crop-image-square-instagram"},{"label":"Resize Image","url":"/tools/resize"}],
     title: 'Crop into Square — Free Square Crop Image Online',
     h1: 'Crop into Square',
     desc: 'Crop into square online free — square crop image tool for photos. Crop any image to a perfect square for Instagram, Etsy, Amazon, and social media.',

@@ -55,5 +55,15 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 /resize                           /tools/resize/               301
 /resize/                          /tools/resize/               301
 
+# Redirect legacy learn slugs
+/learn/shape-library              /learn/mastering-shapes/                        301
+/learn/shape-library/             /learn/mastering-shapes/                        301
+/learn/adjustments                /learn/adjustments-fine-tuning/                 301
+/learn/adjustments/               /learn/adjustments-fine-tuning/                 301
+/learn/styling-effects            /learn/effects-borders-glows-shadows/           301
+/learn/styling-effects/           /learn/effects-borders-glows-shadows/           301
+/learn/background-options         /learn/backgrounds-solid-gradient-transparent/  301
+/learn/background-options/        /learn/backgrounds-solid-gradient-transparent/  301
+
 # 404 for everything else (replaces old SPA catch-all)
 /*          /404.html                404

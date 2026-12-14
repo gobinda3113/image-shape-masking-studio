@@ -21,7 +21,7 @@ export const TUTORIALS: Tutorial[] = [
     slug: 'getting-started',
     related: [
       { "label": "Next: Mastering the Shape Library", "url": "/learn/mastering-shapes" },
-      { "label": "How to Crop into a Circle", "url": "/blog/crop-image-to-circle" },
+      { "label": "Circle Image Cropper", "url": "/shapes/circle" },
       { "label": "Image Shape Editor", "url": "/editor" }
     ],
     num: '01',
