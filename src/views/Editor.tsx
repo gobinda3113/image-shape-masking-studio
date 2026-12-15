@@ -5,7 +5,7 @@ import { loadImage, compressPng, triggerDownload, formatBytes } from '../image-u
 import { useEncodeWorker } from '../useEncodeWorker';
 import { useEditorHistory } from '../useEditorHistory';
 import { consumePendingFile } from '../pending-upload';
-import { ToastHost } from '../components/Layout';
+import { ToastHost } from '../components/ToastHost';
 import {
   UploadIcon, DownloadIcon, PlusIcon, ZoomInIcon, ZoomOutIcon, FitIcon,
   ShapesIcon, SlidersIcon, SparklesIcon, ImageIcon, CloseIcon,
@@ -971,36 +971,43 @@ export function EditorPage() {
     return () => cancelAnimationFrame(raf);
   }, [active, rightTab]);
 
-  // Size estimate (debounced, renders at full output size)
+  // Size estimate (debounced, renders at full output size via off-thread worker for accuracy)
+  const estimateSeqRef = useRef(0);
   const debouncedSizeEstimate = useDebouncedCallback(() => {
     if (!active) return;
+    const seq = ++estimateSeqRef.current;
     const outW = exportWidth;
     const outH = exportHeight;
     const full = document.createElement('canvas');
     full.width = outW; full.height = outH;
     const fctx = full.getContext('2d');
     if (!fctx) return;
+    renderItem(active, fctx, outW, outH);
 
     if (exportFormat === 'svg') {
-      renderItem(active, fctx, outW, outH);
       const svgStr = buildSvgExportMarkup(full, active);
       setExportSizeEstimate(formatBytes(new Blob([svgStr]).size));
-    } else {
-      renderItem(active, fctx, outW, outH);
-      if (exportFormat === 'png') {
-        // For PNG, convert slider value (0-120) to quality (100-0)
-        const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
-        const preserveAlpha = active.bg.type === 'transparent';
-        compressPng(full, pngQuality, preserveAlpha).then((blob) => {
-          if (blob) setExportSizeEstimate(formatBytes(blob.size));
-        });
-      } else {
-        const mime = exportFormat === 'jpeg' ? 'image/jpeg' : `image/${exportFormat}`;
-        full.toBlob((blob) => {
-          if (blob) setExportSizeEstimate(formatBytes(blob.size));
-        }, mime, effectiveQuality(exportQuality) / 100);
-      }
+      return;
     }
+
+    if (exportFormat === 'png') {
+      const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
+      const preserveAlpha = active.bg.type === 'transparent';
+      workerEncode(full, 'png', pngQuality, preserveAlpha)
+        .catch(() => compressPng(full, pngQuality, preserveAlpha))
+        .then((blob) => {
+          if (blob && seq === estimateSeqRef.current) setExportSizeEstimate(formatBytes(blob.size));
+        });
+      return;
+    }
+
+    const q = Math.round(effectiveQuality(exportQuality));
+    const mime = exportFormat === 'jpeg' ? 'image/jpeg' : 'image/webp';
+    workerEncode(full, exportFormat, q, false)
+      .catch(() => new Promise<Blob | null>(res => full.toBlob(b => res(b), mime, q / 100)))
+      .then((blob) => {
+        if (blob && seq === estimateSeqRef.current) setExportSizeEstimate(formatBytes(blob.size));
+      });
   }, 500);
 
   useEffect(() => {
@@ -1554,10 +1561,11 @@ export function EditorPage() {
     if (!active) { showToast('Add an image first', 'info'); return; }
     const path = generateBlobPath(Math.floor(Math.random() * 1e6), blobComplexity);
     updateActive({ shapeId: 'custom', customSvgPath: path });
+    if (exportFormat === 'jpeg') setExportFormat('png');
     setDrawMode('none');
     setDrawPoints([]);
     showToast('Random blob generated', 'success');
-  }, [active, blobComplexity, updateActive]);
+  }, [active, blobComplexity, exportFormat, updateActive]);
 
   // ============================================
   // Auto-close mobile sheet on shape select

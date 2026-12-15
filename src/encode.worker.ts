@@ -61,7 +61,7 @@ self.onmessage = async (e: MessageEvent<EncodeRequest>) => {
   const req = e.data;
   if (req.type !== 'encode') return;
 
-  const { id, pixels, format, quality } = req;
+  const { id, pixels, format, quality, preserveAlpha } = req;
 
   try {
     let blob: Blob;
@@ -75,11 +75,11 @@ self.onmessage = async (e: MessageEvent<EncodeRequest>) => {
       const buf = await webpEncode!(pixels, { quality });
       blob = new Blob([buf], { type: 'image/webp' });
     } else {
-      // PNG: round-trip through WebP for lossy compression (preserves alpha)
+      // PNG: round-trip through WebP for lossy compression; keep lossless when preserveAlpha is set
       const oc = new OffscreenCanvas(pixels.width, pixels.height);
       const ctx = oc.getContext('2d')!;
       ctx.putImageData(pixels, 0, 0);
-      if (quality >= 99) {
+      if (quality >= 99 || preserveAlpha) {
         blob = await oc.convertToBlob({ type: 'image/png' });
       } else {
         const webpBlob = await oc.convertToBlob({ type: 'image/webp', quality: quality / 100 });

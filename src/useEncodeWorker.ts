@@ -14,14 +14,32 @@ interface PendingJob {
 
 let workerInstance: Worker | null = null;
 let workerRefCount = 0;
+let jobSeq = 0;
+const pendingJobs = new Map<string, PendingJob>();
 
 function getWorker(): Worker | null {
   if (typeof Worker === 'undefined') return null;
   if (!workerInstance) {
     try {
-      workerInstance = new Worker(new URL('./encode.worker.ts', import.meta.url), {
+      const w = new Worker(new URL('./encode.worker.ts', import.meta.url), {
         type: 'module',
       });
+      w.onmessage = (e) => {
+        const { id, blob, error } = e.data;
+        const job = pendingJobs.get(id);
+        if (!job) return;
+        pendingJobs.delete(id);
+        if (error) job.reject(new Error(error));
+        else if (blob) job.resolve(blob);
+        else job.reject(new Error('No blob returned'));
+      };
+      w.onerror = () => {
+        for (const [id, job] of pendingJobs.entries()) {
+          pendingJobs.delete(id);
+          job.reject(new Error('Worker failed'));
+        }
+      };
+      workerInstance = w;
     } catch {
       return null;
     }
@@ -33,6 +51,10 @@ function getWorker(): Worker | null {
 function releaseWorker() {
   workerRefCount--;
   if (workerRefCount <= 0 && workerInstance) {
+    for (const [id, job] of pendingJobs.entries()) {
+      pendingJobs.delete(id);
+      job.reject(new Error('Worker terminated'));
+    }
     workerInstance.terminate();
     workerInstance = null;
     workerRefCount = 0;
@@ -41,23 +63,13 @@ function releaseWorker() {
 
 export function useEncodeWorker() {
   const workerRef = useRef<Worker | null>(null);
-  const pendingRef = useRef<Map<string, PendingJob>>(new Map());
 
   useEffect(() => {
-    const w = getWorker();
-    workerRef.current = w;
-    if (w) {
-      w.onmessage = (e) => {
-        const { id, blob, error } = e.data;
-        const job = pendingRef.current.get(id);
-        if (!job) return;
-        pendingRef.current.delete(id);
-        if (error) job.reject(new Error(error));
-        else if (blob) job.resolve(blob);
-        else job.reject(new Error('No blob returned'));
-      };
-    }
-    return () => releaseWorker();
+    workerRef.current = getWorker();
+    return () => {
+      workerRef.current = null;
+      releaseWorker();
+    };
   }, []);
 
   /**
@@ -77,9 +89,9 @@ export function useEncodeWorker() {
         const ctx = canvas.getContext('2d');
         if (ctx) {
           const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+          const id = `${++jobSeq}-${Date.now()}`;
           return new Promise<Blob>((resolve, reject) => {
-            pendingRef.current.set(id, { resolve, reject });
+            pendingJobs.set(id, { resolve, reject });
             w.postMessage({ type: 'encode', id, pixels, format, quality, preserveAlpha });
           }).catch(() => mainThreadFallback(canvas, format, quality, preserveAlpha));
         }

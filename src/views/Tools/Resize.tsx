@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { showToast, useMediaQuery } from '../../hooks';
 import { navigateTo } from '../../nav';
-import { ToastHost } from '../../components/Layout';
+import { ToastHost } from '../../components/ToastHost';
 import { UploadIcon, DownloadIcon, CloseIcon } from '../../Icons';
+import { useEncodeWorker } from '../../useEncodeWorker';
 import {
-  loadImageBlob, compressPng, triggerDownload, formatBytes, MAX_FILE_SIZE,
+  loadImageBlob, compressPng, detectInputFormat, computeFitRect, renderFittedCanvas,
+  encodeCanvasAsSvgBlob, triggerDownload, formatBytes, MAX_FILE_SIZE,
 } from '../../image-utils';
 
 interface Props { onNavigate?: (r: string) => void; }
@@ -51,6 +53,8 @@ export function ResizePage({ onNavigate }: Props) {
   const [originalFormat, setOriginalFormat] = useState<OutFormat>('png');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const previewUrlRef = useRef<string | null>(null);
+  const { encode: workerEncode } = useEncodeWorker();
 
   // JSON-LD structured data
   useEffect(() => {
@@ -95,44 +99,27 @@ export function ResizePage({ onNavigate }: Props) {
   const setWidth = useCallback((v: number) => { setWidthState(v); setWidthInput(String(v)); }, []);
   const setHeight = useCallback((v: number) => { setHeightState(v); setHeightInput(String(v)); }, []);
 
-  // Render the resized image to a canvas
+  // Render the resized image onto a canvas and encode via WASM Web Worker when needed
   const encode = useCallback(async (): Promise<Blob | null> => {
     if (!img || width < 1 || height < 1) return null;
     // If nothing changed, return the original file as-is
     if (width === naturalW && height === naturalH && format === originalFormat && originalBlob) {
       return originalBlob;
     }
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    ctx.imageSmoothingQuality = 'high';
-    if (format === 'jpeg') {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, width, height);
-    }
-    const fitScale = Math.min(width / naturalW, height / naturalH);
-    const drawW = Math.round(naturalW * fitScale);
-    const drawH = Math.round(naturalH * fitScale);
-    const dx = Math.round((width - drawW) / 2);
-    const dy = Math.round((height - drawH) / 2);
-    ctx.drawImage(img, dx, dy, drawW, drawH);
+    const canvas = renderFittedCanvas(img, width, height, format === 'jpeg');
+    if (!canvas) return null;
 
-    if (format === 'png') return compressPng(canvas, 100, true);
-    if (format === 'jpeg') return new Promise<Blob | null>(res => canvas.toBlob(b => res(b), 'image/jpeg', 0.92));
     if (format === 'svg') {
-      const pngBlob = await compressPng(canvas, 100, true);
-      if (!pngBlob) return null;
-      const buf = await pngBlob.arrayBuffer();
-      const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-  <image href="data:image/png;base64,${b64}" width="${width}" height="${height}"/>
-</svg>`;
-      return new Blob([svg], { type: 'image/svg+xml' });
+      return encodeCanvasAsSvgBlob(canvas, width, height);
     }
-    return new Promise<Blob | null>(res => canvas.toBlob(b => res(b), 'image/webp', 0.9));
-  }, [img, width, height, format, naturalW, naturalH, originalFormat, originalBlob]);
+    if (format === 'png') {
+      return workerEncode(canvas, 'png', 100, true).catch(() => compressPng(canvas, 100, true));
+    }
+    const q = format === 'jpeg' ? 92 : 90;
+    const mime = format === 'jpeg' ? 'image/jpeg' : 'image/webp';
+    return workerEncode(canvas, format, q, false)
+      .catch(() => new Promise<Blob | null>(res => canvas.toBlob(b => res(b), mime, q / 100)));
+  }, [img, width, height, format, naturalW, naturalH, originalFormat, originalBlob, workerEncode]);
 
   // Update preview when dimensions/format change
   useEffect(() => {
@@ -143,26 +130,31 @@ export function ResizePage({ onNavigate }: Props) {
       if (width === naturalW && height === naturalH && format === originalFormat && originalBlob) {
         if (!cancelled) {
           setEstimatedSize(originalBlob.size);
-          setPreviewUrl(prev => {
-            if (prev) URL.revokeObjectURL(prev);
-            return URL.createObjectURL(originalBlob);
-          });
+          const nextUrl = URL.createObjectURL(originalBlob);
+          if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+          previewUrlRef.current = nextUrl;
+          setPreviewUrl(nextUrl);
         }
         return;
       }
       encode().then(blob => {
         if (cancelled || !blob) return;
         setEstimatedSize(blob.size);
-        setPreviewUrl(prev => {
-          if (prev) URL.revokeObjectURL(prev);
-          return URL.createObjectURL(blob);
-        });
+        const nextUrl = URL.createObjectURL(blob);
+        if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+        previewUrlRef.current = nextUrl;
+        setPreviewUrl(nextUrl);
       });
     }, 250);
     return () => { cancelled = true; clearTimeout(t); };
   }, [img, width, height, format, encode, naturalW, naturalH, originalFormat, originalBlob]);
 
-  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, []);
+  useEffect(() => () => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+  }, []);
 
   const loadFile = useCallback(async (file: File) => {
     if (!file.type.startsWith('image/')) {
@@ -184,17 +176,9 @@ export function ResizePage({ onNavigate }: Props) {
       setWidth(loaded.naturalWidth);
       setHeight(loaded.naturalHeight);
       setLockAspect(true);
-      // Auto-detect output format from input file type
-      if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
-        setFormat('jpeg');
-        setOriginalFormat('jpeg');
-      } else if (file.type === 'image/webp') {
-        setFormat('webp');
-        setOriginalFormat('webp');
-      } else {
-        setFormat('png');
-        setOriginalFormat('png');
-      }
+      const detected = detectInputFormat(file.type);
+      setFormat(detected);
+      setOriginalFormat(detected);
       showToast('Image loaded', 'success');
     } catch {
       showToast(`Failed to load "${file.name}"`, 'danger');
@@ -231,11 +215,13 @@ export function ResizePage({ onNavigate }: Props) {
     }
   }, [lockAspect, width, height]);
 
+  const hasLetterbox = computeFitRect(naturalW, naturalH, width, height).hasPadding;
+
   useEffect(() => {
-    if (format === 'jpeg' && (width !== naturalW || height !== naturalH)) {
+    if (format === 'jpeg' && hasLetterbox) {
       setFormat('png');
     }
-  }, [width, height, format, naturalW, naturalH]);
+  }, [hasLetterbox, format]);
 
   const onHeightChange = useCallback((raw: string) => {
     setHeightInput(raw);
@@ -274,9 +260,12 @@ export function ResizePage({ onNavigate }: Props) {
   const reset = useCallback(() => {
     setImg(null);
     setFileName('');
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
     setPreviewUrl(null);
-  }, [previewUrl]);
+  }, []);
 
   const isRatio916 = width > 0 && height > 0 && Math.abs(width / height - 9 / 16) < 0.01;
   const ratio916WidthExceeded = isRatio916 && width > 4500;
@@ -423,7 +412,7 @@ export function ResizePage({ onNavigate }: Props) {
               <div style={{ marginTop: 8 }}>
                 <label className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>Format</label>
                 <div style={{ display: 'flex', gap: 6, flexWrap: isMobile ? 'wrap' : undefined }}>
-                  {FORMATS.filter(f => f.id !== 'jpeg' || (width === naturalW && height === naturalH)).map(f => (
+                  {FORMATS.filter(f => f.id !== 'jpeg' || !hasLetterbox).map(f => (
                     <button
                       key={f.id}
                       className={`btn ${format === f.id ? 'btn-primary' : 'btn-secondary'} btn-block`}

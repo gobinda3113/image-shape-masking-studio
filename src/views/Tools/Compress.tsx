@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { showToast, useDebouncedCallback, useMediaQuery } from '../../hooks';
 import { navigateTo } from '../../nav';
-import { ToastHost } from '../../components/Layout';
+import { ToastHost } from '../../components/ToastHost';
 import { UploadIcon, DownloadIcon, CloseIcon } from '../../Icons';
+import { useEncodeWorker } from '../../useEncodeWorker';
 import {
-  loadImageBlob, compressPng, triggerDownload, formatBytes, MAX_FILE_SIZE,
+  loadImageBlob, compressPng, detectInputFormat, computeFitRect, renderFittedCanvas,
+  triggerDownload, formatBytes, MAX_FILE_SIZE,
 } from '../../image-utils';
 
 interface Props { onNavigate?: (r: string) => void; }
@@ -40,6 +42,9 @@ export function CompressPage({ onNavigate }: Props) {
   const [lockAspect, setLockAspect] = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const previewUrlRef = useRef<string | null>(null);
+  const estimateReqRef = useRef(0);
+  const { encode: workerEncode } = useEncodeWorker();
 
   // JSON-LD structured data for the tool
   useEffect(() => {
@@ -80,32 +85,20 @@ export function CompressPage({ onNavigate }: Props) {
     };
   }, []);
 
-  // Render the source image onto a canvas at the chosen size and encode.
+  // Render the source image onto a canvas at the chosen size and encode via WASM Web Worker.
   const encode = useCallback(async (): Promise<Blob | null> => {
     if (!img || width < 1 || height < 1) return null;
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    ctx.imageSmoothingQuality = 'high';
-    if (format === 'jpeg') {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, width, height);
-    }
-    const fitScale = Math.min(width / img.naturalWidth, height / img.naturalHeight);
-    const drawW = Math.round(img.naturalWidth * fitScale);
-    const drawH = Math.round(img.naturalHeight * fitScale);
-    const dx = Math.round((width - drawW) / 2);
-    const dy = Math.round((height - drawH) / 2);
-    ctx.drawImage(img, dx, dy, drawW, drawH);
+    const canvas = renderFittedCanvas(img, width, height, format === 'jpeg');
+    if (!canvas) return null;
 
     if (format === 'png') {
-      return compressPng(canvas, quality);
+      return workerEncode(canvas, 'png', quality, false)
+        .catch(() => compressPng(canvas, quality));
     }
     const mime = format === 'jpeg' ? 'image/jpeg' : 'image/webp';
-    return new Promise(res => canvas.toBlob(b => res(b), mime, quality / 100));
-  }, [img, width, height, format, quality]);
+    return workerEncode(canvas, format, quality, false)
+      .catch(() => new Promise<Blob | null>(res => canvas.toBlob(b => res(b), mime, quality / 100)));
+  }, [img, width, height, format, quality, workerEncode]);
 
   const setWidth = useCallback((v: number) => { setWidthState(v); setWidthInput(String(v)); }, []);
   const setHeight = useCallback((v: number) => { setHeightState(v); setHeightInput(String(v)); }, []);
@@ -146,11 +139,13 @@ export function CompressPage({ onNavigate }: Props) {
 
   const isMobile = useMediaQuery('(max-width: 560px)');
 
+  const hasLetterbox = computeFitRect(naturalW, naturalH, width, height).hasPadding;
+
   useEffect(() => {
-    if (format === 'jpeg' && (width !== naturalW || height !== naturalH)) {
+    if (format === 'jpeg' && hasLetterbox) {
       setFormat('png');
     }
-  }, [width, height, format, naturalW, naturalH]);
+  }, [hasLetterbox, format]);
 
   useEffect(() => {
     if (lockAspect && width > 0 && height > 0) {
@@ -158,16 +153,17 @@ export function CompressPage({ onNavigate }: Props) {
     }
   }, [lockAspect]);
 
-  // Live size estimate (debounced) + preview
+  // Live size estimate (debounced) + preview with stale-response cancellation
   const debouncedEstimate = useDebouncedCallback(() => {
     if (!img) return;
+    const reqId = ++estimateReqRef.current;
     encode().then(blob => {
-      if (!blob) return;
+      if (!blob || reqId !== estimateReqRef.current) return;
       setEstimatedSize(blob.size);
-      setPreviewUrl(prev => {
-        if (prev) URL.revokeObjectURL(prev);
-        return URL.createObjectURL(blob);
-      });
+      const nextUrl = URL.createObjectURL(blob);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = nextUrl;
+      setPreviewUrl(nextUrl);
     });
   }, 350);
 
@@ -176,7 +172,13 @@ export function CompressPage({ onNavigate }: Props) {
   }, [img, format, quality, width, height, debouncedEstimate]);
 
   // Cleanup preview URL on unmount
-  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, []);
+  useEffect(() => () => {
+    estimateReqRef.current++;
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+  }, []);
 
   const loadFile = useCallback(async (file: File) => {
     if (!file.type.startsWith('image/')) {
@@ -199,11 +201,12 @@ export function CompressPage({ onNavigate }: Props) {
       setHeight(loaded.naturalHeight);
       setAspectRatio(loaded.naturalWidth / loaded.naturalHeight);
       setLockAspect(true);
+      setFormat(detectInputFormat(file.type));
       showToast('Image loaded', 'success');
     } catch {
       showToast(`Failed to load "${file.name}"`, 'danger');
     }
-  }, []);
+  }, [setWidth, setHeight]);
 
   const onDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -219,13 +222,17 @@ export function CompressPage({ onNavigate }: Props) {
   }, [loadFile]);
 
   const reset = useCallback(() => {
+    estimateReqRef.current++;
     setImg(null);
     setFileName('');
     setOriginalSize(0);
     setEstimatedSize(null);
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
     setPreviewUrl(null);
-  }, [previewUrl]);
+  }, []);
 
   const handleDownload = useCallback(async () => {
     setBusy(true);
@@ -240,7 +247,7 @@ export function CompressPage({ onNavigate }: Props) {
     } finally {
       setBusy(false);
     }
-  }, [encode, format, fileName]);
+  }, [encode, format, fileName, width, height, naturalW, naturalH]);
 
   const savings = originalSize && estimatedSize != null
     ? Math.round((1 - estimatedSize / originalSize) * 100)
@@ -354,7 +361,7 @@ export function CompressPage({ onNavigate }: Props) {
                 <div style={{ marginBottom: 4 }}>
                   <label className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>Format</label>
                   <div style={{ display: 'flex', gap: 6, flexWrap: isMobile ? 'wrap' : undefined }}>
-                    {FORMATS.map(f => (
+                    {FORMATS.filter(f => f.id !== 'jpeg' || !hasLetterbox).map(f => (
                       <button
                         key={f.id}
                         className={`btn ${format === f.id ? 'btn-primary' : 'btn-secondary'} btn-block`}

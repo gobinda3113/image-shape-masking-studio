@@ -70,3 +70,81 @@ export function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+export type RasterFormat = 'jpeg' | 'webp' | 'png';
+
+/** Detect the closest editable raster format from an uploaded File MIME type. */
+export function detectInputFormat(mimeType: string): RasterFormat {
+  const lower = mimeType.toLowerCase();
+  if (lower === 'image/jpeg' || lower === 'image/jpg') return 'jpeg';
+  if (lower === 'image/webp') return 'webp';
+  return 'png';
+}
+
+export interface FitRect {
+  drawW: number;
+  drawH: number;
+  dx: number;
+  dy: number;
+  hasPadding: boolean;
+}
+
+/**
+ * Compute proportional fit-to-frame coordinates inside `dstW x dstH`.
+ * A 1px rounding tolerance avoids seams or false letterbox detection on proportional resizes.
+ */
+export function computeFitRect(srcW: number, srcH: number, dstW: number, dstH: number): FitRect {
+  if (srcW < 1 || srcH < 1 || dstW < 1 || dstH < 1) {
+    return { drawW: dstW, drawH: dstH, dx: 0, dy: 0, hasPadding: false };
+  }
+  const fitScale = Math.min(dstW / srcW, dstH / srcH);
+  const drawW = Math.round(srcW * fitScale);
+  const drawH = Math.round(srcH * fitScale);
+  const hasPadding = Math.abs(dstW - drawW) > 1 || Math.abs(dstH - drawH) > 1;
+  if (!hasPadding) {
+    return { drawW: dstW, drawH: dstH, dx: 0, dy: 0, hasPadding: false };
+  }
+  return {
+    drawW,
+    drawH,
+    dx: Math.round((dstW - drawW) / 2),
+    dy: Math.round((dstH - drawH) / 2),
+    hasPadding: true,
+  };
+}
+
+/**
+ * Render an image proportionally fitted onto a canvas at `dstW x dstH`.
+ * Optionally fills with opaque white first for formats without alpha (JPEG).
+ */
+export function renderFittedCanvas(
+  img: HTMLImageElement,
+  dstW: number,
+  dstH: number,
+  fillWhite: boolean,
+): HTMLCanvasElement | null {
+  if (dstW < 1 || dstH < 1) return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = dstW;
+  canvas.height = dstH;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.imageSmoothingQuality = 'high';
+  if (fillWhite) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, dstW, dstH);
+  }
+  const rect = computeFitRect(img.naturalWidth, img.naturalHeight, dstW, dstH);
+  ctx.drawImage(img, rect.dx, rect.dy, rect.drawW, rect.drawH);
+  return canvas;
+}
+
+/**
+ * Wrap a canvas as an embedded-PNG SVG document using `canvas.toDataURL`
+ * to avoid call-stack limits from `String.fromCharCode(...bytes)`.
+ */
+export function encodeCanvasAsSvgBlob(canvas: HTMLCanvasElement, width: number, height: number): Blob {
+  const dataUrl = canvas.toDataURL('image/png');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">\n  <image href="${dataUrl}" width="${width}" height="${height}"/>\n</svg>`;
+  return new Blob([svg], { type: 'image/svg+xml' });
+}
