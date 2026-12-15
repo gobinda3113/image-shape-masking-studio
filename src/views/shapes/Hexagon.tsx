@@ -16,11 +16,11 @@ const FAQS = [
   },
   {
     "q": "What size should I use for a hexagon badge?",
-    "a": "For web badges and team avatars, 300Ã—300 px works well. For print badges, export at 600Ã—600 px or higher. The editor supports custom dimensions up to 4000 px for high-resolution output."
+    "a": "For web badges and team avatars, 300×300 px works well. For print badges, export at 600×600 px or higher. The editor supports custom dimensions up to 4000 px for high-resolution output."
   },
   {
     "q": "What export format should I use for hexagon images?",
-    "a": "PNG with transparency is essential for hexagon badges and avatars â€” the areas outside the six sides need to be invisible. WebP is ideal for web-based gaming avatars. SVG preserves the hexagon mask as a vector for design software."
+    "a": "PNG with transparency is essential for hexagon badges and avatars — the areas outside the six sides need to be invisible. WebP is ideal for web-based gaming avatars. SVG preserves the hexagon mask as a vector for design software."
   },
   {
     "q": "Can I create a honeycomb grid with hexagon crops?",
@@ -115,7 +115,7 @@ export function HexagonShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -147,10 +147,10 @@ export function HexagonShapePage({ onNavigate }: Props) {
 
           <h2>Industry Applications for Hexagonal Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Modular Team &amp; Staff Directories</strong> â€” Interlocking honeycomb photo clusters for engineering and design agencies</li>
-            <li><strong>Web3 &amp; Verified Tech Avatars</strong> â€” Distinctive cryptographic profile avatars that stand out from conventional circular headshots</li>
-            <li><strong>Gaming Guild Crests &amp; Skill Nodes</strong> â€” RPG achievement tokens, clan badges, and digital tournament insignias</li>
-            <li><strong>STEM &amp; Aerospace Portfolios</strong> â€” Chemical molecular showcases, architectural facades, and scientific research figures</li>
+            <li><strong>Modular Team &amp; Staff Directories</strong> — Interlocking honeycomb photo clusters for engineering and design agencies</li>
+            <li><strong>Web3 &amp; Verified Tech Avatars</strong> — Distinctive cryptographic profile avatars that stand out from conventional circular headshots</li>
+            <li><strong>Gaming Guild Crests &amp; Skill Nodes</strong> — RPG achievement tokens, clan badges, and digital tournament insignias</li>
+            <li><strong>STEM &amp; Aerospace Portfolios</strong> — Chemical molecular showcases, architectural facades, and scientific research figures</li>
           </ul>
 
           <h2>Pointy-Top vs Flat-Top: Composition Guidelines</h2>
@@ -180,7 +180,7 @@ export function HexagonShapePage({ onNavigate }: Props) {
           <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
              <li>60-degree equilateral geometry: Precise mathematical symmetry across all 6 vertices</li>
              <li>Instant orientation toggle: Switch effortlessly between flat-top and pointy-top configurations</li>
-             <li>Honeycomb perimeter border: Add a 2â€“3 px contrasting stroke to define individual tile boundaries</li>
+             <li>Honeycomb perimeter border: Add a 2–3 px contrasting stroke to define individual tile boundaries</li>
              <li>Client-side privacy: Zero cloud uploads, zero external telemetry, 100% local processing</li>
           </ul>
 
@@ -198,7 +198,7 @@ export function HexagonShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
               </p>
             </div>
           </div>

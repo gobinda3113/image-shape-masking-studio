@@ -20,7 +20,6 @@ interface Props {
   ogImage?: string;
   robots?: string;
   minimal?: boolean;
-  hideNav?: boolean;
   disableAdsense?: boolean;
   preloadHeroLcp?: boolean;
   schemas?: SchemaEntry[];
@@ -34,7 +33,6 @@ const {
   ogImage,
   robots,
   minimal = false,
-  hideNav = false,
   disableAdsense = false,
   preloadHeroLcp = false,
   schemas,
@@ -232,7 +230,7 @@ const jsonLdList = schemas || getSchemasForRoute(norm);
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="root">
-      <SiteHeader route={norm} minimal={minimal || hideNav} />
+      <SiteHeader route={norm} minimal={minimal} />
       <div id="main-content" style="flex: 1; display: flex; flex-direction: column; min-height: calc(100vh - 68px)">
         <div class="page-wrap">
           <slot />

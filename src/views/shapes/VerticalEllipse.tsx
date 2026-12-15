@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     "q": "What size should I export a vertical ellipse for a profile badge?",
-    "a": "For profile badges and forum avatars, 400Ã—500 px or 200Ã—250 px work well. For gaming profiles and membership badges where the oval format is standard, export at 512Ã—640 px for crisp rendering on Retina displays."
+    "a": "For profile badges and forum avatars, 400×500 px or 200×250 px work well. For gaming profiles and membership badges where the oval format is standard, export at 512×640 px for crisp rendering on Retina displays."
   },
   {
     "q": "Can I add a border to my vertical ellipse crop?",
@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     "q": "Can I use vertical ellipse crops for social media avatars?",
-    "a": "Yes. Vertical ellipse avatars stand out from standard circle profiles on platforms like LinkedIn and Twitter. Export at 400Ã—500 px for a distinctive oval profile badge. Add a thin border to define the oval edge clearly against any background."
+    "a": "Yes. Vertical ellipse avatars stand out from standard circle profiles on platforms like LinkedIn and Twitter. Export at 400×500 px for a distinctive oval profile badge. Add a thin border to define the oval edge clearly against any background."
   },
   {
     "q": "What border style works best for vertical ellipse images?",
@@ -116,7 +116,7 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -139,18 +139,18 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
 
           <h2>The Anatomical Harmony of the Tall Oval (Portrait Ellipse)</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            While circular crops force human portraits into rigid 1:1 boundariesâ€”frequently severing tall hairstyles,
-            neck ties, or collarbonesâ€”the vertical ellipse naturally mirrors the elongated proportion of the human head
+            While circular crops force human portraits into rigid 1:1 boundaries—frequently severing tall hairstyles,
+            neck ties, or collarbones—the vertical ellipse naturally mirrors the elongated proportion of the human head
             and neck. Historically celebrated in Renaissance cameo portraiture, Victorian locket miniatures, and fine
             intaglio gemstones, the vertical oval frames solitary human subjects with regal, timeless grace.
           </p>
 
           <h2>Boutique &amp; Heritage Applications for Vertical Oval Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Locket Jewelry &amp; Cameo Pendants</strong> â€” Scaled photographic inserts for oval keepsake necklaces, memorial brooches, and pocket watches</li>
-            <li><strong>Artisanal Wine &amp; Spirit Labels</strong> â€” Classical estate vineyard seals, botanical tincture bottles, and heritage apothecary jars</li>
-            <li><strong>Museum Cataloging &amp; Ancestral Trees</strong> â€” Archival genealogy medallions, family tree heraldry, and historical portrait reproductions</li>
-            <li><strong>Editorial Book Jacket &amp; Poetry Vignettes</strong> â€” Literary author headshots, frontispiece illustrations, and gothic romance volume covers</li>
+            <li><strong>Locket Jewelry &amp; Cameo Pendants</strong> — Scaled photographic inserts for oval keepsake necklaces, memorial brooches, and pocket watches</li>
+            <li><strong>Artisanal Wine &amp; Spirit Labels</strong> — Classical estate vineyard seals, botanical tincture bottles, and heritage apothecary jars</li>
+            <li><strong>Museum Cataloging &amp; Ancestral Trees</strong> — Archival genealogy medallions, family tree heraldry, and historical portrait reproductions</li>
+            <li><strong>Editorial Book Jacket &amp; Poetry Vignettes</strong> — Literary author headshots, frontispiece illustrations, and gothic romance volume covers</li>
           </ul>
 
           <h2>Composition Strategies for Elongated Radial Framing</h2>
@@ -196,7 +196,7 @@ export function VerticalEllipseShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
               </p>
             </div>
           </div>

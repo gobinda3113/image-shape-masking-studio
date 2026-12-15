@@ -8,7 +8,7 @@ interface Props { onNavigate?: (r: string) => void; }
 const FAQS = [
   {
     "q": "Can I choose how many points the star has?",
-    "a": "Yes. The editor includes 8 star variations: 4, 5, 6, 7, 8, 10, 12, and 16 points. The 5-point star is the default. More points create a more detailed silhouette â€” 4-point stars look like diamonds while 16-point stars resemble starbursts."
+    "a": "Yes. The editor includes 8 star variations: 4, 5, 6, 7, 8, 10, 12, and 16 points. The 5-point star is the default. More points create a more detailed silhouette — 4-point stars look like diamonds while 16-point stars resemble starbursts."
   },
   {
     "q": "What's the best use for a star-shaped image?",
@@ -115,7 +115,7 @@ export function StarShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -146,10 +146,10 @@ export function StarShapePage({ onNavigate }: Props) {
 
           <h2>High-Impact Design Applications for Star Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Customer Testimonial &amp; 5-Star Review Badges</strong> â€” Highlighting client success quotes and verified buyer ratings on e-commerce storefronts</li>
-            <li><strong>Flash-Sale &amp; Promotional Burst Stickers</strong> â€” "Limited Deal", "Best Value", and seasonal discount callouts on retail landing pages</li>
-            <li><strong>Employee of the Month &amp; Reward Insignias</strong> â€” Academic honor rolls, gamified mobile app milestones, and club achievements</li>
-            <li><strong>Holiday &amp; Festival Digital Collages</strong> â€” Christmas tree photo ornaments, New Year celebration cards, and July 4th patriotic graphics</li>
+            <li><strong>Customer Testimonial &amp; 5-Star Review Badges</strong> — Highlighting client success quotes and verified buyer ratings on e-commerce storefronts</li>
+            <li><strong>Flash-Sale &amp; Promotional Burst Stickers</strong> — "Limited Deal", "Best Value", and seasonal discount callouts on retail landing pages</li>
+            <li><strong>Employee of the Month &amp; Reward Insignias</strong> — Academic honor rolls, gamified mobile app milestones, and club achievements</li>
+            <li><strong>Holiday &amp; Festival Digital Collages</strong> — Christmas tree photo ornaments, New Year celebration cards, and July 4th patriotic graphics</li>
           </ul>
 
           <h2>Composition Tactics for Multi-Point Star Masks</h2>
@@ -196,7 +196,7 @@ export function StarShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
               </p>
             </div>
           </div>

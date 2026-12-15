@@ -16,11 +16,11 @@ const FAQS = [
   },
   {
     "q": "What size should I use for iOS app icons?",
-    "a": "Export at 1024Ã—1024 px as a PNG with transparency. iOS applies its own rounded square mask overlay, so uploading at the full resolution gives you control over the final look on all device sizes."
+    "a": "Export at 1024×1024 px as a PNG with transparency. iOS applies its own rounded square mask overlay, so uploading at the full resolution gives you control over the final look on all device sizes."
   },
   {
     "q": "Can I use rounded square images for PWA icons?",
-    "a": "Yes. Progressive web apps commonly use rounded square icons at 192Ã—192 px and 512Ã—512 px. Export with transparency and the platform will display the rounded corners correctly."
+    "a": "Yes. Progressive web apps commonly use rounded square icons at 192×192 px and 512×512 px. Export with transparency and the platform will display the rounded corners correctly."
   },
   {
     "q": "What border style works best with rounded square crops?",
@@ -117,7 +117,7 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -134,8 +134,8 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
           <h2>Rounded Square Crop Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
              <li><strong>Upload any portrait, graphic, or app artwork</strong>. Standard square (1:1) assets align naturally within the soft-corner frame.</li>
-             <li><strong>Center and set corner radius margins</strong>. Position subjects with 12â€“15% interior margin so the rounded corner curves do not clip key visual information.</li>
-             <li><strong>Export at platform-compliant resolutions</strong>. Download at 1024Ã—1024 px for app store icon masters, or 512Ã—512 px for web launcher manifests.</li>
+             <li><strong>Center and set corner radius margins</strong>. Position subjects with 12–15% interior margin so the rounded corner curves do not clip key visual information.</li>
+             <li><strong>Export at platform-compliant resolutions</strong>. Download at 1024×1024 px for app store icon masters, or 512×512 px for web launcher manifests.</li>
            </ol>
 
           <h2>Why Rounded Squares Form the Standard Container of Modern UI</h2>
@@ -149,10 +149,10 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
 
           <h2>Everyday Applications for Rounded Square Media</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Mobile Application Launcher Icons</strong> â€” Google Play Store (512Ã—512 px) and Progressive Web App (PWA) manifest icons (192px and 512px)</li>
-            <li><strong>SaaS Product &amp; Feature Cards</strong> â€” Clean software interface screenshots and feature highlights with contemporary corner curvature</li>
-            <li><strong>Modern Corporate Headshots</strong> â€” Approachable employee profile photos for company Slack, Microsoft Teams, and internal intranets</li>
-            <li><strong>Social Media Story &amp; Carousel Cards</strong> â€” Instagram and LinkedIn carousel graphics styled with uniform card radiuses</li>
+            <li><strong>Mobile Application Launcher Icons</strong> — Google Play Store (512×512 px) and Progressive Web App (PWA) manifest icons (192px and 512px)</li>
+            <li><strong>SaaS Product &amp; Feature Cards</strong> — Clean software interface screenshots and feature highlights with contemporary corner curvature</li>
+            <li><strong>Modern Corporate Headshots</strong> — Approachable employee profile photos for company Slack, Microsoft Teams, and internal intranets</li>
+            <li><strong>Social Media Story &amp; Carousel Cards</strong> — Instagram and LinkedIn carousel graphics styled with uniform card radiuses</li>
           </ul>
 
           <h2>Corner Radius Specifications &amp; Inscribed Margins</h2>
@@ -181,8 +181,8 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
           <h2>Key Rounded Square Tool Features</h2>
           <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
             <li>Standardized 20% radius math: Perfectly balanced corner curvature without awkward flat spots</li>
-            <li>High-resolution master export: Scale outputs cleanly up to 4000Ã—4000 px for print and retina displays</li>
-            <li>Custom border stroke: Add a 1â€“3 px contrasting stroke to define cards against low-contrast backdrops</li>
+            <li>High-resolution master export: Scale outputs cleanly up to 4000×4000 px for print and retina displays</li>
+            <li>Custom border stroke: Add a 1–3 px contrasting stroke to define cards against low-contrast backdrops</li>
             <li>100% client-side privacy: App icon prototypes and sensitive company headshots never leave your machine</li>
           </ul>
 
@@ -200,7 +200,7 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
               </p>
             </div>
           </div>

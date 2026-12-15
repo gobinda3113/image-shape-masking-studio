@@ -8,7 +8,7 @@ interface Props { onNavigate?: (r: string) => void; }
 const FAQS = [
   {
     "q": "What aspect ratio should I use for Instagram Stories with a vertical rectangle?",
-    "a": "Instagram Stories use a 9:16 aspect ratio (1080Ã—1920 px). This fills the entire phone screen without black bars. The editor has this as a preset option."
+    "a": "Instagram Stories use a 9:16 aspect ratio (1080×1920 px). This fills the entire phone screen without black bars. The editor has this as a preset option."
   },
   {
     "q": "Can I crop a horizontal photo into a vertical rectangle?",
@@ -16,11 +16,11 @@ const FAQS = [
   },
   {
     "q": "What size should I use for fashion product photos?",
-    "a": "Fashion product photos on Etsy and Shopify typically use 4:5 aspect ratio (1000Ã—1250 px or 2000Ã—2500 px). This vertical format shows full outfits naturally and performs well on mobile shopping apps."
+    "a": "Fashion product photos on Etsy and Shopify typically use 4:5 aspect ratio (1000×1250 px or 2000×2500 px). This vertical format shows full outfits naturally and performs well on mobile shopping apps."
   },
   {
     "q": "Does the vertical rectangle crop work for TikTok thumbnails?",
-    "a": "Yes. TikTok video covers use a 9:16 portrait format. Export at 1080Ã—1920 px for the best quality on all devices. The vertical rectangle mask keeps your subject centered."
+    "a": "Yes. TikTok video covers use a 9:16 portrait format. Export at 1080×1920 px for the best quality on all devices. The vertical rectangle mask keeps your subject centered."
   },
   {
     "q": "What's the best export format for vertical rectangle images?",
@@ -116,7 +116,7 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -140,31 +140,31 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
           <h2>Why the Vertical Rectangle Dominates Modern Mobile Screens</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Over 80% of global web traffic originates from handheld smartphones held in portrait orientation. While
-            traditional 16:9 landscape rectangles occupy less than 35% of a mobile screenâ€”leaving the rest as dead spaceâ€”a
+            traditional 16:9 landscape rectangles occupy less than 35% of a mobile screen—leaving the rest as dead space—a
             vertical rectangle commands the user's entire visual field. From high-converting Pinterest pins to TikTok video
             backdrops, vertical framing stops the thumb scroll and drives engagement.
           </p>
 
           <h2>Mobile Platform Aspect Ratios &amp; Safe Zone Standards</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>9:16 Vertical Video &amp; Stories (1080Ã—1920 px)</strong> â€” Instagram Stories, Reels, TikTok, and YouTube Shorts. Keep key focal points 250 px below top bars and 380 px above bottom captions</li>
-            <li><strong>2:3 Pinterest Viral Pins (1000Ã—1500 px)</strong> â€” The gold-standard aspect ratio for Pinterest discovery, generating higher click-through rates than square pins</li>
-            <li><strong>4:5 Instagram Portrait Feed (1080Ã—1350 px)</strong> â€” Maximizes vertical feed real estate on iOS and Android feeds without triggering algorithmic auto-cropping</li>
-            <li><strong>Apparel &amp; Fashion E-Commerce (1200Ã—1800 px)</strong> â€” Full-length garment framing displaying headwear, tailoring, and footwear in a single uninterrupted view</li>
+            <li><strong>9:16 Vertical Video &amp; Stories (1080×1920 px)</strong> — Instagram Stories, Reels, TikTok, and YouTube Shorts. Keep key focal points 250 px below top bars and 380 px above bottom captions</li>
+            <li><strong>2:3 Pinterest Viral Pins (1000×1500 px)</strong> — The gold-standard aspect ratio for Pinterest discovery, generating higher click-through rates than square pins</li>
+            <li><strong>4:5 Instagram Portrait Feed (1080×1350 px)</strong> — Maximizes vertical feed real estate on iOS and Android feeds without triggering algorithmic auto-cropping</li>
+            <li><strong>Apparel &amp; Fashion E-Commerce (1200×1800 px)</strong> — Full-length garment framing displaying headwear, tailoring, and footwear in a single uninterrupted view</li>
           </ul>
 
           <h2>Composition Strategies for Portrait-Oriented Canvases</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Human eyesight naturally scans horizontally, but vertical framing forces a dramatic top-to-bottom cognitive
             journey. Position the primary focal hook (a facial expression, headline, or product detail) along the upper
-            horizontal third line. Use leading vertical linesâ€”such as architectural pillars, roadway lanes, or full-length
-            silhouettesâ€”to guide the viewer's gaze downward to your secondary branding elements.
+            horizontal third line. Use leading vertical lines—such as architectural pillars, roadway lanes, or full-length
+            silhouettes—to guide the viewer's gaze downward to your secondary branding elements.
           </p>
 
           <h2>Export Guidelines for Fast Mobile Page Delivery</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Because high-resolution vertical images (such as 1080Ã—1920 px) can exceed several megabytes, export in
-            <strong>WebP</strong> format at 80â€“85% quality to reduce file sizes by 35% compared to standard JPEGs.
+            Because high-resolution vertical images (such as 1080×1920 px) can exceed several megabytes, export in
+            <strong>WebP</strong> format at 80–85% quality to reduce file sizes by 35% compared to standard JPEGs.
             This ensures rapid Largest Contentful Paint (LCP) scores on mobile cellular connections. If your design features
             rounded card corners or floating transparent stickers, export in 32-bit alpha <strong>PNG</strong>.
           </p>
@@ -196,7 +196,7 @@ export function VerticalRectangleShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
               </p>
             </div>
           </div>

@@ -8,7 +8,7 @@ interface Props { onNavigate?: (r: string) => void; }
 const FAQS = [
   {
     "q": "What's the difference between an ellipse and a circle crop?",
-    "a": "An ellipse is a stretched circle â€” wider horizontally or taller vertically. A circle is perfectly symmetrical. Use an ellipse when you want to fit more of a landscape or group photo into the frame without cutting off edges. Use a circle for symmetrical profile pictures and logos."
+    "a": "An ellipse is a stretched circle — wider horizontally or taller vertically. A circle is perfectly symmetrical. Use an ellipse when you want to fit more of a landscape or group photo into the frame without cutting off edges. Use a circle for symmetrical profile pictures and logos."
   },
   {
     "q": "What aspect ratio does the ellipse crop use?",
@@ -115,7 +115,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -147,17 +147,17 @@ export function EllipseShapePage({ onNavigate }: Props) {
 
           <h2>Creative &amp; Commercial Uses for Horizontal Ovals</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Dual-Subject &amp; Couple Cameos</strong> â€” Romantic anniversary portraits, wedding celebration cards, and family duo keepsakes</li>
-            <li><strong>Automotive &amp; Travel Decals</strong> â€” Retro Euro-style oval country bumper stickers, classic car club badges, and rally plaques</li>
-            <li><strong>Website Hero &amp; Feature Vignettes</strong> â€” Soft horizontal image pills bridging section transitions in modern landing page design</li>
-            <li><strong>Vintage Seals &amp; Product Badges</strong> â€” Apothecary packaging, craft beer labels, and artisanal certified stamp graphics</li>
+            <li><strong>Dual-Subject &amp; Couple Cameos</strong> — Romantic anniversary portraits, wedding celebration cards, and family duo keepsakes</li>
+            <li><strong>Automotive &amp; Travel Decals</strong> — Retro Euro-style oval country bumper stickers, classic car club badges, and rally plaques</li>
+            <li><strong>Website Hero &amp; Feature Vignettes</strong> — Soft horizontal image pills bridging section transitions in modern landing page design</li>
+            <li><strong>Vintage Seals &amp; Product Badges</strong> — Apothecary packaging, craft beer labels, and artisanal certified stamp graphics</li>
           </ul>
 
           <h2>Composition Strategies for Wide Oval Framing</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Maintain an eccentricity ratio near 3:2 or 16:10 to prevent the top and bottom arcs from flattening
             into industrial capsule shapes. Align primary eye-lines or horizon vistas strictly along the horizontal
-            center line. Allow at least 12â€“15% lateral margin on the left and right extremities so the curving oval
+            center line. Allow at least 12–15% lateral margin on the left and right extremities so the curving oval
             arcs do not bisect shoulders, companion subjects, or outer typography.
           </p>
 
@@ -198,7 +198,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
               </p>
             </div>
           </div>

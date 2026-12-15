@@ -8,7 +8,7 @@ interface Props { onNavigate?: (r: string) => void; }
 const FAQS = [
   {
     "q": "What's the best rectangle aspect ratio for social media?",
-    "a": "16:9 is the most versatile â€” it works for YouTube thumbnails, Facebook cover photos, Twitter headers, and blog featured images. The editor includes 16:9, 4:3, and 3:2 as preset options."
+    "a": "16:9 is the most versatile — it works for YouTube thumbnails, Facebook cover photos, Twitter headers, and blog featured images. The editor includes 16:9, 4:3, and 3:2 as preset options."
   },
   {
     "q": "Can I crop a portrait photo into a landscape rectangle?",
@@ -16,11 +16,11 @@ const FAQS = [
   },
   {
     "q": "What size should I use for a YouTube banner?",
-    "a": "YouTube channel art requires 2560Ã—1440 px. The safe area where text and logos won't be cropped is 1546Ã—423 px centered. Export at the full resolution and let YouTube handle the responsive scaling."
+    "a": "YouTube channel art requires 2560×1440 px. The safe area where text and logos won't be cropped is 1546×423 px centered. Export at the full resolution and let YouTube handle the responsive scaling."
   },
   {
     "q": "Is there a recommended resolution for print rectangles?",
-    "a": "For print, export at 300 DPI. A 6Ã—4 inch print needs 1800Ã—1200 px. The editor supports custom dimensions up to 4000 px, which covers most standard print sizes."
+    "a": "For print, export at 300 DPI. A 6×4 inch print needs 1800×1200 px. The editor supports custom dimensions up to 4000 px, which covers most standard print sizes."
   },
   {
     "q": "Can I add a background color to fill empty space in a rectangle crop?",
@@ -116,7 +116,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 · By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -147,25 +147,25 @@ export function RectangleShapePage({ onNavigate }: Props) {
 
           <h2>Core Digital Channels for Rectangular Imagery</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>YouTube HD Video Thumbnails (16:9 Â· 1280Ã—720 px)</strong> â€” The critical click-through driver for video search feeds</li>
-            <li><strong>Social Open Graph Previews (1.91:1 Â· 1200Ã—630 px)</strong> â€” Rich preview metadata cards for Twitter, Facebook, and LinkedIn links</li>
-            <li><strong>Website Hero &amp; Feature Banners (2:1 to 16:9)</strong> â€” Wide desktop banners establishing brand storytelling</li>
-            <li><strong>Keynote &amp; Slide Decks (16:9 Â· 1920Ã—1080 px)</strong> â€” Professional presentation imagery formatted for conference projectors</li>
+            <li><strong>YouTube HD Video Thumbnails (16:9 · 1280×720 px)</strong> — The critical click-through driver for video search feeds</li>
+            <li><strong>Social Open Graph Previews (1.91:1 · 1200×630 px)</strong> — Rich preview metadata cards for Twitter, Facebook, and LinkedIn links</li>
+            <li><strong>Website Hero &amp; Feature Banners (2:1 to 16:9)</strong> — Wide desktop banners establishing brand storytelling</li>
+            <li><strong>Keynote &amp; Slide Decks (16:9 · 1920×1080 px)</strong> — Professional presentation imagery formatted for conference projectors</li>
           </ul>
 
           <h2>Safe-Zone Guidelines &amp; Composition Tactics</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            When designing wide rectangular headers (such as LinkedIn company banners at 1128Ã—191 px or YouTube channel
-            art at 2560Ã—1440 px), different devices crop peripheral edges unpredictably. Keep focal subjects, text,
+            When designing wide rectangular headers (such as LinkedIn company banners at 1128×191 px or YouTube channel
+            art at 2560×1440 px), different devices crop peripheral edges unpredictably. Keep focal subjects, text,
             and logos within the central 70% safe zone. Position faces along the left or right vertical third lines,
             leaving generous negative space for marketing copy and search-friendly visual hierarchy.
           </p>
 
           <h2>Export Formats for Rectangular Web Assets</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For expansive web headers and photography, <strong>JPEG</strong> encoded at 82â€“85% quality provides the
+            For expansive web headers and photography, <strong>JPEG</strong> encoded at 82–85% quality provides the
             ideal balance between crisp gradient fidelity and minimal kilobyte weight. For modern web architectures,
-            <strong>WebP</strong> cuts payload sizes by an additional 25â€“30%, directly improving Google Core Web Vitals
+            <strong>WebP</strong> cuts payload sizes by an additional 25–30%, directly improving Google Core Web Vitals
             and Largest Contentful Paint (LCP) benchmarks. Use <strong>PNG</strong> when graphics contain sharp text overlays.
           </p>
 
@@ -198,7 +198,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
               </p>
             </div>
           </div>

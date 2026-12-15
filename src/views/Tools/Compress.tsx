@@ -260,7 +260,7 @@ export function CompressPage({ onNavigate }: Props) {
       {img && <div style={{ position: 'fixed', inset: 0, zIndex: 9998, background: 'var(--color-bg)' }} />}
       <div style={img ? { position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', background: 'var(--color-bg)', overflowY: 'auto', overflowX: 'hidden' } : {}}>
         <main style={img ? { flex: '1 0 auto', display: 'flex', flexDirection: 'column' } : {}}>
-          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '12px 12px' : '12px 20px', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
+          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '14px 16px 24px' : '16px 20px 24px', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
             <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', width: '100%', minWidth: 0 } : {}}>
               <div style={{ marginBottom: 4, marginLeft: -8 }}>
                 <button className="btn btn-ghost btn-sm" onClick={() => setShowBackConfirm(true)}>
