@@ -1515,6 +1515,18 @@ export const POSTS: BlogPost[] = [
           directly in your browser with no file uploads and no watermark.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/irregular-freehand-polygon-cutout.webp"
+            alt="Tracing an irregular subject outline with the polygon pin tool and resulting transparent PNG cutout"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Place draggable polygon pins around your subject and apply to export a clean transparent PNG cutout.</figcaption>
+        </figure>
+
         <h2>Pick the right irregular mask method</h2>
         <ul>
           <li>
@@ -1591,6 +1603,18 @@ export const POSTS: BlogPost[] = [
           prompt. We built the <a href="/editor">Change Image Shape editor</a> to keep that entire workflow instant,
           local, and free.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/local-browser-shape-workflow.webp"
+            alt="One sample photo transformed locally in the browser into circle, star, squircle, and organic blob shapes"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Every mask, border ring, and export format runs locally in your browser from one source photo.</figcaption>
+        </figure>
 
         <h2>Built around local Canvas rendering and WebAssembly codecs</h2>
         <p>
@@ -1705,6 +1729,18 @@ export const POSTS: BlogPost[] = [
           aspect ratio lock, live preview, and no watermarks.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/resize-pixels-300dpi-chart.webp"
+            alt="Pixel resize controls with locked aspect ratio presets and 300 DPI print reference"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Lock aspect ratio presets (1:1, 16:9, 4:3, 3:2, 9:16) or enter exact pixel dimensions for 300 DPI printing.</figcaption>
+        </figure>
+
         <h2>Resize an Image in Pixels Without Stretching</h2>
         <p>
           Open the <a href="/tools/resize">resize tool</a>, drop your JPG, PNG, WebP, or GIF file onto the canvas, and
@@ -1818,6 +1854,18 @@ export const POSTS: BlogPost[] = [
           party. Our <a href="/tools/compress">free browser compressor</a> estimates exact byte output live using
           client-side encoders, so nothing leaves your device.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/compress-to-50kb-slider.webp"
+            alt="In-browser image compression preview reducing a 658.8 KB photo to 47.4 KB WebP"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Live client-side compression readout showing a 658.8 KB source photo reduced cleanly to 47.4 KB WebP.</figcaption>
+        </figure>
 
         <h2>Target File Size Chart: 20 KB to 200 KB</h2>
         <p>
@@ -2473,6 +2521,18 @@ export const POSTS: BlogPost[] = [
           badge? Several free web tools handle basic framing, yet they differ sharply on file privacy, export quality,
           and paywalls. Here is an honest look at how the main options stack up.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/editor-ui-full-overview.webp"
+            alt="Change Image Shape browser editor workspace showing shape presets, live heart mask, borders, and shadow controls"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Inside the browser workspace: instant shape library, checkerboard transparency preview, borders, and shadow controls.</figcaption>
+        </figure>
 
         <h2>1. Change Image Shape — Best for Dedicated Masking &amp; Privacy</h2>
         <p>
