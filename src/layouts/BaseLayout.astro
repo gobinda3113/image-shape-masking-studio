@@ -1,0 +1,243 @@
+---
+import '../index.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import {
+  canonicalUrl,
+  getOgImage,
+  getRouteMeta,
+  getSchemasForRoute,
+  normalizeRoute,
+  type SchemaEntry,
+} from '../lib/seo';
+
+interface Props {
+  route: string;
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  robots?: string;
+  minimal?: boolean;
+  disableAdsense?: boolean;
+  preloadHeroLcp?: boolean;
+  schemas?: SchemaEntry[];
+}
+
+const {
+  route,
+  title,
+  description,
+  canonical,
+  ogImage,
+  robots,
+  minimal = false,
+  disableAdsense = false,
+  preloadHeroLcp = false,
+  schemas,
+} = Astro.props;
+
+const norm = normalizeRoute(route);
+const meta = getRouteMeta(norm);
+const pageTitle = title || meta.title;
+const pageDesc = description || meta.desc;
+const pageCanonical = canonical || canonicalUrl(norm);
+const pageOgImage = ogImage || getOgImage(norm);
+const pageRobots = robots || (norm === '/legal' ? 'noindex, follow' : 'index, follow');
+const hideAdsense = disableAdsense || norm.startsWith('/editor');
+const jsonLdList = schemas || getSchemasForRoute(norm);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    {!hideAdsense && (
+      <script is:inline>
+        (function() {
+          if (window.location.pathname.startsWith('/editor')) return;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377503151512133';
+          s.crossOrigin = 'anonymous';
+          document.head.appendChild(s);
+        })();
+      </script>
+    )}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#fa5d29" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://googleads.g.doubleclick.net https://adservice.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fundingchoicesmessages.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://ssl.google-analytics.com https://*.google-analytics.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; connect-src 'self' blob: https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://api.web3forms.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://googleads.g.doubleclick.net https://csi.gstatic.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; manifest-src 'self'" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="author" content="Change Image Shape" />
+    <meta name="google-adsense-account" content="ca-pub-4377503151512133" />
+    <meta name="robots" content={pageRobots} />
+    <meta name="yandex-verification" content="1c557689ea7ee85e" />
+    <link rel="canonical" href={pageCanonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Open Graph -->
+    <meta property="fb:app_id" content="1631404411269545" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageCanonical} />
+    <meta property="og:image" content={pageOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Change Image Shape editor showing circle crop, heart cutout, and star shape masking tools" />
+    <meta property="og:site_name" content="Change Image Shape" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@changeimageshape" />
+    <meta name="twitter:creator" content="@gobinda3113" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={pageOgImage} />
+    <meta name="twitter:image:alt" content="Change Image Shape editor showing circle crop, heart cutout, and star shape masking tools" />
+
+    <!-- Favicon / PWA -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="llms.txt" href="/llms.txt" />
+    <link rel="llms-full" href="/llms-full.txt" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ImgShape" />
+
+    <!-- Preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" /></noscript>
+
+    {preloadHeroLcp && (
+      <link
+        rel="preload"
+        as="image"
+        href="/circle-small.webp"
+        imagesrcset="/circle-small.webp 300w, /circle-480w.webp 480w, /circle.webp 1024w"
+        imagesizes="(max-width:560px) 120px, 220px"
+        fetchpriority="high"
+      />
+    )}
+
+    {jsonLdList.map((entry) => (
+      <script
+        is:inline
+        type="application/ld+json"
+        id={entry.id}
+        set:html={JSON.stringify(entry.data, null, 2)}
+      />
+    ))}
+
+    <!-- Hide skip-link before CSS loads -->
+    <style is:inline>.skip-link { position: absolute; top: -100%; left: 8px; } astro-island { display: contents; }</style>
+
+    <!-- Google Consent Mode v2 — default denied -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500,
+      });
+      gtag('set', 'url_passthrough', true);
+      gtag('set', 'ads_data_redaction', true);
+      try {
+        if (localStorage.getItem('oisc_consent') === 'accepted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Google tag (gtag.js) - deferred until user interaction -->
+    <script is:inline>
+      (function() {
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZJ8DX0S51E';
+          document.head.appendChild(s);
+        }
+        var lastPath = window.location.pathname + window.location.search;
+        gtag('js', new Date());
+        gtag('config', 'G-ZJ8DX0S51E', {
+          page_location: window.location.href,
+          page_path: lastPath,
+          page_title: document.title
+        });
+        function trackSpaNavigation() {
+          setTimeout(function() {
+            var nextPath = window.location.pathname + window.location.search;
+            if (nextPath === lastPath) return;
+            lastPath = nextPath;
+            gtag('event', 'page_view', {
+              page_location: window.location.href,
+              page_path: nextPath,
+              page_title: document.title
+            });
+          }, 0);
+        }
+        var origPush = history.pushState;
+        history.pushState = function() {
+          var res = origPush.apply(this, arguments);
+          trackSpaNavigation();
+          return res;
+        };
+        window.addEventListener('popstate', trackSpaNavigation);
+        ['scroll', 'touchstart', 'click', 'keydown'].forEach(function(evt) {
+          document.addEventListener(evt, load, { once: true, passive: true });
+        });
+      })();
+    </script>
+
+    <!-- Prevent FOUC for theme -->
+    <script is:inline>
+      (function() {
+        try {
+          var saved = localStorage.getItem('oisc_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.classList.add('preload');
+          requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+              document.documentElement.classList.remove('preload');
+            });
+          });
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="root">
+      <SiteHeader route={norm} minimal={minimal} />
+      <div id="main-content" style="flex: 1; display: flex; flex-direction: column; min-height: calc(100vh - 68px)">
+        <div class="page-wrap">
+          <slot />
+        </div>
+      </div>
+      {!minimal && <SiteFooter />}
+      <CookieBanner />
+    </div>
+  </body>
+</html>

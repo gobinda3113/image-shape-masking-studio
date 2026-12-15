@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CircleShapePage } from '../../views/shapes/Circle';
+import { HeartShapePage } from '../../views/shapes/Heart';
+import { StarShapePage } from '../../views/shapes/Star';
+import { HexagonShapePage } from '../../views/shapes/Hexagon';
+import { TriangleShapePage } from '../../views/shapes/Triangle';
+import { DiamondShapePage } from '../../views/shapes/Diamond';
+import { SquareShapePage } from '../../views/shapes/Square';
+import { RoundedSquareShapePage } from '../../views/shapes/RoundedSquare';
+import { SquircleShapePage } from '../../views/shapes/Squircle';
+import { RectangleShapePage } from '../../views/shapes/Rectangle';
+import { VerticalEllipseShapePage } from '../../views/shapes/VerticalEllipse';
+import { VerticalRectangleShapePage } from '../../views/shapes/VerticalRectangle';
+import { EllipseShapePage } from '../../views/shapes/Ellipse';
+
+const SHAPE_COMPONENTS = {
+  circle: CircleShapePage,
+  heart: HeartShapePage,
+  star: StarShapePage,
+  hexagon: HexagonShapePage,
+  triangle: TriangleShapePage,
+  diamond: DiamondShapePage,
+  square: SquareShapePage,
+  'rounded-square': RoundedSquareShapePage,
+  squircle: SquircleShapePage,
+  rectangle: RectangleShapePage,
+  'vertical-ellipse': VerticalEllipseShapePage,
+  'vertical-rectangle': VerticalRectangleShapePage,
+  ellipse: EllipseShapePage,
+} as const;
+
+type ShapeSlug = keyof typeof SHAPE_COMPONENTS;
+
+export function getStaticPaths() {
+  return [
+    'circle',
+    'heart',
+    'star',
+    'hexagon',
+    'triangle',
+    'diamond',
+    'square',
+    'rounded-square',
+    'squircle',
+    'rectangle',
+    'vertical-ellipse',
+    'vertical-rectangle',
+    'ellipse',
+  ].map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const ShapeComponent = SHAPE_COMPONENTS[slug as ShapeSlug];
+---
+
+<BaseLayout route={`/shapes/${slug}`}>
+  <ShapeComponent />
+</BaseLayout>

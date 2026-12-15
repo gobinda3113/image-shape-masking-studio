@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BlogPostPage } from '../../views/blog/BlogPostPage';
+import { POSTS } from '../../views/blog/data';
+
+export function getStaticPaths() {
+  return POSTS.map((post) => ({
+    params: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout route={`/blog/${slug}`}>
+  <BlogPostPage slug={slug!} />
+</BaseLayout>

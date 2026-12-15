@@ -5,31 +5,31 @@
   "type": "module",
   "homepage": "https://changeimageshape.com",
   "scripts": {
-    "dev": "vite",
-    "build": "node scripts/build-meta.mjs && vite build",
-    "typecheck": "tsc --noEmit",
-    "postbuild": "node scripts/build-meta.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-og-image.mjs && node scripts/prerender.mjs && node scripts/validate-prerender.mjs",
-    "preview": "vite preview",
+    "dev": "astro dev",
+    "build": "node scripts/build-meta.mjs && node scripts/generate-sitemap.mjs && astro build && node scripts/validate-prerender.mjs",
+    "typecheck": "astro check && tsc --noEmit",
+    "preview": "astro preview",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name change-image-shape"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.10",
     "@jsquash/jpeg": "^1.6.0",
     "@jsquash/webp": "^1.5.0",
+    "astro": "^7.5.1",
     "idb": "^8.0.3",
     "jszip": "3.10.1",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "react-router-dom": "7.6.2"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.17",
+    "@astrojs/check": "0.9.10",
+    "@astrojs/language-server": "2.16.7",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "22.19.17",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "5.1.1",
-    "tailwindcss": "4.1.17",
+    "tailwindcss": "^4.3.5",
     "typescript": "5.9.3",
-    "vite": "7.3.2",
     "wrangler": "^4.98.0"
   }
 }

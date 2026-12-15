@@ -39,13 +39,13 @@ function extractRoutes(fileContent, pathPrefix, titleSuffix = '') {
   }
 }
 
-const blogContent = readFileSync('./src/pages/blog/data.tsx', 'utf-8');
+const blogContent = readFileSync('./src/views/blog/data.tsx', 'utf-8');
 extractRoutes(blogContent, '/blog/');
 
-const useCaseContent = readFileSync('./src/pages/usecases/data.ts', 'utf-8');
+const useCaseContent = readFileSync('./src/views/usecases/data.ts', 'utf-8');
 extractRoutes(useCaseContent, '/tools/');
 
-const learnContent = readFileSync('./src/pages/learn/data.tsx', 'utf-8');
+const learnContent = readFileSync('./src/views/learn/data.tsx', 'utf-8');
 extractRoutes(learnContent, '/learn/');
 
 // Sync updated shape page metadata directly from component source
@@ -62,8 +62,8 @@ function syncShapeMeta(filePath, routeKey) {
     desc: d[1].replace(/\\'/g, "'"),
   };
 }
-syncShapeMeta('./src/pages/shapes/Star.tsx', '/shapes/star');
-syncShapeMeta('./src/pages/shapes/Square.tsx', '/shapes/square');
+syncShapeMeta('./src/views/shapes/Star.tsx', '/shapes/star');
+syncShapeMeta('./src/views/shapes/Square.tsx', '/shapes/square');
 
 // Write it back to a unified meta.json!
 writeFileSync('./src/meta.json', JSON.stringify(staticRoutes, null, 2) + '\n');

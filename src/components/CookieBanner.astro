@@ -1,0 +1,87 @@
+<div
+  id="cookie-consent-overlay"
+  class="cookie-consent-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Cookie consent"
+  hidden
+>
+  <div class="cookie-consent-banner">
+    <div class="cookie-consent-content">
+      <strong style="font-size: 15px">We value your privacy</strong>
+      <p>
+        We use cookies and similar technologies to provide and improve our service, personalize content and ads, and analyze traffic. You can choose to accept all or reject non-essential cookies.{' '}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </p>
+    </div>
+    <div class="cookie-consent-actions">
+      <button id="cookie-reject-btn" type="button" class="btn btn-outline btn-sm">
+        Reject All
+      </button>
+      <button id="cookie-accept-btn" type="button" class="btn btn-primary btn-sm">
+        Accept All
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function() {
+    var CONSENT_KEY = 'oisc_consent';
+    var overlay = document.getElementById('cookie-consent-overlay');
+    if (!overlay) return;
+
+    function hasCertifiedCmp() {
+      return Boolean(window.__tcfapi || window.googlefc);
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+
+    if (saved === 'accepted' || saved === 'rejected' || hasCertifiedCmp()) {
+      return;
+    }
+
+    var timer = setTimeout(function() {
+      if (!hasCertifiedCmp()) {
+        overlay.hidden = false;
+      }
+    }, 1200);
+
+    var acceptBtn = document.getElementById('cookie-accept-btn');
+    var rejectBtn = document.getElementById('cookie-reject-btn');
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function() {
+        clearTimeout(timer);
+        try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch (e) {}
+        if (typeof window.gtag === 'function') {
+          window.gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+          });
+        }
+        document.dispatchEvent(new CustomEvent('consent:granted'));
+        overlay.hidden = true;
+      });
+    }
+
+    if (rejectBtn) {
+      rejectBtn.addEventListener('click', function() {
+        clearTimeout(timer);
+        try { localStorage.setItem(CONSENT_KEY, 'rejected'); } catch (e) {}
+        if (typeof window.gtag === 'function') {
+          window.gtag('consent', 'update', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
+        }
+        overlay.hidden = true;
+      });
+    }
+  })();
+</script>

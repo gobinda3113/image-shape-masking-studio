@@ -67,14 +67,12 @@ export function useDebouncedCallback<T extends (...args: any[]) => void>(fn: T, 
   }) as T, []);
 }
 
-// Media query
+// Media query (starts false for SSR hydration parity; updates immediately on mount)
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia(query).matches;
-  });
+  const [matches, setMatches] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(query);
+    setMatches(mq.matches);
     const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);

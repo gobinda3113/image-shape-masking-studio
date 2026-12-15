@@ -1,0 +1,215 @@
+---
+interface Props {
+  route?: string;
+  minimal?: boolean;
+}
+
+const { route = '/', minimal = false } = Astro.props;
+const normalizedRoute = route === '/' ? '/' : route.replace(/\/+$/, '');
+
+const links = [
+  { href: '/templates', label: 'Templates' },
+  { href: '/tools', label: 'Tools' },
+  { href: '/learn', label: 'Learn' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/extension', label: 'Download' },
+  { href: '/contact', label: 'Contact Us' },
+];
+---
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="/" class="nav-logo" aria-label="Change Image Shape Home">
+      <span class="nav-logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa5d29" aria-hidden="true">
+          <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
+          <path opacity="0.6" d="M2 15.5l10 6.5 10-6.5L12 9z" />
+        </svg>
+      </span>
+      <span>Change Image Shape</span>
+    </a>
+
+    {!minimal && (
+      <nav class="nav-links" aria-label="Main navigation">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            class={`nav-link ${normalizedRoute === l.href ? 'active' : ''}`}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+    )}
+
+    <div class="nav-actions">
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        class="theme-toggle-btn"
+        aria-label="Toggle theme"
+        aria-pressed="false"
+        title="Toggle theme"
+      >
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
+      {!minimal && (
+        <a href="/editor" class="btn btn-primary btn-sm desktop-only">
+          Open Shape Editor
+        </a>
+      )}
+
+      {!minimal && (
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      )}
+    </div>
+  </div>
+</header>
+
+{!minimal && (
+  <div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-menu-header">
+      <span class="nav-logo">
+        <span class="nav-logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fa5d29" aria-hidden="true">
+            <path d="M12 2L2 8.5l10 6.5 10-6.5z" />
+          </svg>
+        </span>
+        <span>Change Image Shape</span>
+      </span>
+      <button id="mobile-menu-close" type="button" aria-label="Close menu" class="btn btn-icon btn-ghost">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu-content">
+      <a href="/" class={normalizedRoute === '/' ? 'active' : ''}>Home</a>
+      {links.map((l) => (
+        <a href={l.href} class={normalizedRoute === l.href ? 'active' : ''}>
+          {l.label}
+        </a>
+      ))}
+      <a href="/about" class={normalizedRoute === '/about' ? 'active' : ''}>About Us</a>
+      <a href="/editor" class={normalizedRoute === '/editor' ? 'active' : ''}>Open Shape Editor →</a>
+
+      <div class="mobile-theme-row">
+        <span style="font-size: 16px; font-weight: 500">Dark Mode</span>
+        <label class="toggle-switch">
+          <input id="mobile-theme-toggle" type="checkbox" aria-label="Toggle dark mode" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+)}
+
+<div id="theme-announcement" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+<script is:inline>
+  (function() {
+    var THEME_KEY = 'oisc_theme';
+    var btn = document.getElementById('theme-toggle-btn');
+    var mobileToggle = document.getElementById('mobile-theme-toggle');
+    var live = document.getElementById('theme-announcement');
+
+    function currentTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function syncUI(t) {
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(t === 'dark'));
+        btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' mode');
+      }
+      if (mobileToggle) {
+        mobileToggle.checked = t === 'dark';
+      }
+    }
+
+    function applyTheme(t, announce) {
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      syncUI(t);
+      if (announce && live) {
+        live.textContent = t === 'dark' ? 'Dark mode enabled' : 'Light mode enabled';
+        setTimeout(function() { if (live) live.textContent = ''; }, 2000);
+      }
+    }
+
+    syncUI(currentTheme());
+
+    if (btn) {
+      btn.addEventListener('click', function() {
+        applyTheme(currentTheme() === 'light' ? 'dark' : 'light', true);
+      });
+    }
+    if (mobileToggle) {
+      mobileToggle.addEventListener('change', function() {
+        applyTheme(mobileToggle.checked ? 'dark' : 'light', true);
+      });
+    }
+
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onMq = function(e) {
+      try {
+        if (!localStorage.getItem(THEME_KEY)) {
+          var next = e.matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', next);
+          syncUI(next);
+        }
+      } catch (err) {}
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+
+    var menuBtn = document.getElementById('mobile-menu-btn');
+    var closeBtn = document.getElementById('mobile-menu-close');
+    var drawer = document.getElementById('mobile-menu');
+
+    function setMenuOpen(open) {
+      if (!drawer || !menuBtn) return;
+      drawer.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        var sbw = window.innerWidth - document.documentElement.clientWidth;
+        document.body.style.overflow = 'hidden';
+        document.body.style.paddingRight = sbw + 'px';
+      } else {
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+      }
+    }
+
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', function() { setMenuOpen(true); });
+    }
+    if (closeBtn && drawer) {
+      closeBtn.addEventListener('click', function() { setMenuOpen(false); });
+    }
+    if (drawer) {
+      drawer.querySelectorAll('.mobile-menu-content a').forEach(function(a) {
+        a.addEventListener('click', function() { setMenuOpen(false); });
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) setMenuOpen(false);
+      });
+    }
+  })();
+</script>

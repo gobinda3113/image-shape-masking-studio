@@ -32,3 +32,6 @@ keywords.txt
 .opencode/
 opencode.json*
 /out.html
+
+# Astro build/typegen
+.astro/

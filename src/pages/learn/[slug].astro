@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TutorialPage } from '../../views/TutorialPage';
+import { TUTORIAL_SLUGS } from '../../views/Learn';
+
+export function getStaticPaths() {
+  return Object.keys(TUTORIAL_SLUGS).map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout route={`/learn/${slug}`}>
+  <TutorialPage slug={slug!} />
+</BaseLayout>

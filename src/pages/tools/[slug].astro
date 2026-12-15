@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UseCasePage } from '../../views/usecases/UseCasePage';
+import { USE_CASE_PAGES } from '../../views/usecases/data';
+
+export function getStaticPaths() {
+  const REDIRECTED_SLUGS = new Set(['crop-photo-into-circle']);
+  return USE_CASE_PAGES
+    .filter((p) => !REDIRECTED_SLUGS.has(p.slug))
+    .map((p) => ({
+      params: { slug: p.slug },
+    }));
+}
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout route={`/tools/${slug}`}>
+  <UseCasePage slug={slug!} />
+</BaseLayout>

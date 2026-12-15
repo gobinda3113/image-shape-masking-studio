@@ -1,5 +1,3 @@
-import { useNavigate } from 'react-router-dom';
-
 const SHAPE_RELATIONS: Record<string, {label: string, path: string}[]> = {
   '/shapes/circle': [
     { path: '/shapes/heart', label: 'Heart Shape' },
@@ -76,11 +74,6 @@ const DEFAULT_LINKS = [
 ];
 
 export default function ShapeLinks({ exclude }: { exclude?: string }) {
-  const navigate = useNavigate();
-  const nav = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    e.preventDefault();
-    navigate(path);
-  };
   const links = exclude && SHAPE_RELATIONS[exclude] ? SHAPE_RELATIONS[exclude] : DEFAULT_LINKS;
   return (
     <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
@@ -91,7 +84,6 @@ export default function ShapeLinks({ exclude }: { exclude?: string }) {
             key={s.path}
             href={s.path}
             className="btn btn-ghost btn-sm"
-            onClick={(e) => nav(e, s.path)}
           >
             {s.label}
           </a>
@@ -105,7 +97,7 @@ export default function ShapeLinks({ exclude }: { exclude?: string }) {
       </ul>
       <p className="text-muted" style={{ marginBottom: 12 }}>
         More shapes:{' '}
-        <a href="/shapes" onClick={(e) => nav(e, '/shapes')} style={{ fontSize: 13, color: 'var(--color-accent)', fontWeight: 600 }}>
+        <a href="/shapes" style={{ fontSize: 13, color: 'var(--color-accent)', fontWeight: 600 }}>
           View all shapes →
         </a>
       </p>

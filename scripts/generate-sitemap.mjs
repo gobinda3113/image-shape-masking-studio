@@ -96,43 +96,43 @@ import { execSync } from 'child_process';
 function getLastMod(path) {
   let fileToTrack = 'src/meta.json';
   if (path.startsWith('/editor')) {
-    fileToTrack = 'src/pages/Editor.tsx';
+    fileToTrack = 'src/views/Editor.tsx';
   } else if (path.startsWith('/blog/')) {
-    fileToTrack = 'src/pages/blog/data.tsx';
+    fileToTrack = 'src/views/blog/data.tsx';
   } else if (path === '/shapes' || path === '/shapes/') {
-    fileToTrack = 'src/pages/shapes/ShapesIndex.tsx';
+    fileToTrack = 'src/views/shapes/ShapesIndex.tsx';
   } else if (path.startsWith('/shapes/')) {
     const slug = path.replace('/shapes/', '').replace(/\/$/, '');
     const pascal = slug.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
-    fileToTrack = `src/pages/shapes/${pascal}.tsx`;
+    fileToTrack = `src/views/shapes/${pascal}.tsx`;
   } else if (path.includes('compress')) {
-    fileToTrack = 'src/pages/Tools/Compress.tsx';
+    fileToTrack = 'src/views/Tools/Compress.tsx';
   } else if (path.includes('resize')) {
-    fileToTrack = 'src/pages/Tools/Resize.tsx';
+    fileToTrack = 'src/views/Tools/Resize.tsx';
   } else if (path.startsWith('/tools/') || path.startsWith('/tools')) {
-    fileToTrack = 'src/pages/usecases/data.ts';
+    fileToTrack = 'src/views/usecases/data.ts';
   } else if (path.startsWith('/learn/')) {
-    fileToTrack = 'src/pages/learn/data.tsx';
+    fileToTrack = 'src/views/learn/data.tsx';
   } else if (path.startsWith('/privacy')) {
-    fileToTrack = 'src/pages/Privacy.tsx';
+    fileToTrack = 'src/views/Privacy.tsx';
   } else if (path.startsWith('/terms')) {
-    fileToTrack = 'src/pages/Terms.tsx';
+    fileToTrack = 'src/views/Terms.tsx';
   } else if (path.startsWith('/about')) {
-    fileToTrack = 'src/pages/About.tsx';
+    fileToTrack = 'src/views/About.tsx';
   } else if (path.startsWith('/contact')) {
-    fileToTrack = 'src/pages/Contact.tsx';
+    fileToTrack = 'src/views/Contact.tsx';
   } else if (path.startsWith('/faq')) {
-    fileToTrack = 'src/pages/Faq.tsx';
+    fileToTrack = 'src/views/Faq.tsx';
   } else if (path.startsWith('/templates')) {
-    fileToTrack = 'src/pages/Templates.tsx';
+    fileToTrack = 'src/views/Templates.tsx';
   } else if (path.startsWith('/extension')) {
-    fileToTrack = 'src/pages/Extension.tsx';
+    fileToTrack = 'src/views/Extension.tsx';
   } else if (path === '/') {
-    fileToTrack = 'src/pages/Home.tsx';
+    fileToTrack = 'src/views/Home.tsx';
   }
 
   try {
-    const output = execSync(`git log -1 --format="%cI" -- ${fileToTrack}`, { encoding: 'utf-8' }).trim();
+    const output = execSync(`git log -1 --follow --format="%cI" -- ${fileToTrack}`, { encoding: 'utf-8' }).trim();
     if (output) {
       return output.split('T')[0];
     }
