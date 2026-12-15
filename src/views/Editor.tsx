@@ -993,11 +993,9 @@ export function EditorPage() {
     if (exportFormat === 'png') {
       const pngQuality = Math.max(0, 100 - (exportQuality / 120) * 100);
       const preserveAlpha = active.bg.type === 'transparent';
-      workerEncode(full, 'png', pngQuality, preserveAlpha)
-        .catch(() => compressPng(full, pngQuality, preserveAlpha))
-        .then((blob) => {
-          if (blob && seq === estimateSeqRef.current) setExportSizeEstimate(formatBytes(blob.size));
-        });
+      compressPng(full, pngQuality, preserveAlpha).then((blob) => {
+        if (blob && seq === estimateSeqRef.current) setExportSizeEstimate(formatBytes(blob.size));
+      });
       return;
     }
 
@@ -1884,7 +1882,7 @@ export function EditorPage() {
             <div style={{ marginTop: 8 }}>
               <SliderRow label="Best" value={exportQuality} min={0} max={MAX_SAFE_COMPRESSION} unit="" onChange={setExportQuality} />
               {exportQuality > QUALITY_LOSS_THRESHOLD && (
-                <div style={{ marginTop: 8, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '12px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
+                <div style={{ marginTop: 8, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: '#111827', borderRadius: '6px', fontSize: '12px', lineHeight: '1.5', border: '1px solid #d97706' }}>
                   ⚠️ <strong>Quality loss detected:</strong> High compression may reduce image quality noticeably. Consider using lower compression or exporting in WebP format for better results.
                 </div>
               )}
@@ -2328,12 +2326,12 @@ export function EditorPage() {
               <span className="export-modal-estimate">{exportSizeEstimate}</span>
             </div>
             {exportQuality > QUALITY_LOSS_THRESHOLD && exportFormat !== 'svg' && (
-              <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
+              <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: '#111827', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid #d97706' }}>
                 ⚠️ <strong>Quality loss:</strong> High compression applied. Image may show artifacts.
               </div>
             )}
             {exportFormat === 'jpeg' && active?.bg.type === 'transparent' && (
-              <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: 'var(--color-text)', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid var(--color-border)' }}>
+              <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: '#111827', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid #d97706' }}>
                 ⚠️ <strong>JPEG doesn't support transparency.</strong> Transparent areas will appear black. Use <strong>PNG</strong> or <strong>WebP</strong> instead.
               </div>
             )}

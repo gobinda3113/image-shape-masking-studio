@@ -53,7 +53,7 @@ export function TutorialPage({ slug }: Props) {
         <section className="page-section" style={{ textAlign: 'center', paddingTop: 80 }}>
           <h1>Tutorial not found</h1>
           <p className="text-muted" style={{ marginTop: 8 }}>
-            <a href="/learn">Back to tutorials →</a>
+            <a href="/learn/">Back to tutorials →</a>
           </p>
         </section>
       </main>
@@ -64,7 +64,7 @@ export function TutorialPage({ slug }: Props) {
     <main>
       <section className="page-section">
         <div className="container" style={{ maxWidth: 720 }}>
-          <a href="/learn" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 24, fontSize: 15, color: 'var(--color-accent)', textDecoration: 'none', fontWeight: 500 }}>← Back to tutorials</a>
+          <a href="/learn/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 24, fontSize: 15, color: 'var(--color-accent)', textDecoration: 'none', fontWeight: 500 }}>← Back to tutorials</a>
           <div className="eyebrow" style={{ marginBottom: 12 }}>{tutorial.num} · {tutorial.level} · {tutorial.time}</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>{tutorial.title}</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, marginBottom: 32 }}>{tutorial.desc}</p>

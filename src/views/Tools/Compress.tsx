@@ -258,10 +258,10 @@ export function CompressPage({ onNavigate }: Props) {
    return (
     <>
       {img && <div style={{ position: 'fixed', inset: 0, zIndex: 9998, background: 'var(--color-bg)' }} />}
-      <div style={img ? { position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', background: 'var(--color-bg)', overflow: 'hidden' } : {}}>
-        <main style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
-          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '12px 12px' : '12px 20px', overflow: 'hidden', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
-            <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
+      <div style={img ? { position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', background: 'var(--color-bg)', overflowY: 'auto', overflowX: 'hidden' } : {}}>
+        <main style={img ? { flex: '1 0 auto', display: 'flex', flexDirection: 'column' } : {}}>
+          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '12px 12px' : '12px 20px', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
+            <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', width: '100%', minWidth: 0 } : {}}>
               <div style={{ marginBottom: 4, marginLeft: -8 }}>
                 <button className="btn btn-ghost btn-sm" onClick={() => setShowBackConfirm(true)}>
                   ← Back to Tools
@@ -294,8 +294,8 @@ export function CompressPage({ onNavigate }: Props) {
               <input ref={fileInputRef} type="file" accept="image/*" onChange={onFileInput} style={{ display: 'none' }} />
             </div>
           ) : (
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8 }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8, minWidth: 0 }}>
                 <span className="mono" style={{ fontSize: isMobile ? 11 : 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1 }}>
                   {fileName} · {naturalW}×{naturalH}
                 </span>
@@ -306,7 +306,7 @@ export function CompressPage({ onNavigate }: Props) {
 
               <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'var(--color-bg-muted)', border: '1px solid var(--color-border)',
-                borderRadius: 12, padding: 12, overflow: 'hidden', minHeight: 0 }}>
+                borderRadius: 12, padding: 12, overflow: 'hidden', minHeight: isMobile ? 140 : 180 }}>
                 {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 8 }} />}
 {!previewUrl && <div style={{ aspectRatio: '16/9', width: '100%' }} />}
               </div>
@@ -334,10 +334,10 @@ export function CompressPage({ onNavigate }: Props) {
               {/* Controls */}
               <div style={{ marginTop: 4 }}>
                 {/* Dimensions */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 6, alignItems: 'end', marginBottom: 4 }}>
-                  <div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)', gap: 6, alignItems: 'end', marginBottom: 4 }}>
+                  <div style={{ minWidth: 0 }}>
                     <label className="eyebrow" htmlFor="c-w" style={{ display: 'block', marginBottom: 4 }}>Width (px)</label>
-                    <input id="c-w" className="input-base" type="number" min={1} value={widthInput} onChange={(e) => onWidthChange(e.target.value)} onBlur={restoreWidth} />
+                    <input id="c-w" className="input-base" type="number" min={1} value={widthInput} onChange={(e) => onWidthChange(e.target.value)} onBlur={restoreWidth} style={{ minWidth: 0 }} />
                   </div>
                   <button
                     onClick={() => setLockAspect(c => !c)}
@@ -347,9 +347,9 @@ export function CompressPage({ onNavigate }: Props) {
                   >
                     <span style={{ fontSize: 22, lineHeight: 1 }}>{lockAspect ? '🔗' : '⛓️‍💥'}</span>
                   </button>
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label className="eyebrow" htmlFor="c-h" style={{ display: 'block', marginBottom: 4 }}>Height (px)</label>
-                    <input id="c-h" className="input-base" type="number" min={1} value={heightInput} onChange={(e) => onHeightChange(e.target.value)} onBlur={restoreHeight} />
+                    <input id="c-h" className="input-base" type="number" min={1} value={heightInput} onChange={(e) => onHeightChange(e.target.value)} onBlur={restoreHeight} style={{ minWidth: 0 }} />
                   </div>
                 </div>
                 <div style={{ marginBottom: 4 }}>
@@ -436,7 +436,7 @@ export function CompressPage({ onNavigate }: Props) {
              <li><strong style={{ color: 'var(--color-text)' }}>Around 200 KB</strong> — quality 80–90. Near-lossless quality suitable for display and basic print.</li>
            </ul>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
-            For very small targets, <a href="/tools/resize" onClick={(e) => nav(e, '/tools/resize')}>resize the pixel dimensions first</a> — fewer
+            For very small targets, <a href="/tools/resize/" onClick={(e) => nav(e, '/tools/resize/')}>resize the pixel dimensions first</a> — fewer
             pixels means more visual quality per KB at any compression level.
           </p>
 
@@ -475,9 +475,9 @@ export function CompressPage({ onNavigate }: Props) {
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <a href="/tools/resize" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/resize')}>Resize an Image →</a>
-            <a href="/editor" className="btn btn-secondary" onClick={(e) => nav(e, '/editor')}>Crop into a Shape →</a>
-            <a href="/blog/compress-image-to-50kb" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/compress-image-to-50kb')}>Compression Guide →</a>
+            <a href="/tools/resize/" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/resize/')}>Resize an Image →</a>
+            <a href="/editor/" className="btn btn-secondary" onClick={(e) => nav(e, '/editor/')}>Crop into a Shape →</a>
+            <a href="/blog/compress-image-to-50kb/" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/compress-image-to-50kb/')}>Compression Guide →</a>
           </div>
         </div>
       </section>)}
@@ -497,12 +497,12 @@ export function CompressPage({ onNavigate }: Props) {
             <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Changes will be lost.</p>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
               <button className="btn btn-secondary" onClick={() => setShowBackConfirm(false)}>Cancel</button>
-              <button className="btn btn-primary" onClick={() => go('/tools')}>Leave</button>
+              <button className="btn btn-primary" onClick={() => go('/tools/')}>Leave</button>
             </div>
           </div>
         </div>
       )}
-      <ToastHost />
+      <ToastHost variant="corner" />
     </main>
       </div>
     </>

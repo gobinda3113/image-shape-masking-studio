@@ -7,79 +7,79 @@ interface Props { onNavigate?: (r: string) => void; }
 
 const SHAPE_PAGES = [
   {
-    path: '/shapes/circle',
+    path: '/shapes/circle/',
     label: 'Circle',
     desc: 'Crop photos into perfect circles for profile pictures, logos, and avatars.',
     useCase: 'Instagram, LinkedIn, Discord',
   },
   {
-    path: '/shapes/heart',
+    path: '/shapes/heart/',
     label: 'Heart',
     desc: 'Transform photos into romantic heart shapes for cards and social media.',
     useCase: "Valentine's, Weddings, Stories",
   },
   {
-    path: '/shapes/star',
+    path: '/shapes/star/',
     label: 'Star',
     desc: 'Frame photos in 5-point stars for awards, highlights, and stickers.',
     useCase: 'Awards, Badges, Holiday',
   },
   {
-    path: '/shapes/hexagon',
+    path: '/shapes/hexagon/',
     label: 'Hexagon',
     desc: 'Cut images into modern hexagons for tech profiles and honeycomb grids.',
     useCase: 'Tech, Gaming, Portfolio',
   },
   {
-    path: '/shapes/triangle',
+    path: '/shapes/triangle/',
     label: 'Triangle',
     desc: 'Crop photos into bold triangles for geometric art and modern branding.',
     useCase: 'Branding, Art, Music',
   },
   {
-    path: '/shapes/diamond',
+    path: '/shapes/diamond/',
     label: 'Diamond',
     desc: 'Elegant diamond-shaped crops for luxury brands and sophisticated designs.',
     useCase: 'Jewelry, Luxury, Wedding',
   },
   {
-    path: '/shapes/square',
+    path: '/shapes/square/',
     label: 'Square',
     desc: 'Perfect 1:1 square crops for Instagram posts and product photos.',
     useCase: 'Instagram, E-commerce, Print',
   },
   {
-    path: '/shapes/rounded-square',
+    path: '/shapes/rounded-square/',
     label: 'Rounded Square',
     desc: 'Soft-corner square crops for app icons and modern social media graphics.',
     useCase: 'App Icons, iOS, Social',
   },
   {
-    path: '/shapes/squircle',
+    path: '/shapes/squircle/',
     label: 'Squircle',
     desc: 'Superellipse shape for contemporary app icons and profile pictures.',
     useCase: 'App Icons, Badges, Modern UI',
   },
   {
-    path: '/shapes/rectangle',
+    path: '/shapes/rectangle/',
     label: 'Rectangle',
     desc: 'Landscape rectangle crops for banners, product photos, and headers.',
     useCase: 'Banners, Print, Headers',
   },
   {
-    path: '/shapes/vertical-ellipse',
+    path: '/shapes/vertical-ellipse/',
     label: 'Vertical Ellipse',
     desc: 'Tall oval crops for profile badges, artistic portraits, and elegant designs.',
     useCase: 'Badges, Art, Design',
   },
   {
-    path: '/shapes/vertical-rectangle',
+    path: '/shapes/vertical-rectangle/',
     label: 'Vertical Rectangle',
     desc: 'Tall rectangle crops for portrait shots, mobile banners, and stories.',
     useCase: 'Portraits, Mobile, Stories',
   },
   {
-    path: '/shapes/ellipse',
+    path: '/shapes/ellipse/',
     label: 'Ellipse',
     desc: 'Wide oval crops for banners, photo frames, and artistic badges.',
     useCase: 'Banners, Frames, Badges',
@@ -183,7 +183,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
             <p className="text-muted" style={{ fontSize: 15, marginBottom: 20 }}>
               The full editor has 50+ shapes including polygons, organic blobs, stars, symbols, and a random shape generator.
             </p>
-            <a href="/editor" className="btn btn-primary" onClick={(e) => nav(e, '/editor')}>
+            <a href="/editor/" className="btn btn-primary" onClick={(e) => nav(e, '/editor/')}>
               Open Full Shape Editor <ArrowRightIcon size={16} />
             </a>
           </div>

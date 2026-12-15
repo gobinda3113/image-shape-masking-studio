@@ -104,7 +104,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
           <nav aria-label="Breadcrumb" style={{ fontSize: 13, marginBottom: 20, color: 'var(--color-text-muted)' }}>
             <a href="/" onClick={(e) => nav(e, '/')} style={{ color: 'var(--color-text-muted)' }}>Home</a>
             {' / '}
-            <a href="/shapes" onClick={(e) => nav(e, '/shapes')} style={{ color: 'var(--color-text-muted)' }}>Shapes</a>
+            <a href="/shapes/" onClick={(e) => nav(e, '/shapes/')} style={{ color: 'var(--color-text-muted)' }}>Shapes</a>
             {' / '}
             <span style={{ color: 'var(--color-text)', fontWeight: 500 }}>Rectangle Crop</span>
           </nav>
@@ -116,7 +116,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -171,8 +171,8 @@ export function RectangleShapePage({ onNavigate }: Props) {
 
           <p style={{ marginBottom: 32 }}>
             Need exact pixel presets or responsive layouts? Open the{' '}
-            <a href="/tools/resize">image resize tool</a>, browse{' '}
-            <a href="/tools/social-media-profile-picture-sizes">social media image dimensions</a>, or jump straight into the{' '}
+            <a href="/tools/resize/">image resize tool</a>, browse{' '}
+            <a href="/tools/social-media-profile-picture-sizes/">social media image dimensions</a>, or jump straight into the{' '}
             <a href="/editor/#shape=rectangle">rectangle shape editor</a>.
           </p>
 
@@ -198,7 +198,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>

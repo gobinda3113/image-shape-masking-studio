@@ -74,7 +74,8 @@ const DEFAULT_LINKS = [
 ];
 
 export default function ShapeLinks({ exclude }: { exclude?: string }) {
-  const links = exclude && SHAPE_RELATIONS[exclude] ? SHAPE_RELATIONS[exclude] : DEFAULT_LINKS;
+  const normExclude = exclude ? exclude.replace(/\/+$/, '') : undefined;
+  const links = normExclude && SHAPE_RELATIONS[normExclude] ? SHAPE_RELATIONS[normExclude] : DEFAULT_LINKS;
   return (
     <div style={{ marginTop: 48, padding: 24, borderTop: '1px solid var(--color-border)' }}>
       <p className="text-muted" style={{ marginBottom: 12 }}>Related shapes & tools:</p>
@@ -82,7 +83,7 @@ export default function ShapeLinks({ exclude }: { exclude?: string }) {
         {links.map(s => (
           <a
             key={s.path}
-            href={s.path}
+            href={s.path.endsWith('/') ? s.path : `${s.path}/`}
             className="btn btn-ghost btn-sm"
           >
             {s.label}
@@ -92,12 +93,12 @@ export default function ShapeLinks({ exclude }: { exclude?: string }) {
       
       <p className="text-muted" style={{ marginBottom: 12 }}>Related guides:</p>
       <ul style={{ marginBottom: 24, lineHeight: 1.8, paddingLeft: 20 }}>
-        <li><a href="/blog/free-image-shape-editor">Best Free Image Shape Editors</a></li>
-        <li><a href="/blog/geometric-shapes">Explore Geometric Shape Designs</a></li>
+        <li><a href="/blog/free-image-shape-editor/">Best Free Image Shape Editors</a></li>
+        <li><a href="/blog/geometric-shapes/">Explore Geometric Shape Designs</a></li>
       </ul>
       <p className="text-muted" style={{ marginBottom: 12 }}>
         More shapes:{' '}
-        <a href="/shapes" style={{ fontSize: 13, color: 'var(--color-accent)', fontWeight: 600 }}>
+        <a href="/shapes/" style={{ fontSize: 13, color: 'var(--color-accent)', fontWeight: 600 }}>
           View all shapes →
         </a>
       </p>

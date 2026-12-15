@@ -8,13 +8,14 @@ const { route = '/', minimal = false } = Astro.props;
 const normalizedRoute = route === '/' ? '/' : route.replace(/\/+$/, '');
 
 const links = [
-  { href: '/templates', label: 'Templates' },
-  { href: '/tools', label: 'Tools' },
-  { href: '/learn', label: 'Learn' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/extension', label: 'Download' },
-  { href: '/contact', label: 'Contact Us' },
+  { href: '/templates/', label: 'Templates' },
+  { href: '/tools/', label: 'Tools' },
+  { href: '/learn/', label: 'Learn' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/extension/', label: 'Download' },
+  { href: '/contact/', label: 'Contact Us' },
 ];
+const stripTrailing = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, ''));
 ---
 
 <header class="site-header">
@@ -34,7 +35,7 @@ const links = [
         {links.map((l) => (
           <a
             href={l.href}
-            class={`nav-link ${normalizedRoute === l.href ? 'active' : ''}`}
+            class={`nav-link ${normalizedRoute === stripTrailing(l.href) ? 'active' : ''}`}
           >
             {l.label}
           </a>
@@ -61,7 +62,7 @@ const links = [
       </button>
 
       {!minimal && (
-        <a href="/editor" class="btn btn-primary btn-sm desktop-only">
+        <a href="/editor/" class="btn btn-primary btn-sm desktop-only">
           Open Shape Editor
         </a>
       )}
@@ -103,12 +104,12 @@ const links = [
     <div class="mobile-menu-content">
       <a href="/" class={normalizedRoute === '/' ? 'active' : ''}>Home</a>
       {links.map((l) => (
-        <a href={l.href} class={normalizedRoute === l.href ? 'active' : ''}>
+        <a href={l.href} class={normalizedRoute === stripTrailing(l.href) ? 'active' : ''}>
           {l.label}
         </a>
       ))}
-      <a href="/about" class={normalizedRoute === '/about' ? 'active' : ''}>About Us</a>
-      <a href="/editor" class={normalizedRoute === '/editor' ? 'active' : ''}>Open Shape Editor →</a>
+      <a href="/about/" class={normalizedRoute === '/about' ? 'active' : ''}>About Us</a>
+      <a href="/editor/" class={normalizedRoute === '/editor' ? 'active' : ''}>Open Shape Editor →</a>
 
       <div class="mobile-theme-row">
         <span style="font-size: 16px; font-weight: 500">Dark Mode</span>

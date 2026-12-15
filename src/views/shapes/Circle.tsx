@@ -104,7 +104,7 @@ export function CircleShapePage({ onNavigate }: Props) {
           <nav aria-label="Breadcrumb" style={{ fontSize: 13, marginBottom: 20, color: 'var(--color-text-muted)' }}>
             <a href="/" onClick={(e) => nav(e, '/')} style={{ color: 'var(--color-text-muted)' }}>Home</a>
             {' / '}
-            <a href="/shapes" onClick={(e) => nav(e, '/shapes')} style={{ color: 'var(--color-text-muted)' }}>Shapes</a>
+            <a href="/shapes/" onClick={(e) => nav(e, '/shapes/')} style={{ color: 'var(--color-text-muted)' }}>Shapes</a>
             {' / '}
             <span style={{ color: 'var(--color-text)', fontWeight: 500 }}>Circle</span>
           </nav>
@@ -117,7 +117,7 @@ export function CircleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -158,14 +158,14 @@ export function CircleShapePage({ onNavigate }: Props) {
 
           <p style={{ marginBottom: 32 }}>
             For a dedicated step-by-step workflow, see the{' '}
-            <a href="/tools/crop-image-circle-profile-picture">circle profile picture guide</a>,{' '}
-            <a href="/tools/make-logo-circle">round logo creator</a>,{' '}
-            <a href="/tools/photoshop-circle-crop">Photoshop circle crop alternative</a>,{' '}
-            <a href="/tools/discord-avatar-size">Discord avatar size guide</a>,{' '}
-            <a href="/tools/instagram-profile-picture-size">Instagram profile picture size</a>,{' '}
-            <a href="/tools/linkedin-profile-picture-size">LinkedIn profile picture size</a>,{' '}
-            <a href="/tools/etsy-shop-icon-size">Etsy shop icon size</a>, or the{' '}
-            <a href="/tools/avatar-dimensions-all-platforms">full avatar dimensions guide</a>.
+            <a href="/tools/crop-image-circle-profile-picture/">circle profile picture guide</a>,{' '}
+            <a href="/tools/make-logo-circle/">round logo creator</a>,{' '}
+            <a href="/tools/photoshop-circle-crop/">Photoshop circle crop alternative</a>,{' '}
+            <a href="/tools/discord-avatar-size/">Discord avatar size guide</a>,{' '}
+            <a href="/tools/instagram-profile-picture-size/">Instagram profile picture size</a>,{' '}
+            <a href="/tools/linkedin-profile-picture-size/">LinkedIn profile picture size</a>,{' '}
+            <a href="/tools/etsy-shop-icon-size/">Etsy shop icon size</a>, or the{' '}
+            <a href="/tools/avatar-dimensions-all-platforms/">full avatar dimensions guide</a>.
           </p>
 
           <h2>Platform-Specific Sizing &amp; Composition Rules</h2>
@@ -210,7 +210,7 @@ export function CircleShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
+                Built by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about/" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>

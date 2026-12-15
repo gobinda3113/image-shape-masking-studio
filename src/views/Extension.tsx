@@ -66,7 +66,7 @@ export function ExtensionPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 36px', fontSize: 17, fontWeight: 600, borderRadius: 14, marginBottom: 40, textDecoration: 'none' }}
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '14px 22px', fontSize: 16, fontWeight: 600, borderRadius: 14, marginBottom: 40, textDecoration: 'none', maxWidth: '100%', boxSizing: 'border-box', whiteSpace: 'normal', textAlign: 'center' }}
             >
               <ChromeIcon />
               Add to Chrome — Free
@@ -133,7 +133,7 @@ export function ExtensionPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '14px 32px', fontSize: 16, fontWeight: 600, borderRadius: 12, textDecoration: 'none' }}
+                style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '14px 20px', fontSize: 15, fontWeight: 600, borderRadius: 12, textDecoration: 'none', maxWidth: '100%', boxSizing: 'border-box', whiteSpace: 'normal', textAlign: 'center' }}
               >
                 <ChromeIcon />
                 Download from Chrome Web Store
@@ -145,7 +145,7 @@ export function ExtensionPage() {
               <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
                 The extension is free with a 3-edits-per-day limit on the free tier. Premium unlocks unlimited edits.
                 All images are processed locally. The extension does not collect analytics, tracking data, or personal information beyond what you enter for premium access.
-                Read the <a href="/privacy" style={{ color: 'var(--color-accent)' }}>privacy policy</a> or <a href="/contact" style={{ color: 'var(--color-accent)' }}>contact us</a>.
+                Read the <a href="/privacy/" style={{ color: 'var(--color-accent)' }}>privacy policy</a> or <a href="/contact/" style={{ color: 'var(--color-accent)' }}>contact us</a>.
               </p>
             </div>
           </div>

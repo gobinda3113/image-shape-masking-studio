@@ -85,12 +85,12 @@ export function AboutPage() {
                   <h2>Our Mission</h2>
                 </div>
                 <p>
-                  <a href="/editor">Image editing</a> should not require uploading your photos to a server you do not control. We follow a <strong>local-first</strong> approach where processing happens inside your browser, serving creators who value speed and privacy.
+                  <a href="/editor/">Image editing</a> should not require uploading your photos to a server you do not control. We follow a <strong>local-first</strong> approach where processing happens inside your browser, serving creators who value speed and privacy.
                 </p>
                 <p>
                   Every shape mask, border adjustment, and export runs directly inside HTML5 Canvas and WebAssembly on your device.
                 </p>
-                <a href="/learn" className="about-inline-link">Learn how it works →</a>
+                <a href="/learn/" className="about-inline-link">Learn how it works →</a>
               </div>
 
               <div className="about-card">
@@ -101,7 +101,7 @@ export function AboutPage() {
                   <h2>Privacy &amp; Architecture</h2>
                 </div>
                 <p>
-                  There is no image-upload server or media database — your source files stay strictly on your device. Once loaded, you can disconnect from the internet and keep cropping. Aggregate site analytics and ads follow our <a href="/privacy">Privacy Policy</a> and consent settings.
+                  There is no image-upload server or media database — your source files stay strictly on your device. Once loaded, you can disconnect from the internet and keep cropping. Aggregate site analytics and ads follow our <a href="/privacy/">Privacy Policy</a> and consent settings.
                 </p>
                 <div className="about-meta-pills">
                   <span>100% Client-Side</span>

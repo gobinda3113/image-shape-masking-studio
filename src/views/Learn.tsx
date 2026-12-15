@@ -168,7 +168,7 @@ export function LearnPage() {
               return (
                 <a
                   key={t.num}
-                  href={slug ? `/learn/${slug}` : '#'}
+                  href={slug ? `/learn/${slug}/` : '#'}
                   className="tutorial-card"
                   onClick={(e) => { if (slug) { e.preventDefault(); open(t); } }}
                   role="article"
@@ -199,7 +199,7 @@ export function LearnPage() {
             <div className="tutorial-grid">
               {[
                 {
-                  href: '/tools/make-logo-circle',
+                  href: '/tools/make-logo-circle/',
                   title: 'Circle Logo Maker',
                   desc: 'Turn any logo into a round icon. Export as transparent PNG at the perfect size.',
                   icon: (
@@ -210,7 +210,7 @@ export function LearnPage() {
                   ),
                 },
                 {
-                  href: '/tools/crop-image-circle-profile-picture',
+                  href: '/tools/crop-image-circle-profile-picture/',
                   title: 'Circle Profile Picture',
                   desc: 'Crop any photo into a circular avatar for Instagram, LinkedIn, Twitter, and more.',
                   icon: (
@@ -222,7 +222,7 @@ export function LearnPage() {
                   ),
                 },
                 {
-                  href: '/tools/discord-avatar-size',
+                  href: '/tools/discord-avatar-size/',
                   title: 'Discord Avatar',
                   desc: 'Create a 512×512 px circle avatar ready for Discord. Transparent background included.',
                   icon: (

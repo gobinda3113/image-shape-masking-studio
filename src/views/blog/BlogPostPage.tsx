@@ -21,7 +21,7 @@ export function BlogPostPage({ slug }: Props) {
         <section className="page-section" style={{ textAlign: 'center', paddingTop: 80 }}>
           <h1>Post not found</h1>
           <p className="text-muted" style={{ marginTop: 8 }}>
-            <a href="/blog">Back to blog →</a>
+            <a href="/blog/">Back to blog →</a>
           </p>
         </section>
       </main>
@@ -37,7 +37,7 @@ export function BlogPostPage({ slug }: Props) {
             <ol style={{ listStyle: 'none', display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-text-muted)', flexWrap: 'wrap' }}>
               <li><a href="/" style={{ color: 'var(--color-text-muted)' }}>Home</a></li>
               <li style={{ margin: '0 2px', color: 'var(--color-text-subtle)' }}>/</li>
-              <li><a href="/blog" style={{ color: 'var(--color-text-muted)' }}>Blog</a></li>
+              <li><a href="/blog/" style={{ color: 'var(--color-text-muted)' }}>Blog</a></li>
               <li style={{ margin: '0 2px', color: 'var(--color-text-subtle)' }}>/</li>
               <li aria-current="page" style={{ color: 'var(--color-text)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 260 }}>{post.title}</li>
             </ol>
@@ -48,7 +48,7 @@ export function BlogPostPage({ slug }: Props) {
             <span style={{ margin: '0 8px' }}>·</span>
             <span>{post.readTime}</span>
             <span style={{ margin: '0 8px' }}>·</span>
-            <span>By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a></span>
+            <span>By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a></span>
           </div>
           <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 40 }}>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -88,9 +88,9 @@ export function BlogPostPage({ slug }: Props) {
           {/* Post footer */}
           <div style={{ marginTop: 48, paddingTop: 32, borderTop: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
             <div style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>
-              Written by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>
+              Written by <a href="/about/" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>
             </div>
-            <a href="/blog" style={{ fontSize: 14, color: 'var(--color-accent)', fontWeight: 500 }}>← All articles</a>
+            <a href="/blog/" style={{ fontSize: 14, color: 'var(--color-accent)', fontWeight: 500 }}>← All articles</a>
           </div>
         </div>
       </article>

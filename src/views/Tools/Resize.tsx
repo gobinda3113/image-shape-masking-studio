@@ -291,10 +291,10 @@ export function ResizePage({ onNavigate }: Props) {
    return (
     <>
       {img && <div style={{ position: 'fixed', inset: 0, zIndex: 9998, background: 'var(--color-bg)' }} />}
-      <div style={img ? { position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' } : {}}>
-        <main style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
-          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '12px 12px' : '12px 20px', overflow: 'hidden' } : { paddingBottom: 32 }}>
-            <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' } : {}}>
+      <div style={img ? { position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', background: 'var(--color-bg)', overflowY: 'auto', overflowX: 'hidden' } : {}}>
+        <main style={img ? { flex: '1 0 auto', display: 'flex', flexDirection: 'column' } : {}}>
+          <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '12px 12px' : '12px 20px', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
+            <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', width: '100%', minWidth: 0 } : {}}>
               <div style={{ marginBottom: 4, marginLeft: -8 }}>
                 <button className="btn btn-ghost btn-sm" onClick={() => setShowBackConfirm(true)}>
                   ← Back to Tools
@@ -327,8 +327,8 @@ export function ResizePage({ onNavigate }: Props) {
               <input ref={fileInputRef} type="file" accept="image/*" onChange={onFileInput} style={{ display: 'none' }} />
             </div>
           ) : (
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8 }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8, minWidth: 0 }}>
                 <span className="mono" style={{ fontSize: isMobile ? 11 : 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1 }}>
                   {fileName} · {naturalW}×{naturalH}
                 </span>
@@ -339,14 +339,14 @@ export function ResizePage({ onNavigate }: Props) {
 
               <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'var(--color-bg-muted)', border: '1px solid var(--color-border)',
-                borderRadius: 12, padding: 12, overflow: 'hidden', minHeight: 0 }}>
+                borderRadius: 12, padding: 12, overflow: 'hidden', minHeight: isMobile ? 140 : 180 }}>
                 {previewUrl && <img src={previewUrl} alt="Preview" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 8 }} />}
 {!previewUrl && <div style={{ aspectRatio: '16/9', width: '100%' }} />}
               </div>
 
               {/* File size info */}
               {estimatedSize !== null && (
-                <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 8, fontSize: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 8, fontSize: 12, flexWrap: 'wrap' }}>
                   <span className="text-muted">Original: <strong style={{ color: 'var(--color-text)' }}>{formatBytes(originalSize)}</strong></span>
                   <span className="text-muted">Output: <strong style={{ color: estimatedSize <= originalSize ? 'var(--color-success, #22c55e)' : 'var(--color-accent)' }}>{formatBytes(estimatedSize)}</strong></span>
                   {originalSize > 0 && (
@@ -362,10 +362,10 @@ export function ResizePage({ onNavigate }: Props) {
               )}
 
               {/* Dimension inputs */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 8, alignItems: 'end', marginTop: 8 }}>
-                  <div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)', gap: 8, alignItems: 'end', marginTop: 8 }}>
+                  <div style={{ minWidth: 0 }}>
                     <label className="eyebrow" htmlFor="resize-w" style={{ display: 'block', marginBottom: 4 }}>Width (px)</label>
-                    <input id="resize-w" className="input-base" type="number" min={1} value={widthInput} onChange={(e) => onWidthChange(e.target.value)} onBlur={restoreWidth} />
+                    <input id="resize-w" className="input-base" type="number" min={1} value={widthInput} onChange={(e) => onWidthChange(e.target.value)} onBlur={restoreWidth} style={{ minWidth: 0 }} />
                     {ratio916WidthExceeded && (
                       <div style={{ color: 'var(--color-danger, #ef4444)', fontSize: 11, marginTop: 2 }}>Max 4500px for 9:16</div>
                     )}
@@ -379,9 +379,9 @@ export function ResizePage({ onNavigate }: Props) {
                 >
                   <span style={{ fontSize: 22, lineHeight: 1 }}>{lockAspect ? '🔗' : '⛓️‍💥'}</span>
                 </button>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <label className="eyebrow" htmlFor="resize-h" style={{ display: 'block', marginBottom: 4 }}>Height (px)</label>
-                  <input id="resize-h" className="input-base" type="number" min={1} value={heightInput} onChange={(e) => onHeightChange(e.target.value)} onBlur={restoreHeight} />
+                  <input id="resize-h" className="input-base" type="number" min={1} value={heightInput} onChange={(e) => onHeightChange(e.target.value)} onBlur={restoreHeight} style={{ minWidth: 0 }} />
                 </div>
               </div>
 
@@ -468,7 +468,7 @@ export function ResizePage({ onNavigate }: Props) {
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize an Image to a Specific Size in KB</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
             Resize the pixel dimensions here first, then open the{' '}
-            <a href="/tools/compress" onClick={(e) => nav(e, '/tools/compress')}>compress tool</a> and drag the
+            <a href="/tools/compress/" onClick={(e) => nav(e, '/tools/compress/')}>compress tool</a> and drag the
             quality slider until the live size estimate hits your target — 20 KB, 50 KB, 100 KB, or 200 KB.
             Combining resize + compress gives you the best quality at any file-size limit.
           </p>
@@ -512,9 +512,9 @@ export function ResizePage({ onNavigate }: Props) {
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <a href="/tools/compress" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/compress')}>Compress an Image →</a>
-            <a href="/editor" className="btn btn-secondary" onClick={(e) => nav(e, '/editor')}>Crop into a Shape →</a>
-            <a href="/blog/resize-image-online-free" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/resize-image-online-free')}>Resize Guide →</a>
+            <a href="/tools/compress/" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/compress/')}>Compress an Image →</a>
+            <a href="/editor/" className="btn btn-secondary" onClick={(e) => nav(e, '/editor/')}>Crop into a Shape →</a>
+            <a href="/blog/resize-image-online-free/" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/resize-image-online-free/')}>Resize Guide →</a>
           </div>
         </div>
       </section>)}
@@ -534,12 +534,12 @@ export function ResizePage({ onNavigate }: Props) {
             <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Changes will be lost.</p>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
               <button className="btn btn-secondary" onClick={() => setShowBackConfirm(false)}>Cancel</button>
-              <button className="btn btn-primary" onClick={() => go('/tools')}>Leave</button>
+              <button className="btn btn-primary" onClick={() => go('/tools/')}>Leave</button>
             </div>
           </div>
         </div>
       )}
-      <ToastHost />
+      <ToastHost variant="corner" />
     </main>
       </div>
     </>

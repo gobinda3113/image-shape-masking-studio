@@ -20,7 +20,7 @@ const MAIN_TOOLS = [
     desc: 'Crop photos into 50+ circle, heart, star, rounded square, or custom SVG shapes with borders, shadows, and transparent PNG, WebP, JPEG, or SVG export.',
     footer: '100% browser-side',
     cta: 'Open Shape Editor',
-    route: '/editor',
+    route: '/editor/',
     featured: true,
   },
   {
@@ -30,7 +30,7 @@ const MAIN_TOOLS = [
     desc: 'Shrink JPEG, WebP, and PNG file sizes locally with a live before-and-after quality preview and instant byte estimate.',
     footer: 'Zero server upload',
     cta: 'Open tool',
-    route: '/tools/compress',
+    route: '/tools/compress/',
     featured: false,
   },
   {
@@ -40,19 +40,19 @@ const MAIN_TOOLS = [
     desc: 'Resize photos by exact pixel dimensions or preset social media aspect ratios in seconds without losing quality.',
     footer: 'Zero server upload',
     cta: 'Open tool',
-    route: '/tools/resize',
+    route: '/tools/resize/',
     featured: false,
   },
 ];
 
 const CIRCLE_LOGO_PILLS = [
-  { label: 'Circle Logo Maker', href: '/tools/make-logo-circle', icon: 'circle' },
-  { label: 'Circle Profile Picture', href: '/tools/crop-image-circle-profile-picture', icon: 'avatar' },
-  { label: 'Round Logo Creator', href: '/tools/crop-photo-into-circle', icon: 'ring' },
-  { label: 'Social Media Profile Sizes', href: '/tools/social-media-profile-picture-sizes', icon: 'users' },
-  { label: 'Discord Avatar', href: '/tools/discord-avatar-size', icon: 'discord' },
-  { label: 'Instagram Profile Picture', href: '/tools/instagram-profile-picture-size', icon: 'instagram' },
-  { label: 'LinkedIn Profile Picture', href: '/tools/linkedin-profile-picture-size', icon: 'linkedin' },
+  { label: 'Circle Logo Maker', href: '/tools/make-logo-circle/', icon: 'circle' },
+  { label: 'Circle Profile Picture', href: '/tools/crop-image-circle-profile-picture/', icon: 'avatar' },
+  { label: 'Round Logo Creator', href: '/tools/crop-photo-into-circle/', icon: 'ring' },
+  { label: 'Social Media Profile Sizes', href: '/tools/social-media-profile-picture-sizes/', icon: 'users' },
+  { label: 'Discord Avatar', href: '/tools/discord-avatar-size/', icon: 'discord' },
+  { label: 'Instagram Profile Picture', href: '/tools/instagram-profile-picture-size/', icon: 'instagram' },
+  { label: 'LinkedIn Profile Picture', href: '/tools/linkedin-profile-picture-size/', icon: 'linkedin' },
 ] as const;
 
 function CircleGlyph({ size = 18 }: { size?: number }) {
@@ -238,9 +238,9 @@ export function ToolsIndexPage({ onNavigate }: Props) {
               {USE_CASE_PAGES.map((p) => (
                 <a
                   key={p.slug}
-                  href={`/tools/${p.slug}`}
+                  href={`/tools/${p.slug}/`}
                   className="tutorial-card tools-workflow-card"
-                  onClick={(e) => nav(e, `/tools/${p.slug}`)}
+                  onClick={(e) => nav(e, `/tools/${p.slug}/`)}
                 >
                   <div className="tutorial-card-top">
                     <span className="tutorial-card-icon">{renderWorkflowIcon(p.slug)}</span>

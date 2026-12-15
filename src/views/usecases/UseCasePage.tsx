@@ -86,7 +86,7 @@ export function UseCasePage({ slug, onNavigate }: Props) {
         <section className="page-section">
           <div className="container-narrow" style={{ textAlign: 'center', padding: '80px 24px' }}>
             <h1>Page not found</h1>
-            <a href="/tools" onClick={(e) => nav(e, '/tools')}>← Back to tools</a>
+            <a href="/tools/" onClick={(e) => nav(e, '/tools/')}>← Back to tools</a>
           </div>
         </section>
       </main>
@@ -106,7 +106,7 @@ export function UseCasePage({ slug, onNavigate }: Props) {
           <nav aria-label="Breadcrumb" style={{ fontSize: 13, marginBottom: 20, color: 'var(--color-text-muted)' }}>
             <a href="/" onClick={(e) => nav(e, '/')} style={{ color: 'var(--color-text-muted)' }}>Home</a>
             {' / '}
-            <a href="/tools" onClick={(e) => nav(e, '/tools')} style={{ color: 'var(--color-text-muted)' }}>Tools</a>
+            <a href="/tools/" onClick={(e) => nav(e, '/tools/')} style={{ color: 'var(--color-text-muted)' }}>Tools</a>
             {' / '}
             <span>{page.h1}</span>
           </nav>
@@ -159,7 +159,7 @@ export function UseCasePage({ slug, onNavigate }: Props) {
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 {page.sizes.map((s) => {
-                  const url = `${editorUrl.split('?')[0]}?shape=${page.shape}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}&width=${s.width}&height=${s.height}`;
+                  const url = `/editor/#shape=${page.shape}${page.editorMode ? `&mode=${page.editorMode}` : ''}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}&width=${s.width}&height=${s.height}`;
                   return (
                     <a
                       key={`${s.width}x${s.height}`}
@@ -235,11 +235,11 @@ export function UseCasePage({ slug, onNavigate }: Props) {
             {hasShapePage ? (
               <>
                 Browse all{' '}
-                <a href={`/shapes/${page.shape}`} onClick={(e) => nav(e, `/shapes/${page.shape}`)}>shape options</a>{' '}
-                or see the <a href="/shapes" onClick={(e) => nav(e, '/shapes')}>full shape library</a>.
+                <a href={`/shapes/${page.shape}/`} onClick={(e) => nav(e, `/shapes/${page.shape}/`)}>shape options</a>{' '}
+                or see the <a href="/shapes/" onClick={(e) => nav(e, '/shapes/')}>full shape library</a>.
               </>
             ) : (
-              <>See the <a href="/shapes" onClick={(e) => nav(e, '/shapes')}>full shape library</a>.</>
+              <>See the <a href="/shapes/" onClick={(e) => nav(e, '/shapes/')}>full shape library</a>.</>
             )}
           </p>
 

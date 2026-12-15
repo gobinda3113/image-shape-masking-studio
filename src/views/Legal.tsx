@@ -19,7 +19,7 @@ export function LegalPage() {
 
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
               <a
-                href="/privacy"
+                href="/privacy/"
                 style={{ flex: 1, minWidth: 200, padding: '24px', borderRadius: 12, border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: 8 }}
               >
                 <strong style={{ fontSize: 18 }}>Privacy Policy</strong>
@@ -27,7 +27,7 @@ export function LegalPage() {
                 <span style={{ fontSize: 13, color: 'var(--color-accent)', fontWeight: 600, marginTop: 4 }}>Read Privacy Policy →</span>
               </a>
               <a
-                href="/terms"
+                href="/terms/"
                 style={{ flex: 1, minWidth: 200, padding: '24px', borderRadius: 12, border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: 8 }}
               >
                 <strong style={{ fontSize: 18 }}>Terms and Conditions</strong>

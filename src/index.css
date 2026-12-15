@@ -261,6 +261,14 @@ input:focus:not(:focus-visible) {
   border-top: 1px solid var(--color-border);
 }
 
+@media (max-width: 380px) {
+  .nav-container { padding: 0 10px; gap: 6px; }
+  .nav-logo { font-size: 14px; gap: 7px; }
+  .nav-logo-mark { width: 26px; height: 26px; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .btn-icon, .nav-actions .theme-toggle-btn, .nav-actions .mobile-menu-btn { width: 36px; height: 36px; min-height: 36px; }
+}
+
 /* Breadcrumbs */
 .breadcrumbs {
   padding: 12px 24px 0;
@@ -1876,6 +1884,10 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
   display: flex; flex-direction: column; gap: 8px; pointer-events: none;
   align-items: center;
 }
+.toast-host.toast-corner {
+  top: 12px; right: 16px; left: auto; transform: none; z-index: 10010;
+  align-items: flex-end; max-width: calc(100vw - 32px);
+}
 .toast {
   pointer-events: auto;
   background: var(--color-text); color: var(--color-bg);
@@ -1889,7 +1901,11 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 .toast.danger { background: var(--color-danger); color: white; }
 .toast.info { background: var(--color-info); color: white; }
 @keyframes toastIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@media (max-width: 640px) { .toast-host { top: 12px; left: 50%; transform: translateX(-50%); } .toast { max-width: none; } }
+@media (max-width: 640px) {
+  .toast-host:not(.toast-corner) { top: 74px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px); }
+  .toast-host.toast-corner { top: 10px; right: 12px; left: auto; transform: none; max-width: calc(100vw - 24px); }
+  .toast { max-width: none; }
+}
 
 /* ============================================
    COOKIE CONSENT BANNER
@@ -1919,8 +1935,12 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 .cookie-consent-actions {
   display: flex; gap: 8px;
 }
+@media (max-width: 1024px) {
+  body:has(.editor-shell) .cookie-consent-overlay { bottom: 76px; left: 12px; right: 12px; }
+}
 @media (max-width: 480px) {
-  .cookie-consent-banner { border-radius: 12px 12px 0 0; }
+  .cookie-consent-overlay { left: 12px; right: 12px; bottom: 12px; }
+  .cookie-consent-banner { border-radius: 12px; }
   .cookie-consent-actions { flex-direction: column; }
   .cookie-consent-actions .btn { width: 100%; }
 }

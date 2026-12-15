@@ -29,13 +29,15 @@ export interface EncodeResult {
   error?: string;
 }
 
-// Lazy-load WASM codecs only on first use
+// Lazy-load codecs only on first use
 let jpegEncoderReady: Promise<void> | null = null;
 let webpEncoderReady: Promise<void> | null = null;
+let upngReady: Promise<void> | null = null;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let jpegEncode: ((data: ImageData, opts: any) => Promise<ArrayBuffer>) | null = null;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let webpEncode: ((data: ImageData, opts: any) => Promise<ArrayBuffer>) | null = null;
+let upngEncode: ((imgs: ArrayBuffer[], w: number, h: number, cnum: number) => ArrayBuffer) | null = null;
 
 async function ensureJpeg() {
   if (!jpegEncoderReady) {
@@ -57,6 +59,18 @@ async function ensureWebp() {
   await webpEncoderReady;
 }
 
+async function ensureUpng() {
+  if (!upngReady) {
+    upngReady = (async () => {
+      const mod = await import('upng-js');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const api = ((mod as any).default ?? mod) as { encode: typeof upngEncode };
+      upngEncode = api.encode;
+    })();
+  }
+  await upngReady;
+}
+
 self.onmessage = async (e: MessageEvent<EncodeRequest>) => {
   const req = e.data;
   if (req.type !== 'encode') return;
@@ -75,23 +89,25 @@ self.onmessage = async (e: MessageEvent<EncodeRequest>) => {
       const buf = await webpEncode!(pixels, { quality });
       blob = new Blob([buf], { type: 'image/webp' });
     } else {
-      // PNG: round-trip through WebP for lossy compression; keep lossless when preserveAlpha is set
+      // PNG: lossless uses best of UPNG(0) vs OffscreenCanvas; lossy uses UPNG PNG-8 palette quantization
+      const rgbaCopy = pixels.data.buffer.slice(pixels.data.byteOffset, pixels.data.byteOffset + pixels.data.byteLength);
       const oc = new OffscreenCanvas(pixels.width, pixels.height);
       const ctx = oc.getContext('2d')!;
       ctx.putImageData(pixels, 0, 0);
+      const ocPngPromise = oc.convertToBlob({ type: 'image/png' });
+
+      await ensureUpng();
       if (quality >= 99 || preserveAlpha) {
-        blob = await oc.convertToBlob({ type: 'image/png' });
+        const upngBuf = upngEncode!([rgbaCopy], pixels.width, pixels.height, 0);
+        const upngBlob = new Blob([new Uint8Array(upngBuf)], { type: 'image/png' });
+        const ocBlob = await ocPngPromise.catch(() => null);
+        blob = ocBlob && ocBlob.size < upngBlob.size ? ocBlob : upngBlob;
       } else {
-        const webpBlob = await oc.convertToBlob({ type: 'image/webp', quality: quality / 100 });
-        if (webpBlob) {
-          const img = await createImageBitmap(webpBlob);
-          const oc2 = new OffscreenCanvas(pixels.width, pixels.height);
-          const ctx2 = oc2.getContext('2d')!;
-          ctx2.drawImage(img, 0, 0);
-          blob = await oc2.convertToBlob({ type: 'image/png' });
-        } else {
-          blob = await oc.convertToBlob({ type: 'image/png' });
-        }
+        const cnum = Math.max(16, Math.min(256, Math.round(16 + (quality / 98) * 240)));
+        const qBuf = upngEncode!([rgbaCopy], pixels.width, pixels.height, cnum);
+        const qBlob = new Blob([new Uint8Array(qBuf)], { type: 'image/png' });
+        const ocBlob = await ocPngPromise.catch(() => null);
+        blob = ocBlob && ocBlob.size < qBlob.size ? ocBlob : qBlob;
       }
     }
 
