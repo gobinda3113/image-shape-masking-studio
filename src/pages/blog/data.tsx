@@ -30,6 +30,18 @@ export const POSTS: BlogPost[] = [
           <a href="/shapes/square">Square Image Cropper</a>, switching between both takes one drag on the Scale slider.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/tight-square-vs-padded-fit.webp"
+            alt="Comparison of tight 1:1 edge-clipped square crop versus uncropped square fit with soft padding"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Tight 1:1 crop fills every corner, while uncropped square fit keeps the full frame inside soft background padding.</figcaption>
+        </figure>
+
         <h2>1:1 Square Dimensions &amp; Framing Guide</h2>
         <div className="table-wrap">
           <table>
@@ -122,6 +134,18 @@ export const POSTS: BlogPost[] = [
           emblem in a matching backdrop and border ring, and export a private transparent PNG or crisp SVG in your
           browser.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/circle-logo-70pct-safe-zone.webp"
+            alt="Comparison showing edges clipped at 100 percent scale versus keeping the subject safely inside the circle at 70 percent scale"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Scaling down to ~70% inside a circular border ring prevents platform avatars from slicing off corners.</figcaption>
+        </figure>
 
         <h2>Round Logo Sizes &amp; Corner Safe-Zone Chart</h2>
         <div className="table-wrap">
@@ -218,6 +242,18 @@ export const POSTS: BlogPost[] = [
           ZIP download generated straight in browser memory.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/batch-crop-multiple-images-shapes-zip.webp"
+            alt="Three-step batch workflow loading five photos onto one strip and exporting all masked files in a single ZIP"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Queue up to 5 images, apply consistent masks and borders, and export all transparent files in one ZIP.</figcaption>
+        </figure>
+
         <h2>Batch Masking Workflow Comparison</h2>
         <div className="table-wrap">
           <table>
@@ -311,6 +347,18 @@ export const POSTS: BlogPost[] = [
           often capping final upload size at 50 KB to 240 KB. Because government ID photos contain sensitive personal
           data, keeping the entire crop inside your browser avoids handing raw documents over to unknown web servers.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/passport-2x2-3x4-guidelines.webp"
+            alt="ID portrait eye-line and head-height guidelines for 2x2 inch (600x600 px) and 3x4 (900x1200 px) crops"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Recommended eye-level and head-height safe zones for 2x2 inch (600x600 px) and 3x4 (900x1200 px) ID photos.</figcaption>
+        </figure>
 
         <h2>Passport &amp; Vertical Portrait Conversion Table (300 DPI)</h2>
         <div className="table-wrap">
@@ -1974,6 +2022,18 @@ export const POSTS: BlogPost[] = [
           the <a href="/editor">Change Image Shape editor</a> lets you load up to five images in one workspace, apply
           matching borders, and export the entire set in one ZIP file.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/multi-image-5-slot-filmstrip.webp"
+            alt="Multi-image 5-slot editor strip showing five loaded photos styled consistently for single or batch export"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Switch between five loaded photos in one filmstrip and keep unified styling across every export.</figcaption>
+        </figure>
 
         <h2>Coordinating Multiple Shapes Without Clashing</h2>
         <p>
