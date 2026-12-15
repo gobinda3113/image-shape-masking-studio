@@ -987,6 +987,18 @@ export const POSTS: BlogPost[] = [
           transparent PNG export.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/speech-bubble-cloud-cutout.webp"
+            alt="Portrait framed inside a speech bubble clear of the tail next to a puffy cloud sticker cutout"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Keep portraits centered above the speech-bubble tail or comfortably framed inside a puffy cloud sticker.</figcaption>
+        </figure>
+
         <h2>Cloud vs. Speech Bubble: Framing Differences</h2>
         <div className="table-wrap">
           <table>
@@ -1073,6 +1085,18 @@ export const POSTS: BlogPost[] = [
           <code>&lt;mask&gt;</code>, or export a pre-cropped transparent PNG/WebP asset. Picking the wrong method
           usually shows up later as clipped drop shadows, blurry mobile edges, or bloated hero downloads.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/css-clip-path-vs-svg-mask-border.webp"
+            alt="Comparison showing CSS clip-path slicing borders at the shape edge versus a baked mask keeping a crisp border ring"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>CSS clip-path cuts painted borders and shadows at the mask edge, while pre-masked assets preserve crisp rings everywhere.</figcaption>
+        </figure>
 
         <h2>Technical Comparison for Production Websites</h2>
         <div className="table-wrap">
@@ -1174,6 +1198,18 @@ export const POSTS: BlogPost[] = [
           masks. If you want a transparent circular avatar or a heart sticker straight on your phone without downloading
           ad-filled App Store utilities, your mobile browser already has everything needed.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/mobile-shape-editor-preview.webp"
+            alt="Mobile browser screenshot of Change Image Shape framing a heart cutout with transparent background"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Touch-friendly shape masking works directly inside iOS Safari and Android Chrome with zero app install.</figcaption>
+        </figure>
 
         <h2>Built-In Phone Galleries vs. Browser Shape Masking</h2>
         <div className="table-wrap">
@@ -1285,6 +1321,18 @@ export const POSTS: BlogPost[] = [
           installs and no subscription.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/browser-cutout-no-photoshop.webp"
+            alt="Comparison of multi-layer desktop masking steps versus one-tab browser shape cutout and border export"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Skip stacked PSD layer masks—pick a shape, add a border, and download transparent PNG or SVG in one tab.</figcaption>
+        </figure>
+
         <h2>Photoshop Clipping Layers vs. Instant Browser Masking</h2>
         <div className="table-wrap">
           <table>
@@ -1385,6 +1433,18 @@ export const POSTS: BlogPost[] = [
           shows when preparing a transparent cutout in a{' '}
           <a href="/editor">dedicated shape editor</a> saves serious formatting headaches.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/transparent-cutout-in-slides.webp"
+            alt="Pre-cut transparent circular PNG portrait dropped directly onto a colored presentation slide with no background box"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Drop a pre-cut transparent circle PNG straight onto any presentation slide without background boxes or oval squishing.</figcaption>
+        </figure>
 
         <h2>Crop to Shape in PowerPoint and Microsoft Word</h2>
         <p>
@@ -1505,6 +1565,18 @@ export const POSTS: BlogPost[] = [
           Comparing the two workflows clears up when to open Canva and when a single-purpose{' '}
           <a href="/editor">browser shape editor</a> finishes the job faster.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/canva-frame-vs-direct-cutout.webp"
+            alt="Workflow comparison between multi-step template frames requiring an account versus direct in-browser shape masking"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Direct browser masking exports transparent PNGs cleanly without an account or layout wrapper.</figcaption>
+        </figure>
 
         <h2>Where Canva Photo Frames Hit Limits</h2>
         <p>
