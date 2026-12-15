@@ -41,8 +41,7 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
     { href: '/tools', label: 'Tools' },
     { href: '/learn', label: 'Learn' },
     { href: '/blog', label: 'Blog' },
-    { href: '/extension', label: 'Extension' },
-    { href: '/about', label: 'About Us' },
+    { href: '/extension', label: 'Download' },
     { href: '/contact', label: 'Contact Us' },
   ];
 
@@ -134,6 +133,9 @@ export function Header({ route, onNavigate, minimal = false }: HeaderProps) {
                 {l.label}
               </a>
             ))}
+            <a href="/about" className={route === '/about' ? 'active' : ''} onClick={(e) => navigate(e, '/about')}>
+              About Us
+            </a>
             <a href="/editor" onClick={(e) => navigate(e, '/editor')} className={route === '/editor' ? 'active' : ''}>
               Open Shape Editor →
             </a>
@@ -224,8 +226,8 @@ export function Footer({ onNavigate }: { onNavigate: (r: string) => void }) {
           <ul>
             <li><a href="/privacy" onClick={(e) => nav(e, '/privacy')}>Privacy Policy</a></li>
             <li><a href="/terms" onClick={(e) => nav(e, '/terms')}>Terms of Service</a></li>
+            <li><a href="/legal" onClick={(e) => nav(e, '/legal')}>Legal Hub</a></li>
             <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="mailto:gobinda3113@gmail.com">gobinda3113@gmail.com</a></li>
           </ul>
         </div>
       </div>

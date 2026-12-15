@@ -15,11 +15,11 @@ const FAQS = [
   },
   {
     "q": "What size should I use for a circular profile picture?",
-    "a": "Export at 400×400 px to cover most platforms: Instagram and Twitter display at 320×320 px, LinkedIn at 400×400 px, and Discord at 128×128 px (upload at 512×512 px for Retina). The editor supports custom dimensions up to 4000 px."
+    "a": "Export at 400Ã—400 px to cover most platforms: Instagram and Twitter display at 320Ã—320 px, LinkedIn at 400Ã—400 px, and Discord at 128Ã—128 px (upload at 512Ã—512 px for Retina). The editor supports custom dimensions up to 4000 px."
   },
   {
     "q": "Does the circle crop work for YouTube channel icons?",
-    "a": "Yes. YouTube channel icons are displayed as circles. Export at 800×800 px for the best quality across all devices. Use a centered close-up portrait with a simple background for the most recognizable icon."
+    "a": "Yes. YouTube channel icons are displayed as circles. Export at 800Ã—800 px for the best quality across all devices. Use a centered close-up portrait with a simple background for the most recognizable icon."
   },
   {
     "q": "Can I add a border to my circle crop?",
@@ -34,7 +34,7 @@ const FAQS = [
 export function CircleShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Circle Image Online Free — Circle Crop & Round Photo Editor';
+    document.title = 'Circle Image Online Free â€” Circle Crop & Round Photo Editor';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Crop any photo into a perfect circle online free. Create round profile pictures, avatars, and logos with transparent PNG export. No signup needed.');
 
@@ -46,8 +46,8 @@ export function CircleShapePage({ onNavigate }: Props) {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Circle Image — Free Online Tool",
-        "description": "Free online circle image tool — crop any photo into a perfect circle",
+        "name": "Circle Image â€” Free Online Tool",
+        "description": "Free online circle image tool â€” crop any photo into a perfect circle",
         "image": "https://changeimageshape.com/og-image.webp?v=3",
         "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
@@ -71,7 +71,7 @@ export function CircleShapePage({ onNavigate }: Props) {
           "sameAs": [
             "https://github.com/gobinda3113",
             "https://gobindaadhikari.com.np/",
-            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+            "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213"
           ]
         });
         document.head.appendChild(aScript);
@@ -115,7 +115,7 @@ export function CircleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -132,7 +132,7 @@ export function CircleShapePage({ onNavigate }: Props) {
           <h2>Circle Image Tool: How It Works</h2>
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
               <li><strong>Upload your source image</strong>. Drag &amp; drop any portrait or logo file. JPG, PNG, WebP, and GIF formats are processed locally in your browser memory.</li>
-              <li><strong>Center the radial focal point</strong>. Pan the canvas to align eyes along the upper third, use the zoom slider to fill 60–70% of the circle, and verify hairline clearance.</li>
+              <li><strong>Center the radial focal point</strong>. Pan the canvas to align eyes along the upper third, use the zoom slider to fill 60â€“70% of the circle, and verify hairline clearance.</li>
               <li><strong>Export with alpha transparency</strong>. Download as a 32-bit PNG to keep the area outside the circle completely transparent, or choose WebP for lightweight site delivery.</li>
            </ol>
 
@@ -149,8 +149,8 @@ export function CircleShapePage({ onNavigate }: Props) {
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             Most smartphones capture rectangular 4:3 or 16:9 shots. Converting a photo into a circular frame
             discards roughly 21.5% of a 1:1 bounding box area at the corners. When positioning your photo, keep
-            the subject's chin well above the lower curve and leave 10–15% headroom above the hair to prevent
-            accidental clipping. If you are converting a square corporate logo into a circular emblem, add 12–15%
+            the subject's chin well above the lower curve and leave 10â€“15% headroom above the hair to prevent
+            accidental clipping. If you are converting a square corporate logo into a circular emblem, add 12â€“15%
             interior padding so brand lettering does not collide with the curved boundary.
           </p>
 
@@ -171,10 +171,10 @@ export function CircleShapePage({ onNavigate }: Props) {
             Every social network processes circular profile graphics differently. Follow these target export dimensions:
           </p>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>LinkedIn Profile (400×400 px)</strong>: Keep formal attire visible in the lower arc; maintain neutral backdrops.</li>
-            <li><strong>Instagram Avatar (320×320 px)</strong>: Mobile feeds render small (110×110 px); zoom tightly on facial features.</li>
-            <li><strong>Discord Server &amp; User Avatar (512×512 px)</strong>: Retina upload ensures sharpness at 128×128 px in dense chat lists.</li>
-            <li><strong>YouTube Channel Icon (800×800 px)</strong>: High-resolution raster ensures crisp rendering on 4K smart TV apps.</li>
+            <li><strong>LinkedIn Profile (400Ã—400 px)</strong>: Keep formal attire visible in the lower arc; maintain neutral backdrops.</li>
+            <li><strong>Instagram Avatar (320Ã—320 px)</strong>: Mobile feeds render small (110Ã—110 px); zoom tightly on facial features.</li>
+            <li><strong>Discord Server &amp; User Avatar (512Ã—512 px)</strong>: Retina upload ensures sharpness at 128Ã—128 px in dense chat lists.</li>
+            <li><strong>YouTube Channel Icon (800Ã—800 px)</strong>: High-resolution raster ensures crisp rendering on 4K smart TV apps.</li>
           </ul>
 
           <h2>Best Export Formats for Circular Assets</h2>
@@ -189,7 +189,7 @@ export function CircleShapePage({ onNavigate }: Props) {
           <h2>Key Circle Tool Capabilities</h2>
           <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
             <li>Zero corner fringing: Crisp mathematical anti-aliased radial boundary clipping</li>
-            <li>Custom border stroke: Add a 2–4 px solid ring to contrast dark hair against dark mode interfaces</li>
+            <li>Custom border stroke: Add a 2â€“4 px solid ring to contrast dark hair against dark mode interfaces</li>
             <li>Native platform presets: One-click dimension scaling for LinkedIn, Instagram, Discord, and YouTube</li>
             <li>Local browser processing: Zero image uploads, zero server storage, total privacy</li>
           </ul>
@@ -208,7 +208,7 @@ export function CircleShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>

@@ -39,7 +39,7 @@ export function ContactPage() {
     const key = import.meta.env.VITE_WEB3FORMS_KEY;
     if (!key) {
       setStatus('error');
-      setErrorMsg('Contact form is not configured. Please email gobinda3113@gmail.com directly.');
+      setErrorMsg('Contact form is currently unavailable. Please try again later.');
       return;
     }
     const form = e.currentTarget;
@@ -74,10 +74,7 @@ export function ContactPage() {
               <span style={{ width: 40, height: 2, background: 'var(--color-accent)', borderRadius: 1, opacity: 0.4 }} />
             </div>
             <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>
-              Have a suggestion in mind? We'd love to hear about it.
-            </p>
-            <p style={{ fontSize: 14, marginTop: 16, color: 'var(--color-text-muted)' }}>
-              Or email directly: <a href="mailto:gobinda3113@gmail.com" style={{ color: 'var(--color-accent)', fontWeight: 500 }}>gobinda3113@gmail.com</a>
+              Have a suggestion in mind? Send us a message below and we'll respond within 24–48 business hours.
             </p>
           </div>
 
@@ -92,11 +89,6 @@ export function ContactPage() {
                   <label htmlFor="contact-email" style={{ display: 'block', fontSize: 14, fontWeight: 500, marginBottom: 6, color: 'var(--color-text)' }}>Email Address <span style={{ color: 'var(--color-accent)' }}>*</span></label>
                   <input id="contact-email" name="email" type="email" required placeholder="your@email.com" style={inputStyle} />
                 </div>
-              </div>
-
-              <div>
-                <label htmlFor="contact-phone" style={{ display: 'block', fontSize: 14, fontWeight: 500, marginBottom: 6, color: 'var(--color-text)' }}>Phone Number</label>
-                <input id="contact-phone" name="phone" type="tel" placeholder="Optional phone number" style={inputStyle} />
               </div>
 
               <div>
@@ -145,7 +137,7 @@ export function ContactPage() {
 
               {status === 'error' && (
                 <p style={{ fontSize: 14, color: '#dc2626', margin: 0, lineHeight: 1.5, padding: '12px 16px', background: 'rgba(220, 38, 38, 0.08)', borderRadius: 10, border: '1px solid rgba(220, 38, 38, 0.15)' }}>
-                  {errorMsg || 'Something went wrong.'} Please try again or email <strong>gobinda3113@gmail.com</strong>.
+                  {errorMsg || 'Something went wrong.'} Please check your details and try submitting again.
                 </p>
               )}
             </div>

@@ -7,23 +7,23 @@ interface Props { onNavigate: (r: string) => void; }
 const FAQS = [
   {
     "q": "What's the difference between a squircle and a rounded square?",
-    "a": "A rounded square has straight edges with quarter-circle corners — you can see where the straight section ends. A squircle uses continuous curvature across the entire perimeter. The squircle looks softer and more organic, while a rounded square keeps more of the square's original structure."
+    "a": "A rounded square has straight edges with quarter-circle corners â€” you can see where the straight section ends. A squircle uses continuous curvature across the entire perimeter. The squircle looks softer and more organic, while a rounded square keeps more of the square's original structure."
   },
   {
     "q": "What size should I export a squircle for iOS app icons?",
-    "a": "Export at 1024×1024 px as a transparent PNG. Apple applies its own squircle mask overlay, so uploading a pre-masked squircle at the right resolution gives you full control over the final appearance."
+    "a": "Export at 1024Ã—1024 px as a transparent PNG. Apple applies its own squircle mask overlay, so uploading a pre-masked squircle at the right resolution gives you full control over the final appearance."
   },
   {
     "q": "Can I use a squircle for Android adaptive icons?",
-    "a": "Yes. Android adaptive icons use a squircle-like shape as one of the available mask options. Export at 512×512 px with transparency and the platform will apply its own masking layer."
+    "a": "Yes. Android adaptive icons use a squircle-like shape as one of the available mask options. Export at 512Ã—512 px with transparency and the platform will apply its own masking layer."
   },
   {
     "q": "Does the squircle shape work for web profile pictures?",
-    "a": "Yes. Many modern websites and web apps use squircle-shaped profile pictures for a contemporary look. Export as a 400×400 px PNG with transparency and apply CSS border-radius: 30% for a similar effect on the web."
+    "a": "Yes. Many modern websites and web apps use squircle-shaped profile pictures for a contemporary look. Export as a 400Ã—400 px PNG with transparency and apply CSS border-radius: 30% for a similar effect on the web."
   },
   {
     "q": "What's the best way to export a squircle for web use?",
-    "a": "Export as WebP at 400×400 px for the best balance of quality and file size. WebP compression handles the continuous squircle curve efficiently. For maximum compatibility, export as PNG with transparency."
+    "a": "Export as WebP at 400Ã—400 px for the best balance of quality and file size. WebP compression handles the continuous squircle curve efficiently. For maximum compatibility, export as PNG with transparency."
   },
   {
     "q": "What is the best resolution for squircle app icons?",
@@ -71,7 +71,7 @@ export function SquircleShapePage({ onNavigate }: Props) {
           "sameAs": [
             "https://github.com/gobinda3113",
             "https://gobindaadhikari.com.np/",
-            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+            "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213"
           ]
         });
         document.head.appendChild(aScript);
@@ -113,7 +113,7 @@ export function SquircleShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -131,24 +131,24 @@ export function SquircleShapePage({ onNavigate }: Props) {
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
              <li><strong>Upload your master asset</strong>. Drag &amp; drop app iconography, vector branding, or portrait graphics onto the canvas.</li>
              <li><strong>Align with continuous curvature</strong>. The superellipse formula bows outwards from the center. Position focal artwork with ~18% interior breathing space.</li>
-             <li><strong>Download high-DPI asset masters</strong>. Export crisp 1024×1024 px PNG files for Apple Store submissions, or scalable SVG vector masks for UI development.</li>
+             <li><strong>Download high-DPI asset masters</strong>. Export crisp 1024Ã—1024 px PNG files for Apple Store submissions, or scalable SVG vector masks for UI development.</li>
            </ol>
 
-          <h2>The Mathematical Superiority of the Lamé Superellipse</h2>
+          <h2>The Mathematical Superiority of the LamÃ© Superellipse</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             While a common rounded rectangle simply welds straight tangent lines to circular arcs (producing an abrupt
-            change in curvature derivative where lines meet), a true squircle is governed by Gabriel Lamé's continuous
-            formula: <code>|x/a|^n + |y/b|^n = 1</code> (typically with an exponent <code>n ≈ 4.5</code>). Curvature
+            change in curvature derivative where lines meet), a true squircle is governed by Gabriel LamÃ©'s continuous
+            formula: <code>|x/a|^n + |y/b|^n = 1</code> (typically with an exponent <code>n â‰ˆ 4.5</code>). Curvature
             initiates subtly from the exact midpoint of each side and flows uninterrupted into the corners. This absence
             of optical tangent seams is why Apple made the squircle the foundational design token of iOS and macOS Big Sur.
           </p>
 
           <h2>Where Squircles Excel in High-End Interface Design</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Apple Ecosystem App Launcher Icons</strong> — High-definition 1024×1024 px icon deliverables for iOS, iPadOS, and watchOS</li>
-            <li><strong>Premium Tech &amp; Fintech Brand Marks</strong> — Sophisticated visual identities for developer tools, cryptocurrency wallets, and modern SaaS</li>
-            <li><strong>Executive Portfolio Avatars</strong> — Distinctive personal branding for product designers and software architects seeking a refined alternative to circles</li>
-            <li><strong>Automotive Cockpit UI Touchpoints</strong> — Digital instrument cluster widgets and touchscreen infotainment buttons</li>
+            <li><strong>Apple Ecosystem App Launcher Icons</strong> â€” High-definition 1024Ã—1024 px icon deliverables for iOS, iPadOS, and watchOS</li>
+            <li><strong>Premium Tech &amp; Fintech Brand Marks</strong> â€” Sophisticated visual identities for developer tools, cryptocurrency wallets, and modern SaaS</li>
+            <li><strong>Executive Portfolio Avatars</strong> â€” Distinctive personal branding for product designers and software architects seeking a refined alternative to circles</li>
+            <li><strong>Automotive Cockpit UI Touchpoints</strong> â€” Digital instrument cluster widgets and touchscreen infotainment buttons</li>
           </ul>
 
           <h2>Composition Tactics for Superellipse Containers</h2>
@@ -176,8 +176,8 @@ export function SquircleShapePage({ onNavigate }: Props) {
 
           <h2>Key Squircle Studio Features</h2>
           <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
-            <li>True Lamé curve modeling: Mathematically continuous G2 curvature with zero tangent seams</li>
-            <li>Apple App Store ready: Direct 1024×1024 px master export with lossless alpha transparency</li>
+            <li>True LamÃ© curve modeling: Mathematically continuous G2 curvature with zero tangent seams</li>
+            <li>Apple App Store ready: Direct 1024Ã—1024 px master export with lossless alpha transparency</li>
             <li>Sub-pixel anti-aliasing: Razor-sharp perimeter rendering on high-DPI Retina screens</li>
             <li>100% in-browser security: Confidential app concepts and prototype icons never touch cloud servers</li>
           </ul>
@@ -196,7 +196,7 @@ export function SquircleShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>

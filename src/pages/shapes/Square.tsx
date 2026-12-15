@@ -7,15 +7,15 @@ interface Props { onNavigate: (r: string) => void; }
 const FAQS = [
   {
     "q": "What size should I use for Instagram square posts?",
-    "a": "Instagram feed posts display at 1080×1080 px. Export at this resolution for the best quality on all devices. The editor has this as a preset option in the export panel."
+    "a": "Instagram feed posts display at 1080Ã—1080 px. Export at this resolution for the best quality on all devices. The editor has this as a preset option in the export panel."
   },
   {
     "q": "Can I crop a rectangular photo into a square without cropping content?",
-    "a": "Use the Scale slider to zoom out until your content fits, then add a background color or gradient to fill the empty areas. This is called a square fit picture — the editor handles it with the background fill option."
+    "a": "Use the Scale slider to zoom out until your content fits, then add a background color or gradient to fill the empty areas. This is called a square fit picture â€” the editor handles it with the background fill option."
   },
   {
     "q": "What's the best format for Etsy square product photos?",
-    "a": "Etsy listing photos need at least 1000×1000 px for the zoom feature. JPEG at 90% quality gives good results with manageable file sizes. Use consistent square crops across all listings for a professional storefront."
+    "a": "Etsy listing photos need at least 1000Ã—1000 px for the zoom feature. JPEG at 90% quality gives good results with manageable file sizes. Use consistent square crops across all listings for a professional storefront."
   },
   {
     "q": "Can I add a white border to my square image?",
@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     "q": "What's the best square size for product listings?",
-    "a": "Most e-commerce platforms recommend 2000×2000 px square images. Etsy, Amazon, and Shopify all support this resolution for zoom features. Export as JPEG at 90% quality for fast loading without visible compression artifacts."
+    "a": "Most e-commerce platforms recommend 2000Ã—2000 px square images. Etsy, Amazon, and Shopify all support this resolution for zoom features. Export as JPEG at 90% quality for fast loading without visible compression artifacts."
   },
   {
     "q": "Can I add rounded corners to a square crop?",
@@ -34,7 +34,7 @@ const FAQS = [
 export function SquareShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Square Image Cropper — Free 1:1 Square Photo Crop Tool';
+    document.title = 'Square Image Cropper â€” Free 1:1 Square Photo Crop Tool';
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', 'Free 1:1 square image cropper for Instagram, Etsy, and Amazon listings. Crop tight squares or add color/gradient padding with 100% browser privacy.');
 
@@ -71,7 +71,7 @@ export function SquareShapePage({ onNavigate }: Props) {
           "sameAs": [
             "https://github.com/gobinda3113",
             "https://gobindaadhikari.com.np/",
-            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+            "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213"
           ]
         });
         document.head.appendChild(aScript);
@@ -107,14 +107,14 @@ export function SquareShapePage({ onNavigate }: Props) {
             <span style={{ color: 'var(--color-text)', fontWeight: 500 }}>Square Crop</span>
           </nav>
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
-          <h1 className="display-lg" style={{ marginBottom: 16 }}>Square Image Cropper — Free 1:1 Photo Crop Tool</h1>
+          <h1 className="display-lg" style={{ marginBottom: 16 }}>Square Image Cropper â€” Free 1:1 Photo Crop Tool</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
             Crop images to square format using this free online tool. Use for product listings,
             profile photos, or social media posts. Set exact pixel dimensions for Instagram, Etsy, LinkedIn, and Amazon.
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -132,7 +132,7 @@ export function SquareShapePage({ onNavigate }: Props) {
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
              <li><strong>Upload your source photography</strong>. Drag &amp; drop rectangular camera captures, product catalog files, or social posts.</li>
              <li><strong>Enforce mathematical 1:1 symmetry</strong>. Pan to center the primary subject, use the scale slider to eliminate dead borders, or toggle background fills.</li>
-             <li><strong>Export at marketplace specifications</strong>. Download directly at 1600×1600 px for Amazon zoom or 1080×1080 px for Instagram feeds.</li>
+             <li><strong>Export at marketplace specifications</strong>. Download directly at 1600Ã—1600 px for Amazon zoom or 1080Ã—1080 px for Instagram feeds.</li>
            </ol>
 
           <h2>Why the 1:1 Square Is the Universal Metric of Commerce &amp; Social Feeds</h2>
@@ -146,16 +146,16 @@ export function SquareShapePage({ onNavigate }: Props) {
 
           <h2>Mandatory Commercial &amp; Social Channels for Square Imagery</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Amazon &amp; E-Commerce Product Listings</strong> — Minimum 1000×1000 px (ideally 1600×1600 px) to trigger high-resolution cursor hover zoom</li>
-            <li><strong>Instagram Feed Posts &amp; Carousels</strong> — Standard 1080×1080 px format for flawless grid profile curation</li>
-            <li><strong>Podcast &amp; Album Cover Artwork</strong> — Apple Podcasts and Spotify require strictly square 3000×3000 px master graphics</li>
-            <li><strong>QR Codes &amp; Scannable Barcode Badges</strong> — High-contrast 1:1 visual matrix containers for product packaging</li>
+            <li><strong>Amazon &amp; E-Commerce Product Listings</strong> â€” Minimum 1000Ã—1000 px (ideally 1600Ã—1600 px) to trigger high-resolution cursor hover zoom</li>
+            <li><strong>Instagram Feed Posts &amp; Carousels</strong> â€” Standard 1080Ã—1080 px format for flawless grid profile curation</li>
+            <li><strong>Podcast &amp; Album Cover Artwork</strong> â€” Apple Podcasts and Spotify require strictly square 3000Ã—3000 px master graphics</li>
+            <li><strong>QR Codes &amp; Scannable Barcode Badges</strong> â€” High-contrast 1:1 visual matrix containers for product packaging</li>
           </ul>
 
           <h2>E-Commerce Product Framing Tactics</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             For maximum conversion in online stores, your product should occupy between 75% and 85% of the total
-            square frame. Leave uniform 10–12% neutral or pure white padding around all four sides. Center the product
+            square frame. Leave uniform 10â€“12% neutral or pure white padding around all four sides. Center the product
             both vertically and horizontally so thumbnail grids look uniform and catalog-ready. If starting from wide
             rectangular shots, use the Scale slider to zoom in or add a matching pure white (#FFFFFF) background fill.
           </p>
@@ -170,7 +170,7 @@ export function SquareShapePage({ onNavigate }: Props) {
           <h2>Optimal Export Formats for Square Commerce Media</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
             For massive e-commerce product catalogs where fast CDN loading is critical, <strong>JPEG</strong> encoded
-            at 85–90% quality provides the optimal compromise between featherweight kilobyte size and crisp product
+            at 85â€“90% quality provides the optimal compromise between featherweight kilobyte size and crisp product
             detail. For brand logos, icon graphics, and apparel cutouts requiring transparent backdrops, export in
             <strong>PNG</strong> or <strong>WebP</strong> format.
           </p>
@@ -178,7 +178,7 @@ export function SquareShapePage({ onNavigate }: Props) {
           <h2>Key Square Cropping Features</h2>
           <ul style={{ lineHeight: 1.8, marginBottom: 32 }}>
             <li>Strict 1:1 aspect constraint: Enforces mathematically equal width and height dimensions</li>
-            <li>Lossless e-commerce zoom ready: Export up to 4000×4000 px for ultra-sharp catalog magnification</li>
+            <li>Lossless e-commerce zoom ready: Export up to 4000Ã—4000 px for ultra-sharp catalog magnification</li>
             <li>Background color filling: Instantly pad rectangular photos with solid white, black, or custom tints</li>
             <li>Zero server transmission: Private product launches and unreleased catalog photos stay 100% confidential</li>
           </ul>
@@ -197,7 +197,7 @@ export function SquareShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>

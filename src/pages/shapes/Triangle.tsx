@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     "q": "Can I export a triangle image for print?",
-    "a": "Yes. Export as PNG at high resolution (up to 4000 px) for posters, stickers, and printed materials. For 300 DPI print, a 3000×3000 px export gives you a 10×10 inch print-ready triangle image."
+    "a": "Yes. Export as PNG at high resolution (up to 4000 px) for posters, stickers, and printed materials. For 300 DPI print, a 3000Ã—3000 px export gives you a 10Ã—10 inch print-ready triangle image."
   },
   {
     "q": "What type of photos look best in a triangle crop?",
@@ -71,7 +71,7 @@ export function TriangleShapePage({ onNavigate }: Props) {
           "sameAs": [
             "https://github.com/gobinda3113",
             "https://gobindaadhikari.com.np/",
-            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+            "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213"
           ]
         });
         document.head.appendChild(aScript);
@@ -109,11 +109,11 @@ export function TriangleShapePage({ onNavigate }: Props) {
           <div className="eyebrow" style={{ marginBottom: 12 }}>Shape</div>
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Triangle Shape Image: Free Triangle Photo Cropper</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 32 }}>
-            Crop photos into triangle shapes with this free online tool. The triangle is the most directional geometric shape — its upward point draws the eye and suggests growth and stability. Use triangle crops for geometric art, logo design, badges, pyramid compositions, and modern branding. All processing stays on your device.
+            Crop photos into triangle shapes with this free online tool. The triangle is the most directional geometric shape â€” its upward point draws the eye and suggests growth and stability. Use triangle crops for geometric art, logo design, badges, pyramid compositions, and modern branding. All processing stays on your device.
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -144,10 +144,10 @@ export function TriangleShapePage({ onNavigate }: Props) {
 
           <h2>Creative &amp; Industrial Applications for Triangular Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Music &amp; Album Cover Artwork</strong> — Geometric synthwave album covers, electronic music festival posters, and vinyl sleeve prints</li>
-            <li><strong>Infographic &amp; Hierarchy Pyramids</strong> — Corporate organizational tiers, food and fitness pyramid charts, and Maslow-style infographics</li>
-            <li><strong>Directional Wayfinding &amp; Safety Signage</strong> — Dynamic directional arrows, navigational indicators, and industrial hazard symbols</li>
-            <li><strong>Tessellated Mosaic Murals</strong> — Alternating upward and inverted triangular photo tiles assembled into modern kaleidoscopic wall art</li>
+            <li><strong>Music &amp; Album Cover Artwork</strong> â€” Geometric synthwave album covers, electronic music festival posters, and vinyl sleeve prints</li>
+            <li><strong>Infographic &amp; Hierarchy Pyramids</strong> â€” Corporate organizational tiers, food and fitness pyramid charts, and Maslow-style infographics</li>
+            <li><strong>Directional Wayfinding &amp; Safety Signage</strong> â€” Dynamic directional arrows, navigational indicators, and industrial hazard symbols</li>
+            <li><strong>Tessellated Mosaic Murals</strong> â€” Alternating upward and inverted triangular photo tiles assembled into modern kaleidoscopic wall art</li>
           </ul>
 
           <h2>Composition Strategies for 3-Point Triangular Canvases</h2>
@@ -194,7 +194,7 @@ export function TriangleShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>

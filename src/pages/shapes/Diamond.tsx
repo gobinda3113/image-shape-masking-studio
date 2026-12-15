@@ -21,11 +21,11 @@ const FAQS = [
   },
   {
     "q": "What's the best export format for diamond images?",
-    "a": "PNG with transparency is essential — the diamond needs to float cleanly without visible bounding boxes. For luxury branding and wedding content, export at the highest available resolution for print-ready quality."
+    "a": "PNG with transparency is essential â€” the diamond needs to float cleanly without visible bounding boxes. For luxury branding and wedding content, export at the highest available resolution for print-ready quality."
   },
   {
     "q": "Can I use diamond crops for social media profile pictures?",
-    "a": "Yes. A diamond crop makes your profile stand out from standard circles and squares. Export at 400×400 px for LinkedIn and Twitter, or 1080×1080 px for Instagram. Use a thin gold border for a premium look on luxury brand profiles."
+    "a": "Yes. A diamond crop makes your profile stand out from standard circles and squares. Export at 400Ã—400 px for LinkedIn and Twitter, or 1080Ã—1080 px for Instagram. Use a thin gold border for a premium look on luxury brand profiles."
   },
   {
     "q": "What type of photos look best in a diamond crop?",
@@ -73,7 +73,7 @@ export function DiamondShapePage({ onNavigate }: Props) {
           "sameAs": [
             "https://github.com/gobinda3113",
             "https://gobindaadhikari.com.np/",
-            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+            "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213"
           ]
         });
         document.head.appendChild(aScript);
@@ -115,7 +115,7 @@ export function DiamondShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -135,7 +135,7 @@ export function DiamondShapePage({ onNavigate }: Props) {
           <ol style={{ marginBottom: 32, lineHeight: 1.8 }}>
              <li><strong>Upload your source image</strong>. Drag &amp; drop any product photo or emblem. High-resolution square originals provide the cleanest rhombic framing.</li>
              <li><strong>Align within the central rhombus</strong>. The diamond mask narrows sharply at all four corners. Position focal elements strictly within the central horizontal meridian.</li>
-             <li><strong>Apply metallic border &amp; export</strong>. Add a 2–3 px gold or silver stroke to define edge angles, then download as a transparent PNG or modern WebP.</li>
+             <li><strong>Apply metallic border &amp; export</strong>. Add a 2â€“3 px gold or silver stroke to define edge angles, then download as a transparent PNG or modern WebP.</li>
            </ol>
 
           <h2>Why Choose a Diamond Rhombus Over Standard Rectangular Framing</h2>
@@ -149,10 +149,10 @@ export function DiamondShapePage({ onNavigate }: Props) {
 
           <h2>High-Impact Design Use Cases for Diamond Framing</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Luxury &amp; Fine Jewelry Branding</strong> — Gemstone showcase cards, watch face vignettes, and perfume bottle badges</li>
-            <li><strong>Warning &amp; Industrial Signage</strong> — Safety compliance hazard symbols, road caution icons, and quality seals</li>
-            <li><strong>Athletic &amp; Sports Crests</strong> — Baseball diamond field graphics, martial arts tournament emblems, and club patches</li>
-            <li><strong>Playing Card &amp; Gaming Art</strong> — Custom suit iconography, fantasy tabletop cards, and collectible gaming tokens</li>
+            <li><strong>Luxury &amp; Fine Jewelry Branding</strong> â€” Gemstone showcase cards, watch face vignettes, and perfume bottle badges</li>
+            <li><strong>Warning &amp; Industrial Signage</strong> â€” Safety compliance hazard symbols, road caution icons, and quality seals</li>
+            <li><strong>Athletic &amp; Sports Crests</strong> â€” Baseball diamond field graphics, martial arts tournament emblems, and club patches</li>
+            <li><strong>Playing Card &amp; Gaming Art</strong> â€” Custom suit iconography, fantasy tabletop cards, and collectible gaming tokens</li>
           </ul>
 
           <h2>Composition Strategies for Rhombic Masks</h2>
@@ -199,7 +199,7 @@ export function DiamondShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>

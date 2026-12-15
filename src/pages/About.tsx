@@ -2,7 +2,15 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { LockIcon } from '../Icons';
 
-const TECH_STACK = ['React', 'TypeScript', 'Node.js', 'Python', 'HTML5 Canvas', 'WebAssembly'];
+const TECH_STACK = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'Tailwind CSS', 'Cloudflare'];
+
+function GitHubMark({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+    </svg>
+  );
+}
 
 export function AboutPage() {
   useEffect(() => {
@@ -30,7 +38,8 @@ export function AboutPage() {
                 "url": "https://changeimageshape.com/about",
                 "sameAs": [
                   "https://github.com/gobinda3113",
-                  "https://gobindaadhikari.com.np/"
+                  "https://gobindaadhikari.com.np/",
+                  "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213"
                 ]
               },
               "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -134,13 +143,10 @@ export function AboutPage() {
                   <span>Website</span>
                 </a>
                 <a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer" className="about-social-btn">
-                  <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                  </svg>
+                  <GitHubMark size={15} />
                   <span>GitHub</span>
                 </a>
-                <a href="https://www.linkedin.com/in/gobinda-adhikari-1896b2247/" target="_blank" rel="noopener noreferrer" className="about-social-btn">
+                <a href="https://www.linkedin.com/in/gobinda-adhikari-33bbb2213" target="_blank" rel="noopener noreferrer" className="about-social-btn">
                   <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <path d="M8 11v5M8 8v.4M12 16v-3.5a2 2 0 0 1 4-.5V16" />
@@ -165,9 +171,7 @@ export function AboutPage() {
             <div className="about-card about-oss-card">
               <div className="about-oss-copy">
                 <div className="about-oss-head">
-                  <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4" />
-                  </svg>
+                  <GitHubMark size={18} />
                   <h3>Open Source Project</h3>
                 </div>
                 <p>
@@ -175,7 +179,7 @@ export function AboutPage() {
                 </p>
               </div>
               <a
-                href="https://github.com/gobinda3113/change-image-shape"
+                href="https://github.com/gobinda3113/image-shape-masking-studio"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="about-github-btn"

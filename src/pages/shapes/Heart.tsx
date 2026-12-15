@@ -34,9 +34,9 @@ const FAQS = [
 export function HeartShapePage({ onNavigate }: Props) {
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); onNavigate(r); };
   useEffect(() => {
-    document.title = 'Make Photo Heart Shaped — Free Heart Cutter Photo Tool';
+    document.title = 'Make Photo Heart Shaped â€” Free Heart Cutter Photo Tool';
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', 'Make photo heart shaped online free — heart cutter photo tool. Make a photo heart shaped or turn any image into a heart shape. Perfect for Valentine\'s and weddings. No signup.');
+    if (descEl) descEl.setAttribute('content', 'Make photo heart shaped online free â€” heart cutter photo tool. Make a photo heart shaped or turn any image into a heart shape. Perfect for Valentine\'s and weddings. No signup.');
 
     const existing = document.getElementById('heart-shape-schema');
     if (!existing) {
@@ -71,7 +71,7 @@ export function HeartShapePage({ onNavigate }: Props) {
           "sameAs": [
             "https://github.com/gobinda3113",
             "https://gobindaadhikari.com.np/",
-            "https://www.linkedin.com/in/gobinda-adhikari-1896b2247/"
+            "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213"
           ]
         });
         document.head.appendChild(aScript);
@@ -114,7 +114,7 @@ export function HeartShapePage({ onNavigate }: Props) {
           </p>
 
           <div className="meta" style={{ marginBottom: 28, fontSize: 13, color: 'var(--color-text-subtle)' }}>
-            Updated October 2026 · By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
+            Updated October 2026 Â· By <a href="/about" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -145,10 +145,10 @@ export function HeartShapePage({ onNavigate }: Props) {
 
           <h2>High-Touch Occasions for Heart-Cutout Photos</h2>
           <ul style={{ marginBottom: 32, lineHeight: 1.8 }}>
-            <li><strong>Wedding &amp; Anniversary Keepsakes</strong> — Save-the-date cards, reception welcome boards, and couple photo guestbook collages</li>
-            <li><strong>Valentine's Day &amp; Mother's Day Gifts</strong> — Custom photo chocolates, personalized greeting cards, and floral tribute frames</li>
-            <li><strong>Pet Adoptions &amp; Memorial Dedications</strong> — Cherished pet headshots for memory albums, locket inserts, and adoption announcements</li>
-            <li><strong>Charity &amp; Community Causes</strong> — Non-profit donor thank-you spotlights, volunteer appreciation awards, and humanitarian campaigns</li>
+            <li><strong>Wedding &amp; Anniversary Keepsakes</strong> â€” Save-the-date cards, reception welcome boards, and couple photo guestbook collages</li>
+            <li><strong>Valentine's Day &amp; Mother's Day Gifts</strong> â€” Custom photo chocolates, personalized greeting cards, and floral tribute frames</li>
+            <li><strong>Pet Adoptions &amp; Memorial Dedications</strong> â€” Cherished pet headshots for memory albums, locket inserts, and adoption announcements</li>
+            <li><strong>Charity &amp; Community Causes</strong> â€” Non-profit donor thank-you spotlights, volunteer appreciation awards, and humanitarian campaigns</li>
           </ul>
 
           <h2>Mastering the Cusp and Cleft: Framing Secrets</h2>
@@ -162,8 +162,8 @@ export function HeartShapePage({ onNavigate }: Props) {
 
           <h2>Print Resolution &amp; Card Making Export Guidance</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For physical stationery and greeting cards (such as 4×6 inch or 5×7 inch photographic prints), screen
-            resolutions look soft and pixelated. Export your heart mask at high resolutions (at least 2400×2400 px)
+            For physical stationery and greeting cards (such as 4Ã—6 inch or 5Ã—7 inch photographic prints), screen
+            resolutions look soft and pixelated. Export your heart mask at high resolutions (at least 2400Ã—2400 px)
             in <strong>PNG</strong> format. The lossless 32-bit alpha transparency guarantees the outer boundary remains
             completely invisible, allowing the heart silhouette to overlay textured cardstocks, watercolor washes, or
             metallic foil backgrounds without white rectangular boundary halos.
@@ -197,7 +197,7 @@ export function HeartShapePage({ onNavigate }: Props) {
             <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 18, fontWeight: 700, flexShrink: 0 }}>GA</div>
             <div style={{ flex: 1, minWidth: 180 }}>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--color-text-muted)' }}>
-                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more →</a>
+                Built by <a href="/about" style={{ color: 'var(--color-text)', fontWeight: 600 }}>Gobinda Adhikari</a>. Fullstack developer, privacy advocate. <a href="/about" style={{ color: 'var(--color-accent)' }}>Learn more â†’</a>
               </p>
             </div>
           </div>
