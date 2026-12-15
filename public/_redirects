@@ -11,12 +11,6 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 /blog/crop-image-to-heart        /shapes/heart/     301
 /blog/crop-image-to-heart/       /shapes/heart/     301
 
-# Route groups — serve prerendered HTML for sub-paths
-/tools/*    /tools/:splat/index.html   200
-/shapes/*   /shapes/:splat/index.html  200
-/learn/*    /learn/:splat/index.html   200
-/blog/*     /blog/:splat/index.html    200
-
 # Individual routes without trailing slashes (fix GSC redirect errors by serving 200 directly)
 /tools                      /tools/index.html                      200
 /shapes/squircle            /shapes/squircle/index.html            200

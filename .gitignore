@@ -35,3 +35,4 @@ opencode.json*
 
 # Astro build/typegen
 .astro/
+.reticle/

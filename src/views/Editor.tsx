@@ -11,7 +11,7 @@ import {
   ShapesIcon, SlidersIcon, SparklesIcon, ImageIcon, CloseIcon,
 } from '../Icons';
 
-const SAMPLE_IMAGE_SRC = '/1780558576781-019e918f-8328-78da-943b-08cf63f194b9.jpeg';
+const SAMPLE_IMAGE_SRC = '/sample-photo.webp';
 
 // ============================================
 // TYPES
@@ -1950,7 +1950,7 @@ export function EditorPage() {
             </div>
             <input type="number" value={widthInput} onChange={(e) => { const raw = e.target.value; setWidthInput(raw); const n = Number(raw); if (!isNaN(n) && n >= 1) { setExportWidth(n); if (lockAspect) { const ratio = exportHeight / exportWidth; setExportHeight(Math.round(n * ratio)); } } }} aria-label="Export width" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
             {exportWidth > 0 && exportWidth < 50 && (
-              <div style={{ fontSize: 12, color: 'var(--color-warning)', marginTop: 4 }}>⚠ Too small</div>
+              <div style={{ fontSize: 12, color: 'var(--color-warning-text, #92400e)', marginTop: 4 }}>⚠ Too small</div>
             )}
           </div>
           <div className="slider-row">
@@ -1970,7 +1970,7 @@ export function EditorPage() {
             </div>
             <input type="number" value={heightInput} onChange={(e) => { const raw = e.target.value; setHeightInput(raw); const n = Number(raw); if (!isNaN(n) && n >= 1) { setExportHeight(n); if (lockAspect) { const ratio = exportWidth / exportHeight; setExportWidth(Math.round(n * ratio)); } } }} aria-label="Export height" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
             {exportHeight > 0 && exportHeight < 50 && (
-              <div style={{ fontSize: 12, color: 'var(--color-warning)', marginTop: 4 }}>⚠ Too small</div>
+              <div style={{ fontSize: 12, color: 'var(--color-warning-text, #92400e)', marginTop: 4 }}>⚠ Too small</div>
             )}
           </div>
         </div>

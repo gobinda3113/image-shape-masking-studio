@@ -25,6 +25,7 @@ html::-webkit-scrollbar { display: none; }
   --color-accent-2: #fff083;
   --color-success: #10b981;
   --color-warning: #f59e0b;
+  --color-warning-text: #92400e;
   --color-danger: #ef4444;
   --color-info: #3b82f6;
   --checker-light: #ffffff;
@@ -49,6 +50,7 @@ html::-webkit-scrollbar { display: none; }
   --color-accent-2: #fff083;
   --color-success: #10b981;
   --color-warning: #f59e0b;
+  --color-warning-text: #f59e0b;
   --color-danger: #ef4444;
   --color-info: #3b82f6;
   --checker-light: #3a3a3a;
