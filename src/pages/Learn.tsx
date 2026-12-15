@@ -216,16 +216,18 @@ export function LearnPage() {
           aria-modal="true"
           aria-label={activeTutorial.shortTitle || activeTutorial.title}
         >
-          <div className="tutorial-modal" ref={modalRef}>
-            <button className="tutorial-modal-close" onClick={close} aria-label="Close tutorial">
-              <CloseIcon size={18} />
-            </button>
-            <div className="tutorial-modal-header">
-              <div className="num">{activeTutorial.num} · {activeTutorial.level} · {activeTutorial.time}</div>
-              <h2>{activeTutorial.shortTitle || activeTutorial.title}</h2>
-              <p className="desc">{activeTutorial.desc}</p>
+          <div className="tutorial-modal flex flex-col" ref={modalRef}>
+            <div className="tutorial-modal-header shrink-0">
+              <div className="tutorial-modal-header-main">
+                <div className="num">{activeTutorial.num} · {activeTutorial.level} · {activeTutorial.time}</div>
+                <h2>{activeTutorial.shortTitle || activeTutorial.title}</h2>
+                <p className="desc">{activeTutorial.desc}</p>
+              </div>
+              <button className="tutorial-modal-close shrink-0" onClick={close} aria-label="Close tutorial">
+                <CloseIcon size={18} />
+              </button>
             </div>
-            <div className="tutorial-modal-body">
+            <div className="tutorial-modal-body flex-1 overflow-y-auto">
               {activeTutorial.content.map((step, i) => (
                 <div key={i}>
                   <h4>{step.heading}</h4>
