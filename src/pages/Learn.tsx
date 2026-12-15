@@ -5,6 +5,83 @@ export * from './learn/data';
 import { TUTORIALS, TUTORIAL_SLUGS, Tutorial } from './learn/data';
 
 
+function renderLearnIcon(num: string) {
+  switch (num) {
+    case '01':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polygon points="7 5 19 12 7 19 7 5" />
+        </svg>
+      );
+    case '02':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="3.5" />
+          <rect x="13.5" y="4.5" width="6.5" height="6.5" rx="1.2" />
+          <polygon points="8,13.5 12,20 4,20" />
+          <polygon points="16.75,13 20.5,16.75 16.75,20.5 13,16.75" />
+        </svg>
+      );
+    case '03':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <circle cx="9" cy="7" r="2" fill="var(--color-bg-elevated)" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <circle cx="15" cy="12" r="2" fill="var(--color-bg-elevated)" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+          <circle cx="11" cy="17" r="2" fill="var(--color-bg-elevated)" />
+        </svg>
+      );
+    case '04':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="4" />
+          <rect x="8" y="8" width="8" height="8" rx="2" />
+        </svg>
+      );
+    case '05':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3L3 8l9 5 9-5-9-5z" />
+          <path d="M3 13l9 5 9-5" />
+          <path d="M3 17.5l9 5 9-5" />
+        </svg>
+      );
+    case '06':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <line x1="12" y1="3" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="21" />
+          <line x1="3" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="21" y2="12" />
+        </svg>
+      );
+    case '07':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="13" height="14" rx="2" />
+          <path d="M8 6V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+        </svg>
+      );
+    case '08':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 4v11" />
+          <polyline points="7.5 10.5 12 15 16.5 10.5" />
+          <path d="M4 19h16" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" />
+        </svg>
+      );
+  }
+}
+
 export function TutorialContent({ tutorial }: { tutorial: Tutorial }) {
   return (
     <div className="blog-content">
@@ -96,11 +173,15 @@ export function LearnPage() {
                   onClick={(e) => { if (slug) { e.preventDefault(); open(t); } }}
                   role="article"
                 >
-                  <div className="num">{t.num} · {t.level}</div>
+                  <div className="tutorial-card-top">
+                    <span className="tutorial-card-pill">{t.num} · {t.level}</span>
+                    <span className="tutorial-card-icon">{renderLearnIcon(t.num)}</span>
+                  </div>
                   <h3>{t.shortTitle || t.title}</h3>
                   <p>{t.desc}</p>
                   <div className="meta">
                     <span>{t.time}</span>
+                    <span className="card-read">Read →</span>
                   </div>
                 </a>
               );

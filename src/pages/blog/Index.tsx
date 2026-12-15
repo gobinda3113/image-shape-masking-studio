@@ -1,5 +1,93 @@
 import { useEffect } from 'react';
-import { POSTS } from './data';
+import { POSTS, BlogPost } from './data';
+import { getShapeById } from '../../shapes';
+
+const MONTH_ABBR: Record<string, string> = {
+  January: 'Jan',
+  February: 'Feb',
+  August: 'Aug',
+  September: 'Sep',
+  October: 'Oct',
+  November: 'Nov',
+  December: 'Dec',
+};
+
+function formatShortDate(date: string): string {
+  return date.replace(/^[A-Za-z]+/, (m) => MONTH_ABBR[m] || m);
+}
+
+function getBlogBadge(slug: string): string {
+  if (
+    slug.includes('-vs-') ||
+    slug.includes('without-cutting') ||
+    slug.includes('free-image-shape-editor') ||
+    slug.includes('best-image-shape')
+  ) {
+    return 'Comparison';
+  }
+  if (
+    slug.startsWith('batch-') ||
+    slug.includes('passport') ||
+    slug === 'geometric-shapes' ||
+    slug === 'image-shape-changer'
+  ) {
+    return 'Guide';
+  }
+  return 'Tutorial';
+}
+
+function renderCardIcon(post: BlogPost) {
+  if (post.slug === 'batch-crop-multiple-images-into-shapes') {
+    return (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+        <polygon points="16.75,3.5 20.5,7.25 16.75,11 13,7.25" />
+      </svg>
+    );
+  }
+  if (post.slug === 'resize-image-online-free') {
+    return (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <polyline points="14 8 16 8 16 10" />
+        <polyline points="10 16 8 16 8 14" />
+        <line x1="16" y1="8" x2="8" y2="16" />
+      </svg>
+    );
+  }
+  if (post.slug === 'compress-image-to-50kb') {
+    return (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20" />
+        <polyline points="20 10 14 10 14 4" />
+        <line x1="14" y1="10" x2="21" y2="3" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    );
+  }
+  const shape = post.shapeId ? getShapeById(post.shapeId) : null;
+  if (shape) {
+    return (
+      <svg viewBox="0 0 100 100" width="20" height="20" aria-hidden="true">
+        <path
+          d={shape.path}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="7.5"
+          strokeLinejoin="round"
+          fillRule={post.shapeId === 'ring' ? 'evenodd' : undefined}
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+    </svg>
+  );
+}
 
 export function BlogIndex() {
   useEffect(() => {
@@ -23,11 +111,15 @@ export function BlogIndex() {
           <div className="tutorial-grid">
             {POSTS.map(p => (
               <a key={p.slug} href={`/blog/${p.slug}`} className="tutorial-card">
+                <div className="tutorial-card-top">
+                  <span className="tutorial-card-pill">{getBlogBadge(p.slug)}</span>
+                  <span className="tutorial-card-icon">{renderCardIcon(p)}</span>
+                </div>
                 <h3>{p.title}</h3>
                 <p>{p.desc}</p>
                 <div className="meta">
-                  <span>{p.date}</span>
-                  <span>{p.readTime}</span>
+                  <span>{formatShortDate(p.date)} · {p.readTime}</span>
+                  <span className="card-read">Read →</span>
                 </div>
               </a>
             ))}

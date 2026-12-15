@@ -544,7 +544,6 @@ export function EditorPage() {
   hasUnsavedRef.current = hasUnsaved;
   const isLeavingRef = useRef(false);
   const guardArmedRef = useRef(false);
-  const hashPushedRef = useRef(false);
   const entryIdxRef = useRef<number>(
     typeof window !== 'undefined' && typeof window.history.state?.idx === 'number'
       ? window.history.state.idx
@@ -555,7 +554,7 @@ export function EditorPage() {
     isLeavingRef.current = true;
     guardArmedRef.current = false;
     setShowLeaveConfirm(false);
-    const stepsBack = 2 + (hashPushedRef.current ? 1 : 0);
+    const stepsBack = 2;
     if (entryIdxRef.current > 0 || window.history.length > stepsBack) {
       window.history.go(-stepsBack);
     } else {
@@ -1505,10 +1504,6 @@ export function EditorPage() {
       if (pendingSvgFocusRef.current) {
         pendingSvgFocusRef.current = false;
         setTimeout(() => customSvgWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
-      }
-      if (window.location.hash !== '#/editor') {
-        hashPushedRef.current = true;
-        window.location.hash = '/editor';
       }
     }
   }, [active, updateActive, updateBg]);
