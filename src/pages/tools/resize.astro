@@ -3,6 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ResizePage } from '../../views/Tools/Resize';
 ---
 
-<BaseLayout route="/tools/resize">
+<BaseLayout route="/tools/resize" hideNav={true}>
   <ResizePage client:load />
 </BaseLayout>
