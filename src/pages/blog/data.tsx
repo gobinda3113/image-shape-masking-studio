@@ -455,6 +455,18 @@ export const POSTS: BlogPost[] = [
           will live takes one click.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/png-webp-jpeg-transparency.webp"
+            alt="Side-by-side comparison showing transparent PNG and WebP heart cutouts versus JPEG flattened into a solid box"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>PNG and WebP preserve transparent edges cleanly, while JPEG fills empty corners into a solid box.</figcaption>
+        </figure>
+
         <h2>Format Breakdown for Shape Cutouts</h2>
         <div className="table-wrap">
           <table>
@@ -552,6 +564,18 @@ export const POSTS: BlogPost[] = [
           browser.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/die-cut-sticker-white-offset.webp"
+            alt="Die-cut heart photo sticker with a 12 px white offset border and soft drop shadow on a dark backdrop"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Example die-cut heart sticker using a 12 px solid white offset border and soft drop shadow.</figcaption>
+        </figure>
+
         <h2>Die-Cut Sticker Size &amp; Export Reference</h2>
         <div className="table-wrap">
           <table>
@@ -648,6 +672,18 @@ export const POSTS: BlogPost[] = [
           <strong>Random Shape</strong> generator with adjustable lobe complexity.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/organic-blob-leaf-droplet.webp"
+            alt="Three organic photo frames: fluid blob, botanical leaf, and teardrop droplet masks"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Soft organic silhouettes—Blob, Leaf, and Droplet—for wellness, skincare, and editorial layouts.</figcaption>
+        </figure>
+
         <h2>Organic Shape Library Overview</h2>
         <div className="table-wrap">
           <table>
@@ -743,6 +779,18 @@ export const POSTS: BlogPost[] = [
           <a href="/editor?shape=ring">Ring</a> presets with one-click transparent download.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/pill-capsule-vs-ring-frame.webp"
+            alt="Comparison of a rounded pill capsule photo frame next to an open-center circular ring frame"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Pill capsule frame compared with an open-center circular ring frame with transparent middle aperture.</figcaption>
+        </figure>
+
         <h2>Choosing Between Pill Capsules and Open Ring Frames</h2>
         <div className="table-wrap">
           <table>
@@ -829,6 +877,18 @@ export const POSTS: BlogPost[] = [
           heraldic shield badges. Our <a href="/editor?shape=shield">browser Shield editor</a> masks your artwork into a
           clean symmetrical crest with borders and outer glow, ready to export as transparent PNG or scalable SVG.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/shield-crest-badge-example.webp"
+            alt="Portrait framed inside a heraldic shield badge with a 12 px gold border"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Heraldic shield crest mask styled with a 12 px gold border stroke for team and badge icons.</figcaption>
+        </figure>
 
         <h2>Shield Geometry &amp; Badge Design Specs</h2>
         <p>
