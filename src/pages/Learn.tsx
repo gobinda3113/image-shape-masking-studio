@@ -188,21 +188,63 @@ export function LearnPage() {
             })}
           </div>
 
-          <div style={{ marginTop: 56, borderTop: '1px solid var(--color-border)', paddingTop: 40 }}>
-            <h2 className="display-md" style={{ marginBottom: 20, textAlign: 'center' }}>Related Tools</h2>
-            <div className="feature-grid" style={{ maxWidth: 640, marginInline: 'auto' }}>
-              <a href="/tools/make-logo-circle" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <h3>Circle Logo Maker</h3>
-                <p className="text-muted">Turn any logo into a round icon. Export as transparent PNG at the perfect size.</p>
-              </a>
-              <a href="/tools/crop-image-circle-profile-picture" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <h3>Circle Profile Picture</h3>
-                <p className="text-muted">Crop any photo into a circular avatar for Instagram, LinkedIn, Twitter, and more.</p>
-              </a>
-              <a href="/tools/discord-avatar-size" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <h3>Discord Avatar</h3>
-                <p className="text-muted">Create a 512×512 px circle avatar ready for Discord. Transparent background included.</p>
-              </a>
+          <div className="tools-section-band">
+            <div className="learn-tools-head">
+              <div className="eyebrow" style={{ marginBottom: 8 }}>Tools</div>
+              <h2 className="display-md" style={{ marginBottom: 8 }}>Related Tools</h2>
+              <p className="text-muted" style={{ fontSize: 15 }}>
+                Jump straight into our free browser-based shape tools.
+              </p>
+            </div>
+            <div className="tutorial-grid">
+              {[
+                {
+                  href: '/tools/make-logo-circle',
+                  title: 'Circle Logo Maker',
+                  desc: 'Turn any logo into a round icon. Export as transparent PNG at the perfect size.',
+                  icon: (
+                    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                      <circle cx="12" cy="12" r="8" />
+                      <circle cx="12" cy="12" r="4" />
+                    </svg>
+                  ),
+                },
+                {
+                  href: '/tools/crop-image-circle-profile-picture',
+                  title: 'Circle Profile Picture',
+                  desc: 'Crop any photo into a circular avatar for Instagram, LinkedIn, Twitter, and more.',
+                  icon: (
+                    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="12" cy="9.5" r="2.8" />
+                      <path d="M7.5 18.2c1-2.1 2.7-3.2 4.5-3.2s3.5 1.1 4.5 3.2" />
+                    </svg>
+                  ),
+                },
+                {
+                  href: '/tools/discord-avatar-size',
+                  title: 'Discord Avatar',
+                  desc: 'Create a 512×512 px circle avatar ready for Discord. Transparent background included.',
+                  icon: (
+                    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M7.5 7.5A12 12 0 0 1 16.5 7.5l1.5 7.5a8 8 0 0 1-3.5 2l-1-1.8M7.5 7.5L6 15a8 8 0 0 0 3.5 2l1-1.8" />
+                      <circle cx="9.5" cy="12" r="1" fill="currentColor" />
+                      <circle cx="14.5" cy="12" r="1" fill="currentColor" />
+                    </svg>
+                  ),
+                },
+              ].map((tool) => (
+                <a key={tool.href} href={tool.href} className="tutorial-card learn-tool-card">
+                  <div className="tutorial-card-top">
+                    <span className="tutorial-card-icon">{tool.icon}</span>
+                  </div>
+                  <h3>{tool.title}</h3>
+                  <p>{tool.desc}</p>
+                  <div className="meta">
+                    <span className="card-read">Open tool →</span>
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </div>
