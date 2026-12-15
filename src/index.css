@@ -1394,9 +1394,89 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 }
 @media (max-width: 960px) {
   .tutorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools-main-grid .tools-main-card-featured { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .tutorial-grid { grid-template-columns: 1fr; }
+  .tools-main-grid .tools-main-card-featured { grid-column: auto; }
+  .tools-hero { margin-bottom: 32px; }
+  .tools-section-band { margin-top: 40px; padding-top: 32px; }
+  .tools-pill { min-height: 40px; padding: 8px 13px; font-size: 13px; }
+}
+
+/* Tools hub page */
+.tools-hero {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 48px;
+}
+.tools-main-card-featured {
+  border-color: color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
+}
+.tools-main-card-featured .tutorial-card-pill {
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg-muted));
+  border-color: color-mix(in srgb, var(--color-accent) 25%, var(--color-border));
+}
+.tools-section-band {
+  margin-top: 56px;
+  padding-top: 44px;
+  border-top: 1px solid var(--color-border);
+}
+.tools-section-head {
+  margin-bottom: 20px;
+}
+.tools-section-head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.tools-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tools-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: border-color 180ms, transform 180ms, box-shadow 180ms;
+}
+.tools-pill:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.tools-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+.tools-workflow-card .tutorial-card-top {
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+.tools-workflow-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tools-workflow-card .meta {
+  justify-content: flex-start;
 }
 
 /* Blog content typography */
@@ -2009,6 +2089,8 @@ img, svg, video, canvas, audio, iframe, embed, object { max-width: 100%; height:
   .tutorial-card { padding: 16px; }
   .tutorial-card h3 { font-size: 15px; }
   .tutorial-card p { font-size: 12px; }
+  .tools-pill-row { gap: 8px; }
+  .tools-pill { padding: 7px 12px; font-size: 12.5px; }
   .feature-card { padding: 16px; border-radius: 12px; }
   .showcase-strip { gap: 8px; }
   .showcase-item { border-radius: 12px; }
