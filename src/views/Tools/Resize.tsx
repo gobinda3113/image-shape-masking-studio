@@ -42,6 +42,7 @@ export function ResizePage({ onNavigate }: Props) {
   const [widthInput, setWidthInput] = useState('');
   const [heightInput, setHeightInput] = useState('');
   const [lockAspect, setLockAspect] = useState(true);
+  const [fitMode, setFitMode] = useState<'contain' | 'cover'>('contain');
   const [showBackConfirm, setShowBackConfirm] = useState(false);
   const [format, setFormat] = useState<OutFormat>('png');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -106,7 +107,7 @@ export function ResizePage({ onNavigate }: Props) {
     if (width === naturalW && height === naturalH && format === originalFormat && originalBlob) {
       return originalBlob;
     }
-    const canvas = renderFittedCanvas(img, width, height, format === 'jpeg');
+    const canvas = renderFittedCanvas(img, width, height, format === 'jpeg', fitMode);
     if (!canvas) return null;
 
     if (format === 'svg') {
@@ -119,7 +120,7 @@ export function ResizePage({ onNavigate }: Props) {
     const mime = format === 'jpeg' ? 'image/jpeg' : 'image/webp';
     return workerEncode(canvas, format, q, false)
       .catch(() => new Promise<Blob | null>(res => canvas.toBlob(b => res(b), mime, q / 100)));
-  }, [img, width, height, format, naturalW, naturalH, originalFormat, originalBlob, workerEncode]);
+  }, [img, width, height, format, fitMode, naturalW, naturalH, originalFormat, originalBlob, workerEncode]);
 
   // Update preview when dimensions/format change
   useEffect(() => {
@@ -176,6 +177,7 @@ export function ResizePage({ onNavigate }: Props) {
       setWidth(loaded.naturalWidth);
       setHeight(loaded.naturalHeight);
       setLockAspect(true);
+      setFitMode('contain');
       const detected = detectInputFormat(file.type);
       setFormat(detected);
       setOriginalFormat(detected);
@@ -215,7 +217,7 @@ export function ResizePage({ onNavigate }: Props) {
     }
   }, [lockAspect, width, height]);
 
-  const hasLetterbox = computeFitRect(naturalW, naturalH, width, height).hasPadding;
+  const hasLetterbox = fitMode === 'contain' && computeFitRect(naturalW, naturalH, width, height).hasPadding;
 
   useEffect(() => {
     if (format === 'jpeg' && hasLetterbox) {
@@ -260,6 +262,7 @@ export function ResizePage({ onNavigate }: Props) {
   const reset = useCallback(() => {
     setImg(null);
     setFileName('');
+    setFitMode('contain');
     if (previewUrlRef.current) {
       URL.revokeObjectURL(previewUrlRef.current);
       previewUrlRef.current = null;
@@ -404,6 +407,27 @@ export function ResizePage({ onNavigate }: Props) {
                     onClick={() => { setLockAspect(true); setWidth(naturalW); setHeight(naturalH); }}
                   >
                     ↺ Original
+                  </button>
+                </div>
+              </div>
+
+              {/* Fit mode */}
+              <div style={{ marginTop: 8 }}>
+                <label className="eyebrow" style={{ display: 'block', marginBottom: 4 }}>Fit</label>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <button
+                    className={`btn ${fitMode === 'contain' ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                    onClick={() => setFitMode('contain')}
+                    aria-pressed={fitMode === 'contain'}
+                  >
+                    Letterbox (whole image)
+                  </button>
+                  <button
+                    className={`btn ${fitMode === 'cover' ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                    onClick={() => setFitMode('cover')}
+                    aria-pressed={fitMode === 'cover'}
+                  >
+                    Fill (crop)
                   </button>
                 </div>
               </div>

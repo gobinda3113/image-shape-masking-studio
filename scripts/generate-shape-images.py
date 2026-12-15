@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFilter
 import math, subprocess, os, shutil
 
-SAMPLE = r"D:\project\4.7\image-shape-masking-studio\public\1780558576781-019e918f-8328-78da-943b-08cf63f194b9.jpeg"
+SAMPLE = r"D:\project\4.7\image-shape-masking-studio\public\sample-photo.webp"
 OUT = r"D:\project\4.7\image-shape-masking-studio\public"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 TMP = r"D:\project\4.7\image-shape-masking-studio\tmp"

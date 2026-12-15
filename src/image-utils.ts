@@ -93,9 +93,15 @@ export interface FitRect {
  * Compute proportional fit-to-frame coordinates inside `dstW x dstH`.
  * A 1px rounding tolerance avoids seams or false letterbox detection on proportional resizes.
  */
-export function computeFitRect(srcW: number, srcH: number, dstW: number, dstH: number): FitRect {
+export function computeFitRect(srcW: number, srcH: number, dstW: number, dstH: number, mode: 'contain' | 'cover' = 'contain'): FitRect {
   if (srcW < 1 || srcH < 1 || dstW < 1 || dstH < 1) {
     return { drawW: dstW, drawH: dstH, dx: 0, dy: 0, hasPadding: false };
+  }
+  if (mode === 'cover') {
+    const coverScale = Math.max(dstW / srcW, dstH / srcH);
+    const drawW = Math.max(dstW, Math.ceil(srcW * coverScale));
+    const drawH = Math.max(dstH, Math.ceil(srcH * coverScale));
+    return { drawW, drawH, dx: Math.round((dstW - drawW) / 2), dy: Math.round((dstH - drawH) / 2), hasPadding: false };
   }
   const fitScale = Math.min(dstW / srcW, dstH / srcH);
   const drawW = Math.round(srcW * fitScale);
@@ -122,6 +128,7 @@ export function renderFittedCanvas(
   dstW: number,
   dstH: number,
   fillWhite: boolean,
+  mode: 'contain' | 'cover' = 'contain',
 ): HTMLCanvasElement | null {
   if (dstW < 1 || dstH < 1) return null;
   const canvas = document.createElement('canvas');
@@ -134,7 +141,7 @@ export function renderFittedCanvas(
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, dstW, dstH);
   }
-  const rect = computeFitRect(img.naturalWidth, img.naturalHeight, dstW, dstH);
+  const rect = computeFitRect(img.naturalWidth, img.naturalHeight, dstW, dstH, mode);
   ctx.drawImage(img, rect.dx, rect.dy, rect.drawW, rect.drawH);
   return canvas;
 }
