@@ -2146,6 +2146,18 @@ export const POSTS: BlogPost[] = [
           never have to force a portrait into a one-size-fits-all template.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/star-4-5-8-16-points.webp"
+            alt="Same portrait framed inside 4-point, 5-point, 8-point, and 16-point star masks"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Higher point counts open up the center safe zone—compare 4, 5, 8, and 16 points side by side.</figcaption>
+        </figure>
+
         <h2>Choosing the Right Star Point Count</h2>
         <p>
           Higher point counts open up the center safe area, which preserves more of a face or product inside the core of
@@ -2271,6 +2283,18 @@ export const POSTS: BlogPost[] = [
           <a href="/editor?shape=triangle">browser-based triangle editor</a> runs completely locally with zero watermarks.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/triangle-safe-zone-framing.webp"
+            alt="Portrait framed cleanly in the lower two-thirds safe zone of an upward triangle crop"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Frame faces and horizontal subjects inside the wider lower two-thirds safe zone of an upward triangle.</figcaption>
+        </figure>
+
         <h2>Triangle Orientation &amp; Safe-Zone Framing Table</h2>
         <p>
           An equilateral triangle places only one-third of its area in the pointed half and two-thirds near the flat
@@ -2380,6 +2404,18 @@ export const POSTS: BlogPost[] = [
           exporting crisp transparent PNG or SVG files.
         </p>
 
+        <figure className="blog-figure">
+          <img
+            src="/blog/diamond-45deg-product-badge.webp"
+            alt="45-degree diamond badge cutout showing central subject framing for transparent PNG, WebP, or SVG export"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>A 45-degree diamond cutout highlights central subjects cleanly when exported with transparent edges.</figcaption>
+        </figure>
+
         <h2>45-Degree Safe-Zone &amp; Bounding Area Reference</h2>
         <p>
           Rotating a square mask clips away 50% of the outer bounding area. Use these dimensions to keep earrings, faces,
@@ -2485,6 +2521,18 @@ export const POSTS: BlogPost[] = [
           parallelograms, trapezoids, chevrons, kites, and rhombuses with live pan, scale, borders, and transparent PNG
           or SVG output.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/geometric-shapes-collage.webp"
+            alt="Grid of six geometric photo masks: pentagon, octagon, hexagon, chevron, diamond, and kite"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Six angular presets—pentagon, octagon, hexagon, chevron, diamond, and kite—with matching 2 px borders.</figcaption>
+        </figure>
 
         <h2>Geometric Mask Selection Table</h2>
         <div className="table-wrap">
@@ -2734,6 +2782,18 @@ export const POSTS: BlogPost[] = [
           silhouette keeps product cards and app icons aligned with native system grids instead of showing subtle corner
           flats against neighboring icons.
         </p>
+
+        <figure className="blog-figure">
+          <img
+            src="/blog/squircle-vs-rounded-square-corners.webp"
+            alt="Zoomed corner geometry comparing a continuous superellipse squircle curve against a rounded square circular arc"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Zoomed comparison showing smooth superellipse corner continuity versus a fixed circular arc.</figcaption>
+        </figure>
 
         <h2>Corner Geometry &amp; Platform Comparison Table</h2>
         <div className="table-wrap">
