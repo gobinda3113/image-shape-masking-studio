@@ -121,7 +121,7 @@ export function AboutPage() {
                 A fullstack developer with over 3 years of experience building production web applications and browser-based privacy tools. Created Change Image Shape to offer fast, secure image masking for client and personal projects without cloud dependencies.
               </p>
               <p>
-                It started as a simple circle cropper for sensitive client photos I did not want uploaded anywhere, and grew into 50+ shape masks, visual effects, and local batch export driven directly by user feedback.
+                It started as a simple circle cropper for sensitive client photos I did not want uploaded anywhere, and grew into 45+ shape masks, visual effects, and local batch export driven directly by user feedback.
               </p>
 
               <div className="about-stack-block">
@@ -158,7 +158,7 @@ export function AboutPage() {
 
           <div className="about-bottom-strip">
             <div className="about-card about-stat-card">
-              <div className="about-stat-val">50+</div>
+              <div className="about-stat-val">45+</div>
               <div className="about-stat-title">Built-in Shapes</div>
               <div className="about-stat-sub">Ready-to-use cropping masks</div>
             </div>

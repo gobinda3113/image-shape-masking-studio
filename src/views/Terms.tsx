@@ -92,7 +92,7 @@ export function TermsPage() {
 
             <h2>10. Contact Us</h2>
             <p>
-              If you have any questions, concerns, or inquiries regarding these Terms of Service, please reach out via our <a href="/contact/">contact form</a>.
+              If you have any questions, concerns, or inquiries regarding these Terms of Service, please reach out via our <a href="/contact/">contact form</a> or email us at <a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a>.
             </p>
           </div>
         </div>

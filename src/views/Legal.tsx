@@ -35,6 +35,10 @@ export function LegalPage() {
                 <span style={{ fontSize: 13, color: 'var(--color-accent)', fontWeight: 600, marginTop: 4 }}>Read Terms and Conditions →</span>
               </a>
             </div>
+
+            <p style={{ fontSize: 15, lineHeight: 1.7, marginTop: 32 }}>
+              Questions about privacy or terms? Email us at <a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a>.
+            </p>
           </div>
         </div>
       </section>

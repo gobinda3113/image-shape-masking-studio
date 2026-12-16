@@ -36,8 +36,8 @@ export const TUTORIALS: Tutorial[] = [
         text: 'Getting started is instantaneous. Click the Upload button in the editor toolbar or simply drag and drop your photo directly onto the canvas area. Change Image Shape supports all standard raster image formats including JPEG, PNG, WebP, and non-animated GIF files up to 25 MB per file. If you are browsing on a mobile device or tablet, tapping the upload button will also offer direct access to your camera roll or live camera capture. Because the editor operates entirely client-side, your image is loaded directly into your browser memory via the HTML5 FileReader API — not a single byte is uploaded to any remote server or external cloud storage.'
       },
       {
-        heading: '2. Selecting from 50+ SVG Shape Masks',
-        text: 'Once your photo appears on the canvas, the shape selection panel on the right (or bottom sheet on mobile devices) presents over 50 built-in vector clipping masks. The default shape is a classic Circle, which is the universal standard for social media avatars. You can effortlessly switch between six curated categories: Popular (Circle, Heart, Star, Hexagon), Basic (Square, Rounded Square, Squircle, Triangle), Geometric (Diamond, Octagon, Chevron), Symbols (Shield, Flower, Ribbon), and Organic Blobs. Clicking any shape mask immediately recalculates the canvas clipping path in real time, clipping your photo into the new silhouette without modifying or destructively altering your original image.'
+        heading: '2. Selecting from 45+ SVG Shape Masks',
+        text: 'Once your photo appears on the canvas, the shape selection panel on the right (or bottom sheet on mobile devices) presents over 45 built-in vector clipping masks. The default shape is a classic Circle, which is the universal standard for social media avatars. You can effortlessly switch between six curated categories: Popular (Circle, Heart, Star, Hexagon), Basic (Square, Rounded Square, Squircle, Triangle), Geometric (Diamond, Octagon, Chevron), Symbols (Shield, Flower, Ribbon), and Organic Blobs. Clicking any shape mask immediately recalculates the canvas clipping path in real time, clipping your photo into the new silhouette without modifying or destructively altering your original image.'
       },
       {
         heading: '3. Framing, Panning, and Zooming',
@@ -62,9 +62,9 @@ export const TUTORIALS: Tutorial[] = [
       { "label": "All Shape Masks", "url": "/shapes/" }
     ],
     num: '02',
-    title: 'Mastering the Shape Mask Library — 50+ Preset Guide',
+    title: 'Mastering the Shape Mask Library — 45+ Preset Guide',
     shortTitle: 'Mastering the Shape Library',
-    desc: 'Explore 50+ preset shape masks across 6 categories. Find the perfect circle, polygon, symbol, or organic blob cutout for any graphic design project.',
+    desc: 'Explore 45+ preset shape masks across 6 categories. Find the perfect circle, polygon, symbol, or organic blob cutout for any graphic design project.',
     time: '5 min read',
     level: 'Beginner',
     content: [
@@ -367,7 +367,7 @@ export const TUTORIALS: Tutorial[] = [
 export const STEPS_BY_TUTORIAL: Record<string, { name: string; text: string }[]> = {
   '01': [
     { name: 'Upload an image', text: 'Upload a JPG, PNG, or WebP file onto the canvas with zero server uploads.' },
-    { name: 'Choose a shape', text: 'Select from 50+ preset vector masks across six curated categories.' },
+    { name: 'Choose a shape', text: 'Select from 45+ preset vector masks across six curated categories.' },
     { name: 'Position the image', text: 'Drag, scale, and rotate to frame your subject perfectly within the mask.' },
     { name: 'Style with effects', text: 'Add borders, glows, shadows, or transparent/gradient backgrounds.' },
     { name: 'Export high-res', text: 'Download as PNG, WebP, JPEG, or SVG up to 4000×4000 px.' },

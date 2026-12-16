@@ -17,7 +17,7 @@ const MAIN_TOOLS = [
     icon: <ShapesIcon size={18} />,
     badge: 'Main Tool',
     title: 'Image Shape Editor',
-    desc: 'Crop photos into 50+ circle, heart, star, rounded square, or custom SVG shapes with borders, shadows, and transparent PNG, WebP, JPEG, or SVG export.',
+    desc: 'Crop photos into 45+ circle, heart, star, rounded square, or custom SVG shapes with borders, shadows, and transparent PNG, WebP, JPEG, or SVG export.',
     footer: '100% browser-side',
     cta: 'Open Shape Editor',
     route: '/editor/',
@@ -48,7 +48,7 @@ const MAIN_TOOLS = [
 const CIRCLE_LOGO_PILLS = [
   { label: 'Circle Logo Maker', href: '/tools/make-logo-circle/', icon: 'circle' },
   { label: 'Circle Profile Picture', href: '/tools/crop-image-circle-profile-picture/', icon: 'avatar' },
-  { label: 'Round Logo Creator', href: '/tools/crop-photo-into-circle/', icon: 'ring' },
+  { label: 'Round Logo Creator', href: '/shapes/circle/', icon: 'ring' },
   { label: 'Social Media Profile Sizes', href: '/tools/social-media-profile-picture-sizes/', icon: 'users' },
   { label: 'Discord Avatar', href: '/tools/discord-avatar-size/', icon: 'discord' },
   { label: 'Instagram Profile Picture', href: '/tools/instagram-profile-picture-size/', icon: 'instagram' },

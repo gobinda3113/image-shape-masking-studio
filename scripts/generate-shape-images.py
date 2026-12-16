@@ -81,5 +81,21 @@ if mask:
 else:
     print("  FAILED to render squircle mask via Chrome")
 
+# Diamond (rhombus) — M50,5 L95,50 L50,95 L5,50 Z (300px thumb + 2048px full)
+def save_diamond(out_size, name):
+    resized = img.resize((out_size, out_size), Image.LANCZOS)
+    ss = 4
+    k = (out_size * ss) / 100.0
+    mask = Image.new("L", (out_size * ss, out_size * ss), 0)
+    ImageDraw.Draw(mask).polygon([(50*k, 5*k), (95*k, 50*k), (50*k, 95*k), (5*k, 50*k)], fill=255)
+    mask = mask.resize((out_size, out_size), Image.LANCZOS)
+    final = Image.composite(resized, Image.new("RGBA", (out_size, out_size), (0, 0, 0, 0)), mask)
+    out_path = os.path.join(OUT, f"{name}.webp")
+    final.save(out_path, "WEBP", quality=80, method=6)
+    print(f"  -> {out_path} ({os.path.getsize(out_path)} bytes)")
+
+save_diamond(300, "diamond-small")
+save_diamond(2048, "diamond")
+
 shutil.rmtree(TMP)
 print("\nDone!")

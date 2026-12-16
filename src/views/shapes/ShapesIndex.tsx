@@ -143,7 +143,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
           <h1 className="display-lg" style={{ marginBottom: 16 }}>Image Shape Select — Browse All Shapes</h1>
           <p className="text-muted" style={{ fontSize: 17, lineHeight: 1.6, maxWidth: 640, marginBottom: 48 }}>
             Pick the right photo shape for your project — circle, heart, star, hexagon, and more.
-            Select from 13 dedicated shape tools below or open the full editor with 50+ shapes.
+            Select from 13 dedicated shape tools below or open the full editor with 45+ shapes.
             Every pixel stays in your browser — free, no signup.
           </p>
 
@@ -181,7 +181,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
           <div style={{ padding: '32px 24px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 16, textAlign: 'center', maxWidth: 640, marginInline: 'auto' }}>
             <h2 style={{ fontSize: 22, marginBottom: 8 }}>Need a different shape?</h2>
             <p className="text-muted" style={{ fontSize: 15, marginBottom: 20 }}>
-              The full editor has 50+ shapes including polygons, organic blobs, stars, symbols, and a random shape generator.
+              The full editor has 45+ shapes including polygons, organic blobs, stars, symbols, and a random shape generator.
             </p>
             <a href="/editor/" className="btn btn-primary" onClick={(e) => nav(e, '/editor/')}>
               Open Full Shape Editor <ArrowRightIcon size={16} />
@@ -195,7 +195,7 @@ export function ShapesIndexPage({ onNavigate }: Props) {
               {[
                 {
                   q: 'Which shapes can I crop images into?',
-                  a: 'Circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse are available as dedicated tools. The full editor has 50+ additional shapes including pentagons, octagons, blobs, shields, and more.',
+                  a: 'Circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, rectangle, vertical rectangle, ellipse, and vertical ellipse are available as dedicated tools. The full editor has 45+ shapes including pentagons, octagons, blobs, shields, and more.',
                 },
                 {
                   q: 'Are all the shape croppers free?',

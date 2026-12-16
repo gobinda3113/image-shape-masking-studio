@@ -2,6 +2,7 @@ import { ArrowRightIcon } from '../../Icons';
 
 export interface BlogPost {
   slug: string;
+  image: string;
   title: string;
   desc: string;
   date: string;
@@ -14,6 +15,7 @@ export interface BlogPost {
 export const POSTS: BlogPost[] = [
   {
     slug: 'square-image-cropper-without-cutting-edges',
+    image: '/blog/tight-square-vs-padded-fit.webp',
     related: [{"label":"Square Image Cropper","url":"/shapes/square/"},{"label":"Crop Into Square Tool","url":"/tools/crop-into-square/"},{"label":"Instagram Square Crop","url":"/tools/crop-image-square-instagram/"}],
     title: 'Square Image Cropper: Tight 1:1 Crop vs Uncropped Square Fit',
     desc: 'Compare tight 1:1 cropping with padded square framing for Instagram, Amazon, and Etsy. Keep full photos uncropped with crisp borders in your browser.',
@@ -118,6 +120,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'circle-logo-maker-from-photo-or-square-badge',
+    image: '/blog/circle-logo-70pct-safe-zone.webp',
     related: [{"label":"Make Logo Circle Tool","url":"/tools/make-logo-circle/"},{"label":"Circle Shape Cropper","url":"/shapes/circle/"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online/"}],
     title: 'Circle Logo Maker: Turn a Square Mark or Photo Into a Badge',
     desc: 'Turn any photo, monogram, or square logo into a clean circle badge free. Keep corner text unclipped with safe zoom padding and export PNG or SVG.',
@@ -226,6 +229,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'batch-crop-multiple-images-into-shapes',
+    image: '/blog/batch-crop-multiple-images-shapes-zip.webp',
     related: [{"label":"Batch Export ZIP Tutorial","url":"/learn/batch-export-zip/"},{"label":"Multi-Image Workflow","url":"/learn/multi-image-workflow/"},{"label":"Open Batch Shape Editor","url":"/editor/"}],
     title: 'How to Batch Crop Multiple Images Into Shapes & Export ZIP',
     desc: 'Mask up to 5 team headshots, Etsy product tiles, or sticker photos at once with matching borders and download one zipped bundle privately in your browser.',
@@ -333,6 +337,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: '3x4-and-passport-photo-crop-dimensions',
+    image: '/blog/passport-2x2-3x4-guidelines.webp',
     related: [{"label":"Vertical Rectangle Crop","url":"/shapes/vertical-rectangle/"},{"label":"Resize Image Tool","url":"/tools/resize/"},{"label":"Compress to 50KB Guide","url":"/blog/compress-image-to-50kb/"}],
     title: '3x4, 2x2 & Passport Photo Crop Dimensions in Pixels',
     desc: 'Convert 2x2 inch, 3x4 vertical, and 35x45 mm passport or visa photo ratios into exact 300 DPI pixels. Crop and resize IDs privately in your browser.',
@@ -440,6 +445,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'png-vs-webp-vs-svg-for-shape-cutouts',
+    image: '/blog/png-webp-jpeg-transparency.webp',
     related: [{"label":"Export & Quality Guide","url":"/learn/export-quality/"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online/"},{"label":"Compress Image Online","url":"/tools/compress/"}],
     title: 'PNG vs WebP vs SVG: Best Format for Shape-Cropped Images',
     desc: 'Compare PNG, WebP, JPEG, and SVG for transparent shape cutouts. Pick the right export format for websites, Cricut cuts, print sheets, and email.',
@@ -547,6 +553,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'make-die-cut-stickers-from-photos',
+    image: '/blog/die-cut-sticker-white-offset.webp',
     related: [{"label":"Cricut SVG Cut File Guide","url":"/tools/svg-cut-file-cricut/"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online/"},{"label":"Draw Sticker Outline","url":"/editor/#shape=blob2&mode=polygon"}],
     title: 'Make Die-Cut Sticker Graphics From Photos Free Online',
     desc: 'Turn pet portraits, logos, and artwork into kiss-cut or die-cut stickers online. Trace outlines, add white offset borders, and export 300 DPI PNG or SVG.',
@@ -656,6 +663,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'organic-blob-and-leaf-photo-frames',
+    image: '/blog/organic-blob-leaf-droplet.webp',
     related: [{"label":"Open Leaf Mask Editor","url":"/editor/#shape=leaf"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online/"},{"label":"All Shape Presets","url":"/shapes/"}],
     title: 'Organic Blob, Leaf & Droplet Photo Frames for Wellness',
     desc: 'Mask skincare, botany, and food photos into organic blobs, leaves, beans, and droplets free online. Use Complexity sliders and export transparent PNG or SVG.',
@@ -763,6 +771,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-into-pill-and-ring-frames',
+    image: '/blog/pill-capsule-vs-ring-frame.webp',
     related: [{"label":"Try Pill Shape Mask","url":"/editor/#shape=pill"},{"label":"Try Ring Frame Mask","url":"/editor/#shape=ring"},{"label":"Rounded Square Guide","url":"/shapes/rounded-square/"}],
     title: 'Pill & Ring Image Frames: Modern UI Cutouts Without CSS',
     desc: 'Create capsule pill thumbnails and circular ring photo frames online free. Export transparent PNG, WebP, or vector SVG for SaaS cards and avatars.',
@@ -863,6 +872,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-into-shield-badge-crest',
+    image: '/blog/shield-crest-badge-example.webp',
     related: [{"label":"Open Shield Mask Editor","url":"/editor/#shape=shield"},{"label":"Discord Avatar Sizes","url":"/tools/discord-avatar-size/"},{"label":"Make Logo Circle Online","url":"/tools/make-logo-circle/"}],
     title: 'Crop an Image Into a Shield or Crest Badge Online Free',
     desc: 'Create crisp shield-shaped photos, esports clan crests, sports team badges, and verification seals online free as transparent PNG or vector SVG.',
@@ -971,6 +981,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'put-photo-in-speech-bubble-or-cloud-shape',
+    image: '/blog/speech-bubble-cloud-cutout.webp',
     related: [{"label":"Try Cloud Shape Editor","url":"/editor/#shape=cloud"},{"label":"Try Speech Bubble Mask","url":"/editor/#shape=speech"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image/"}],
     title: 'Put a Photo in a Speech Bubble or Cloud Shape Online',
     desc: 'Mask photos into a speech bubble or soft cloud shape free online for comics, classroom printables, and video thumbnails as transparent PNG or SVG.',
@@ -1071,6 +1082,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'css-clip-path-vs-svg-mask-images',
+    image: '/blog/css-clip-path-vs-svg-mask-border.webp',
     related: [{"label":"Export Image as SVG Online","url":"/tools/export-image-svg-online/"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web',
     desc: 'Compare CSS clip-path, inline SVG masks, and pre-cropped transparent PNG or WebP assets for browser support, borders, drop shadows, and fast page load.',
@@ -1184,6 +1196,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-photo-into-shape-iphone-android',
+    image: '/blog/mobile-shape-editor-preview.webp',
     related: [{"label":"Heart Shape Cropper","url":"/shapes/heart/"},{"label":"All Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms/"},{"label":"Open Mobile Editor","url":"/editor/"}],
     title: 'How to Crop Photos Into Shapes on iPhone and Android',
     desc: 'Compare built-in iOS Photos and Android cropping with mobile browser shape masking. Cut transparent circles, hearts, and stars with zero app installs.',
@@ -1304,6 +1317,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-into-shape-without-photoshop',
+    image: '/blog/browser-cutout-no-photoshop.webp',
     related: [{"label":"Photoshop Circle Alternative","url":"/tools/photoshop-circle-crop/"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'How to Crop an Image Into Any Shape Without Photoshop',
     desc: 'Skip heavy desktop software and complex layer menus. Crop photos into circles, hearts, polygons, or custom SVG masks free right in your browser.',
@@ -1418,6 +1432,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-photo-into-shape-word-powerpoint-google-slides',
+    image: '/blog/transparent-cutout-in-slides.webp',
     related: [{"label":"Circle Shape Editor","url":"/shapes/circle/"},{"label":"Batch Export ZIP Guide","url":"/learn/batch-export-zip/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'Crop Photo Into a Shape in Word, PowerPoint & Google Slides',
     desc: 'Step-by-step guide to cropping photos into shapes inside Word, PowerPoint, and Google Slides—plus why pre-cut transparent PNGs prevent distortion.',
@@ -1550,6 +1565,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-in-canva-vs-online-shape-editor',
+    image: '/blog/canva-frame-vs-direct-cutout.webp',
     related: [{"label":"No-Upload Image Editor","url":"/tools/best-free-image-editor-no-upload/"},{"label":"Best Free Shape Editors","url":"/blog/free-image-shape-editor/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'Canva Frame vs Dedicated Shape Editor: Honest Comparison',
     desc: 'Compare Canva photo frames against a dedicated browser shape editor for transparent PNG cutouts, custom SVG masks, local privacy, and free batch export.',
@@ -1680,6 +1696,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-irregular-shape-online',
+    image: '/blog/irregular-freehand-polygon-cutout.webp',
     related: [{"label":"Crop Irregular Shape Tool","url":"/tools/crop-irregular-shape/"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo/"},{"label":"Geometric Shape Ideas","url":"/blog/geometric-shapes/"},{"label":"Open Shape Editor","url":"/editor/#shape=blob1&mode=polygon"}],
     title: 'Crop Irregular Shape Online — Freehand & Custom SVG',
     desc: 'Cut photos into any irregular shape in your browser. Draw freehand or polygon outlines, adjust organic blobs, or upload a custom SVG mask with zero uploads.',
@@ -1768,6 +1785,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'best-image-shape-changing-tool',
+    image: '/blog/local-browser-shape-workflow.webp',
     related: [{"label":"Getting Started Tutorial","url":"/learn/getting-started/"},{"label":"Image shape changer tools","url":"/tools/"},{"label":"Free image shape editor","url":"/editor/"}],
     title: 'Why Change Image Shape Is the Best Image Shape Changing Tool',
     desc: 'Discover why Change Image Shape stands out: 47 preset masks, freehand and SVG path tools, local Canvas and WebAssembly privacy, and watermark-free exports.',
@@ -1895,6 +1913,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'resize-image-online-free',
+    image: '/blog/resize-pixels-300dpi-chart.webp',
     related: [{"label":"Resize Image Tool","url":"/tools/resize/"},{"label":"Compress Image to 50KB","url":"/blog/compress-image-to-50kb/"},{"label":"All Image Tools","url":"/tools/"}],
     title: 'How to Resize an Image Online Free — in Pixels or KB',
     desc: 'Resize any image online free in exact pixels or for 300 DPI print sizes. Includes aspect ratio lock, quality rules, and zero uploads in your browser.',
@@ -2020,6 +2039,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'compress-image-to-50kb',
+    image: '/blog/compress-to-50kb-slider.webp',
     related: [{"label":"Compress Image Online","url":"/tools/compress/"},{"label":"Resize Image Online","url":"/blog/resize-image-online-free/"},{"label":"Export & Quality Guide","url":"/learn/export-quality/"}],
     title: 'Compress Image to 50KB Online Free — No Quality Loss',
     desc: 'Compress any JPG, PNG, or WebP under 20KB, 50KB, 100KB, or 200KB online free. Exact width and quality chart in your browser with zero server uploads.',
@@ -2139,6 +2159,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'image-shape-changer',
+    image: '/blog/multi-image-5-slot-filmstrip.webp',
     related: [{"label":"Multi-Image Workflow","url":"/learn/multi-image-workflow/"},{"label":"Batch Export ZIP Guide","url":"/learn/batch-export-zip/"},{"label":"Circle Shape Crop","url":"/shapes/circle/"}],
     title: 'Image Shape Changer — Multi-Shape Brand Kits & ZIP Export',
     desc: 'Convert photos into cohesive circles, squircles, and badges for brand kits. Queue up to 5 shapes, match borders, and batch-export as a single ZIP.',
@@ -2263,6 +2284,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-star',
+    image: '/blog/star-4-5-8-16-points.webp',
     related: [{"label":"Star Shape Editor","url":"/shapes/star/"},{"label":"Star Shape Guide","url":"/tools/crop-image-star-shape/"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes/"}],
     title: 'How to Crop an Image into a Star — Free Online Tool',
     desc: 'Crop any photo into a 4 to 16-point star or starburst online free. Export transparent PNG badges or crisp SVG files for Cricut and print with zero uploads.',
@@ -2400,6 +2422,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-triangle',
+    image: '/blog/triangle-safe-zone-framing.webp',
     related: [{"label":"Triangle Shape Editor","url":"/shapes/triangle/"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes/"},{"label":"Diamond Crop Guide","url":"/blog/crop-image-to-diamond/"}],
     title: 'How to Crop an Image into a Triangle — Free Online Tool',
     desc: 'Crop any photo into an upward, inverted, or angled triangle online free. Safe-zone composition tips, transparent PNG, and clean SVG export in browser.',
@@ -2520,6 +2543,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'crop-image-to-diamond',
+    image: '/blog/diamond-45deg-product-badge.webp',
     related: [{"label":"Diamond Shape Editor","url":"/shapes/diamond/"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes/"},{"label":"Triangle Crop Guide","url":"/blog/crop-image-to-triangle/"}],
     title: 'How to Crop an Image into a Diamond — Free Online Tool',
     desc: 'Crop any photo into a crisp diamond shape free in your browser. See 45-degree safe-zone ratios, luxury showcase tips, transparent PNG, and SVG export.',
@@ -2638,6 +2662,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'geometric-shapes',
+    image: '/blog/geometric-shapes-collage.webp',
     related: [{"label":"Mastering Shape Presets","url":"/learn/mastering-shapes/"},{"label":"All Shape Masks","url":"/shapes/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'Geometric Shape Designs — 15 Creative Image Cropping Ideas',
     desc: 'Explore geometric photo masks—pentagon, octagon, parallelogram, trapezoid, chevron, and rhombus—with design use cases and free PNG or SVG export.',
@@ -2748,6 +2773,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'free-image-shape-editor',
+    image: '/blog/editor-ui-full-overview.webp',
     related: [{"label":"No-Upload Image Editor","url":"/tools/best-free-image-editor-no-upload/"},{"label":"All Shape Tools","url":"/tools/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'Best Free Image Shape Editors — A Complete Comparison',
     desc: 'Compare top free tools for cropping photos into shapes online. See shape counts, export formats, watermark rules, and privacy side by side.',
@@ -2899,6 +2925,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'squircle-vs-rounded-square',
+    image: '/blog/squircle-vs-rounded-square-corners.webp',
     related: [{"label":"Squircle Image Cropper","url":"/shapes/squircle/"},{"label":"Rounded Square Crop","url":"/shapes/rounded-square/"},{"label":"Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms/"}],
     title: 'Squircle vs Rounded Square — Differences & When to Use',
     desc: 'Compare squircles and rounded squares for iOS icons, Android adaptive masks, and web CSS border-radius—plus free transparent PNG and SVG export.',

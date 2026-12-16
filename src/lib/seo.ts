@@ -82,6 +82,7 @@ const ORG_SCHEMA = {
     '@type': 'ContactPoint',
     url: `${BASE_URL}/contact/`,
     contactType: 'customer support',
+    email: 'support@changeimageshape.com',
   },
   sameAs: [
     'https://github.com/gobinda3113',
@@ -167,7 +168,7 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
             '@type': 'HowToStep',
             position: 2,
             name: 'Choose Your Shape',
-            text: 'Select a circle image mask, heart, star, or any of 50+ shapes. Apply filter presets and effects for a unique look.',
+            text: 'Select a circle image mask, heart, star, or any of 45+ shapes. Apply filter presets and effects for a unique look.',
           },
           {
             '@type': 'HowToStep',
@@ -185,7 +186,7 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
         '@type': 'FAQPage',
         mainEntity: [
           { '@type': 'Question', name: 'How can I turn a picture into a circle without downloading software?', acceptedAnswer: { '@type': 'Answer', text: 'Our free online tool lets you fit any photo into a circle image mask directly in your browser. Perfect for social media profile pictures, round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG.' } },
-          { '@type': 'Question', name: 'Can I cut out a shape from an image for free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut or vinyl cut files, or framing product photos for e-commerce. Choose from 50+ preset shapes.' } },
+          { '@type': 'Question', name: 'Can I cut out a shape from an image for free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut or vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.' } },
           { '@type': 'Question', name: 'What formats can I export my shape image to?', acceptedAnswer: { '@type': 'Answer', text: 'You can export your shape image as PNG (lossless with transparency), WebP (best compression), JPEG (smallest file), or SVG (vector mask). Set custom dimensions up to 4000 px.' } },
           { '@type': 'Question', name: 'Does this work on mobile?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, crop a pic in circle, and share directly. Works in Chrome, Safari, Firefox, and Edge on any screen size.' } },
           { '@type': 'Question', name: 'Is my data safe when I upload images?', acceptedAnswer: { '@type': 'Answer', text: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. No files are uploaded to any server, no copies are stored, and no third party ever sees your photos.' } },

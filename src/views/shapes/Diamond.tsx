@@ -5,8 +5,6 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const SHAPE_PATH = 'M50,5 L95,50 L50,95 L5,50 Z';
-
 const FAQS = [
   {
     "q": "What kind of photos work best with a diamond crop?",
@@ -121,10 +119,8 @@ export function DiamondShapePage({ onNavigate }: Props) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 48 }}>
-            <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
-                <path d={SHAPE_PATH} fill="white" opacity="0.9" />
-              </svg>
+            <div style={{ width: 200, height: 200, background: 'var(--color-accent)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              <img src="/diamond-small.webp" srcSet="/diamond-small.webp 300w, /diamond.webp 2048w" sizes="140px" width="140" height="140" alt="Crop image into a diamond shape - free online tool" style={{ objectFit: 'contain' }} />
             </div>
             <div>
               <a href="/editor/#shape=diamond" className="btn btn-dark btn-lg" style={{ fontSize: 16, padding: '14px 24px' }} onClick={e => nav(e, '/editor/#shape=diamond')}>

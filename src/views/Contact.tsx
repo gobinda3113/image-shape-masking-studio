@@ -74,7 +74,7 @@ export function ContactPage() {
               <span style={{ width: 40, height: 2, background: 'var(--color-accent)', borderRadius: 1, opacity: 0.4 }} />
             </div>
             <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>
-              Have a suggestion in mind? Send us a message below and we'll respond within 24–48 business hours.
+              Have a suggestion in mind? Send us a message below and we'll respond within 24–48 business hours. You can also email us at <a href="mailto:support@changeimageshape.com" style={{ color: 'var(--color-accent)', fontWeight: 500 }}>support@changeimageshape.com</a>.
             </p>
           </div>
 
@@ -137,7 +137,7 @@ export function ContactPage() {
 
               {status === 'error' && (
                 <p style={{ fontSize: 14, color: '#dc2626', margin: 0, lineHeight: 1.5, padding: '12px 16px', background: 'rgba(220, 38, 38, 0.08)', borderRadius: 10, border: '1px solid rgba(220, 38, 38, 0.15)' }}>
-                  {errorMsg || 'Something went wrong.'} Please check your details and try submitting again.
+                  {errorMsg || 'Something went wrong.'} Please check your details and try submitting again, or email <a href="mailto:support@changeimageshape.com" style={{ color: 'inherit', textDecoration: 'underline' }}>support@changeimageshape.com</a>.
                 </p>
               )}
             </div>

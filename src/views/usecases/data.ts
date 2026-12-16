@@ -242,7 +242,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
     shape: 'circle',
     bg: 'transparent',
     eyebrow: 'Shape Mask · Transparent PNG',
-    intro: 'Clip any photo or logo into 50+ precision shapes and save a crisp transparent PNG with true 32-bit alpha channels—no messy white square boxes around your cutout. Ideal for UI avatars, slide deck portraits, die-cut stickers, and layered web graphics, processed locally in your browser.',
+    intro: 'Clip any photo or logo into 45+ precision shapes and save a crisp transparent PNG with true 32-bit alpha channels—no messy white square boxes around your cutout. Ideal for UI avatars, slide deck portraits, die-cut stickers, and layered web graphics, processed locally in your browser.',
     steps: [
       'Upload your photo, headshot, or artwork (JPEG, PNG, or WebP supported).',
       'Pick any geometric mask, heart, star, squircle, blob, or upload a custom SVG path.',
@@ -656,7 +656,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
     intro: 'Most free image editors upload your photos to their servers — your privacy is at risk. Change Image Shape is a free image editor no upload — every pixel stays in your browser. Crop photos into shapes, compress file sizes, resize dimensions, and export — all without a single upload.',
     steps: [
       'Open the editor — no registration, no email, no upload required.',
-      'Select a shape from the gallery (circle, heart, star, hexagon, and 50+ more).',
+      'Select a shape from the gallery (circle, heart, star, hexagon, and 45+ more).',
       'Adjust scale, rotation, position, brightness, contrast, and saturation in real time.',
       'Export as PNG, WebP, JPEG, or SVG — all processed locally in your browser.',
     ],
@@ -795,7 +795,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
     intro: 'SVG masking lets you clip any photo into a custom shape using SVG clip paths. Our editor does this instantly — upload, choose a shape, and get an SVG masked image ready for web, design, or print.',
     steps: [
       'Upload your photo — portraits, landscapes, and graphics all work.',
-      'Pick a mask shape from 50+ presets: circle, heart, star, hexagon, and more.',
+      'Pick a mask shape from 45+ presets: circle, heart, star, hexagon, and more.',
       'Position and scale your image within the mask area.',
       'Export as SVG — the mask is preserved as a vector clip path.',
     ],
@@ -940,7 +940,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
     intro: 'Cut out a shape from any image — circle, heart, star, hexagon, or custom SVG path. This online shape cutout tool lets you cut pictures into shapes with a transparent background, ready for stickers, designs, and overlays.',
     steps: [
       'Upload your image — portrait, landscape, or graphic.',
-      'Choose a cutout shape from 50+ presets in the shape gallery.',
+      'Choose a cutout shape from 45+ presets in the shape gallery.',
       'Position and scale the image inside the cutout shape.',
       'Set Background to Transparent for a clean shape cutout.',
       'Export as PNG for transparent cutouts or SVG for vector clip paths.',
@@ -957,7 +957,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
     faq: [
       { q: 'How do I cut out a shape from an image?', a: 'Upload your image, select any shape from the shape gallery (circle, heart, star, hexagon, and more), position your subject, and export as PNG with a transparent background.' },
       { q: 'Can I cut a picture into a heart shape?', a: 'Yes — use the Heart shape from the gallery. The editor cuts your photo into a perfect heart shape with transparent background.' },
-      { q: 'What shapes can I cut out?', a: '50+ shapes across 6 categories: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, and organic blobs.' },
+      { q: 'What shapes can I cut out?', a: '45+ shapes across 6 categories: circle, heart, star, hexagon, triangle, diamond, square, rounded square, squircle, and organic blobs.' },
       { q: 'Is this shape cutout tool free?', a: 'Yes, completely free with no watermarks, no signup, and 100% browser-based. Nothing is uploaded to any server.' },
     ],
     cta: 'Cut Out Shape from Image',

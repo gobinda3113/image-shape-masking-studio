@@ -45,7 +45,7 @@
 - [Export Image as SVG Online](https://changeimageshape.com/tools/export-image-svg-online): Export images and shapes to SVG format
 - [SVG Mask Photo Online](https://changeimageshape.com/tools/svg-mask-photo): Apply SVG masks to photos with custom shapes
 - [Crop Irregular Shape Online](https://changeimageshape.com/tools/crop-irregular-shape): Crop photos into custom irregular shapes using SVG masks
-- [Crop Photo into Circle](https://changeimageshape.com/tools/crop-photo-into-circle): Circle crop any photo for avatars and social media profiles
+- [Crop Photo into Circle](https://changeimageshape.com/shapes/circle): Circle crop any photo for avatars and social media profiles
 - [Crop into Square](https://changeimageshape.com/tools/crop-into-square): Crop any image into a perfect square for platforms like Instagram and Etsy
 - [Cut Out Shape from Image](https://changeimageshape.com/tools/cut-out-shape-from-image): Cut pictures into any shape with transparent background export
 

@@ -111,6 +111,7 @@ export function BlogIndex() {
           <div className="tutorial-grid">
             {POSTS.map(p => (
               <a key={p.slug} href={`/blog/${p.slug}/`} className="tutorial-card">
+                <img className="tutorial-card-thumb" src={p.image} alt="" width="960" height="540" loading="lazy" decoding="async" />
                 <div className="tutorial-card-top">
                   <span className="tutorial-card-pill">{getBlogBadge(p.slug)}</span>
                   <span className="tutorial-card-icon">{renderCardIcon(p)}</span>

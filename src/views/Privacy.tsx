@@ -33,7 +33,7 @@ export function PrivacyPage() {
           <div className="blog-content">
             <h2>Who we are</h2>
             <p>
-              Change Image Shape is operated by Gobinda Adhikari. If you have any questions about this policy, please reach out through our <a href="/contact/">contact form</a>.
+              Change Image Shape is operated by Gobinda Adhikari. If you have any questions about this policy, please reach out through our <a href="/contact/">contact form</a> or email us at <a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a>.
             </p>
 
             <h2>Chrome extension</h2>
@@ -123,14 +123,14 @@ export function PrivacyPage() {
               <li><strong>Right to withdraw consent</strong> — withdraw consent at any time without affecting the lawfulness of prior processing</li>
               <li><strong>Right to opt out of sale/sharing (CCPA)</strong> — California residents may opt out of the sharing of personal information for cross-context behavioral advertising</li>
             </ul>
-            <p>To exercise any of these rights, contact us through our <a href="/contact/">contact form</a>. We will respond within 30 days (GDPR) or 45 days (CCPA). You also have the right to lodge a complaint with your local data protection authority.</p>
+            <p>To exercise any of these rights, contact us through our <a href="/contact/">contact form</a> or email <a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a>. We will respond within 30 days (GDPR) or 45 days (CCPA). You also have the right to lodge a complaint with your local data protection authority.</p>
 
             <h2>Do Not Sell or Share My Personal Information (CCPA)</h2>
             <p>California residents: We do not sell your personal information in exchange for money. However, we may share your data with advertising partners (Google AdSense) for cross-context behavioral advertising. To opt out, you can:</p>
             <ul>
               <li>Enable the Global Privacy Control (GPC) signal in your browser</li>
               <li>Adjust your ad personalization settings at <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google Ad Settings (My Ad Center)</a></li>
-              <li>Contact us through our <a href="/contact/">contact form</a> with the subject "CCPA Opt-Out"</li>
+              <li>Contact us through our <a href="/contact/">contact form</a> or email <a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a> with the subject "CCPA Opt-Out"</li>
             </ul>
 
             <h2>Security measures</h2>
@@ -143,7 +143,7 @@ export function PrivacyPage() {
             <p>This policy may be updated occasionally. The "Last updated" date at the top reflects the most recent revision. Continued use after changes constitutes acceptance of the updated policy.</p>
 
             <h2>Contact</h2>
-            <p>If you have questions about this policy, wish to exercise your rights, or have a privacy concern, please reach out through our <a href="/contact/">contact form</a>.</p>
+            <p>If you have questions about this policy, wish to exercise your rights, or have a privacy concern, please reach out through our <a href="/contact/">contact form</a> or email <a href="mailto:support@changeimageshape.com">support@changeimageshape.com</a>.</p>
           </div>
         </div>
       </section>

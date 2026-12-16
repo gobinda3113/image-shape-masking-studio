@@ -1339,6 +1339,17 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
 }
+.tutorial-card-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  margin-bottom: 16px;
+  background: var(--color-bg-muted);
+}
 .tutorial-card-top {
   display: flex;
   align-items: center;
@@ -2019,8 +2030,8 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
    MOBILE RESPONSIVENESS ENHANCEMENTS
 ============================================ */
 
-/* Prevent horizontal scroll globally */
-html, body { overflow-x: hidden; }
+/* Prevent horizontal scroll globally (clip, not hidden, so position: sticky keeps working) */
+html, body { overflow-x: clip; }
 img, svg, video, canvas, audio, iframe, embed, object { max-width: 100%; height: auto; }
 
 /* Word breaking for long content */

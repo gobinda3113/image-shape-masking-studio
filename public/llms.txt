@@ -52,7 +52,7 @@
 - [Export Image as SVG](https://changeimageshape.com/tools/export-image-svg-online): Export images to SVG format online
 - [SVG Mask Photo](https://changeimageshape.com/tools/svg-mask-photo): Apply SVG masks to photos online
 - [Crop Irregular Shape](https://changeimageshape.com/tools/crop-irregular-shape): Crop photos into custom irregular shapes with SVG masks
-- [Crop Photo into Circle](https://changeimageshape.com/tools/crop-photo-into-circle): Circle crop any photo for avatars and social media
+- [Crop Photo into Circle](https://changeimageshape.com/shapes/circle): Circle crop any photo for avatars and social media
 - [Crop into Square](https://changeimageshape.com/tools/crop-into-square): Crop any image into a perfect square
 - [Cut Out Shape from Image](https://changeimageshape.com/tools/cut-out-shape-from-image): Cut pictures into shapes with transparent backgrounds
 
