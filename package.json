@@ -9,7 +9,7 @@
     "build": "node scripts/build-meta.mjs && node scripts/generate-sitemap.mjs && astro build && node scripts/validate-prerender.mjs",
     "typecheck": "astro check && tsc --noEmit",
     "preview": "astro preview",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name change-image-shape"
+    "deploy": "npm run build && npx wrangler deploy --config workers/contact/wrangler.jsonc && npx wrangler pages deploy dist --project-name change-image-shape"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

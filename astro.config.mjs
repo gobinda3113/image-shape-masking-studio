@@ -13,7 +13,6 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
-    envPrefix: ['PUBLIC_', 'VITE_'],
     optimizeDeps: {
       exclude: ['@jsquash/jpeg', '@jsquash/webp'],
     },

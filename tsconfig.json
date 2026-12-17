@@ -10,6 +10,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs"],
+  "include": [".astro/types.d.ts", "src/**/*", "workers/**/*", "astro.config.mjs"],
   "exclude": ["dist", "node_modules"]
 }

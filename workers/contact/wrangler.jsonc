@@ -1,0 +1,19 @@
+{
+  "name": "change-image-shape-contact",
+  "main": "index.ts",
+  "compatibility_date": "2026-06-08",
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "gobinda3113@gmail.com",
+      "allowed_sender_addresses": ["support@changeimageshape.com"],
+      "remote": true
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "changeimageshape.com/api/contact",
+      "zone_name": "changeimageshape.com"
+    }
+  ]
+}

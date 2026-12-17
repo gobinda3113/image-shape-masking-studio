@@ -100,7 +100,7 @@ export function PrivacyPage() {
             <p><strong>Google Fonts</strong> — Font files are loaded from Google's servers. Your browser may connect to fonts.googleapis.com and fonts.gstatic.com to fetch font files. Google's privacy policy applies to those requests.</p>
             <p><strong>Google Analytics</strong> — We use Google Analytics (GA4) to understand aggregate usage patterns such as page views and session counts. This data is anonymized. You can opt out using the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
             <p><strong>Google AdSense</strong> — Serves contextual and personalized ads. See the AdSense section above for details.</p>
-            <p><strong>Web3Forms</strong> — Used exclusively when you submit the <a href="/contact/">contact form</a> to deliver your inquiry.</p>
+            <p><strong>Cloudflare Email Service</strong> — Used exclusively when you submit the <a href="/contact/">contact form</a> to deliver your inquiry.</p>
             <p><strong>Cloudflare Pages &amp; Analytics</strong> — Serves the static site and may record anonymized edge delivery and performance metrics.</p>
 
             <h2>International data transfers</h2>

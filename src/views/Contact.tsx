@@ -36,20 +36,24 @@ export function ContactPage() {
     setStatus('sending');
     setErrorMsg('');
 
-    const key = import.meta.env.VITE_WEB3FORMS_KEY;
-    if (!key) {
-      setStatus('error');
-      setErrorMsg('Contact form is currently unavailable. Please try again later.');
-      return;
-    }
     const form = e.currentTarget;
     const formData = new FormData(form);
-    formData.append('access_key', key);
+    const payload = {
+      name: String(formData.get('name') || ''),
+      email: String(formData.get('email') || ''),
+      subject: String(formData.get('subject') || ''),
+      message: String(formData.get('message') || ''),
+      website: String(formData.get('website') || ''),
+    };
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
-      const data = await res.json();
-      if (data.success) {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
         setStatus('success');
         form.reset();
       } else {
@@ -80,6 +84,7 @@ export function ContactPage() {
 
           <form onSubmit={handleSubmit} style={{ maxWidth: 600, margin: '0 auto' }}>
             <div className="contact-form-card">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
                 <div style={{ flex: '1 1 200px', minWidth: 0 }}>
                   <label htmlFor="contact-name" style={{ display: 'block', fontSize: 14, fontWeight: 500, marginBottom: 6, color: 'var(--color-text)' }}>Your Name <span style={{ color: 'var(--color-accent)' }}>*</span></label>
