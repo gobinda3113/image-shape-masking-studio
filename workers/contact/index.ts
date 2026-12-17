@@ -13,10 +13,8 @@ interface Env {
   EMAIL: EmailBinding;
 }
 
-// shortcut: goes to the verified inbox that support@changeimageshape.com forwards to,
-// because the Workers Free plan rejects support@ itself as a recipient; switch to
-// support@ after verifying it as a Cloudflare destination address.
-const RECIPIENT = 'gobinda3113@gmail.com';
+// support@ is a verified Cloudflare destination; Email Routing forwards it to the owner's inbox.
+const RECIPIENT = 'support@changeimageshape.com';
 const SENDER = 'support@changeimageshape.com';
 const ALLOWED_ORIGINS = new Set(['https://changeimageshape.com', 'https://www.changeimageshape.com']);
 const MAX_BODY_BYTES = 10_000;

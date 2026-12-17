@@ -5,7 +5,7 @@
   "send_email": [
     {
       "name": "EMAIL",
-      "destination_address": "gobinda3113@gmail.com",
+      "destination_address": "support@changeimageshape.com",
       "allowed_sender_addresses": ["support@changeimageshape.com"],
       "remote": true
     }
