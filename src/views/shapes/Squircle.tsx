@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What's the difference between a squircle and a rounded square?",
     "a": "A rounded square has straight edges with quarter-circle corners — you can see where the straight section ends. A squircle uses continuous curvature across the entire perimeter. The squircle looks softer and more organic, while a rounded square keeps more of the square's original structure."

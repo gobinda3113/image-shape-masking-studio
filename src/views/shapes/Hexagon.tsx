@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What makes hexagon crops different from circle crops?",
     "a": "Hexagons have six distinct edges that create a structured, geometric look compared to the smooth curve of a circle. They tile together in honeycomb patterns without gaps, making them ideal for team grids and badge collections."
@@ -171,9 +171,9 @@ export function HexagonShapePage({ onNavigate }: Props) {
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            For a dedicated step-by-step workflow, see the{' '}
-            <a href="/tools/crop-image-hexagon/">hexagon crop guide</a>. Also check out our{' '}
-            <a href="/blog/geometric-shapes/">Geometric Shape Designs</a> guide.
+            Also check out our{' '}
+            <a href="/blog/geometric-shapes/">Geometric Shape Designs</a> guide or{' '}
+            <a href="/blog/image-shape-changer/">multi-shape batch ZIP export guide</a>.
           </p>
 
           <h2>Key Hexagon Tool Features</h2>

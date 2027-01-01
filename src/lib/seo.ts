@@ -5,6 +5,35 @@ import { POSTS } from '../views/blog/data';
 import { USE_CASE_PAGES } from '../views/usecases/data';
 import { TUTORIALS, TUTORIAL_SLUGS } from '../views/Learn';
 import { FAQS } from '../views/Faq';
+import { FAQS as CIRCLE_FAQS } from '../views/shapes/Circle';
+import { FAQS as DIAMOND_FAQS } from '../views/shapes/Diamond';
+import { FAQS as ELLIPSE_FAQS } from '../views/shapes/Ellipse';
+import { FAQS as HEART_FAQS } from '../views/shapes/Heart';
+import { FAQS as HEXAGON_FAQS } from '../views/shapes/Hexagon';
+import { FAQS as RECTANGLE_FAQS } from '../views/shapes/Rectangle';
+import { FAQS as ROUNDED_SQUARE_FAQS } from '../views/shapes/RoundedSquare';
+import { FAQS as SQUARE_FAQS } from '../views/shapes/Square';
+import { FAQS as SQUIRCLE_FAQS } from '../views/shapes/Squircle';
+import { FAQS as STAR_FAQS } from '../views/shapes/Star';
+import { FAQS as TRIANGLE_FAQS } from '../views/shapes/Triangle';
+import { FAQS as VERTICAL_ELLIPSE_FAQS } from '../views/shapes/VerticalEllipse';
+import { FAQS as VERTICAL_RECTANGLE_FAQS } from '../views/shapes/VerticalRectangle';
+
+const SHAPE_FAQS: Record<string, Array<{ q: string; a: string }>> = {
+  circle: CIRCLE_FAQS,
+  diamond: DIAMOND_FAQS,
+  ellipse: ELLIPSE_FAQS,
+  heart: HEART_FAQS,
+  hexagon: HEXAGON_FAQS,
+  rectangle: RECTANGLE_FAQS,
+  'rounded-square': ROUNDED_SQUARE_FAQS,
+  square: SQUARE_FAQS,
+  squircle: SQUIRCLE_FAQS,
+  star: STAR_FAQS,
+  triangle: TRIANGLE_FAQS,
+  'vertical-ellipse': VERTICAL_ELLIPSE_FAQS,
+  'vertical-rectangle': VERTICAL_RECTANGLE_FAQS,
+};
 
 export const BASE_URL = 'https://changeimageshape.com';
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -33,11 +62,7 @@ export function getRouteMeta(route: string): { title: string; desc: string } {
 const TOOL_OG_MAP: Record<string, string> = {
   'make-logo-circle': 'circle.webp',
   'crop-image-heart-shape': 'heart.webp',
-  'crop-image-hexagon': 'hexagon.webp',
-  'crop-image-star-shape': 'star.webp',
   'crop-image-square-instagram': 'square.webp',
-  'crop-photo-into-circle': 'circle.webp',
-  'crop-into-square': 'square.webp',
 };
 
 export function getOgImage(route: string): string {
@@ -53,6 +78,17 @@ export function getOgImage(route: string): string {
     if (mapped && fs.existsSync(path.join(PUBLIC_DIR, mapped))) {
       return `${BASE_URL}/${mapped}`;
     }
+    const uc = USE_CASE_PAGES.find((p) => p.slug === slug);
+    if (uc) {
+      if (uc.shape === 'blob1') return `${BASE_URL}/blog/irregular-freehand-polygon-cutout.webp`;
+      if (fs.existsSync(path.join(PUBLIC_DIR, `${uc.shape}.webp`))) {
+        return `${BASE_URL}/${uc.shape}.webp`;
+      }
+    }
+  } else if (norm.startsWith('/blog/') && norm.length > 6) {
+    const slug = norm.slice('/blog/'.length);
+    const post = POSTS.find((p) => p.slug === slug);
+    if (post?.image) return `${BASE_URL}${post.image}`;
   }
   return `${BASE_URL}/og-image.png?v=3`;
 }
@@ -140,17 +176,6 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
     });
     entries.push({ data: SPEAKABLE_SCHEMA });
     entries.push({
-      id: 'home-breadcrumb-schema',
-      data: {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Editor', item: `${BASE_URL}/editor/` },
-        ],
-      },
-    });
-    entries.push({
       id: 'home-howto-schema',
       data: {
         '@context': 'https://schema.org',
@@ -227,7 +252,7 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
           logo: { '@type': 'ImageObject', url: `${BASE_URL}/favicon-192x192.png` },
         },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: `${BASE_URL}/og-image.webp`,
+        image: ogImg,
         inLanguage: 'en-US',
       },
     });
@@ -356,7 +381,7 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
         '@type': 'CollectionPage',
         name: 'Image Shape Select — Browse All Shape Masks',
         description: meta.desc,
-        image: `${BASE_URL}/og-image.webp?v=3`,
+        image: ogImg,
         url,
         breadcrumb: {
           '@type': 'BreadcrumbList',
@@ -400,6 +425,21 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
         },
       },
     });
+    const shapeFaqs = SHAPE_FAQS[slug] || [];
+    if (shapeFaqs.length > 0) {
+      entries.push({
+        id: `${slug}-faq-schema`,
+        data: {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: shapeFaqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      });
+    }
     return entries;
   }
 
@@ -437,7 +477,7 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
         '@type': 'TechArticle',
         headline: articleTitle,
         description: tutorial?.desc || meta.desc,
-        image: `${BASE_URL}/og-image.webp?v=3`,
+        image: ogImg,
         proficiencyLevel: tutorial?.level,
         timeRequired: tutorial?.time,
         author: {
@@ -501,7 +541,7 @@ export function getSchemasForRoute(route: string): SchemaEntry[] {
             '@type': 'AboutPage',
             name: 'About — Change Image Shape',
             description: 'Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy. Built by Gobinda Adhikari.',
-            image: `${BASE_URL}/og-image.webp?v=3`,
+            image: ogImg,
             mainEntity: {
               '@type': 'SoftwareApplication',
               name: 'Change Image Shape',

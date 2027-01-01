@@ -58,8 +58,13 @@ export function TemplatesPage({ onNavigate }: Props) {
     });
   }, [search, cat]);
 
-  const useTemplate = (t: Template) => {
-    go(`/editor/#template=${t.id}&shape=${t.shape}&bg=${t.bgType}&color=${encodeURIComponent(t.bgColor)}${t.bgColor2 ? `&color2=${encodeURIComponent(t.bgColor2)}` : ''}`);
+  const templateHref = (t: Template) =>
+    `/editor/#template=${t.id}&shape=${t.shape}&bg=${t.bgType}&color=${encodeURIComponent(t.bgColor)}${t.bgColor2 ? `&color2=${encodeURIComponent(t.bgColor2)}` : ''}`;
+
+  const useTemplate = (e: React.MouseEvent, t: Template) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    go(templateHref(t));
   };
 
   return (
@@ -131,7 +136,13 @@ export function TemplatesPage({ onNavigate }: Props) {
                   ? `linear-gradient(135deg, ${t.bgColor}, ${t.bgColor2 || t.bgColor})`
                   : t.bgType === 'transparent' ? 'transparent' : t.bgColor;
                 return (
-                  <div key={t.id} className="template-card" onClick={() => useTemplate(t)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && useTemplate(t)}>
+                  <a
+                    key={t.id}
+                    href={templateHref(t)}
+                    className="template-card"
+                    style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}
+                    onClick={(e) => useTemplate(e, t)}
+                  >
                     <div className="template-thumb" style={{ background: bg }}>
                       {shape && (
                         <>
@@ -149,7 +160,7 @@ export function TemplatesPage({ onNavigate }: Props) {
                         <span style={{ textTransform: 'capitalize' }}>{t.bgType}</span>
                       </div>
                     </div>
-                  </div>
+                  </a>
                 );
               })}
             </div>

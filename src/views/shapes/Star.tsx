@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "Can I choose how many points the star has?",
     "a": "Yes. The editor includes 8 star variations: 4, 5, 6, 7, 8, 10, 12, and 16 points. The 5-point star is the default. More points create a more detailed silhouette — 4-point stars look like diamonds while 16-point stars resemble starbursts."
@@ -152,26 +152,76 @@ export function StarShapePage({ onNavigate }: Props) {
             <li><strong>Holiday &amp; Festival Digital Collages</strong> — Christmas tree photo ornaments, New Year celebration cards, and July 4th patriotic graphics</li>
           </ul>
 
-          <h2>Composition Tactics for Multi-Point Star Masks</h2>
+          <h2>Choosing the Right Star Point Count (4 to 16 Points)</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            The deep inward valleys (clefts) between star points discard over 60% of the peripheral canvas area.
-            When framing portraits or logos, maintain the primary subject strictly within the inscribed central 40%
-            circle. If facial features or typography cross into the radiating point corridors, they will be severed by
-            the acute inward angles. Use the scale slider to pull the subject inward until eyes and text fit comfortably.
+            Higher point counts open up the center safe area, preserving twice as much room for faces and portraits
+            compared to a narrow 4- or 5-point core (an 8-point star or 16-point starburst acts almost like a serrated
+            circle):
           </p>
+          <div className="table-wrap">
+            <table className="spec-table">
+              <thead>
+                <tr>
+                  <th>Star Mask</th>
+                  <th>Center Safe Area</th>
+                  <th>Best Use Case</th>
+                  <th>Recommended Border</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>4-Point Star</strong></td>
+                  <td>Narrow diamond core</td>
+                  <td>Minimalist icons, dark-mode sparkles, tech highlights</td>
+                  <td>2–3 px crisp white or cyan</td>
+                </tr>
+                <tr>
+                  <td><strong>5-Point Star</strong></td>
+                  <td>Balanced pentagon core</td>
+                  <td>Classic certificates, student prizes, holiday ornaments</td>
+                  <td>3–4 px gold (<code>#d97706</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>6-Point Star</strong></td>
+                  <td>Wide symmetrical center</td>
+                  <td>Bakery labels, handmade tags, decorative portraits</td>
+                  <td>2–4 px warm cream</td>
+                </tr>
+                <tr>
+                  <td><strong>7 &amp; 8-Point Stars</strong></td>
+                  <td>Broad medallion core</td>
+                  <td>Course badges, podcast crests, civic seals</td>
+                  <td>3 px metallic border + outer glow</td>
+                </tr>
+                <tr>
+                  <td><strong>10 &amp; 12-Point Stars</strong></td>
+                  <td>High circular retention</td>
+                  <td>Compass roses, product guarantee stamps, decals</td>
+                  <td>4 px dark stroke</td>
+                </tr>
+                <tr>
+                  <td><strong>16-Point Starburst</strong></td>
+                  <td>Widest usable frame</td>
+                  <td>Sale callouts, limited-drop thumbnails, employee awards</td>
+                  <td>5–8 px contrasting sticker halo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-          <h2>Export Formats for Physical Crafting &amp; Web Stickers</h2>
+          <h2>Export Formats for Cricut Cutters &amp; Web Stickers</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            For web stickers and e-commerce badges, export in <strong>PNG</strong> format with 32-bit alpha transparency.
-            This guarantees that the spaces between the sharp star vertices remain completely transparent, preventing ugly
-            white bounding rectangles. For vinyl crafters using Cricut Design Space or Silhouette Studio, export as
-            <strong>SVG</strong> to preserve mathematical cut paths for decal cutting and heat-transfer vinyl.
+            For web stickers and e-commerce badges, export in <strong>PNG</strong> or <strong>WebP</strong> with 32-bit
+            alpha transparency so the space between points remains completely invisible. For Cricut Design Space and
+            Silhouette Studio vinyl plotters, export directly as <strong>SVG</strong> for razor-sharp cut paths, or set
+            Export Width to <strong>3000 px transparent PNG</strong> with a 6–8 px solid white offset border for Print
+            Then Cut sticker sheets.
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            For a dedicated step-by-step workflow, see the{' '}
-            <a href="/tools/crop-image-star-shape/">star shape crop guide</a>. Also check out our{' '}
-            <a href="/blog/crop-image-to-star/">How to Crop an Image into a Star</a> tutorial.
+            Create{' '}
+            <a href="/tools/svg-cut-file-cricut/">Cricut SVG cut files</a> from any star cutout, or explore our{' '}
+            <a href="/blog/geometric-shapes/">Geometric Shape Designs</a> guide.
           </p>
 
           <h2>Key Star Masking Features</h2>

@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 const CWS_URL = 'https://chromewebstore.google.com/detail/change-image-shape/llmajejimookdejehnebefpgpfjbckmp';
 
 function ChromeIcon() {
@@ -11,42 +9,6 @@ function ChromeIcon() {
 }
 
 export function ExtensionPage() {
-  useEffect(() => {
-    const existing = document.getElementById('extension-schema');
-    if (!existing) {
-      const script = document.createElement('script');
-      script.id = 'extension-schema';
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebPage",
-            "name": "Chrome Extension — Change Image Shape",
-            "description": "Crop images on any webpage into circles, hearts, stars, and 45+ shapes with our free Chrome extension. 100% browser-private with zero uploads.",
-            "url": "https://changeimageshape.com/extension",
-            "mainEntity": {
-              "@type": "SoftwareApplication",
-              "name": "Image Shape Editor Chrome Extension",
-              "operatingSystem": "Chrome",
-              "applicationCategory": "MultimediaApplication",
-              "browserRequirements": "Requires Chrome 88 or later",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-              { "@type": "ListItem", "position": 2, "name": "Chrome Extension", "item": "https://changeimageshape.com/extension" }
-            ]
-          }
-        ]
-      });
-      document.head.appendChild(script);
-    }
-  }, []);
-
   return (
     <main>
       <section className="page-section">
@@ -73,8 +35,8 @@ export function ExtensionPage() {
             </a>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 48 }}>
-              <span style={{ padding: '6px 16px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 24, fontSize: 14, color: 'var(--color-text-muted)' }}>Free</span>
-              <span style={{ padding: '6px 16px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 24, fontSize: 14, color: 'var(--color-text-muted)' }}>No tracking</span>
+              <span style={{ padding: '6px 16px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 24, fontSize: 14, color: 'var(--color-text-muted)' }}>Free daily tier</span>
+              <span style={{ padding: '6px 16px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 24, fontSize: 14, color: 'var(--color-text-muted)' }}>No extension tracking</span>
               <span style={{ padding: '6px 16px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 24, fontSize: 14, color: 'var(--color-text-muted)' }}>Right-click to use</span>
               <span style={{ padding: '6px 16px', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 24, fontSize: 14, color: 'var(--color-text-muted)' }}>Client-side only</span>
             </div>

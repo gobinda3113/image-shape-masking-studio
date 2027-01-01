@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What's the difference between a vertical ellipse and a regular ellipse?",
     "a": "A vertical ellipse is taller than it is wide (portrait orientation), while a regular ellipse is wider than it is tall (landscape). Use vertical ellipse for portrait photos, profile badges, and full-body shots. Use horizontal ellipse for landscape photos, banners, and wide group shots."

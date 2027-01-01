@@ -155,12 +155,20 @@ function getCustomImage(path) {
     const slug = path.replace('/tools/', '').replace(/\/$/, '');
     const toolMap = {
       'make-logo-circle': 'circle.webp',
+      'remove-background-shape-mask': 'circle.webp',
+      'discord-avatar-size': 'circle.webp',
+      'linkedin-profile-picture-size': 'circle.webp',
+      'instagram-profile-picture-size': 'circle.webp',
+      'etsy-shop-icon-size': 'circle.webp',
+      'best-free-image-editor-no-upload': 'circle.webp',
+      'avatar-dimensions-all-platforms': 'circle.webp',
+      'svg-mask-photo': 'circle.webp',
+      'cut-out-shape-from-image': 'circle.webp',
       'crop-image-heart-shape': 'heart.webp',
-      'crop-image-hexagon': 'hexagon.webp',
-      'crop-image-star-shape': 'star.webp',
       'crop-image-square-instagram': 'square.webp',
-      'crop-photo-into-circle': 'circle.webp',
-      'crop-into-square': 'square.webp'
+      'etsy-listing-image-size': 'square.webp',
+      'svg-cut-file-cricut': 'square.webp',
+      'crop-irregular-shape': 'blog/irregular-freehand-polygon-cutout.webp',
     };
     if (toolMap[slug] && fs.existsSync(join(PUBLIC, toolMap[slug]))) {
       customImage = `${BASE}/${toolMap[slug]}`;

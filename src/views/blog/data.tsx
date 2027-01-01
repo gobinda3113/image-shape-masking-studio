@@ -3,6 +3,8 @@ import { ArrowRightIcon } from '../../Icons';
 export interface BlogPost {
   slug: string;
   image: string;
+  imageAlt?: string;
+  imageCaption?: string;
   title: string;
   desc: string;
   date: string;
@@ -16,7 +18,9 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'square-image-cropper-without-cutting-edges',
     image: '/blog/tight-square-vs-padded-fit.webp',
-    related: [{"label":"Square Image Cropper","url":"/shapes/square/"},{"label":"Crop Into Square Tool","url":"/tools/crop-into-square/"},{"label":"Instagram Square Crop","url":"/tools/crop-image-square-instagram/"}],
+    imageAlt: 'Comparison of tight 1:1 edge-clipped square crop versus uncropped square fit with soft padding',
+    imageCaption: 'Tight 1:1 crop fills every corner, while uncropped square fit keeps the full frame inside soft background padding.',
+    related: [{"label":"Square Image Cropper","url":"/shapes/square/"},{"label":"Etsy Listing Image Size","url":"/tools/etsy-listing-image-size/"},{"label":"Instagram Square Crop","url":"/tools/crop-image-square-instagram/"}],
     title: 'Square Image Cropper: Tight 1:1 Crop vs Uncropped Square Fit',
     desc: 'Compare tight 1:1 cropping with padded square framing for Instagram, Amazon, and Etsy. Keep full photos uncropped with crisp borders in your browser.',
     date: 'December 1, 2026',
@@ -32,17 +36,6 @@ export const POSTS: BlogPost[] = [
           <a href="/shapes/square/">Square Image Cropper</a>, switching between both takes one drag on the Scale slider.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/tight-square-vs-padded-fit.webp"
-            alt="Comparison of tight 1:1 edge-clipped square crop versus uncropped square fit with soft padding"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Tight 1:1 crop fills every corner, while uncropped square fit keeps the full frame inside soft background padding.</figcaption>
-        </figure>
 
         <h2>1:1 Square Dimensions &amp; Framing Guide</h2>
         <div className="table-wrap">
@@ -121,7 +114,9 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'circle-logo-maker-from-photo-or-square-badge',
     image: '/blog/circle-logo-70pct-safe-zone.webp',
-    related: [{"label":"Make Logo Circle Tool","url":"/tools/make-logo-circle/"},{"label":"Circle Shape Cropper","url":"/shapes/circle/"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online/"}],
+    imageAlt: 'Comparison showing edges clipped at 100 percent scale versus keeping the subject safely inside the circle at 70 percent scale',
+    imageCaption: 'Scaling down to ~70% inside a circular border ring prevents platform avatars from slicing off corners.',
+    related: [{"label":"Make Logo Circle Tool","url":"/tools/make-logo-circle/"},{"label":"Circle Shape Cropper","url":"/shapes/circle/"},{"label":"SVG Mask & Export Tool","url":"/tools/svg-mask-photo/"}],
     title: 'Circle Logo Maker: Turn a Square Mark or Photo Into a Badge',
     desc: 'Turn any photo, monogram, or square logo into a clean circle badge free. Keep corner text unclipped with safe zoom padding and export PNG or SVG.',
     date: 'November 30, 2026',
@@ -138,17 +133,6 @@ export const POSTS: BlogPost[] = [
           browser.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/circle-logo-70pct-safe-zone.webp"
-            alt="Comparison showing edges clipped at 100 percent scale versus keeping the subject safely inside the circle at 70 percent scale"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Scaling down to ~70% inside a circular border ring prevents platform avatars from slicing off corners.</figcaption>
-        </figure>
 
         <h2>Round Logo Sizes &amp; Corner Safe-Zone Chart</h2>
         <div className="table-wrap">
@@ -228,117 +212,11 @@ export const POSTS: BlogPost[] = [
     ),
   },
   {
-    slug: 'batch-crop-multiple-images-into-shapes',
-    image: '/blog/batch-crop-multiple-images-shapes-zip.webp',
-    related: [{"label":"Batch Export ZIP Tutorial","url":"/learn/batch-export-zip/"},{"label":"Multi-Image Workflow","url":"/learn/multi-image-workflow/"},{"label":"Open Batch Shape Editor","url":"/editor/"}],
-    title: 'How to Batch Crop Multiple Images Into Shapes & Export ZIP',
-    desc: 'Mask up to 5 team headshots, Etsy product tiles, or sticker photos at once with matching borders and download one zipped bundle privately in your browser.',
-    date: 'November 29, 2026',
-    readTime: '5 min read',
-    shapeId: 'hexagon',
-    content: (
-      <>
-        <p>
-          Formatting a five-person leadership row, a four-item Etsy charm pack, or a trio of client testimonial badges
-          one download at a time eats up design hours fast—especially when zoom levels drift slightly between exports.
-          Inside the <a href="/editor/">Change Image Shape workspace</a>, you can queue up to five photos inside one
-          filmstrip, keep identical borders and export resolution across all slots, and pack every cutout into a single
-          ZIP download generated straight in browser memory.
-        </p>
-
-        <figure className="blog-figure">
-          <img
-            src="/blog/batch-crop-multiple-images-shapes-zip.webp"
-            alt="Three-step batch workflow loading five photos onto one strip and exporting all masked files in a single ZIP"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Queue up to 5 images, apply consistent masks and borders, and export all transparent files in one ZIP.</figcaption>
-        </figure>
-
-        <h2>Batch Masking Workflow Comparison</h2>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Project Batch</th>
-                <th>Recommended Mask</th>
-                <th>Consistent Setting</th>
-                <th>ZIP Output Choice</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Team Page Avatars (5 bios)</strong></td>
-                <td>Circle or Squircle</td>
-                <td>2 px light slate border + centered eyes</td>
-                <td>800&times;800 px transparent PNG or WebP</td>
-              </tr>
-              <tr>
-                <td><strong>Etsy Craft / Magnet Set</strong></td>
-                <td>Hexagon, Heart, or Diamond</td>
-                <td>6 px crisp white sticker edge</td>
-                <td>2000 px transparent PNG bundle</td>
-              </tr>
-              <tr>
-                <td><strong>Feature Section Icons</strong></td>
-                <td>Rounded Square or Pill</td>
-                <td>Matching outer drop shadow</td>
-                <td>WebP with alpha transparency</td>
-              </tr>
-              <tr>
-                <td><strong>Custom Sticker Sheet Prep</strong></td>
-                <td>Mixed Freehand &amp; Starbursts</td>
-                <td>Uniform border width (4 px)</td>
-                <td>High-res PNG or SVG paths</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>How to Crop Five Images and Download One ZIP</h2>
-        <ol>
-          <li>
-            Open the <a href="/editor/">browser editor</a> and select up to five images together from your folder—each
-            photo populates a clickable thumbnail slot in the bottom filmstrip.
-          </li>
-          <li>
-            Adjust each slot independently: swap shapes per photo or keep the exact same Hexagon, Circle, or Squircle
-            mask across the full row while nudging pan and zoom per portrait so faces occupy the same visual scale.
-          </li>
-          <li>
-            Match stroke thickness, border hex color, shadows, and color preset filters under <strong>Design</strong>{' '}
-            and <strong>Adjust</strong> so mismatched smartphone lighting still looks curated side by side.
-          </li>
-          <li>
-            Open the <strong>Export</strong> panel, choose PNG, WebP, JPEG, or SVG plus your target pixel width, and
-            click <strong>Download All (ZIP)</strong>—browser JSZip packages all masked assets immediately with zero
-            cloud uploads.
-          </li>
-        </ol>
-
-        <h2>Why Independent Per-Slot Panning Beats Dumb Bulk Croppers</h2>
-        <p>
-          Automated command-line scripts always crop dead center. When portrait subjects lean left or stand taller in
-          one photo than another, blind center crops clip foreheads off half your team page. Keeping five slots side by
-          side lets you combine uniform geometric dimensions with quick two-second framing checks per face—giving both
-          batch speed and studio polish before one-click ZIP packaging.
-        </p>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/editor/" className="btn btn-dark">
-            Batch Crop &amp; Export ZIP Free <ArrowRightIcon size={16} />
-          </a>
-        </p>
-      </>
-    ),
-  },
-  {
     slug: '3x4-and-passport-photo-crop-dimensions',
     image: '/blog/passport-2x2-3x4-guidelines.webp',
-    related: [{"label":"Vertical Rectangle Crop","url":"/shapes/vertical-rectangle/"},{"label":"Resize Image Tool","url":"/tools/resize/"},{"label":"Compress to 50KB Guide","url":"/blog/compress-image-to-50kb/"}],
+    imageAlt: 'ID portrait eye-line and head-height guidelines for 2x2 inch (600x600 px) and 3x4 (900x1200 px) crops',
+    imageCaption: 'Recommended eye-level and head-height safe zones for 2x2 inch (600x600 px) and 3x4 (900x1200 px) ID photos.',
+    related: [{"label":"Vertical Rectangle Crop","url":"/shapes/vertical-rectangle/"},{"label":"Resize Image Tool","url":"/tools/resize/"},{"label":"Compress Image to 50KB","url":"/tools/compress/"}],
     title: '3x4, 2x2 & Passport Photo Crop Dimensions in Pixels',
     desc: 'Convert 2x2 inch, 3x4 vertical, and 35x45 mm passport or visa photo ratios into exact 300 DPI pixels. Crop and resize IDs privately in your browser.',
     date: 'November 28, 2026',
@@ -353,17 +231,6 @@ export const POSTS: BlogPost[] = [
           data, keeping the entire crop inside your browser avoids handing raw documents over to unknown web servers.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/passport-2x2-3x4-guidelines.webp"
-            alt="ID portrait eye-line and head-height guidelines for 2x2 inch (600x600 px) and 3x4 (900x1200 px) crops"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Recommended eye-level and head-height safe zones for 2x2 inch (600x600 px) and 3x4 (900x1200 px) ID photos.</figcaption>
-        </figure>
 
         <h2>Passport &amp; Vertical Portrait Conversion Table (300 DPI)</h2>
         <div className="table-wrap">
@@ -446,7 +313,9 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'png-vs-webp-vs-svg-for-shape-cutouts',
     image: '/blog/png-webp-jpeg-transparency.webp',
-    related: [{"label":"Export & Quality Guide","url":"/learn/export-quality/"},{"label":"Export Image as SVG","url":"/tools/export-image-svg-online/"},{"label":"Compress Image Online","url":"/tools/compress/"}],
+    imageAlt: 'Side-by-side comparison showing transparent PNG and WebP heart cutouts versus JPEG flattened into a solid box',
+    imageCaption: 'PNG and WebP preserve transparent edges cleanly, while JPEG fills empty corners into a solid box.',
+    related: [{"label":"Export & Quality Guide","url":"/learn/export-quality/"},{"label":"SVG Mask & Export Tool","url":"/tools/svg-mask-photo/"},{"label":"Compress Image Online","url":"/tools/compress/"}],
     title: 'PNG vs WebP vs SVG: Best Format for Shape-Cropped Images',
     desc: 'Compare PNG, WebP, JPEG, and SVG for transparent shape cutouts. Pick the right export format for websites, Cricut cuts, print sheets, and email.',
     date: 'November 27, 2026',
@@ -461,17 +330,6 @@ export const POSTS: BlogPost[] = [
           will live takes one click.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/png-webp-jpeg-transparency.webp"
-            alt="Side-by-side comparison showing transparent PNG and WebP heart cutouts versus JPEG flattened into a solid box"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>PNG and WebP preserve transparent edges cleanly, while JPEG fills empty corners into a solid box.</figcaption>
-        </figure>
 
         <h2>Format Breakdown for Shape Cutouts</h2>
         <div className="table-wrap">
@@ -554,6 +412,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'make-die-cut-stickers-from-photos',
     image: '/blog/die-cut-sticker-white-offset.webp',
+    imageAlt: 'Die-cut heart photo sticker with a 12 px white offset border and soft drop shadow on a dark backdrop',
+    imageCaption: 'Example die-cut heart sticker using a 12 px solid white offset border and soft drop shadow.',
     related: [{"label":"Cricut SVG Cut File Guide","url":"/tools/svg-cut-file-cricut/"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online/"},{"label":"Draw Sticker Outline","url":"/editor/#shape=blob2&mode=polygon"}],
     title: 'Make Die-Cut Sticker Graphics From Photos Free Online',
     desc: 'Turn pet portraits, logos, and artwork into kiss-cut or die-cut stickers online. Trace outlines, add white offset borders, and export 300 DPI PNG or SVG.',
@@ -571,17 +431,6 @@ export const POSTS: BlogPost[] = [
           browser.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/die-cut-sticker-white-offset.webp"
-            alt="Die-cut heart photo sticker with a 12 px white offset border and soft drop shadow on a dark backdrop"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Example die-cut heart sticker using a 12 px solid white offset border and soft drop shadow.</figcaption>
-        </figure>
 
         <h2>Die-Cut Sticker Size &amp; Export Reference</h2>
         <div className="table-wrap">
@@ -664,6 +513,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'organic-blob-and-leaf-photo-frames',
     image: '/blog/organic-blob-leaf-droplet.webp',
+    imageAlt: 'Three organic photo frames: fluid blob, botanical leaf, and teardrop droplet masks',
+    imageCaption: 'Soft organic silhouettes—Blob, Leaf, and Droplet—for wellness, skincare, and editorial layouts.',
     related: [{"label":"Open Leaf Mask Editor","url":"/editor/#shape=leaf"},{"label":"Crop Irregular Shape Guide","url":"/blog/crop-irregular-shape-online/"},{"label":"All Shape Presets","url":"/shapes/"}],
     title: 'Organic Blob, Leaf & Droplet Photo Frames for Wellness',
     desc: 'Mask skincare, botany, and food photos into organic blobs, leaves, beans, and droplets free online. Use Complexity sliders and export transparent PNG or SVG.',
@@ -680,17 +531,6 @@ export const POSTS: BlogPost[] = [
           <strong>Random Shape</strong> generator with adjustable lobe complexity.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/organic-blob-leaf-droplet.webp"
-            alt="Three organic photo frames: fluid blob, botanical leaf, and teardrop droplet masks"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Soft organic silhouettes—Blob, Leaf, and Droplet—for wellness, skincare, and editorial layouts.</figcaption>
-        </figure>
 
         <h2>Organic Shape Library Overview</h2>
         <div className="table-wrap">
@@ -772,6 +612,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-into-pill-and-ring-frames',
     image: '/blog/pill-capsule-vs-ring-frame.webp',
+    imageAlt: 'Comparison of a rounded pill capsule photo frame next to an open-center circular ring frame',
+    imageCaption: 'Pill capsule frame compared with an open-center circular ring frame with transparent middle aperture.',
     related: [{"label":"Try Pill Shape Mask","url":"/editor/#shape=pill"},{"label":"Try Ring Frame Mask","url":"/editor/#shape=ring"},{"label":"Rounded Square Guide","url":"/shapes/rounded-square/"}],
     title: 'Pill & Ring Image Frames: Modern UI Cutouts Without CSS',
     desc: 'Create capsule pill thumbnails and circular ring photo frames online free. Export transparent PNG, WebP, or vector SVG for SaaS cards and avatars.',
@@ -788,17 +630,6 @@ export const POSTS: BlogPost[] = [
           <a href="/editor/#shape=ring">Ring</a> presets with one-click transparent download.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/pill-capsule-vs-ring-frame.webp"
-            alt="Comparison of a rounded pill capsule photo frame next to an open-center circular ring frame"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Pill capsule frame compared with an open-center circular ring frame with transparent middle aperture.</figcaption>
-        </figure>
 
         <h2>Choosing Between Pill Capsules and Open Ring Frames</h2>
         <div className="table-wrap">
@@ -873,7 +704,9 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-into-shield-badge-crest',
     image: '/blog/shield-crest-badge-example.webp',
-    related: [{"label":"Open Shield Mask Editor","url":"/editor/#shape=shield"},{"label":"Discord Avatar Sizes","url":"/tools/discord-avatar-size/"},{"label":"Make Logo Circle Online","url":"/tools/make-logo-circle/"}],
+    imageAlt: 'Portrait framed inside a heraldic shield badge with a 12 px gold border',
+    imageCaption: 'Heraldic shield crest mask styled with a 12 px gold border stroke for team and badge icons.',
+    related: [{"label":"Open Shield Mask Editor","url":"/editor/#shape=shield"},{"label":"Discord Avatar Sizes","url":"/tools/discord-avatar-size/"},{"label":"Circle Logo Maker","url":"/tools/make-logo-circle/"}],
     title: 'Crop an Image Into a Shield or Crest Badge Online Free',
     desc: 'Create crisp shield-shaped photos, esports clan crests, sports team badges, and verification seals online free as transparent PNG or vector SVG.',
     date: 'November 23, 2026',
@@ -888,17 +721,6 @@ export const POSTS: BlogPost[] = [
           clean symmetrical crest with borders and outer glow, ready to export as transparent PNG or scalable SVG.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/shield-crest-badge-example.webp"
-            alt="Portrait framed inside a heraldic shield badge with a 12 px gold border"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Heraldic shield crest mask styled with a 12 px gold border stroke for team and badge icons.</figcaption>
-        </figure>
 
         <h2>Shield Geometry &amp; Badge Design Specs</h2>
         <p>
@@ -982,6 +804,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'put-photo-in-speech-bubble-or-cloud-shape',
     image: '/blog/speech-bubble-cloud-cutout.webp',
+    imageAlt: 'Portrait framed inside a speech bubble clear of the tail next to a puffy cloud sticker cutout',
+    imageCaption: 'Keep portraits centered above the speech-bubble tail or comfortably framed inside a puffy cloud sticker.',
     related: [{"label":"Try Cloud Shape Editor","url":"/editor/#shape=cloud"},{"label":"Try Speech Bubble Mask","url":"/editor/#shape=speech"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image/"}],
     title: 'Put a Photo in a Speech Bubble or Cloud Shape Online',
     desc: 'Mask photos into a speech bubble or soft cloud shape free online for comics, classroom printables, and video thumbnails as transparent PNG or SVG.',
@@ -998,17 +822,6 @@ export const POSTS: BlogPost[] = [
           transparent PNG export.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/speech-bubble-cloud-cutout.webp"
-            alt="Portrait framed inside a speech bubble clear of the tail next to a puffy cloud sticker cutout"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Keep portraits centered above the speech-bubble tail or comfortably framed inside a puffy cloud sticker.</figcaption>
-        </figure>
 
         <h2>Cloud vs. Speech Bubble: Framing Differences</h2>
         <div className="table-wrap">
@@ -1083,7 +896,9 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'css-clip-path-vs-svg-mask-images',
     image: '/blog/css-clip-path-vs-svg-mask-border.webp',
-    related: [{"label":"Export Image as SVG Online","url":"/tools/export-image-svg-online/"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo/"},{"label":"Open Shape Editor","url":"/editor/"}],
+    imageAlt: 'Comparison showing CSS clip-path slicing borders at the shape edge versus a baked mask keeping a crisp border ring',
+    imageCaption: 'CSS clip-path cuts painted borders and shadows at the mask edge, while pre-masked assets preserve crisp rings everywhere.',
+    related: [{"label":"SVG Mask & Export Tool","url":"/tools/svg-mask-photo/"},{"label":"PNG vs WebP vs SVG","url":"/blog/png-vs-webp-vs-svg-for-shape-cutouts/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web',
     desc: 'Compare CSS clip-path, inline SVG masks, and pre-cropped transparent PNG or WebP assets for browser support, borders, drop shadows, and fast page load.',
     date: 'November 21, 2026',
@@ -1098,17 +913,6 @@ export const POSTS: BlogPost[] = [
           usually shows up later as clipped drop shadows, blurry mobile edges, or bloated hero downloads.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/css-clip-path-vs-svg-mask-border.webp"
-            alt="Comparison showing CSS clip-path slicing borders at the shape edge versus a baked mask keeping a crisp border ring"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>CSS clip-path cuts painted borders and shadows at the mask edge, while pre-masked assets preserve crisp rings everywhere.</figcaption>
-        </figure>
 
         <h2>Technical Comparison for Production Websites</h2>
         <div className="table-wrap">
@@ -1169,7 +973,7 @@ export const POSTS: BlogPost[] = [
         <p>
           If you are building custom interactive cards or animated reveal transitions where the mask path scales
           independently of the image inside, SVG vectors win cleanly. Using our{' '}
-          <a href="/tools/export-image-svg-online/">SVG shape exporter</a>, you can extract a standalone SVG containing
+          <a href="/tools/svg-mask-photo/">SVG shape exporter</a>, you can extract a standalone SVG containing
           your framed image and clean <code>&lt;clipPath&gt;</code> vector coordinates ready to drop straight into JSX,
           HTML, or Figma.
         </p>
@@ -1197,6 +1001,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-photo-into-shape-iphone-android',
     image: '/blog/mobile-shape-editor-preview.webp',
+    imageAlt: 'Mobile browser screenshot of Change Image Shape framing a heart cutout with transparent background',
+    imageCaption: 'Touch-friendly shape masking works directly inside iOS Safari and Android Chrome with zero app install.',
     related: [{"label":"Heart Shape Cropper","url":"/shapes/heart/"},{"label":"All Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms/"},{"label":"Open Mobile Editor","url":"/editor/"}],
     title: 'How to Crop Photos Into Shapes on iPhone and Android',
     desc: 'Compare built-in iOS Photos and Android cropping with mobile browser shape masking. Cut transparent circles, hearts, and stars with zero app installs.',
@@ -1212,17 +1018,6 @@ export const POSTS: BlogPost[] = [
           ad-filled App Store utilities, your mobile browser already has everything needed.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/mobile-shape-editor-preview.webp"
-            alt="Mobile browser screenshot of Change Image Shape framing a heart cutout with transparent background"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Touch-friendly shape masking works directly inside iOS Safari and Android Chrome with zero app install.</figcaption>
-        </figure>
 
         <h2>Built-In Phone Galleries vs. Browser Shape Masking</h2>
         <div className="table-wrap">
@@ -1318,7 +1113,9 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-into-shape-without-photoshop',
     image: '/blog/browser-cutout-no-photoshop.webp',
-    related: [{"label":"Photoshop Circle Alternative","url":"/tools/photoshop-circle-crop/"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image/"},{"label":"Open Shape Editor","url":"/editor/"}],
+    imageAlt: 'Comparison of multi-layer desktop masking steps versus one-tab browser shape cutout and border export',
+    imageCaption: 'Skip stacked PSD layer masks—pick a shape, add a border, and download transparent PNG or SVG in one tab.',
+    related: [{"label":"Circle Crop & Logo Maker","url":"/shapes/circle/"},{"label":"Cut Out Shape From Image","url":"/tools/cut-out-shape-from-image/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'How to Crop an Image Into Any Shape Without Photoshop',
     desc: 'Skip heavy desktop software and complex layer menus. Crop photos into circles, hearts, polygons, or custom SVG masks free right in your browser.',
     date: 'November 19, 2026',
@@ -1335,17 +1132,6 @@ export const POSTS: BlogPost[] = [
           installs and no subscription.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/browser-cutout-no-photoshop.webp"
-            alt="Comparison of multi-layer desktop masking steps versus one-tab browser shape cutout and border export"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Skip stacked PSD layer masks—pick a shape, add a border, and download transparent PNG or SVG in one tab.</figcaption>
-        </figure>
 
         <h2>Photoshop Clipping Layers vs. Instant Browser Masking</h2>
         <div className="table-wrap">
@@ -1433,9 +1219,11 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-photo-into-shape-word-powerpoint-google-slides',
     image: '/blog/transparent-cutout-in-slides.webp',
+    imageAlt: 'Pre-cut transparent circular PNG portrait dropped directly onto a colored presentation slide with no background box',
+    imageCaption: 'Drop a pre-cut transparent circle PNG straight onto any presentation slide without background boxes or oval squishing.',
     related: [{"label":"Circle Shape Editor","url":"/shapes/circle/"},{"label":"Batch Export ZIP Guide","url":"/learn/batch-export-zip/"},{"label":"Open Shape Editor","url":"/editor/"}],
-    title: 'Crop Photo Into a Shape in Word, PowerPoint & Google Slides',
-    desc: 'Step-by-step guide to cropping photos into shapes inside Word, PowerPoint, and Google Slides—plus why pre-cut transparent PNGs prevent distortion.',
+    title: 'Crop Photo to Shape in Google Slides, PowerPoint & Word',
+    desc: 'Exact clicks to change or crop a photo into a circle, heart, or hexagon in Google Slides, PowerPoint & Word—plus free transparent PNGs with zero stretching.',
     date: 'November 18, 2026',
     readTime: '5 min read',
     shapeId: 'circle',
@@ -1449,17 +1237,6 @@ export const POSTS: BlogPost[] = [
           <a href="/editor/">dedicated shape editor</a> saves serious formatting headaches.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/transparent-cutout-in-slides.webp"
-            alt="Pre-cut transparent circular PNG portrait dropped directly onto a colored presentation slide with no background box"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Drop a pre-cut transparent circle PNG straight onto any presentation slide without background boxes or oval squishing.</figcaption>
-        </figure>
 
         <h2>Crop to Shape in PowerPoint and Microsoft Word</h2>
         <p>
@@ -1566,6 +1343,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-image-in-canva-vs-online-shape-editor',
     image: '/blog/canva-frame-vs-direct-cutout.webp',
+    imageAlt: 'Workflow comparison between multi-step template frames requiring an account versus direct in-browser shape masking',
+    imageCaption: 'Direct browser masking exports transparent PNGs cleanly without an account or layout wrapper.',
     related: [{"label":"No-Upload Image Editor","url":"/tools/best-free-image-editor-no-upload/"},{"label":"Best Free Shape Editors","url":"/blog/free-image-shape-editor/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'Canva Frame vs Dedicated Shape Editor: Honest Comparison',
     desc: 'Compare Canva photo frames against a dedicated browser shape editor for transparent PNG cutouts, custom SVG masks, local privacy, and free batch export.',
@@ -1582,17 +1361,6 @@ export const POSTS: BlogPost[] = [
           <a href="/editor/">browser shape editor</a> finishes the job faster.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/canva-frame-vs-direct-cutout.webp"
-            alt="Workflow comparison between multi-step template frames requiring an account versus direct in-browser shape masking"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Direct browser masking exports transparent PNGs cleanly without an account or layout wrapper.</figcaption>
-        </figure>
 
         <h2>Where Canva Photo Frames Hit Limits</h2>
         <p>
@@ -1697,6 +1465,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'crop-irregular-shape-online',
     image: '/blog/irregular-freehand-polygon-cutout.webp',
+    imageAlt: 'Tracing an irregular subject outline with the polygon pin tool and resulting transparent PNG cutout',
+    imageCaption: 'Place draggable polygon pins around your subject and apply to export a clean transparent PNG cutout.',
     related: [{"label":"Crop Irregular Shape Tool","url":"/tools/crop-irregular-shape/"},{"label":"SVG Mask Photo Online","url":"/tools/svg-mask-photo/"},{"label":"Geometric Shape Ideas","url":"/blog/geometric-shapes/"},{"label":"Open Shape Editor","url":"/editor/#shape=blob1&mode=polygon"}],
     title: 'Crop Irregular Shape Online — Freehand & Custom SVG',
     desc: 'Cut photos into any irregular shape in your browser. Draw freehand or polygon outlines, adjust organic blobs, or upload a custom SVG mask with zero uploads.',
@@ -1712,17 +1482,6 @@ export const POSTS: BlogPost[] = [
           directly in your browser with no file uploads and no watermark.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/irregular-freehand-polygon-cutout.webp"
-            alt="Tracing an irregular subject outline with the polygon pin tool and resulting transparent PNG cutout"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Place draggable polygon pins around your subject and apply to export a clean transparent PNG cutout.</figcaption>
-        </figure>
 
         <h2>Pick the right irregular mask method</h2>
         <ul>
@@ -1784,385 +1543,13 @@ export const POSTS: BlogPost[] = [
     ),
   },
   {
-    slug: 'best-image-shape-changing-tool',
-    image: '/blog/local-browser-shape-workflow.webp',
-    related: [{"label":"Getting Started Tutorial","url":"/learn/getting-started/"},{"label":"Image shape changer tools","url":"/tools/"},{"label":"Free image shape editor","url":"/editor/"}],
-    title: 'Why Change Image Shape Is the Best Image Shape Changing Tool',
-    desc: 'Discover why Change Image Shape stands out: 47 preset masks, freehand and SVG path tools, local Canvas and WebAssembly privacy, and watermark-free exports.',
-    date: 'August 16, 2026',
-    readTime: '5 min read',
-    shapeId: 'circle',
-    content: (
-      <>
-        <p>
-          Most people only need to crop a photo into a shape when a smaller deadline hits: a team bio circle, a badge
-          for a product launch, or a clean sticker cutout. Yet opening a heavyweight desktop suite takes minutes, and
-          most web converters upload your photo to a remote server before hiding transparent downloads behind a signup
-          prompt. We built the <a href="/editor/">Change Image Shape editor</a> to keep that entire workflow instant,
-          local, and free.
-        </p>
-
-        <figure className="blog-figure">
-          <img
-            src="/blog/local-browser-shape-workflow.webp"
-            alt="One sample photo transformed locally in the browser into circle, star, squircle, and organic blob shapes"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Every mask, border ring, and export format runs locally in your browser from one source photo.</figcaption>
-        </figure>
-
-        <h2>Built around local Canvas rendering and WebAssembly codecs</h2>
-        <p>
-          Privacy is the biggest difference between an HTML5 Canvas shape editor and an ordinary online converter. Every
-          step happens inside your browser tab:
-        </p>
-        <ul>
-          <li>
-            <strong>Zero uploads:</strong> When you drop a JPEG, PNG, WebP, or GIF up to 25 MB, the browser reads the
-            file directly from local memory—nothing crosses a network API
-          </li>
-          <li>
-            <strong>WebAssembly encoding:</strong> JPEG and WebP exports are compressed client-side with native-speed
-            WASM encoders so smaller file targets do not require a server round trip
-          </li>
-          <li>
-            <strong>Offline-ready session:</strong> Once the page assets are cached, you can pan, zoom, change masks,
-            and download final cutouts with Wi-Fi turned off
-          </li>
-        </ul>
-
-        <h2>47 preset masks plus Polygon, Freehand, and custom SVG</h2>
-        <p>
-          Circle opens as the default mask because profile avatars and circular badges account for most daily edits.
-          Beyond circles, the shape library organizes 47 vector masks into clean groups—Popular (heart, eight-point
-          star range, hexagon, triangle), Basic (square, rounded square, squircle, rectangle, pill), Geometric
-          (diamond, pentagon, octagon, chevron, shield, ring), and Organic (blobs, leaves, clouds, speech bubbles).
-        </p>
-        <p>
-          When no preset fits your subject, switch to one of three custom geometry modes:
-        </p>
-        <ul>
-          <li>
-            <strong>Polygon mode:</strong> Click point by point around angular buildings, logos, or layered paper cutouts
-            and adjust individual corners afterward
-          </li>
-          <li>
-            <strong>Freehand lasso:</strong> Draw one continuous outline around portraits or products with automatic path
-            smoothing on release
-          </li>
-          <li>
-            <strong>Custom SVG Upload:</strong> Paste raw SVG path markup or import a <code>.svg</code> file from
-            Illustrator or Figma; the editor normalizes its <code>viewBox</code> to frame your photo cleanly
-          </li>
-        </ul>
-
-        <h2>How engineering choices translate to daily workflow speed</h2>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Requirement</th>
-                <th>Typical Web Converter</th>
-                <th>Change Image Shape Approach</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Sensitive portraits &amp; IDs</strong></td>
-                <td>Uploaded to remote storage buckets</td>
-                <td>Processed strictly inside local browser RAM</td>
-              </tr>
-              <tr>
-                <td><strong>Shape adjustment</strong></td>
-                <td>Destructive crop forces re-upload</td>
-                <td>Non-destructive vector clip swaps live</td>
-              </tr>
-              <tr>
-                <td><strong>Borders, shadows &amp; filters</strong></td>
-                <td>Paid upgrade or separate tool</td>
-                <td>Built-in borders, glow, B&amp;W, Sepia, Vintage</td>
-              </tr>
-              <tr>
-                <td><strong>High-res &amp; vector output</strong></td>
-                <td>Low-res cap without subscription</td>
-                <td>Up to 4000 px PNG/WebP/JPEG plus clean SVG</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Where other tools still make sense</h2>
-        <p>
-          No single app fits every creative job. Pick Canva when you need multi-page flyers surrounded by typography and
-          templates. Open Photoshop or GIMP when you need frequency separation, layer healing, or RAW color grading.
-          Use an AI subject remover when hair strands must be segmented automatically from a busy background. Choose{' '}
-          <a href="/editor/">Change Image Shape</a> when clean geometry, custom SVG masking, fast filters, and local file
-          privacy are what actually matter.
-        </p>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/editor/" className="btn btn-dark">
-            Open the Image Shape Editor <ArrowRightIcon size={16} />
-          </a>
-        </p>
-      </>
-    ),
-  },
-  {
-    slug: 'resize-image-online-free',
-    image: '/blog/resize-pixels-300dpi-chart.webp',
-    related: [{"label":"Resize Image Tool","url":"/tools/resize/"},{"label":"Compress Image to 50KB","url":"/blog/compress-image-to-50kb/"},{"label":"All Image Tools","url":"/tools/"}],
-    title: 'How to Resize an Image Online Free — in Pixels or KB',
-    desc: 'Resize any image online free in exact pixels or for 300 DPI print sizes. Includes aspect ratio lock, quality rules, and zero uploads in your browser.',
-    date: 'June 8, 2026',
-    readTime: '5 min read',
-    content: (
-      <>
-        <p>
-          Need exact pixel dimensions for an upload form, a store thumbnail, or a 300 DPI photo print? Most web resizers
-          either queue your image on remote servers or silently distort proportions when you enter width alone. Our{' '}
-          <a href="/tools/resize/">free browser image resizer</a> adjusts width and height directly in local memory with
-          aspect ratio lock, live preview, and no watermarks.
-        </p>
-
-        <figure className="blog-figure">
-          <img
-            src="/blog/resize-pixels-300dpi-chart.webp"
-            alt="Pixel resize controls with locked aspect ratio presets and 300 DPI print reference"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Lock aspect ratio presets (1:1, 16:9, 4:3, 3:2, 9:16) or enter exact pixel dimensions for 300 DPI printing.</figcaption>
-        </figure>
-
-        <h2>Resize an Image in Pixels Without Stretching</h2>
-        <p>
-          Open the <a href="/tools/resize/">resize tool</a>, drop your JPG, PNG, WebP, or GIF file onto the canvas, and
-          enter either Width or Height. Leaving the aspect-ratio lock enabled automatically calculates the matching side so
-          portraits and product photos stay proportional.
-        </p>
-        <ul>
-          <li><strong>1080&times;1080 px</strong> — crisp square benchmark for Instagram posts and catalog grids</li>
-          <li><strong>1200&times;630 px</strong> — standard Open Graph preview card for websites and LinkedIn shares</li>
-          <li><strong>1920&times;1080 px</strong> — Full HD 16:9 widescreen frame for banners and presentation slides</li>
-          <li><strong>800&times;800 px</strong> — balanced marketplace thumbnail size for fast storefront loads</li>
-          <li><strong>400&times;400 px</strong> — clean square size before cropping into circular avatars</li>
-        </ul>
-
-        <h2>Print-to-Pixel Conversion Table (300 DPI)</h2>
-        <p>
-          Printers and photo labs ask for inches or centimeters, while browser editors work in pixels. Multiply physical
-          inches by <strong>300 DPI</strong> for lab-grade photo prints (or 150 DPI for large posters viewed from arms
-          length):
-        </p>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Print Size (Inches)</th>
-                <th>Aspect Ratio</th>
-                <th>Minimum (150 DPI)</th>
-                <th>Sharp Photo Lab (300 DPI)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>4 &times; 6 in</strong></td>
-                <td>2:3</td>
-                <td>600 &times; 900 px</td>
-                <td>1200 &times; 1800 px</td>
-              </tr>
-              <tr>
-                <td><strong>5 &times; 7 in</strong></td>
-                <td>5:7</td>
-                <td>750 &times; 1050 px</td>
-                <td>1500 &times; 2100 px</td>
-              </tr>
-              <tr>
-                <td><strong>8 &times; 10 in</strong></td>
-                <td>4:5</td>
-                <td>1200 &times; 1500 px</td>
-                <td>2400 &times; 3000 px</td>
-              </tr>
-              <tr>
-                <td><strong>US Letter (8.5 &times; 11 in)</strong></td>
-                <td>17:22</td>
-                <td>1275 &times; 1650 px</td>
-                <td>2550 &times; 3300 px</td>
-              </tr>
-              <tr>
-                <td><strong>A4 (8.3 &times; 11.7 in)</strong></td>
-                <td>1:1.414</td>
-                <td>1240 &times; 1754 px</td>
-                <td>2480 &times; 3508 px</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Resize to Hit Tight KB File Limits</h2>
-        <p>
-          Changing pixel dimensions is the fastest way to shrink file weight before compressing quality. A 4000 px phone
-          camera photo dropped down to 900 px wide removes over 90% of pixel data instantly—making it straightforward to
-          hit strict 50 KB or 100 KB form ceilings inside our <a href="/tools/compress/">image compressor</a> without
-          heavy JPEG blocky artifacts.
-        </p>
-
-        <h2>Three Rules to Prevent Blurriness</h2>
-        <ul>
-          <li>
-            <strong>Always scale down, rarely up:</strong> Shrinking a 3000 px original to 1000 px stays tack-sharp;
-            stretching a 300 px thumbnail to 1200 px forces pixel interpolation and looks soft.
-          </li>
-          <li>
-            <strong>Pick the right output format:</strong> Choose PNG or lossless WebP for UI screenshots and crisp
-            text, and JPEG or WebP for camera photography.
-          </li>
-          <li>
-            <strong>Avoid repeated re-saves:</strong> Always resize from your original source photo rather than
-            re-editing an already compressed download.
-          </li>
-        </ul>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/tools/resize/" className="btn btn-dark">
-            Resize Your Image Free <ArrowRightIcon size={16} />
-          </a>
-        </p>
-      </>
-    ),
-  },
-  {
-    slug: 'compress-image-to-50kb',
-    image: '/blog/compress-to-50kb-slider.webp',
-    related: [{"label":"Compress Image Online","url":"/tools/compress/"},{"label":"Resize Image Online","url":"/blog/resize-image-online-free/"},{"label":"Export & Quality Guide","url":"/learn/export-quality/"}],
-    title: 'Compress Image to 50KB Online Free — No Quality Loss',
-    desc: 'Compress any JPG, PNG, or WebP under 20KB, 50KB, 100KB, or 200KB online free. Exact width and quality chart in your browser with zero server uploads.',
-    date: 'June 7, 2026',
-    readTime: '5 min read',
-    content: (
-      <>
-        <p>
-          Visa portals, university applications, passport renewals, and CMS forms frequently reject uploads above strict
-          thresholds like 20 KB, 50 KB, 100 KB, or 200 KB. Guessing slider numbers on repeated downloads wastes time
-          and degrades sharpness—especially when compressing scans or ID photos you would rather not upload to a third
-          party. Our <a href="/tools/compress/">free browser compressor</a> estimates exact byte output live using
-          client-side encoders, so nothing leaves your device.
-        </p>
-
-        <figure className="blog-figure">
-          <img
-            src="/blog/compress-to-50kb-slider.webp"
-            alt="In-browser image compression preview reducing a 658.8 KB photo to 47.4 KB WebP"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Live client-side compression readout showing a 658.8 KB source photo reduced cleanly to 47.4 KB WebP.</figcaption>
-        </figure>
-
-        <h2>Target File Size Chart: 20 KB to 200 KB</h2>
-        <p>
-          Quality alone rarely hits 20 KB or 50 KB cleanly on a 4000 px smartphone shot. Pairing a sensible width downscale
-          with moderate quality yields noticeably sharper text and skin detail than leaving huge dimensions at quality 15:
-        </p>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Target Ceiling</th>
-                <th>Best Format</th>
-                <th>Suggested Max Width</th>
-                <th>Quality Slider</th>
-                <th>Common Portal Requirement</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Under 20 KB</strong></td>
-                <td>JPEG (or WebP)</td>
-                <td>300–500 px</td>
-                <td>45–60%</td>
-                <td>Scanned signatures, tiny portal avatars</td>
-              </tr>
-              <tr>
-                <td><strong>Under 50 KB</strong></td>
-                <td>JPEG</td>
-                <td>600–900 px</td>
-                <td>55–70%</td>
-                <td>Passport photos, civil exam &amp; job forms</td>
-              </tr>
-              <tr>
-                <td><strong>Under 100 KB</strong></td>
-                <td>WebP or JPEG</td>
-                <td>1000–1400 px</td>
-                <td>68–80%</td>
-                <td>Blog thumbnails, eCommerce gallery cards</td>
-              </tr>
-              <tr>
-                <td><strong>Under 200 KB</strong></td>
-                <td>WebP or JPEG</td>
-                <td>1600–2000 px</td>
-                <td>78–88%</td>
-                <td>Featured article heroes, scanned PDF exhibits</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>How to Reach Exact KB Targets in Four Steps</h2>
-        <ol>
-          <li>
-            If your original camera image is wider than 1600 px and your target is 50 KB or less, shrink dimensions first
-            in our <a href="/tools/resize/">resize tool</a> so you keep crispness.
-          </li>
-          <li>
-            Drop the image onto the <a href="/tools/compress/">compress tool</a> canvas to view its current file weight.
-          </li>
-          <li>
-            Pick <strong>JPEG</strong> for portraits and visa forms (widest portal compatibility) or <strong>WebP</strong>{' '}
-            for transparent icons and web performance (~25–35% smaller than JPEG at matching visual detail).
-          </li>
-          <li>
-            Slide Quality down until the live output readout sits comfortably 3–5 KB below the portal cap, then click{' '}
-            <strong>Download</strong>.
-          </li>
-        </ol>
-
-        <h2>Why PNG Files Stay Huge on Photos</h2>
-        <p>
-          PNG is lossless, making it ideal for line logos, sharp interface captures, and flat text badges—but noisy camera
-          textures force PNG file sizes into hundreds of kilobytes or megabytes. Switching photographic uploads from PNG
-          to JPEG or WebP drops file size immediately while preserving smooth facial detail.
-        </p>
-
-        <h2>Safe for Sensitive Forms &amp; Scanned IDs</h2>
-        <p>
-          Passport portraits, signatures, and tax attachments should never sit inside cloud compression queues. Because
-          Change Image Shape encodes JPEG and WebP locally inside your browser using WebAssembly, private documents stay
-          strictly inside device memory.
-        </p>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/tools/compress/" className="btn btn-dark">
-            Compress Your Image Free <ArrowRightIcon size={16} />
-          </a>
-        </p>
-      </>
-    ),
-  },
-  {
     slug: 'image-shape-changer',
     image: '/blog/multi-image-5-slot-filmstrip.webp',
+    imageAlt: 'Multi-image 5-slot editor strip showing five loaded photos styled consistently for single or batch export',
+    imageCaption: 'Switch between five loaded photos in one filmstrip and keep unified styling across every export.',
     related: [{"label":"Multi-Image Workflow","url":"/learn/multi-image-workflow/"},{"label":"Batch Export ZIP Guide","url":"/learn/batch-export-zip/"},{"label":"Circle Shape Crop","url":"/shapes/circle/"}],
     title: 'Image Shape Changer — Multi-Shape Brand Kits & ZIP Export',
-    desc: 'Convert photos into cohesive circles, squircles, and badges for brand kits. Queue up to 5 shapes, match borders, and batch-export as a single ZIP.',
+    desc: 'Batch crop multiple photos into circles, hexagons, squircles, and badges in one 5-slot workspace. Match borders cleanly and download one ZIP archive.',
     date: 'June 6, 2026',
     readTime: '5 min read',
     shapeId: 'circle',
@@ -2171,22 +1558,11 @@ export const POSTS: BlogPost[] = [
         <p>
           An image shape changer does more than clip a single headshot into a circle. Designers and storefront owners
           regularly need five or six matching assets for the same launch—team portraits in circles, app icons in
-          squircles, and feature highlights inside hexagons. Instead of editing files one by one across desktop tabs,
-          the <a href="/editor/">Change Image Shape editor</a> lets you load up to five images in one workspace, apply
-          matching borders, and export the entire set in one ZIP file.
+          squircles, and product tiles inside hexagons. Instead of editing files one by one across desktop tabs,
+          the <a href="/editor/">Change Image Shape editor</a> lets you batch crop up to five photos inside one filmstrip,
+          apply matching borders, and export the entire set in one ZIP archive.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/multi-image-5-slot-filmstrip.webp"
-            alt="Multi-image 5-slot editor strip showing five loaded photos styled consistently for single or batch export"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Switch between five loaded photos in one filmstrip and keep unified styling across every export.</figcaption>
-        </figure>
 
         <h2>Coordinating Multiple Shapes Without Clashing</h2>
         <p>
@@ -2206,38 +1582,39 @@ export const POSTS: BlogPost[] = [
             </thead>
             <tbody>
               <tr>
-                <td><strong>Author &amp; Team Avatars</strong></td>
+                <td><strong>Author &amp; Team Avatars (5 bios)</strong></td>
                 <td>Circle or Squircle</td>
-                <td>2 px brand accent stroke</td>
-                <td>400–800 px PNG</td>
+                <td>2 px brand or light slate stroke</td>
+                <td>400–800 px transparent PNG</td>
+              </tr>
+              <tr>
+                <td><strong>Etsy Craft / Magnet &amp; Sticker Set</strong></td>
+                <td>Hexagon, Heart, or Starburst</td>
+                <td>4–6 px crisp white sticker edge</td>
+                <td>2000 px transparent PNG bundle</td>
               </tr>
               <tr>
                 <td><strong>Product Feature Callouts</strong></td>
-                <td>Rounded Square or Hexagon</td>
-                <td>None or 3 px white outline</td>
-                <td>1200 px WebP/PNG</td>
+                <td>Rounded Square or Pill</td>
+                <td>Matching outer drop shadow</td>
+                <td>1200 px WebP with alpha</td>
               </tr>
               <tr>
-                <td><strong>Promo Seals &amp; Badges</strong></td>
-                <td>Starburst or Shield</td>
-                <td>4 px contrasting stroke</td>
-                <td>1000 px PNG/SVG</td>
-              </tr>
-              <tr>
-                <td><strong>Editorial Story Thumbnails</strong></td>
-                <td>Pill or Vertical Ellipse</td>
-                <td>Subtle drop shadow</td>
-                <td>1080 px WebP</td>
+                <td><strong>Promo Seals &amp; Custom Silhouettes</strong></td>
+                <td>Shield, Freehand, or Custom SVG</td>
+                <td>3–4 px contrasting stroke</td>
+                <td>1000 px PNG or vector SVG</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2>How the 5-Slot Multi-Image Queue Works</h2>
+        <h2>Why Independent Per-Slot Panning Beats Blind Bulk Croppers</h2>
         <p>
-          When preparing multiple social tiles or team bios, single-image converters force you to upload, tweak,
-          download, and clear repeatedly. Inside our <a href="/learn/multi-image-workflow/">multi-image workspace</a>,
-          every uploaded photo gets its own filmstrip slot so you can switch shapes or dial zoom independently:
+          Automated command-line scripts always crop dead center. When portrait subjects lean left or stand taller in
+          one photo than another, blind center crops clip foreheads off half your team page. Inside our{' '}
+          <a href="/learn/multi-image-workflow/">multi-image workspace</a>, keeping five slots side by side lets you pair
+          uniform geometric dimensions with two-second pan/zoom tweaks per face before clicking <strong>Download All (ZIP)</strong>:
         </p>
         <ol>
           <li>
@@ -2246,15 +1623,15 @@ export const POSTS: BlogPost[] = [
           </li>
           <li>
             Click each slot to assign a mask—keep Circle for headshots, or switch individual slots to Heart, Hexagon,
-            Squircle, or any of the 47 preset masks.
+            Squircle, or any of the 47 preset masks while adjusting framing individually.
           </li>
           <li>
-            Match stroke width, border color, shadow depth, or one-tap filters (B&amp;W, Sepia, Cool, Warm) across the
-            set so cards render with consistent tone.
+            Match stroke width, border hex color, shadow depth, or one-tap filters (B&amp;W, Sepia, Cool, Warm) across the
+            set so mismatched phone photos render cleanly side by side.
           </li>
           <li>
-            Open <strong>Export</strong> and click <strong>Download All (ZIP)</strong> to bundle every masked asset into
-            one clean archive ready for CMS upload.
+            Open <strong>Export</strong> and click <strong>Download All (ZIP)</strong> to bundle every masked asset locally via
+            browser memory with zero uploads.
           </li>
         </ol>
 
@@ -2283,147 +1660,11 @@ export const POSTS: BlogPost[] = [
     ),
   },
   {
-    slug: 'crop-image-to-star',
-    image: '/blog/star-4-5-8-16-points.webp',
-    related: [{"label":"Star Shape Editor","url":"/shapes/star/"},{"label":"Star Shape Guide","url":"/tools/crop-image-star-shape/"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes/"}],
-    title: 'How to Crop an Image into a Star — Free Online Tool',
-    desc: 'Crop any photo into a 4 to 16-point star or starburst online free. Export transparent PNG badges or crisp SVG files for Cricut and print with zero uploads.',
-    date: 'May 28, 2026',
-    readTime: '5 min read',
-    shapeId: 'star',
-    content: (
-      <>
-        <p>
-          Star cutouts work best when the mask geometry matches the message—five points feel celebratory for team awards,
-          four points read as sleek UI sparkles, and multi-point starbursts mimic embossed gold seals. Our{' '}
-          <a href="/editor/#shape=star">browser-based star editor</a> includes eight distinct star point counts so you
-          never have to force a portrait into a one-size-fits-all template.
-        </p>
-
-        <figure className="blog-figure">
-          <img
-            src="/blog/star-4-5-8-16-points.webp"
-            alt="Same portrait framed inside 4-point, 5-point, 8-point, and 16-point star masks"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Higher point counts open up the center safe zone—compare 4, 5, 8, and 16 points side by side.</figcaption>
-        </figure>
-
-        <h2>Choosing the Right Star Point Count</h2>
-        <p>
-          Higher point counts open up the center safe area, which preserves more of a face or product inside the core of
-          the mask. Use this reference table to match point geometry to your project:
-        </p>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Star Mask</th>
-                <th>Center Safe Area</th>
-                <th>Best Use Case</th>
-                <th>Recommended Border</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>4-Point Star</strong></td>
-                <td>Narrow diamond core</td>
-                <td>Minimalist icons, dark-mode sparkles, tech highlights</td>
-                <td>2–3 px crisp white or cyan</td>
-              </tr>
-              <tr>
-                <td><strong>5-Point Star</strong></td>
-                <td>Balanced pentagon core</td>
-                <td>Classic certificates, student prizes, holiday ornaments</td>
-                <td>3–4 px gold (<code>#d97706</code>)</td>
-              </tr>
-              <tr>
-                <td><strong>6-Point Star</strong></td>
-                <td>Wide symmetrical center</td>
-                <td>Bakery labels, handmade tags, decorative portraits</td>
-                <td>2–4 px warm cream</td>
-              </tr>
-              <tr>
-                <td><strong>7 &amp; 8-Point Stars</strong></td>
-                <td>Broad medallion core</td>
-                <td>Course completion badges, podcast crests, civic seals</td>
-                <td>3 px metallic border + outer glow</td>
-              </tr>
-              <tr>
-                <td><strong>10 &amp; 12-Point Stars</strong></td>
-                <td>High circular retention</td>
-                <td>Compass roses, product guarantee stamps, festival decals</td>
-                <td>4 px dark stroke</td>
-              </tr>
-              <tr>
-                <td><strong>16-Point Starburst</strong></td>
-                <td>Widest usable frame</td>
-                <td>Sale callouts, limited-drop thumbnails, employee awards</td>
-                <td>5 px contrasting sticker edge</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>How to Crop and Style a Star Photo</h2>
-        <ol>
-          <li>
-            Open the <a href="/editor/#shape=star">Star editor preset</a> and load a JPG, PNG, WebP, or GIF image up to
-            25 MB.
-          </li>
-          <li>
-            In the Shapes panel, stick with the classic 5-point Star or switch to 4, 6, 7, 8, 10, 12, or 16-point
-            Starburst to test how much of the subject stays inside the inner radius.
-          </li>
-          <li>
-            Drag the photo so faces or logos sit near the geometric centroid, placing eyes slightly above vertical center
-            on portraits.
-          </li>
-          <li>
-            Open <strong>Design</strong> to add a gold stroke (<code>#d97706</code>) or soft drop shadow, then download
-            with a transparent background.
-          </li>
-        </ol>
-
-        <h2>Cricut, Silhouette, and Die-Cut Sticker Specs</h2>
-        <p>
-          Star vertices magnify compression artifacts when cut mechanically on vinyl plotters. Low-resolution raster
-          cutouts cause blade chatter along diagonal edges and blunt tips on acute star arms.
-        </p>
-        <ul>
-          <li>
-            <strong>SVG for plotter cut lines:</strong> Export directly as <strong>SVG</strong> when importing into
-            Cricut Design Space or Silhouette Studio so vector vertices stay razor-sharp at any scale.
-          </li>
-          <li>
-            <strong>PNG at 3000 px+ for Print Then Cut:</strong> If printing laminated stickers on inkjet sheets, set{' '}
-            <strong>Export &rarr; Resize</strong> to 3000 px and add a 6–8 px solid white offset border in Design so the
-            kiss-cut blade leaves a clean halo around every point.
-          </li>
-        </ul>
-
-        <h2>Composition Tips for Portraits Inside Stars</h2>
-        <p>
-          Deep indents between star arms can clip ears or chin edges on tight headshots. If a 4-point or 5-point mask
-          slices too close to your subject, zoom out slightly or switch to an 8-point star or 16-point starburst—those
-          denser vertices act almost like a serrated circle and preserve twice as much background breathing room.
-        </p>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/editor/#shape=star" className="btn btn-dark">
-            Crop Your Image to Star Now <ArrowRightIcon size={16} />
-          </a>
-        </p>
-      </>
-    ),
-  },
-  {
     slug: 'crop-image-to-triangle',
     image: '/blog/triangle-safe-zone-framing.webp',
-    related: [{"label":"Triangle Shape Editor","url":"/shapes/triangle/"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes/"},{"label":"Diamond Crop Guide","url":"/blog/crop-image-to-diamond/"}],
+    imageAlt: 'Portrait framed cleanly in the lower two-thirds safe zone of an upward triangle crop',
+    imageCaption: 'Frame faces and horizontal subjects inside the wider lower two-thirds safe zone of an upward triangle.',
+    related: [{"label":"Triangle Shape Editor","url":"/shapes/triangle/"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes/"},{"label":"Diamond Shape Cropper","url":"/shapes/diamond/"}],
     title: 'How to Crop an Image into a Triangle — Free Online Tool',
     desc: 'Crop any photo into an upward, inverted, or angled triangle online free. Safe-zone composition tips, transparent PNG, and clean SVG export in browser.',
     date: 'May 12, 2026',
@@ -2438,17 +1679,6 @@ export const POSTS: BlogPost[] = [
           <a href="/editor/#shape=triangle">browser-based triangle editor</a> runs completely locally with zero watermarks.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/triangle-safe-zone-framing.webp"
-            alt="Portrait framed cleanly in the lower two-thirds safe zone of an upward triangle crop"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Frame faces and horizontal subjects inside the wider lower two-thirds safe zone of an upward triangle.</figcaption>
-        </figure>
 
         <h2>Triangle Orientation &amp; Safe-Zone Framing Table</h2>
         <p>
@@ -2542,127 +1772,10 @@ export const POSTS: BlogPost[] = [
     ),
   },
   {
-    slug: 'crop-image-to-diamond',
-    image: '/blog/diamond-45deg-product-badge.webp',
-    related: [{"label":"Diamond Shape Editor","url":"/shapes/diamond/"},{"label":"Geometric Shapes","url":"/blog/geometric-shapes/"},{"label":"Triangle Crop Guide","url":"/blog/crop-image-to-triangle/"}],
-    title: 'How to Crop an Image into a Diamond — Free Online Tool',
-    desc: 'Crop any photo into a crisp diamond shape free in your browser. See 45-degree safe-zone ratios, luxury showcase tips, transparent PNG, and SVG export.',
-    date: 'May 5, 2026',
-    readTime: '5 min read',
-    shapeId: 'diamond',
-    content: (
-      <>
-        <p>
-          Diamond cutouts bring unmistakable structure to jewelry catalogs, wedding save-the-dates, fragrance banners,
-          and milestone certificates. Visually, a diamond is a square turned 45 degrees—which cuts away all four outer
-          corners and narrows your usable vertical margin near the top and bottom tips. Our{' '}
-          <a href="/editor/#shape=diamond">browser-based diamond editor</a> lets you inspect framing live before
-          exporting crisp transparent PNG or SVG files.
-        </p>
-
-        <figure className="blog-figure">
-          <img
-            src="/blog/diamond-45deg-product-badge.webp"
-            alt="45-degree diamond badge cutout showing central subject framing for transparent PNG, WebP, or SVG export"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>A 45-degree diamond cutout highlights central subjects cleanly when exported with transparent edges.</figcaption>
-        </figure>
-
-        <h2>45-Degree Safe-Zone &amp; Bounding Area Reference</h2>
-        <p>
-          Rotating a square mask clips away 50% of the outer bounding area. Use these dimensions to keep earrings, faces,
-          and serif typography inside the diamond boundary:
-        </p>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Zone Inside Diamond</th>
-                <th>Usable Span (% of Canvas)</th>
-                <th>At 1000&times;1000 px</th>
-                <th>What Fits Safely</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Outer Vertex-to-Vertex</strong></td>
-                <td>100% height &amp; width</td>
-                <td>1000 px peak-to-peak</td>
-                <td>Outer border stroke, sky gradient, negative space</td>
-              </tr>
-              <tr>
-                <td><strong>Inscribed Safe Circle</strong></td>
-                <td>~70.7% center diameter</td>
-                <td>~707 px across center</td>
-                <td>Heads, watch dials, rings, central logos</td>
-              </tr>
-              <tr>
-                <td><strong>Upper/Lower 20% Tips</strong></td>
-                <td>0% to 40% horizontal width</td>
-                <td>0 to 400 px strip width</td>
-                <td>Hair tops, collarbones, soft bokeh background</td>
-              </tr>
-              <tr>
-                <td><strong>Recommended Min Margin</strong></td>
-                <td>15% zoom-out buffer</td>
-                <td>~150 px edge cushion</td>
-                <td>Prevents shoulder and text clipping along 45&deg; edges</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>How to Frame and Export a Diamond Cutout</h2>
-        <ol>
-          <li>
-            Open the <a href="/editor/#shape=diamond">Diamond editor preset</a> and upload any JPG, PNG, WebP, or GIF
-            photo up to 25 MB.
-          </li>
-          <li>
-            Keep critical subjects inside the central 70% inscribed zone; zoom out by 15–25% if hair volume or product
-            handles brush the slanted walls.
-          </li>
-          <li>
-            Under <strong>Design</strong>, test a thin 2–3 px gold, silver, or warm ivory outline plus a soft outer drop
-            shadow so the 45-degree points lift cleanly off cards and hero backgrounds.
-          </li>
-          <li>
-            Download as transparent <strong>PNG</strong> (at 1000 px+ for web cards) or vector <strong>SVG</strong> for
-            retina emblems and print invitations.
-          </li>
-        </ol>
-
-        <h2>Jewelry, Watch, and Wedding Styling Tips</h2>
-        <ul>
-          <li>
-            <strong>Pair lighting with symmetry:</strong> Overhead softbox shots of rings and watches echo facets cleanly
-            when the gemstone or crown sits right on the vertical centerline.
-          </li>
-          <li>
-            <strong>Mind tiny avatar sizes:</strong> Diamond outlines look much smaller than squares at 40 px icon
-            scale; reserve diamond frames for 120 px cards, email headers, and hero badges.
-          </li>
-          <li>
-            <strong>Combine diamond grids cleanly:</strong> Stagger two rows of diamond tiles offset by half a width to
-            create a classic checkerboard diamond mosaic with even gutters.
-          </li>
-        </ul>
-
-        <p style={{ marginTop: 24, textAlign: 'center' }}>
-          <a href="/editor/#shape=diamond" className="btn btn-dark">
-            Crop Your Image to Diamond Now <ArrowRightIcon size={16} />
-          </a>
-        </p>
-      </>
-    ),
-  },
-  {
     slug: 'geometric-shapes',
     image: '/blog/geometric-shapes-collage.webp',
+    imageAlt: 'Grid of six geometric photo masks: pentagon, octagon, hexagon, chevron, diamond, and kite',
+    imageCaption: 'Six angular presets—pentagon, octagon, hexagon, chevron, diamond, and kite—with matching 2 px borders.',
     related: [{"label":"Mastering Shape Presets","url":"/learn/mastering-shapes/"},{"label":"All Shape Masks","url":"/shapes/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'Geometric Shape Designs — 15 Creative Image Cropping Ideas',
     desc: 'Explore geometric photo masks—pentagon, octagon, parallelogram, trapezoid, chevron, and rhombus—with design use cases and free PNG or SVG export.',
@@ -2679,17 +1792,6 @@ export const POSTS: BlogPost[] = [
           or SVG output.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/geometric-shapes-collage.webp"
-            alt="Grid of six geometric photo masks: pentagon, octagon, hexagon, chevron, diamond, and kite"
-            width="800"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Six angular presets—pentagon, octagon, hexagon, chevron, diamond, and kite—with matching 2 px borders.</figcaption>
-        </figure>
 
         <h2>Geometric Mask Selection Table</h2>
         <div className="table-wrap">
@@ -2774,37 +1876,28 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'free-image-shape-editor',
     image: '/blog/editor-ui-full-overview.webp',
+    imageAlt: 'Change Image Shape browser editor workspace showing shape presets, live heart mask, borders, and shadow controls',
+    imageCaption: 'Inside the browser workspace: instant shape library, checkerboard transparency preview, borders, and shadow controls.',
     related: [{"label":"No-Upload Image Editor","url":"/tools/best-free-image-editor-no-upload/"},{"label":"All Shape Tools","url":"/tools/"},{"label":"Open Shape Editor","url":"/editor/"}],
     title: 'Best Free Image Shape Editors — A Complete Comparison',
-    desc: 'Compare top free tools for cropping photos into shapes online. See shape counts, export formats, watermark rules, and privacy side by side.',
+    desc: 'Compare top free tools and image shape changers online. See preset counts, Freehand & SVG masks, local Canvas/WebAssembly privacy, and watermark rules.',
     date: 'June 10, 2026',
     readTime: '5 min read',
     shapeId: 'star5',
     content: (
       <>
         <p>
-          Need to crop a photo into a circle for an avatar, a heart for an invitation, or a custom polygon for a store
-          badge? Several free web tools handle basic framing, yet they differ sharply on file privacy, export quality,
-          and paywalls. Here is an honest look at how the main options stack up.
+          Need an online image shape changing tool to crop a photo into a circle for an avatar, a heart for an
+          invitation, or a custom polygon for a store badge? Several free web tools handle basic framing, yet they differ
+          sharply on file privacy, export quality, and paywalls. Here is an honest look at how the main options stack up.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/editor-ui-full-overview.webp"
-            alt="Change Image Shape browser editor workspace showing shape presets, live heart mask, borders, and shadow controls"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Inside the browser workspace: instant shape library, checkerboard transparency preview, borders, and shadow controls.</figcaption>
-        </figure>
 
-        <h2>1. Change Image Shape — Best for Dedicated Masking &amp; Privacy</h2>
+        <h2>1. Change Image Shape — Best Dedicated Image Shape Changing Tool</h2>
         <p>
           <a href="/">Change Image Shape</a> focuses strictly on shape masking and geometry rather than templates. It
           ships with 47 preset masks across geometric, basic, and organic categories, plus Polygon click-to-place drawing,
-          Freehand tracing, and custom SVG mask uploads.
+          Freehand tracing, and custom SVG uploads that automatically normalize any <code>viewBox</code>.
         </p>
         <ul>
           <li><strong>No login or watermark:</strong> Every export downloads clean from the first visit</li>
@@ -2908,11 +2001,13 @@ export const POSTS: BlogPost[] = [
           runs locally at full frame rate, even if your Wi-Fi drops.
         </p>
 
-        <h2>Which One Should You Pick?</h2>
+        <h2>Where Other Tools Still Make Sense (Canva, Photoshop &amp; AI Removers)</h2>
         <p>
           Choose Canva or Adobe Express when you are assembling an entire flyer, resume, or multi-layer social post from
-          templates. Pick <a href="/editor/">Change Image Shape</a> when you want crisp circle, squircle, badge, or
-          custom SVG cutouts ready in seconds without creating another account.
+          templates. Open Photoshop or GIMP when you need frequency separation, layer healing, or CMYK print retouching,
+          and use an AI background remover when hair strands must be segmented automatically from busy scenes. Pick{' '}
+          <a href="/editor/">Change Image Shape</a> as your daily image shape changing tool when crisp circles,
+          squircles, stars, badges, or custom SVG cutouts need to be ready in seconds without creating another account.
         </p>
 
         <p style={{ marginTop: 24, textAlign: 'center' }}>
@@ -2926,6 +2021,8 @@ export const POSTS: BlogPost[] = [
   {
     slug: 'squircle-vs-rounded-square',
     image: '/blog/squircle-vs-rounded-square-corners.webp',
+    imageAlt: 'Zoomed corner geometry comparing a continuous superellipse squircle curve against a rounded square circular arc',
+    imageCaption: 'Zoomed comparison showing smooth superellipse corner continuity versus a fixed circular arc.',
     related: [{"label":"Squircle Image Cropper","url":"/shapes/squircle/"},{"label":"Rounded Square Crop","url":"/shapes/rounded-square/"},{"label":"Platform Avatar Sizes","url":"/tools/avatar-dimensions-all-platforms/"}],
     title: 'Squircle vs Rounded Square — Differences & When to Use',
     desc: 'Compare squircles and rounded squares for iOS icons, Android adaptive masks, and web CSS border-radius—plus free transparent PNG and SVG export.',
@@ -2942,17 +2039,6 @@ export const POSTS: BlogPost[] = [
           flats against neighboring icons.
         </p>
 
-        <figure className="blog-figure">
-          <img
-            src="/blog/squircle-vs-rounded-square-corners.webp"
-            alt="Zoomed corner geometry comparing a continuous superellipse squircle curve against a rounded square circular arc"
-            width="960"
-            height="540"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Zoomed comparison showing smooth superellipse corner continuity versus a fixed circular arc.</figcaption>
-        </figure>
 
         <h2>Corner Geometry &amp; Platform Comparison Table</h2>
         <div className="table-wrap">

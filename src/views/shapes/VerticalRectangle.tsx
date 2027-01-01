@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What aspect ratio should I use for Instagram Stories with a vertical rectangle?",
     "a": "Instagram Stories use a 9:16 aspect ratio (1080×1920 px). This fills the entire phone screen without black bars. The editor has this as a preset option."

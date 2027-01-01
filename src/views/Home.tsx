@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { SHAPES } from '../shapes';
-import { useMediaQuery } from '../hooks';
+import { useMediaQuery, showToast } from '../hooks';
+import { MAX_FILE_SIZE } from '../image-utils';
 import { navigateTo } from '../nav';
 import { savePendingFile } from '../pending-upload';
+import { ToastHost } from '../components/ToastHost';
 import { ArrowRightIcon, ShapesIcon, LockIcon, BoltIcon, LayersIcon, SparklesIcon, DownloadIcon, PlusIcon, CompressIcon, ResizeIcon, UploadIcon, StarOutlineIcon, DocumentOutlineIcon, LightningOutlineIcon } from '../Icons';
 
 interface Props { onNavigate?: (r: string) => void; }
@@ -30,7 +32,14 @@ export function HomePage({ onNavigate }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = useCallback(async (file: File) => {
-    if (!file.type.startsWith('image/')) return;
+    if (!file.type.startsWith('image/')) {
+      showToast(`"${file.name}" is not an image.`, 'danger');
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      showToast(`"${file.name}" is over 25 MB.`, 'danger');
+      return;
+    }
     await savePendingFile(file);
     go('/editor/');
   }, [go]);
@@ -55,11 +64,13 @@ export function HomePage({ onNavigate }: Props) {
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) handleFile(file);
+    e.target.value = '';
   }, [handleFile]);
   const trackRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wrapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const carouselIdx = useRef(0);
   const realTotal = FEATURE_CARDS.length;
   const cardStepRef = useRef(0);
@@ -74,7 +85,11 @@ export function HomePage({ onNavigate }: Props) {
     updateCardStep();
     const onResize = () => updateCardStep();
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+      if (wrapTimer.current) clearTimeout(wrapTimer.current);
+    };
   }, [updateCardStep]);
 
   const getCardStep = useCallback(() => cardStepRef.current, []);
@@ -90,11 +105,23 @@ export function HomePage({ onNavigate }: Props) {
 
   const nextCard = useCallback(() => {
     const next = carouselIdx.current + 1;
+    if (wrapTimer.current) clearTimeout(wrapTimer.current);
     if (next >= realTotal) {
       goToCard(next, true);
-      setTimeout(() => goToCard(0, false), 320);
+      wrapTimer.current = setTimeout(() => goToCard(0, false), 320);
     } else {
       goToCard(next, true);
+    }
+  }, [goToCard, realTotal]);
+
+  const prevCard = useCallback(() => {
+    const prev = carouselIdx.current - 1;
+    if (wrapTimer.current) clearTimeout(wrapTimer.current);
+    if (prev < 0) {
+      goToCard(-1, true);
+      wrapTimer.current = setTimeout(() => goToCard(realTotal - 1, false), 320);
+    } else {
+      goToCard(prev, true);
     }
   }, [goToCard, realTotal]);
 
@@ -121,9 +148,10 @@ export function HomePage({ onNavigate }: Props) {
     const delta = touchStartX.current - endX;
     if (Math.abs(delta) > 40) {
       stopAutoPlay();
-      nextCard();
+      if (delta > 0) nextCard();
+      else prevCard();
     }
-  }, [nextCard, stopAutoPlay]);
+  }, [nextCard, prevCard, stopAutoPlay]);
 
   // Initialize carousel position on mount / mobile switch
   useEffect(() => {
@@ -133,25 +161,6 @@ export function HomePage({ onNavigate }: Props) {
     cardStepRef.current = (track.children[0] as HTMLElement).offsetWidth;
     goToCard(0, false);
   }, [isMobile, goToCard]);
-
-  // BreadcrumbList schema
-  useEffect(() => {
-    const existing = document.getElementById('home-breadcrumb-schema');
-    if (!existing) {
-      const script = document.createElement('script');
-      script.id = 'home-breadcrumb-schema';
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Editor", "item": "https://changeimageshape.com/editor" },
-        ]
-      });
-      document.head.appendChild(script);
-    }
-  }, []);
 
   // HowTo schema
   useEffect(() => {
@@ -542,6 +551,7 @@ export function HomePage({ onNavigate }: Props) {
           </div>
         </div>
       </section>
+      <ToastHost variant="corner" />
     </main>
   );
 }

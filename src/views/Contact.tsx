@@ -32,7 +32,6 @@ export function ContactPage() {
       setStatus('error');
       return;
     }
-    lastSubmitRef.current = now;
     setStatus('sending');
     setErrorMsg('');
 
@@ -54,6 +53,7 @@ export function ContactPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
+        lastSubmitRef.current = Date.now();
         setStatus('success');
         form.reset();
       } else {

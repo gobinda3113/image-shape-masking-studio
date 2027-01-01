@@ -171,7 +171,6 @@ export function LearnPage() {
                   href={slug ? `/learn/${slug}/` : '#'}
                   className="tutorial-card"
                   onClick={(e) => { if (slug) { e.preventDefault(); open(t); } }}
-                  role="article"
                 >
                   <div className="tutorial-card-top">
                     <span className="tutorial-card-pill">{t.num} · {t.level}</span>
@@ -201,7 +200,7 @@ export function LearnPage() {
                 {
                   href: '/tools/make-logo-circle/',
                   title: 'Circle Logo Maker',
-                  desc: 'Turn any logo into a round icon. Export as transparent PNG at the perfect size.',
+                  desc: 'Turn any logo into a round icon. Export as transparent PNG or SVG at the perfect size.',
                   icon: (
                     <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
                       <circle cx="12" cy="12" r="8" />
@@ -210,9 +209,9 @@ export function LearnPage() {
                   ),
                 },
                 {
-                  href: '/tools/crop-image-circle-profile-picture/',
-                  title: 'Circle Profile Picture',
-                  desc: 'Crop any photo into a circular avatar for Instagram, LinkedIn, Twitter, and more.',
+                  href: '/tools/avatar-dimensions-all-platforms/',
+                  title: 'All Platform Avatar Sizes',
+                  desc: 'Exact profile picture sizes for Instagram, LinkedIn, Discord, YouTube, X, and TikTok.',
                   icon: (
                     <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
                       <circle cx="12" cy="12" r="9" />

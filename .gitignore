@@ -36,3 +36,7 @@ opencode.json*
 # Astro build/typegen
 .astro/
 .reticle/
+
+# Local SEO reports & automation scripts
+ChangeImageShape-Complete-SEO-Analytics-Audit.pdf
+daily-push*

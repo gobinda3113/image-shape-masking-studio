@@ -4,29 +4,29 @@ import { PlusIcon, SearchIcon, FilterIcon } from '../Icons';
 export const FAQS = [
   { cat: 'Getting Started', q: 'How do I upload an image?', a: 'Click the Upload button or drag-and-drop an image file directly onto the canvas. We support JPG, PNG, WebP, and GIF — supports files up to 25 MB per file.' },
   { cat: 'Getting Started', q: 'Do I need an account?', a: 'No. Change Image Shape works entirely in your browser with no signup required. Your work stays on your device.' },
-  { cat: 'Getting Started', q: 'Is Change Image Shape free?', a: 'Yes, the full editor is free to use. There are no paid tiers or hidden features.' },
+  { cat: 'Getting Started', q: 'Is Change Image Shape free?', a: 'Yes, the web shape editor, compressor, and resizer are 100% free with no paid tiers or watermarks. (Our optional Chrome extension also offers a free daily tier with an optional paid upgrade for unlimited browser-tab edits.)' },
   { cat: 'Getting Started', q: 'Which browsers are supported?', a: 'The latest versions of Chrome, Firefox, Safari, and Edge — on desktop, tablet, and mobile.' },
 
-  { cat: 'Privacy', q: 'Where are my images stored?', a: 'Nowhere except your own device. All processing happens in your browser via Canvas APIs. We never see, store, or transmit your images.' },
-  { cat: 'Privacy', q: 'Do you use analytics or tracking?', a: 'Your images are processed 100% locally on your device — no photos are ever uploaded, inspected, or tracked. For general website performance metrics and optional advertising, non-essential cookies and analytics (such as Google Analytics and Google AdSense) are strictly optional and managed directly through our cookie preference banner.' },
-  { cat: 'Privacy', q: 'Can I use Change Image Shape offline?', a: 'Once the page is loaded, most features work without an internet connection. Fonts may degrade gracefully to system defaults.' },
+  { cat: 'Privacy', q: 'Where are my images stored?', a: 'Nowhere except your own device memory while the tab is open. All processing happens in your browser via Canvas APIs and WebAssembly. We never see, store, or transmit your images.' },
+  { cat: 'Privacy', q: 'Do you use analytics or tracking?', a: 'Your images are processed 100% locally on your device — no photos are ever uploaded, inspected, or tracked. For general website performance metrics and optional advertising, non-essential cookies and analytics (such as Google Analytics and Google AdSense) are strictly optional and managed directly through our Cookie Settings preference banner.' },
+  { cat: 'Privacy', q: 'Can I use Change Image Shape offline?', a: 'Once the editor page and export codecs are loaded in your browser tab, core shape masking works without an internet connection. Note that lazy-loaded export codecs (ZIP, JPEG, WebP) require an initial load while online, and fonts fall back to system defaults offline.' },
 
-  { cat: 'Shapes', q: 'How many shapes are included?', a: 'Over 50 shapes across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic.' },
+  { cat: 'Shapes', q: 'How many shapes are included?', a: '45+ built-in shapes (47 presets) across 6 categories: Popular, Basic, Geometric, Stars, Symbols, and Organic — plus polygon drawing, freehand tracing, and custom SVG uploads.' },
   { cat: 'Shapes', q: 'Can I generate random organic shapes?', a: 'Yes. The Organic category includes preset shapes, and the editor has a "Random Shape" generator that creates unique organic shapes with a deterministic seed.' },
   { cat: 'Shapes', q: 'What filter presets are available?', a: 'Six one-tap presets: Original, B&W, Sepia, Vintage, Cool, and Warm. Each applies a combination of CSS filters and stacks with your manual adjustments.' },
 
   { cat: 'Editing', q: 'How many images can I load at once?', a: 'Up to 5 images simultaneously. Each retains its own shape, adjustments, and effects.' },
   { cat: 'Editing', q: 'Can I drag the image inside the mask?', a: 'Yes — click and drag (or single-finger drag on touch). Use the Position controls for pixel-perfect placement.' },
-  { cat: 'Editing', q: 'How does canvas zoom work?', a: 'Scroll/pinch zoom is contained to the canvas — it never zooms the whole page. Use the toolbar buttons or keyboard +/- for precise control.' },
-  { cat: 'Editing', q: 'Can I undo my changes?', a: 'Use the Reset button to restore default adjustments. Multi-step undo is on the roadmap.' },
+  { cat: 'Editing', q: 'How does canvas zoom work?', a: 'Scroll/pinch zoom is contained to the canvas — it never zooms the whole page. Use the mouse wheel, two-finger pinch, or the toolbar zoom buttons for precise control.' },
+  { cat: 'Editing', q: 'Can I undo my changes?', a: 'Use the Reset button to restore default adjustments. Polygon drawing also supports Undo per point (Backspace or Ctrl/Cmd+Z).' },
 
   { cat: 'Export', q: 'Which export formats are supported?', a: 'PNG (lossless with transparency), WebP (best compression), JPEG (smallest, no transparency), and SVG (vector mask).' },
-  { cat: 'Export', q: 'How do I export at higher resolution?', a: 'In the Export panel, set a custom Width and Height (up to 4000 px) or use a preset like HD (1920×1080) for larger output.' },
-  { cat: 'Export', q: 'Can I export all images at once?', a: 'Yes — click "Export All as ZIP" to bundle every loaded image into a single archive.' },
-  { cat: 'Export', q: 'How do I get a transparent background?', a: 'In the Background panel, select "Transparent" and export as PNG, WebP, or SVG (JPEG does not support transparency).' },
+  { cat: 'Export', q: 'How do I export at higher resolution?', a: 'In the Export panel, set a custom Width and Height (up to 4000 px) or use a preset like 16:9 (1920×1080) for larger output.' },
+  { cat: 'Export', q: 'Can I export all images at once?', a: 'Yes — click "Export all as ZIP" to bundle every loaded image into a single archive.' },
+  { cat: 'Export', q: 'How do I get a transparent background?', a: 'In the Design panel, select "Transparent" under Background and export as PNG, WebP, or SVG (JPEG does not support transparency).' },
 
-  { cat: 'Mobile', q: 'Does Change Image Shape work on phones?', a: 'Yes — the editor is fully responsive. On mobile, the controls appear in bottom-sheet modals with live preview thumbnails.' },
-  { cat: 'Mobile', q: 'Why does the modal cover my image on mobile?', a: 'Drag the modal handle down to enter compact mode (25% height), revealing your canvas. A live preview thumbnail also remains visible in the modal at all times.' },
+  { cat: 'Mobile', q: 'Does Change Image Shape work on phones?', a: 'Yes — the editor is fully responsive. On mobile, controls open in an interactive drawer paired directly with your live canvas.' },
+  { cat: 'Mobile', q: 'How do I view the full canvas on mobile?', a: 'When a control tab drawer (Shapes, Adjust, Design, or Export) is open, tap the X button at the top-right of the drawer—or tap the active bottom tab again—to collapse it and inspect the full canvas.' },
   { cat: 'Mobile', q: 'Can I use my phone camera?', a: 'Yes — tap upload and your browser will offer the camera as a source.' },
 
   { cat: 'Troubleshooting', q: 'My image looks blurry — why?', a: 'Very small source images upscale poorly. Try uploading at a higher resolution, or reduce the canvas zoom level.' },

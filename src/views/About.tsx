@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
 import { LockIcon } from '../Icons';
 
-const TECH_STACK = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'Tailwind CSS', 'Cloudflare'];
+const TECH_STACK = ['Astro', 'React', 'TypeScript', 'Tailwind CSS', 'WebAssembly', 'Node.js', 'Python', 'Cloudflare'];
 
 function GitHubMark({ size = 16 }: { size?: number }) {
   return (
@@ -12,51 +11,6 @@ function GitHubMark({ size = 16 }: { size?: number }) {
 }
 
 export function AboutPage() {
-  useEffect(() => {
-    const existing = document.getElementById('about-schema');
-    if (!existing) {
-      const script = document.createElement('script');
-      script.id = 'about-schema';
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "AboutPage",
-            "name": "About — Change Image Shape",
-            "description": "Local-first image editor for shape masking. 100% client-side, no uploads, complete privacy. Built by Gobinda Adhikari.",
-            "image": "https://changeimageshape.com/og-image.webp?v=3",
-            "mainEntity": {
-              "@type": "SoftwareApplication",
-              "name": "Change Image Shape",
-              "url": "https://changeimageshape.com",
-              "applicationCategory": "DesignApplication",
-              "author": {
-                "@type": "Person",
-                "name": "Gobinda Adhikari",
-                "url": "https://changeimageshape.com/about",
-                "sameAs": [
-                  "https://github.com/gobinda3113",
-                  "https://gobindaadhikari.com.np/",
-                  "https://www.linkedin.com/in/gobinda-adhikari-33bbb2213/"
-                ]
-              },
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://changeimageshape.com/" },
-              { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://changeimageshape.com/about" },
-            ]
-          }
-        ]
-      });
-      document.head.appendChild(script);
-    }
-  }, []);
-
   return (
     <main>
       <section className="page-section">
@@ -101,12 +55,12 @@ export function AboutPage() {
                   <h2>Privacy &amp; Architecture</h2>
                 </div>
                 <p>
-                  There is no image-upload server or media database — your source files stay strictly on your device. Once loaded, you can disconnect from the internet and keep cropping. Aggregate site analytics and ads follow our <a href="/privacy/">Privacy Policy</a> and consent settings.
+                  There is no image-upload server or media database — your source files stay strictly on your device. Once the editor is loaded in your browser tab, core shape masking works without a network connection. Aggregate site analytics and ads follow our <a href="/privacy/">Privacy Policy</a> and consent settings.
                 </p>
                 <div className="about-meta-pills">
                   <span>100% Client-Side</span>
                   <span>·</span>
-                  <span>Works Offline</span>
+                  <span>No Server Uploads</span>
                   <span>·</span>
                   <span>No Account Needed</span>
                 </div>

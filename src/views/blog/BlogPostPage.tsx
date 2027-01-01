@@ -1,6 +1,4 @@
-import { useEffect } from 'react';
 import { POSTS } from './data';
-import { getShapeById } from '../../shapes';
 
 interface Props {
   slug: string;
@@ -8,12 +6,6 @@ interface Props {
 
 export function BlogPostPage({ slug }: Props) {
   const post = POSTS.find(p => p.slug === slug) ?? null;
-
-  useEffect(() => {
-    if (post) {
-      document.title = post.title;
-    }
-  }, [post]);
 
   if (!post) {
     return (
@@ -50,20 +42,24 @@ export function BlogPostPage({ slug }: Props) {
             <span style={{ margin: '0 8px' }}>·</span>
             <span>By <a href="/about/" style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>Gobinda Adhikari</a></span>
           </div>
-          <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 40 }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h1 className="display-lg">{post.title}</h1>
-              <p className="text-muted" style={{ fontSize: 17, marginTop: 12 }}>{post.desc}</p>
-            </div>
-            {post.shapeId && (() => {
-              const shape = getShapeById(post.shapeId!);
-              return shape ? (
-                <svg viewBox="0 0 100 100" aria-hidden="true" style={{ width: 80, height: 80, flexShrink: 0, color: 'var(--color-accent)', opacity: 0.7, marginTop: 4 }}>
-                  <path d={shape.path} fill="currentColor" />
-                </svg>
-              ) : null;
-            })()}
+          <div style={{ marginBottom: 28 }}>
+            <h1 className="display-lg">{post.title}</h1>
+            <p className="text-muted" style={{ fontSize: 17, marginTop: 12 }}>{post.desc}</p>
           </div>
+          {post.image && (
+            <figure className="blog-figure" style={{ marginTop: 0, marginBottom: 32 }}>
+              <img
+                src={post.image}
+                alt={post.imageAlt || post.title}
+                width="960"
+                height="540"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+              {post.imageCaption && <figcaption>{post.imageCaption}</figcaption>}
+            </figure>
+          )}
           <div className="blog-content">
             {post.content}
           </div>

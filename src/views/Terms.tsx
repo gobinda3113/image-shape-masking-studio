@@ -1,23 +1,4 @@
-import { useEffect } from 'react';
-
 export function TermsPage() {
-  useEffect(() => {
-    const bc = document.getElementById('terms-bc-schema');
-    if (!bc) {
-      const s = document.createElement('script');
-      s.id = 'terms-bc-schema';
-      s.type = 'application/ld+json';
-      s.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Terms of Service', item: 'https://changeimageshape.com/terms' },
-        ],
-      });
-      document.head.appendChild(s);
-    }
-  }, []);
   return (
     <main>
       <section className="page-section">
@@ -26,7 +7,7 @@ export function TermsPage() {
             <div className="eyebrow" style={{ marginBottom: 12 }}>Legal</div>
             <h1 className="display-lg" style={{ marginBottom: 12 }}>Terms of Service</h1>
             <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.6 }}>
-              Last updated: October 2026 · Free to use, private by design, yours to keep.
+              Last updated: January 2027 · Free to use, private by design, yours to keep.
             </p>
           </div>
 

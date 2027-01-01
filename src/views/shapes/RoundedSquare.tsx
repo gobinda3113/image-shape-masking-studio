@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What corner radius does the rounded square use?",
     "a": "The rounded square mask uses a 20% corner radius, which matches Apple's iOS app icon guidelines. This gives soft, polished corners while keeping the square's clean structure."
@@ -174,8 +174,8 @@ export function RoundedSquareShapePage({ onNavigate }: Props) {
           <p style={{ marginBottom: 32 }}>
             Compare corner curvature in our{' '}
             <a href="/blog/squircle-vs-rounded-square/">squircle vs rounded square guide</a>, check{' '}
-            <a href="/tools/avatar-dimensions-all-platforms/">platform avatar dimensions</a>, or format a clean icon in{' '}
-            <a href="/tools/make-logo-circle/">the logo icon tool</a>.
+            <a href="/tools/avatar-dimensions-all-platforms/">platform avatar dimensions</a>, or format a round badge in{' '}
+            <a href="/tools/make-logo-circle/">our circle logo maker</a>.
           </p>
 
           <h2>Key Rounded Square Tool Features</h2>

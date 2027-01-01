@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What's the best rectangle aspect ratio for social media?",
     "a": "16:9 is the most versatile — it works for YouTube thumbnails, Facebook cover photos, Twitter headers, and blog featured images. The editor includes 16:9, 4:3, and 3:2 as preset options."
@@ -172,7 +172,7 @@ export function RectangleShapePage({ onNavigate }: Props) {
           <p style={{ marginBottom: 32 }}>
             Need exact pixel presets or responsive layouts? Open the{' '}
             <a href="/tools/resize/">image resize tool</a>, browse{' '}
-            <a href="/tools/social-media-profile-picture-sizes/">social media image dimensions</a>, or jump straight into the{' '}
+            <a href="/tools/avatar-dimensions-all-platforms/">all platform avatar dimensions</a>, or jump straight into the{' '}
             <a href="/editor/#shape=rectangle">rectangle shape editor</a>.
           </p>
 

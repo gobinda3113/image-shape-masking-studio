@@ -19,6 +19,8 @@ const FORMATS: { id: OutFormat; label: string; ext: string; mime: string }[] = [
   { id: 'png', label: 'PNG', ext: 'png', mime: 'image/png' },
 ];
 
+const MAX_DIM = 8000;
+
 export function CompressPage({ onNavigate }: Props) {
   const go = onNavigate ?? navigateTo;
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -26,6 +28,7 @@ export function CompressPage({ onNavigate }: Props) {
   const [originalSize, setOriginalSize] = useState(0);
   const [format, setFormat] = useState<OutFormat>('jpeg');
   const [quality, setQuality] = useState(80);
+  const [downloaded, setDownloaded] = useState(false);
   const [showBackConfirm, setShowBackConfirm] = useState(false);
   const [estimatedSize, setEstimatedSize] = useState<number | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -44,7 +47,34 @@ export function CompressPage({ onNavigate }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewUrlRef = useRef<string | null>(null);
   const estimateReqRef = useRef(0);
+  const isLeavingRef = useRef(false);
   const { encode: workerEncode } = useEncodeWorker();
+
+  const hasUnsaved = Boolean(img && !downloaded);
+  const hasUnsavedRef = useRef(hasUnsaved);
+  hasUnsavedRef.current = hasUnsaved;
+
+  useEffect(() => {
+    if (!hasUnsaved) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      if (isLeavingRef.current) return;
+      e.preventDefault();
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [hasUnsaved]);
+
+  useEffect(() => {
+    if (!showBackConfirm) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowBackConfirm(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showBackConfirm]);
 
   // JSON-LD structured data for the tool
   useEffect(() => {
@@ -107,9 +137,12 @@ export function CompressPage({ onNavigate }: Props) {
     setWidthInput(raw);
     const n = Number(raw);
     if (!isNaN(n) && n >= 1) {
-      setWidthState(n);
+      if (n > MAX_DIM) showToast(`Max size is ${MAX_DIM}px`, 'danger');
+      const clamped = Math.min(n, MAX_DIM);
+      setWidthState(clamped);
+      setDownloaded(false);
       if (lockAspect && aspectRatio > 0) {
-        const h = Math.max(1, Math.round(n / aspectRatio));
+        const h = Math.max(1, Math.min(MAX_DIM, Math.round(clamped / aspectRatio)));
         setHeightState(h);
         setHeightInput(String(h));
       }
@@ -120,9 +153,12 @@ export function CompressPage({ onNavigate }: Props) {
     setHeightInput(raw);
     const n = Number(raw);
     if (!isNaN(n) && n >= 1) {
-      setHeightState(n);
+      if (n > MAX_DIM) showToast(`Max size is ${MAX_DIM}px`, 'danger');
+      const clamped = Math.min(n, MAX_DIM);
+      setHeightState(clamped);
+      setDownloaded(false);
       if (lockAspect && aspectRatio > 0) {
-        const w = Math.max(1, Math.round(n * aspectRatio));
+        const w = Math.max(1, Math.min(MAX_DIM, Math.round(clamped * aspectRatio)));
         setWidthState(w);
         setWidthInput(String(w));
       }
@@ -130,12 +166,12 @@ export function CompressPage({ onNavigate }: Props) {
   }, [lockAspect, aspectRatio]);
 
   const restoreWidth = useCallback(() => {
-    if (widthInput === '') setWidthInput(String(width));
-  }, [widthInput, width]);
+    setWidthInput(String(width));
+  }, [width]);
 
   const restoreHeight = useCallback(() => {
-    if (heightInput === '') setHeightInput(String(height));
-  }, [heightInput, height]);
+    setHeightInput(String(height));
+  }, [height]);
 
   const isMobile = useMediaQuery('(max-width: 560px)');
 
@@ -195,6 +231,7 @@ export function CompressPage({ onNavigate }: Props) {
       setFileName(file.name);
       setOriginalSize(file.size);
       setEstimatedSize(null);
+      setDownloaded(false);
       setNaturalW(loaded.naturalWidth);
       setNaturalH(loaded.naturalHeight);
       setWidth(loaded.naturalWidth);
@@ -227,6 +264,7 @@ export function CompressPage({ onNavigate }: Props) {
     setFileName('');
     setOriginalSize(0);
     setEstimatedSize(null);
+    setDownloaded(false);
     if (previewUrlRef.current) {
       URL.revokeObjectURL(previewUrlRef.current);
       previewUrlRef.current = null;
@@ -243,11 +281,27 @@ export function CompressPage({ onNavigate }: Props) {
       const base = fileName.replace(/\.[^.]+$/, '') || 'image';
       const dims = width !== naturalW || height !== naturalH ? `-${width}x${height}` : '';
       triggerDownload(blob, `changeimageshape.com-${base}${dims}-compressed.${fmt.ext}`);
+      setDownloaded(true);
       showToast('Downloaded', 'success');
     } finally {
       setBusy(false);
     }
   }, [encode, format, fileName, width, height, naturalW, naturalH]);
+
+  const handleBackClick = useCallback(() => {
+    if (!hasUnsavedRef.current) {
+      isLeavingRef.current = true;
+      go('/tools/');
+    } else {
+      setShowBackConfirm(true);
+    }
+  }, [go]);
+
+  const confirmLeave = useCallback(() => {
+    isLeavingRef.current = true;
+    setShowBackConfirm(false);
+    go('/tools/');
+  }, [go]);
 
   const savings = originalSize && estimatedSize != null
     ? Math.round((1 - estimatedSize / originalSize) * 100)
@@ -263,7 +317,7 @@ export function CompressPage({ onNavigate }: Props) {
           <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '14px 16px 24px' : '16px 20px 24px', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
             <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', width: '100%', minWidth: 0 } : {}}>
               <div style={{ marginBottom: 4, marginLeft: -8 }}>
-                <button className="btn btn-ghost btn-sm" onClick={() => setShowBackConfirm(true)}>
+                <button className="btn btn-ghost btn-sm" onClick={handleBackClick}>
                   ← Back to Tools
                 </button>
           </div>
@@ -365,7 +419,7 @@ export function CompressPage({ onNavigate }: Props) {
                       <button
                         key={f.id}
                         className={`btn ${format === f.id ? 'btn-primary' : 'btn-secondary'} btn-block`}
-                        onClick={() => setFormat(f.id)}
+                        onClick={() => { setFormat(f.id); setDownloaded(false); }}
                         aria-pressed={format === f.id}
                       >
                         {f.label}
@@ -385,7 +439,7 @@ export function CompressPage({ onNavigate }: Props) {
                     min={1}
                     max={100}
                     value={quality}
-                    onChange={(e) => setQuality(Number(e.target.value))}
+                    onChange={(e) => { setQuality(Number(e.target.value)); setDownloaded(false); }}
                     aria-label="Compression quality"
                   />
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--color-text-muted)', marginTop: 2 }}>
@@ -424,20 +478,60 @@ export function CompressPage({ onNavigate }: Props) {
             your device.
           </p>
 
-          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Compress an Image to a Specific File Size (20KB, 50KB, 100KB)</h2>
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Compress an Image to a Specific File Size (20KB, 50KB, 100KB, 200KB)</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 12 }}>
-            Government forms, job portals, and upload fields often enforce strict file-size limits. Here are
-            the typical quality settings to hit common targets with JPEG:
+            Government forms, visa applications, passport portals, and job uploads often enforce strict caps like
+            20 KB, 50 KB, 100 KB, or 200 KB. Pairing a sensible width downscale with the right format keeps skin tones
+            and ID text crisp instead of crushing quality down to blocky artifacts:
           </p>
-          <ul style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--color-text-muted)', marginBottom: 24, paddingLeft: 20 }}>
-             <li><strong style={{ color: 'var(--color-text)' }}>Under 20 KB</strong> — quality 30–45. Shrink pixel dimensions first for the best visual result at this size.</li>
-             <li><strong style={{ color: 'var(--color-text)' }}>Around 50 KB</strong> — quality 50–65. A safe starting range for most typical photos.</li>
-             <li><strong style={{ color: 'var(--color-text)' }}>Around 100 KB</strong> — quality 65–80. Excellent quality-to-size balance for web use.</li>
-             <li><strong style={{ color: 'var(--color-text)' }}>Around 200 KB</strong> — quality 80–90. Near-lossless quality suitable for display and basic print.</li>
-           </ul>
+          <div className="table-wrap">
+            <table className="spec-table">
+              <thead>
+                <tr>
+                  <th>Target Ceiling</th>
+                  <th>Best Format</th>
+                  <th>Suggested Max Width</th>
+                  <th>Quality Slider</th>
+                  <th>Common Portal Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Under 20 KB</strong></td>
+                  <td>JPEG or WebP</td>
+                  <td>300–500 px</td>
+                  <td>45–60%</td>
+                  <td>Scanned signatures, small portal avatars</td>
+                </tr>
+                <tr>
+                  <td><strong>Under 50 KB</strong></td>
+                  <td>JPEG</td>
+                  <td>600–900 px</td>
+                  <td>55–70%</td>
+                  <td>Passport photos, exam &amp; job forms</td>
+                </tr>
+                <tr>
+                  <td><strong>Under 100 KB</strong></td>
+                  <td>WebP or JPEG</td>
+                  <td>1000–1400 px</td>
+                  <td>68–80%</td>
+                  <td>Blog thumbnails, eCommerce cards</td>
+                </tr>
+                <tr>
+                  <td><strong>Under 200 KB</strong></td>
+                  <td>WebP or JPEG</td>
+                  <td>1600–2000 px</td>
+                  <td>78–88%</td>
+                  <td>Hero banners, scanned PDF exhibits</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
-            For very small targets, <a href="/tools/resize/" onClick={(e) => nav(e, '/tools/resize/')}>resize the pixel dimensions first</a> — fewer
-            pixels means more visual quality per KB at any compression level.
+            For tight 20 KB or 50 KB targets on camera photos, adjust the Width input right in the compressor (or{' '}
+            <a href="/tools/resize/" onClick={(e) => nav(e, '/tools/resize/')}>open the resize tool first</a>) — fewer
+            pixels leaves far cleaner detail at any quality level. Sensitive IDs and documents process strictly locally
+            via WebAssembly in your browser.
           </p>
 
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Compress an Image Without Losing Quality</h2>
@@ -477,27 +571,33 @@ export function CompressPage({ onNavigate }: Props) {
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <a href="/tools/resize/" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/resize/')}>Resize an Image →</a>
             <a href="/editor/" className="btn btn-secondary" onClick={(e) => nav(e, '/editor/')}>Crop into a Shape →</a>
-            <a href="/blog/compress-image-to-50kb/" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/compress-image-to-50kb/')}>Compression Guide →</a>
+            <a href="/learn/export-quality/" className="btn btn-ghost" onClick={(e) => nav(e, '/learn/export-quality/')}>Export &amp; Quality Guide →</a>
           </div>
         </div>
       </section>)}
 
       {showBackConfirm && (
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: 9999,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(0,0,0,0.5)',
-        }} onClick={() => setShowBackConfirm(false)}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="leave-compress-title"
+          style={{
+            position: 'fixed', inset: 0, zIndex: 9999,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'rgba(0,0,0,0.5)',
+          }}
+          onClick={() => setShowBackConfirm(false)}
+        >
           <div style={{
             background: 'var(--color-bg-elevated)', borderRadius: 16, padding: 32,
             maxWidth: 380, width: '90%', textAlign: 'center',
             boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
           }} onClick={e => e.stopPropagation()}>
-            <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the Compress tool?</p>
+            <p id="leave-compress-title" style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the Compress tool?</p>
             <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Changes will be lost.</p>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
               <button className="btn btn-secondary" onClick={() => setShowBackConfirm(false)}>Cancel</button>
-              <button className="btn btn-primary" onClick={() => go('/tools/')}>Leave</button>
+              <button className="btn btn-primary" onClick={confirmLeave}>Leave</button>
             </div>
           </div>
         </div>

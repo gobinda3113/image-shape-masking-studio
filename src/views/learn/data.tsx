@@ -247,7 +247,7 @@ export const TUTORIALS: Tutorial[] = [
     slug: 'multi-image-workflow',
     related: [
       { "label": "Next: Export & Quality Control", "url": "/learn/export-quality/" },
-      { "label": "Crop Into Square Tool", "url": "/tools/crop-into-square/" },
+      { "label": "Square Image Cropper", "url": "/shapes/square/" },
       { "label": "Image Shape Editor", "url": "/editor/" }
     ],
     num: '07',
@@ -288,7 +288,7 @@ export const TUTORIALS: Tutorial[] = [
     slug: 'export-quality',
     related: [
       { "label": "Next: Batch Export with ZIP", "url": "/learn/batch-export-zip/" },
-      { "label": "How to Compress to 50KB", "url": "/blog/compress-image-to-50kb/" },
+      { "label": "Resize Image Online", "url": "/tools/resize/" },
       { "label": "Compress Image Online", "url": "/tools/compress/" }
     ],
     num: '08',

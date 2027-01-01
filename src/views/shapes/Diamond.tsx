@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What kind of photos work best with a diamond crop?",
     "a": "Portraits with centered subjects work best since the diamond is narrow at the top and bottom points. Square source images fit naturally inside the diamond. Jewelry and luxury product photos pair well with the diamond shape."
@@ -153,26 +153,27 @@ export function DiamondShapePage({ onNavigate }: Props) {
             <li><strong>Playing Card &amp; Gaming Art</strong> — Custom suit iconography, fantasy tabletop cards, and collectible gaming tokens</li>
           </ul>
 
-          <h2>Composition Strategies for Rhombic Masks</h2>
+          <h2>45-Degree Safe-Zone &amp; Bounding Area Reference</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            A geometric diamond mask discards exactly 50% of the area of an enclosing 1:1 bounding box. Because the
-            top, bottom, and lateral points taper rapidly, critical elements such as faces, brand lettering, or product
-            details must remain clustered within the central 50% core. When framing portraits, align the eyes along the
-            widest lateral axis to prevent the top vertex from slicing through hair or forehead contours.
+            A geometric diamond mask discards 50% of an enclosing 1:1 bounding box, leaving an inscribed safe circle of{' '}
+            <strong>~70.7% center diameter</strong> (about 707 px on a 1000×1000 px canvas). Keep faces, gemstone
+            crowns, watch dials, and brand lettering within that core and add a 15–20% zoom-out margin so upper tips do
+            not slice hair or shoulder contours. Because diamond masks look compact at 40 px icon scale, save diamond
+            crops for 120 px+ cards, staggered honeycomb-style checkerboard mosaics, email headers, and hero badges.
           </p>
 
           <h2>Export Specifications for Diagonal Diamond Graphics</h2>
           <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>
-            Always export diamond-cropped assets in <strong>PNG</strong> format with 32-bit alpha transparency. Because
-            the four corners of the container are transparent, PNG guarantees the acute rhombic points sit cleanly on
-            top of textured web pages, colored hero banners, or patterned packaging without white corner boxes. For web
-            developers using CSS, export as <strong>SVG</strong> to preserve mathematical vector clipping paths.
+            Always export diamond-cropped assets at 1000 px or higher in <strong>PNG</strong> or <strong>WebP</strong>{' '}
+            format with 32-bit alpha transparency so 45-degree diagonal corners sit cleanly over textured pages and colored
+            banners without white boxes. For crisp badges, pair a thin 2–3 px gold or ivory border with a soft drop shadow,
+            or export as <strong>SVG</strong> to keep scalable mathematical vector clipping paths.
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            For safe-zone sizing and jewelry showcase tips, read our{' '}
-            <a href="/blog/crop-image-to-diamond/">How to Crop an Image into a Diamond</a> guide or open the{' '}
-            <a href="/editor/#shape=diamond">diamond shape editor</a>.
+            Explore more angular framing ideas in our{' '}
+            <a href="/blog/geometric-shapes/">15 geometric shape design guide</a> or open the{' '}
+            <a href="/editor/#shape=diamond">diamond shape editor</a> directly.
           </p>
 
           <h2>Key Diamond Mask Features</h2>

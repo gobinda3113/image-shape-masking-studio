@@ -47,9 +47,8 @@ const MAIN_TOOLS = [
 
 const CIRCLE_LOGO_PILLS = [
   { label: 'Circle Logo Maker', href: '/tools/make-logo-circle/', icon: 'circle' },
-  { label: 'Circle Profile Picture', href: '/tools/crop-image-circle-profile-picture/', icon: 'avatar' },
-  { label: 'Round Logo Creator', href: '/shapes/circle/', icon: 'ring' },
-  { label: 'Social Media Profile Sizes', href: '/tools/social-media-profile-picture-sizes/', icon: 'users' },
+  { label: 'Circle Profile Crop', href: '/shapes/circle/', icon: 'avatar' },
+  { label: 'All Avatar Sizes', href: '/tools/avatar-dimensions-all-platforms/', icon: 'users' },
   { label: 'Discord Avatar', href: '/tools/discord-avatar-size/', icon: 'discord' },
   { label: 'Instagram Profile Picture', href: '/tools/instagram-profile-picture-size/', icon: 'instagram' },
   { label: 'LinkedIn Profile Picture', href: '/tools/linkedin-profile-picture-size/', icon: 'linkedin' },
@@ -99,7 +98,6 @@ function SquareGlyph({ size = 18 }: { size?: number }) {
 function renderPillIcon(kind: (typeof CIRCLE_LOGO_PILLS)[number]['icon']) {
   switch (kind) {
     case 'circle':
-    case 'ring':
       return <CircleGlyph size={14} />;
     case 'avatar':
       return (

@@ -1,23 +1,4 @@
-import { useEffect } from 'react';
-
 export function PrivacyPage() {
-  useEffect(() => {
-    const bc = document.getElementById('privacy-bc-schema');
-    if (!bc) {
-      const s = document.createElement('script');
-      s.id = 'privacy-bc-schema';
-      s.type = 'application/ld+json';
-      s.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: 'https://changeimageshape.com/privacy' },
-        ],
-      });
-      document.head.appendChild(s);
-    }
-  }, []);
   return (
     <main>
       <section className="page-section">
@@ -26,7 +7,7 @@ export function PrivacyPage() {
             <div className="eyebrow" style={{ marginBottom: 12 }}>Legal</div>
             <h1 className="display-lg" style={{ marginBottom: 12 }}>Privacy Policy</h1>
             <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.6 }}>
-              Last updated: December 14, 2026
+              Last updated: January 2027
             </p>
           </div>
 
@@ -73,7 +54,7 @@ export function PrivacyPage() {
             <h2>Legal basis for processing (GDPR)</h2>
             <p>If you are located in the European Economic Area (EEA), the United Kingdom, or Switzerland, we process your personal data under the following lawful bases:</p>
             <ul>
-              <li><strong>Consent</strong> — for non-essential cookies, analytics, and personalized advertising. You may withdraw consent at any time via your browser settings or our cookie preference center.</li>
+              <li><strong>Consent</strong> — for non-essential cookies, analytics, and personalized advertising. You may withdraw consent at any time via your browser settings or our <strong>Cookie Settings</strong> link in the site footer.</li>
               <li><strong>Legitimate interests</strong> — for basic analytics to understand aggregate site usage and improve the service.</li>
             </ul>
 

@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
     <div class="footer-col">
       <h4>Use Cases</h4>
       <ul>
-        <li><a href="/tools/crop-image-circle-profile-picture/">Circle Profile Pic</a></li>
+        <li><a href="/tools/crop-irregular-shape/">Irregular Shape Crop</a></li>
         <li><a href="/tools/make-logo-circle/">Make Logo Circle</a></li>
         <li><a href="/tools/crop-image-heart-shape/">Heart Shape Crop</a></li>
         <li><a href="/tools/crop-image-square-instagram/">Instagram Square</a></li>
@@ -65,12 +65,24 @@ const year = new Date().getFullYear();
         <li><a href="/privacy/">Privacy Policy</a></li>
         <li><a href="/terms/">Terms of Service</a></li>
         <li><a href="/legal/">Legal Hub</a></li>
+        <li><button id="footer-cookie-settings-btn" type="button" class="footer-link-btn">Cookie Settings</button></li>
         <li><a href="https://github.com/gobinda3113" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© {year} Change Image Shape · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+    <span>© {year} Change Image Shape</span>
     <span>100% Client-side · Privacy First</span>
   </div>
 </footer>
+
+<script is:inline>
+  (function() {
+    var btn = document.getElementById('footer-cookie-settings-btn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        document.dispatchEvent(new CustomEvent('cookie:open'));
+      });
+    }
+  })();
+</script>

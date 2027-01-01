@@ -37,36 +37,6 @@ function getBlogBadge(slug: string): string {
 }
 
 function renderCardIcon(post: BlogPost) {
-  if (post.slug === 'batch-crop-multiple-images-into-shapes') {
-    return (
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
-        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
-        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
-        <polygon points="16.75,3.5 20.5,7.25 16.75,11 13,7.25" />
-      </svg>
-    );
-  }
-  if (post.slug === 'resize-image-online-free') {
-    return (
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <polyline points="14 8 16 8 16 10" />
-        <polyline points="10 16 8 16 8 14" />
-        <line x1="16" y1="8" x2="8" y2="16" />
-      </svg>
-    );
-  }
-  if (post.slug === 'compress-image-to-50kb') {
-    return (
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <polyline points="4 14 10 14 10 20" />
-        <polyline points="20 10 14 10 14 4" />
-        <line x1="14" y1="10" x2="21" y2="3" />
-        <line x1="3" y1="21" x2="10" y2="14" />
-      </svg>
-    );
-  }
   const shape = post.shapeId ? getShapeById(post.shapeId) : null;
   if (shape) {
     return (
@@ -131,11 +101,11 @@ export function BlogIndex() {
             <div className="feature-grid" style={{ maxWidth: 640, marginInline: 'auto' }}>
               <a href="/tools/make-logo-circle/" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <h3>Circle Logo Maker</h3>
-                <p className="text-muted">Turn any logo into a round icon. Export as transparent PNG at the perfect size.</p>
+                <p className="text-muted">Turn any logo into a round icon. Export as transparent PNG or SVG at the perfect size.</p>
               </a>
-              <a href="/tools/crop-image-circle-profile-picture/" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <h3>Circle Profile Picture</h3>
-                <p className="text-muted">Crop any photo into a circular avatar for Instagram, LinkedIn, Twitter, and more.</p>
+              <a href="/tools/cut-out-shape-from-image/" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <h3>Cut Out Shape Tool</h3>
+                <p className="text-muted">Cut photos into circles, hearts, stars, and custom shapes with transparent backgrounds.</p>
               </a>
               <a href="/tools/discord-avatar-size/" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <h3>Discord Avatar</h3>

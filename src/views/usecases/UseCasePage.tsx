@@ -3,9 +3,7 @@
  * Renders a long-tail programmatic page for a specific use-case + shape combination.
  * Each page targets a distinct search intent (e.g. "crop image into circle for profile picture").
  */
-import { useEffect } from 'react';
 import { getUseCasePage } from './data';
-import { getShapeById } from '../../shapes';
 import { navigateTo } from '../../nav';
 import ShapeLinks from '../../components/ShapeLinks';
 import { ArrowRightIcon } from '../../Icons';
@@ -21,64 +19,19 @@ const SHAPE_PAGE_SLUGS = new Set([
   'vertical-ellipse', 'vertical-rectangle',
 ]);
 
+const PREVIEW_IMAGE_MAP: Record<string, { src: string; width: number; height: number; cover?: boolean }> = {
+  circle: { src: '/circle-small.webp', width: 140, height: 140 },
+  heart: { src: '/heart-small.webp', width: 140, height: 140 },
+  star: { src: '/star-small.webp', width: 140, height: 140 },
+  hexagon: { src: '/hexagon-small.webp', width: 140, height: 140 },
+  square: { src: '/square-small.webp', width: 140, height: 140 },
+  blob1: { src: '/blog/irregular-freehand-polygon-cutout.webp', width: 260, height: 146, cover: true },
+};
+
 export function UseCasePage({ slug, onNavigate }: Props) {
   const page = getUseCasePage(slug);
   const go = onNavigate ?? navigateTo;
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); go(r); };
-
-  useEffect(() => {
-    if (!page) return;
-    document.title = page.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', page.desc);
-
-    // Structured data
-    const id = `usecase-schema-${page.slug}`;
-    if (!document.getElementById(id)) {
-      const script = document.createElement('script');
-      script.id = id;
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: page.h1,
-        description: page.desc,
-        image: 'https://changeimageshape.com/og-image.webp?v=3',
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://changeimageshape.com/' },
-            { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://changeimageshape.com/tools' },
-            { '@type': 'ListItem', position: 3, name: page.h1, item: `https://changeimageshape.com/tools/${page.slug}` },
-          ],
-        },
-      });
-      document.head.appendChild(script);
-    }
-
-    // FAQPage schema — emit the FAQ data already present in every use-case page
-    const faqId = `usecase-faq-schema-${page.slug}`;
-    if (!document.getElementById(faqId) && page.faq.length > 0) {
-      const faqScript = document.createElement('script');
-      faqScript.id = faqId;
-      faqScript.type = 'application/ld+json';
-      faqScript.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: page.faq.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: { '@type': 'Answer', text: item.a },
-        })),
-      });
-      document.head.appendChild(faqScript);
-    }
-
-    return () => {
-      document.getElementById(id)?.remove();
-      document.getElementById(faqId)?.remove();
-    };
-  }, [page]);
 
   if (!page) {
     return (
@@ -93,7 +46,7 @@ export function UseCasePage({ slug, onNavigate }: Props) {
     );
   }
 
-  const shape = getShapeById(page.shape);
+  const preview = PREVIEW_IMAGE_MAP[page.shape] ?? PREVIEW_IMAGE_MAP.circle;
   const hasShapePage = SHAPE_PAGE_SLUGS.has(page.shape);
   const firstSize = page.sizes?.[0];
   const editorUrl = `/editor/#shape=${page.shape}${page.editorMode ? `&mode=${page.editorMode}` : ''}${page.bg ? `&bg=${page.bg}` : ''}${page.color ? `&color=${encodeURIComponent(page.color)}` : ''}${firstSize ? `&width=${firstSize.width}&height=${firstSize.height}` : ''}`;
@@ -121,20 +74,30 @@ export function UseCasePage({ slug, onNavigate }: Props) {
 
           {/* Hero CTA */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap', marginBottom: 56 }}>
-            {shape && (
-              <div
-                style={{
-                  width: 180, height: 180, flexShrink: 0,
-                  background: 'var(--color-accent)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  borderRadius: 16,
-                }}
-              >
-                <svg viewBox="0 0 100 100" width="80%" height="80%" aria-hidden="true" focusable="false">
-                  <path d={shape.path} fill="white" opacity="0.92" />
-                </svg>
-              </div>
-            )}
+            <div
+              style={{
+                width: preview.cover ? 260 : 180,
+                height: preview.cover ? 146 : 180,
+                flexShrink: 0,
+                background: 'var(--color-bg-elevated)',
+                border: '1px solid var(--color-border)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 16,
+                overflow: 'hidden',
+              }}
+            >
+              <img
+                src={preview.src}
+                width={preview.width}
+                height={preview.height}
+                alt={`${page.h1} shape preview`}
+                loading="eager"
+                decoding="async"
+                style={preview.cover ? { width: '100%', height: '100%', objectFit: 'cover' } : { objectFit: 'contain' }}
+              />
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <a
                 href={editorUrl}

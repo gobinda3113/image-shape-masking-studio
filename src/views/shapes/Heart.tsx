@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What type of photos work best with a heart crop?",
     "a": "Close-up portraits and centered subjects work best. The heart's upper lobes naturally frame faces and eyes. Couple photos, engagement shots, and pet portraits also look great inside a heart mask."

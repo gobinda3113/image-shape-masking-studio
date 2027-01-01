@@ -29,10 +29,18 @@ function extractRoutes(fileContent, pathPrefix, titleSuffix = '') {
     process.exit(1);
   }
 
-  // Prune stale routes for /blog/ when redirected/removed from blog/data.tsx
+  // Prune stale routes for /blog/ or /tools/ when redirected/removed from data files
   if (pathPrefix === '/blog/') {
     for (const k of Object.keys(staticRoutes)) {
       if (k.startsWith('/blog/') && !foundKeys.has(k)) {
+        delete staticRoutes[k];
+      }
+    }
+  }
+  const STANDALONE_TOOLS = new Set(['/tools/compress', '/tools/resize']);
+  if (pathPrefix === '/tools/') {
+    for (const k of Object.keys(staticRoutes)) {
+      if (k.startsWith('/tools/') && !STANDALONE_TOOLS.has(k) && !foundKeys.has(k)) {
         delete staticRoutes[k];
       }
     }

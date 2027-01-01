@@ -1,9 +1,8 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, useId } from 'react';
 import { SHAPES, SHAPE_CATEGORIES, getShapeById, generateBlobPath, type CategoryName } from '../shapes';
 import { showToast, useMediaQuery, useDebouncedCallback } from '../hooks';
-import { loadImage, compressPng, triggerDownload, formatBytes } from '../image-utils';
+import { loadImage, compressPng, triggerDownload, formatBytes, MAX_FILE_SIZE } from '../image-utils';
 import { useEncodeWorker } from '../useEncodeWorker';
-import { useEditorHistory } from '../useEditorHistory';
 import { consumePendingFile } from '../pending-upload';
 import { ToastHost } from '../components/ToastHost';
 import {
@@ -12,6 +11,16 @@ import {
 } from '../Icons';
 
 const SAMPLE_IMAGE_SRC = '/sample-photo.webp';
+const MAX_EXPORT_DIM = 4000;
+
+function clampDimensions(w: number, h: number, maxDim = MAX_EXPORT_DIM): { w: number; h: number } {
+  if (w <= maxDim && h <= maxDim) return { w: Math.max(1, w), h: Math.max(1, h) };
+  const scale = maxDim / Math.max(w, h);
+  return {
+    w: Math.max(1, Math.round(w * scale)),
+    h: Math.max(1, Math.round(h * scale)),
+  };
+}
 
 // ============================================
 // TYPES
@@ -411,7 +420,7 @@ function drawTransformedImage(item: ImageItem, ctx: CanvasRenderingContext2D, si
 }
 
 // Override renderer to use custom svg path when needed
-function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, w: number, h?: number) {
+function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, w: number, h?: number, fillTransparentWhite = false) {
   const size = Math.min(w, h ?? w);
   const useH = h ?? w;
   const ox = (w - size) / 2;
@@ -421,7 +430,10 @@ function renderItem(item: ImageItem, ctx: CanvasRenderingContext2D, w: number, h
   ctx.clearRect(0, 0, w, useH);
 
   // BG fills entire canvas
-  if (item.bg.type === 'solid') {
+  if (item.bg.type === 'transparent' && fillTransparentWhite) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, useH);
+  } else if (item.bg.type === 'solid') {
     ctx.fillStyle = item.bg.color;
     ctx.fillRect(0, 0, w, useH);
   } else if (item.bg.type === 'gradient') {
@@ -538,24 +550,44 @@ export function EditorPage() {
   const [batchProgress, setBatchProgress] = useState<{ done: number; total: number } | null>(null);
 
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
+  const [hasDirtyEdits, setHasDirtyEdits] = useState(false);
 
-  const hasUnsaved = images.length > 0;
+  const hasUnsaved = images.length > 0 && hasDirtyEdits;
   const hasUnsavedRef = useRef(hasUnsaved);
   hasUnsavedRef.current = hasUnsaved;
   const isLeavingRef = useRef(false);
   const guardArmedRef = useRef(false);
-  const entryIdxRef = useRef<number>(
-    typeof window !== 'undefined' && typeof window.history.state?.idx === 'number'
-      ? window.history.state.idx
-      : 0
-  );
+  const pendingNavUrlRef = useRef<string | null>(null);
+  const userChangedShapeRef = useRef(false);
+
+  // Clear any stale history sentinel or legacy IndexedDB image cache on mount
+  useEffect(() => {
+    try {
+      if (window.history.state?.editorGuard) {
+        const nextState = { ...window.history.state };
+        delete nextState.editorGuard;
+        window.history.replaceState(nextState, '', window.location.href);
+      }
+    } catch { /* ignore */ }
+    try {
+      if (typeof indexedDB !== 'undefined') {
+        indexedDB.deleteDatabase('ois_editor_db');
+      }
+    } catch { /* ignore */ }
+  }, []);
 
   const confirmLeave = useCallback(() => {
     isLeavingRef.current = true;
     guardArmedRef.current = false;
     setShowLeaveConfirm(false);
+    const targetUrl = pendingNavUrlRef.current;
+    pendingNavUrlRef.current = null;
+    if (targetUrl) {
+      window.location.assign(targetUrl);
+      return;
+    }
     const stepsBack = 2;
-    if (entryIdxRef.current > 0 || window.history.length > stepsBack) {
+    if (window.history.length > stepsBack) {
       window.history.go(-stepsBack);
     } else {
       window.location.replace('/');
@@ -563,20 +595,47 @@ export function EditorPage() {
   }, []);
 
   const cancelLeave = useCallback(() => {
+    pendingNavUrlRef.current = null;
     setShowLeaveConfirm(false);
   }, []);
 
-  // Warn on tab close / refresh
+  // Warn on tab close / refresh only for genuine unsaved work
   useEffect(() => {
     if (!hasUnsaved) return;
     const handler = (e: BeforeUnloadEvent) => {
+      if (isLeavingRef.current) return;
       e.preventDefault();
     };
     window.addEventListener('beforeunload', handler);
     return () => window.removeEventListener('beforeunload', handler);
   }, [hasUnsaved]);
 
-  // Warn on browser / mobile Back button when editor has images
+  // Intercept in-page header/link navigation (e.g. logo click) with custom modal instead of native alert
+  useEffect(() => {
+    if (!hasUnsaved) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = (e.target as Element | null)?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (!href || href.startsWith('#') || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      let targetUrl: URL;
+      try {
+        targetUrl = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (targetUrl.origin !== window.location.origin) return;
+      if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) return;
+      e.preventDefault();
+      pendingNavUrlRef.current = targetUrl.href;
+      setShowLeaveConfirm(true);
+    };
+    document.addEventListener('click', onDocClick, true);
+    return () => document.removeEventListener('click', onDocClick, true);
+  }, [hasUnsaved]);
+
+  // Warn on browser / mobile Back button when editor has unsaved edits
   useEffect(() => {
     const onPopState = () => {
       if (isLeavingRef.current || !hasUnsavedRef.current) return;
@@ -587,6 +646,7 @@ export function EditorPage() {
             : {};
         window.history.pushState({ ...baseState, editorGuard: true }, '', window.location.href);
         guardArmedRef.current = true;
+        pendingNavUrlRef.current = null;
         setShowLeaveConfirm(true);
       }
     };
@@ -594,24 +654,26 @@ export function EditorPage() {
     return () => window.removeEventListener('popstate', onPopState, true);
   }, []);
 
-  // Close leave confirmation on Escape
+  // Close leave confirmation or export modal on Escape
   useEffect(() => {
-    if (!showLeaveConfirm) return;
+    if (!showLeaveConfirm && !showExportModal) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setShowLeaveConfirm(false);
+        if (showLeaveConfirm) {
+          cancelLeave();
+        } else if (showExportModal) {
+          setShowExportModal(false);
+          setExportPreviewDataUrl(prev => { if (prev) URL.revokeObjectURL(prev); return null; });
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showLeaveConfirm]);
+  }, [showLeaveConfirm, showExportModal, cancelLeave]);
 
   // Web Worker encoder (prevents UI freeze on large files)
   const { encode: workerEncode } = useEncodeWorker();
-
-  // IndexedDB history — restore sessions on mount
-  const { persist: persistToHistory } = useEditorHistory({});
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const exportPreviewRef = useRef<HTMLCanvasElement>(null);
@@ -670,11 +732,12 @@ export function EditorPage() {
   const active = images.find(i => i.id === activeId) || null;
   const hasSample = useMemo(() => images.some(i => i.src === SAMPLE_IMAGE_SRC), [images]);
 
-  // Default export size to original image dimensions on first load
+  // Default export size to original image dimensions on first load (clamped safely)
   useEffect(() => {
     if (active?.img && !initialSizeSet.current) {
-      setWidth(active.img.naturalWidth);
-      setHeight(active.img.naturalHeight);
+      const clamped = clampDimensions(active.img.naturalWidth, active.img.naturalHeight);
+      setWidth(clamped.w);
+      setHeight(clamped.h);
       initialSizeSet.current = true;
     }
   }, [active?.id]);
@@ -698,7 +761,7 @@ export function EditorPage() {
         continue;
       }
 
-      if (file.size > 25 * 1024 * 1024) {
+      if (file.size > MAX_FILE_SIZE) {
         showToast(`"${file.name}" is over 25 MB.`, 'danger');
         continue;
       }
@@ -715,11 +778,9 @@ export function EditorPage() {
           effects: { ...DEFAULT_EFFECTS },
           bg: { ...DEFAULT_BG },
         };
-        setImages(prev => {
-          const next = [...prev, item];
-          return next;
-        });
+        setImages(prev => [...prev, item]);
         setActiveId(item.id);
+        setHasDirtyEdits(true);
         added++;
       } catch (e) {
         URL.revokeObjectURL(url);
@@ -730,15 +791,19 @@ export function EditorPage() {
   }, [pendingShapeId]);
 
   const removeImage = useCallback((id: string) => {
-    let nextActive: string | null = null;
-    setImages(prev => {
-      const item = prev.find(i => i.id === id);
-      if (item) URL.revokeObjectURL(item.src);
-      const next = prev.filter(i => i.id !== id);
-      if (activeId === id) nextActive = next[0]?.id || null;
-      return next;
-    });
-    if (nextActive !== null) setActiveId(nextActive);
+    const prev = imagesRef.current;
+    const item = prev.find(i => i.id === id);
+    if (item && item.src !== SAMPLE_IMAGE_SRC) URL.revokeObjectURL(item.src);
+    const next = prev.filter(i => i.id !== id);
+    imagesRef.current = next;
+    setImages(next);
+    if (activeId === id) {
+      setActiveId(next[0]?.id ?? null);
+    }
+    if (next.length === 0) {
+      setHasDirtyEdits(false);
+      initialSizeSet.current = false;
+    }
   }, [activeId]);
 
   // Load sample image
@@ -757,20 +822,23 @@ export function EditorPage() {
       };
       setImages([item]);
       setActiveId(item.id);
+      setHasDirtyEdits(false);
     } catch { /* silent */ }
   }, [pendingShapeId]);
 
   // Remove sample image
   const removeSample = useCallback(() => {
-    let nextActive: string | null = null;
-    setImages(prev => {
-      const next = prev.filter(i => i.src !== SAMPLE_IMAGE_SRC);
-      if (next.length !== prev.length && activeId && prev.find(i => i.id === activeId)?.src === SAMPLE_IMAGE_SRC) {
-        nextActive = next[0]?.id || null;
-      }
-      return next;
-    });
-    if (nextActive !== null) setActiveId(nextActive);
+    const prev = imagesRef.current;
+    const next = prev.filter(i => i.src !== SAMPLE_IMAGE_SRC);
+    imagesRef.current = next;
+    setImages(next);
+    if (next.length !== prev.length && activeId && prev.find(i => i.id === activeId)?.src === SAMPLE_IMAGE_SRC) {
+      setActiveId(next[0]?.id ?? null);
+    }
+    if (next.length === 0) {
+      setHasDirtyEdits(false);
+      initialSizeSet.current = false;
+    }
   }, [activeId]);
 
   // Load pending file from homepage drop zone (IndexedDB across MPA load) or shape preset
@@ -790,6 +858,10 @@ export function EditorPage() {
       if (!url) {
         const pending = await consumePendingFile();
         if (pending) {
+          if (pending.blob.size > MAX_FILE_SIZE) {
+            showToast(`"${pending.name || 'Image'}" is over 25 MB.`, 'danger');
+            return;
+          }
           url = URL.createObjectURL(pending.blob);
           fileName = pending.name || 'uploaded-image';
         }
@@ -809,8 +881,9 @@ export function EditorPage() {
         };
         setImages([item]);
         setActiveId(item.id);
+        setHasDirtyEdits(true);
       } catch {
-        // Ignore broken pending upload
+        URL.revokeObjectURL(url);
       }
     })();
   }, []);
@@ -819,7 +892,11 @@ export function EditorPage() {
   const imagesRef = useRef(images);
   imagesRef.current = images;
   useEffect(() => {
-    return () => { imagesRef.current.forEach(i => URL.revokeObjectURL(i.src)); };
+    return () => {
+      imagesRef.current.forEach(i => {
+        if (i.src !== SAMPLE_IMAGE_SRC) URL.revokeObjectURL(i.src);
+      });
+    };
   }, []);
 
   // ============================================
@@ -827,21 +904,25 @@ export function EditorPage() {
   // ============================================
   const updateActive = useCallback((patch: Partial<ImageItem>) => {
     if (!activeId) return;
+    setHasDirtyEdits(true);
     setImages(prev => prev.map(i => i.id === activeId ? { ...i, ...patch } : i));
   }, [activeId]);
 
   const updateAdjust = useCallback((patch: Partial<AdjustConfig>) => {
     if (!activeId) return;
+    setHasDirtyEdits(true);
     setImages(prev => prev.map(i => i.id === activeId ? { ...i, adjust: { ...i.adjust, ...patch } } : i));
   }, [activeId]);
 
   const updateEffects = useCallback((patch: Partial<EffectConfig>) => {
     if (!activeId) return;
+    setHasDirtyEdits(true);
     setImages(prev => prev.map(i => i.id === activeId ? { ...i, effects: { ...i.effects, ...patch } } : i));
   }, [activeId]);
 
   const updateBg = useCallback((patch: Partial<BgConfig>) => {
     if (!activeId) return;
+    setHasDirtyEdits(true);
     setImages(prev => prev.map(i => i.id === activeId ? { ...i, bg: { ...i.bg, ...patch } } : i));
   }, [activeId]);
 
@@ -975,13 +1056,13 @@ export function EditorPage() {
   const debouncedSizeEstimate = useDebouncedCallback(() => {
     if (!active) return;
     const seq = ++estimateSeqRef.current;
-    const outW = exportWidth;
-    const outH = exportHeight;
+    const outW = Math.min(MAX_EXPORT_DIM, Math.max(1, exportWidth));
+    const outH = Math.min(MAX_EXPORT_DIM, Math.max(1, exportHeight));
     const full = document.createElement('canvas');
     full.width = outW; full.height = outH;
     const fctx = full.getContext('2d');
     if (!fctx) return;
-    renderItem(active, fctx, outW, outH);
+    renderItem(active, fctx, outW, outH, exportFormat === 'jpeg');
 
     if (exportFormat === 'svg') {
       const svgStr = buildSvgExportMarkup(full, active);
@@ -1011,14 +1092,14 @@ export function EditorPage() {
     debouncedSizeEstimate();
   }, [active, exportFormat, exportQuality, exportWidth, exportHeight, debouncedSizeEstimate]);
 
-  const renderForExport = useCallback(async (item: ImageItem) => {
-    const outW = exportWidth;
-    const outH = exportHeight;
+  const renderForExport = useCallback(async (item: ImageItem, withPreview = true) => {
+    const outW = Math.min(MAX_EXPORT_DIM, Math.max(1, exportWidth));
+    const outH = Math.min(MAX_EXPORT_DIM, Math.max(1, exportHeight));
     const canvas = document.createElement('canvas');
     canvas.width = outW; canvas.height = outH;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    renderItem(item, ctx, outW, outH);
+    renderItem(item, ctx, outW, outH, exportFormat === 'jpeg');
 
     let blob: Blob | null;
     let ext: string;
@@ -1049,7 +1130,7 @@ export function EditorPage() {
     }
 
     if (!blob) return null;
-    const previewUrl = URL.createObjectURL(blob);
+    const previewUrl = withPreview ? URL.createObjectURL(blob) : null;
     return { blob, ext, mime, previewUrl };
   }, [exportFormat, exportQuality, exportWidth, exportHeight, workerEncode]);
 
@@ -1385,28 +1466,24 @@ export function EditorPage() {
   // Handle export button click
   const handleExportClick = useCallback(async () => {
     if (!active) return;
-    const result = await renderForExport(active);
+    const result = await renderForExport(active, true);
     if (!result) { showToast('Export failed', 'danger'); return; }
-    setExportPreviewDataUrl(result.previewUrl);
+    setExportPreviewDataUrl(prev => {
+      if (prev) URL.revokeObjectURL(prev);
+      return result.previewUrl;
+    });
     setShowExportModal(true);
-  }, [active, renderForExport, exportWidth, exportHeight]);
+  }, [active, renderForExport]);
 
   // Handle download from export modal
   const handleExportDownload = useCallback(async () => {
     if (!active) return;
-    const result = await renderForExport(active);
+    const result = await renderForExport(active, false);
     if (!result) { showToast('Download failed', 'danger'); return; }
     const filename = `changeimageshape.com-${active.name.replace(/\.[^.]+$/, '')}-${exportWidth}x${exportHeight}.${result.ext}`;
     triggerDownload(result.blob, filename);
-    // Persist to IndexedDB history
-    persistToHistory(active.id, active.name, active.src, {
-      shapeId: active.shapeId,
-      customSvgPath: active.customSvgPath,
-      adjust: active.adjust,
-      effects: active.effects,
-      bg: active.bg,
-    });
-  }, [active, renderForExport, exportWidth, exportHeight, persistToHistory]);
+    setHasDirtyEdits(false);
+  }, [active, renderForExport, exportWidth, exportHeight]);
 
   // Download all as ZIP
   const downloadAllAsZip = useCallback(async () => {
@@ -1415,15 +1492,15 @@ export function EditorPage() {
       setBatchProgress({ done: 0, total: images.length });
       const JSZip = (await import('jszip')).default;
       const zip = new JSZip();
-      const outW = exportWidth;
-      const outH = exportHeight;
+      const outW = Math.min(MAX_EXPORT_DIM, Math.max(1, exportWidth));
+      const outH = Math.min(MAX_EXPORT_DIM, Math.max(1, exportHeight));
       for (let i = 0; i < images.length; i++) {
         const item = images[i];
         const tmp = document.createElement('canvas');
         tmp.width = outW; tmp.height = outH;
         const tctx = tmp.getContext('2d');
         if (!tctx) { setBatchProgress(p => p ? { ...p, done: p.done + 1 } : null); continue; }
-        renderItem(item, tctx, outW, outH);
+        renderItem(item, tctx, outW, outH, exportFormat === 'jpeg');
         let blob: Blob | null;
         let ext: string;
         if (exportFormat === 'svg') {
@@ -1448,25 +1525,17 @@ export function EditorPage() {
           zip.file(`${safeName}-mask.${ext}`, blob);
         }
         setBatchProgress({ done: i + 1, total: images.length });
-
-        // Persist each item to IndexedDB history during batch export
-        persistToHistory(item.id, item.name, item.src, {
-          shapeId: item.shapeId,
-          customSvgPath: item.customSvgPath,
-          adjust: item.adjust,
-          effects: item.effects,
-          bg: item.bg,
-        });
       }
       const out = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
       triggerDownload(out, `changeimageshape.com-${new Date().toISOString().slice(0, 10)}.zip`);
+      setHasDirtyEdits(false);
       showToast(`Exported ${images.length} images as ZIP`, 'success');
     } catch {
       showToast('ZIP export failed', 'danger');
     } finally {
       setBatchProgress(null);
     }
-  }, [images, exportFormat, exportQuality, exportWidth, exportHeight, workerEncode, persistToHistory]);
+  }, [images, exportFormat, exportQuality, exportWidth, exportHeight, workerEncode]);
 
   // ============================================
   // TEMPLATE LOADING (from URL hash or query, once)
@@ -1478,12 +1547,28 @@ export function EditorPage() {
     const params = new URLSearchParams(raw);
     const shape = params.get('shape');
     const mode = params.get('mode');
+    const width = params.get('width');
+    const height = params.get('height');
     if (shape) {
       const def = getShapeById(shape);
       if (def) {
         setPendingShapeId(def.id);
         setShapeCat(def.category as CategoryName);
       }
+    }
+    const w = width ? parseInt(width, 10) : NaN;
+    const h = height ? parseInt(height, 10) : NaN;
+    if (!isNaN(w) && w >= 50) {
+      const clampedW = Math.min(MAX_EXPORT_DIM, w);
+      setExportWidth(clampedW);
+      setWidthInput(String(clampedW));
+      initialSizeSet.current = true;
+    }
+    if (!isNaN(h) && h >= 50) {
+      const clampedH = Math.min(MAX_EXPORT_DIM, h);
+      setExportHeight(clampedH);
+      setHeightInput(String(clampedH));
+      initialSizeSet.current = true;
     }
     if (mode === 'draw' || mode === 'polygon') {
       pendingDrawModeRef.current = 'polygon';
@@ -1511,7 +1596,7 @@ export function EditorPage() {
     if (shape || bg || color || width || height || mode) {
       templateApplied.current = true;
       const patch: Partial<ImageItem> = {};
-      if (shape && getShapeById(shape)) patch.shapeId = shape;
+      if (!userChangedShapeRef.current && shape && getShapeById(shape)) patch.shapeId = shape;
       const bgPatch: Partial<BgConfig> = {};
       if (bg === 'solid' || bg === 'gradient' || bg === 'transparent') bgPatch.type = bg;
       if (color) bgPatch.color = color;
@@ -1520,8 +1605,8 @@ export function EditorPage() {
       if (Object.keys(bgPatch).length) updateBg(bgPatch);
       const w = width ? parseInt(width, 10) : NaN;
       const h = height ? parseInt(height, 10) : NaN;
-      if (!isNaN(w) && w >= 50) { setExportWidth(w); setWidthInput(String(w)); }
-      if (!isNaN(h) && h >= 50) { setExportHeight(h); setHeightInput(String(h)); }
+      if (!isNaN(w) && w >= 50) { const cw = Math.min(MAX_EXPORT_DIM, w); setExportWidth(cw); setWidthInput(String(cw)); }
+      if (!isNaN(h) && h >= 50) { const ch = Math.min(MAX_EXPORT_DIM, h); setExportHeight(ch); setHeightInput(String(ch)); }
       if (pendingDrawModeRef.current && pendingDrawModeRef.current !== 'none') {
         setDrawMode(pendingDrawModeRef.current);
         pendingDrawModeRef.current = null;
@@ -1574,6 +1659,7 @@ export function EditorPage() {
       updateActive({ shapeId, customSvgPath: undefined });
       if (shapeId !== 'square' && exportFormat === 'jpeg') setExportFormat('png');
     } else {
+      userChangedShapeRef.current = true;
       setPendingShapeId(shapeId);
     }
   }, [updateActive, activeId, exportFormat]);
@@ -1853,7 +1939,7 @@ export function EditorPage() {
           <strong>{exportSizeEstimate}</strong>
         </div>
       </div>
-      <button onClick={() => { setExportFormat('png'); setExportQuality(0); setShowExportSection(new Set()); setLockAspect(true); if (active?.img) { setWidth(active.img.naturalWidth); setHeight(active.img.naturalHeight); } else { setWidth(1000); setHeight(1000); } }} aria-label="Reset export settings" className="btn btn-secondary btn-block" style={{ marginTop: 8 }}>↺ Reset</button>
+      <button onClick={() => { setExportFormat('png'); setExportQuality(0); setShowExportSection(new Set()); setLockAspect(false); if (active?.img) { const c = clampDimensions(active.img.naturalWidth, active.img.naturalHeight); setWidth(c.w); setHeight(c.h); } else { setWidth(1000); setHeight(1000); } }} aria-label="Reset export settings" className="btn btn-secondary btn-block" style={{ marginTop: 8 }}>↺ Reset</button>
     </div>
   ) : null;
 
@@ -1947,7 +2033,31 @@ export function EditorPage() {
               <label>Width</label>
               <span className="val mono">{exportWidth}px</span>
             </div>
-            <input type="number" value={widthInput} onChange={(e) => { const raw = e.target.value; setWidthInput(raw); const n = Number(raw); if (!isNaN(n) && n >= 1) { setExportWidth(n); if (lockAspect) { const ratio = exportHeight / exportWidth; setExportHeight(Math.round(n * ratio)); } } }} aria-label="Export width" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
+            <input
+              type="number"
+              min={1}
+              max={MAX_EXPORT_DIM}
+              value={widthInput}
+              onChange={(e) => {
+                const raw = e.target.value;
+                setWidthInput(raw);
+                const n = Number(raw);
+                if (!isNaN(n) && n >= 1) {
+                  if (n > MAX_EXPORT_DIM) showToast(`Max export size is ${MAX_EXPORT_DIM}px`, 'danger');
+                  const clampedW = Math.min(MAX_EXPORT_DIM, Math.round(n));
+                  const ratio = exportWidth > 0 ? exportHeight / exportWidth : 1;
+                  setExportWidth(clampedW);
+                  if (lockAspect) {
+                    const nextH = Math.max(1, Math.min(MAX_EXPORT_DIM, Math.round(clampedW * ratio)));
+                    setExportHeight(nextH);
+                    setHeightInput(String(nextH));
+                  }
+                }
+              }}
+              onBlur={() => setWidthInput(String(exportWidth))}
+              aria-label="Export width"
+              style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }}
+            />
             {exportWidth > 0 && exportWidth < 50 && (
               <div style={{ fontSize: 12, color: 'var(--color-warning-text, #92400e)', marginTop: 4 }}>⚠ Too small</div>
             )}
@@ -1967,7 +2077,31 @@ export function EditorPage() {
               </div>
               <span className="val mono">{exportHeight}px</span>
             </div>
-            <input type="number" value={heightInput} onChange={(e) => { const raw = e.target.value; setHeightInput(raw); const n = Number(raw); if (!isNaN(n) && n >= 1) { setExportHeight(n); if (lockAspect) { const ratio = exportWidth / exportHeight; setExportWidth(Math.round(n * ratio)); } } }} aria-label="Export height" style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }} />
+            <input
+              type="number"
+              min={1}
+              max={MAX_EXPORT_DIM}
+              value={heightInput}
+              onChange={(e) => {
+                const raw = e.target.value;
+                setHeightInput(raw);
+                const n = Number(raw);
+                if (!isNaN(n) && n >= 1) {
+                  if (n > MAX_EXPORT_DIM) showToast(`Max export size is ${MAX_EXPORT_DIM}px`, 'danger');
+                  const clampedH = Math.min(MAX_EXPORT_DIM, Math.round(n));
+                  const ratio = exportHeight > 0 ? exportWidth / exportHeight : 1;
+                  setExportHeight(clampedH);
+                  if (lockAspect) {
+                    const nextW = Math.max(1, Math.min(MAX_EXPORT_DIM, Math.round(clampedH * ratio)));
+                    setExportWidth(nextW);
+                    setWidthInput(String(nextW));
+                  }
+                }
+              }}
+              onBlur={() => setHeightInput(String(exportHeight))}
+              aria-label="Export height"
+              style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 14, boxSizing: 'border-box' }}
+            />
             {exportHeight > 0 && exportHeight < 50 && (
               <div style={{ fontSize: 12, color: 'var(--color-warning-text, #92400e)', marginTop: 4 }}>⚠ Too small</div>
             )}
@@ -2124,6 +2258,11 @@ export function EditorPage() {
                       key={img.id}
                       className={`image-strip-thumb ${activeId === img.id ? 'active' : ''}`}
                       onClick={() => setActiveId(img.id)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveId(img.id); } }}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Select ${img.name}`}
+                      aria-current={activeId === img.id ? 'true' : undefined}
                       title={img.name}
                     >
                       <img src={img.src} alt={`${img.name} — preview in shape mask editor`} loading="lazy" width={64} height={64} />
@@ -2243,6 +2382,11 @@ export function EditorPage() {
                     key={img.id}
                     className={`image-strip-thumb ${activeId === img.id ? 'active' : ''}`}
                     onClick={() => setActiveId(img.id)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveId(img.id); } }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Select ${img.name}`}
+                    aria-current={activeId === img.id ? 'true' : undefined}
                     title={img.name}
                   >
                     <img src={img.src} alt={`${img.name} — preview in shape mask editor`} loading="lazy" width={64} height={64} />
@@ -2312,7 +2456,13 @@ export function EditorPage() {
 
       {/* Export preview modal */}
       {showExportModal && exportPreviewDataUrl && (
-        <div className="export-modal-overlay" onClick={closeExportModal}>
+        <div
+          className="export-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Export preview"
+          onClick={closeExportModal}
+        >
           <div className="export-modal" onClick={(e) => e.stopPropagation()}>
             <button className="export-modal-close" onClick={closeExportModal} aria-label="Close preview">
               <CloseIcon />
@@ -2331,7 +2481,7 @@ export function EditorPage() {
             )}
             {exportFormat === 'jpeg' && active?.bg.type === 'transparent' && (
               <div style={{ marginBottom: 12, padding: '8px 10px', backgroundColor: 'var(--color-warning, #fbbf24)', color: '#111827', borderRadius: '6px', fontSize: '11px', lineHeight: '1.5', border: '1px solid #d97706' }}>
-                ⚠️ <strong>JPEG doesn't support transparency.</strong> Transparent areas will appear black. Use <strong>PNG</strong> or <strong>WebP</strong> instead.
+                ℹ️ <strong>JPEG doesn&apos;t support transparency.</strong> Transparent areas will be filled white. Use <strong>PNG</strong> or <strong>WebP</strong> to keep transparency.
               </div>
             )}
             <button className="btn btn-dark btn-block" onClick={handleExportDownload}>
@@ -2412,10 +2562,12 @@ function RightPanelTabs({ tab, onTabChange, adjustPanel, designPanel, exportPane
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div className="panel-header" style={{ padding: 0, borderBottom: '1px solid var(--color-border)', flexShrink: 0 }}>
-        <div style={{ display: 'flex', width: '100%' }}>
+        <div role="tablist" aria-label="Editor properties" style={{ display: 'flex', width: '100%' }}>
           {(['adjust', 'design', 'export'] as const).map(t => (
             <button
               key={t}
+              role="tab"
+              aria-selected={tab === t}
               onClick={() => onTabChange(t)}
               style={{
                 flex: 1, padding: '14px 8px', fontSize: 12, fontWeight: 600,
@@ -2431,7 +2583,7 @@ function RightPanelTabs({ tab, onTabChange, adjustPanel, designPanel, exportPane
         </div>
       </div>
       {tab === 'export' && exportPreview}
-      <div className="panel-content scrollbar-thin" style={{ flex: 1, overflowY: 'auto' }}>
+      <div className="panel-content scrollbar-thin" role="tabpanel" style={{ flex: 1, overflowY: 'auto' }}>
         {panels[tab]}
       </div>
     </div>
@@ -2452,11 +2604,12 @@ function SliderRow({ label, value, min, max, step = 1, unit = '', onChange }:
 }
 
 function ToggleRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  const id = useId();
   return (
     <div className="toggle-row">
-      <label htmlFor={`tog-${label}`}>{label}</label>
-      <label className="toggle-switch" htmlFor={`tog-${label}`}>
-        <input id={`tog-${label}`} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-label={label} />
+      <label htmlFor={id}>{label}</label>
+      <label className="toggle-switch" htmlFor={id}>
+        <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-label={label} />
         <span className="toggle-slider"></span>
       </label>
     </div>

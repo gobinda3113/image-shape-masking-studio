@@ -1,15 +1,47 @@
 # Redirect www to non-www (301 permanent)
 https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 
-# 301 redirects for duplicate shape clones
-/blog/crop-image-to-circle       /shapes/circle/    301
-/blog/crop-image-to-circle/      /shapes/circle/    301
-/tools/crop-photo-into-circle    /shapes/circle/    301
-/tools/crop-photo-into-circle/   /shapes/circle/    301
-/blog/crop-image-to-hexagon      /shapes/hexagon/   301
-/blog/crop-image-to-hexagon/     /shapes/hexagon/   301
-/blog/crop-image-to-heart        /shapes/heart/     301
-/blog/crop-image-to-heart/       /shapes/heart/     301
+# 301 redirects for duplicate shape clones & retired tool wrappers
+/blog/crop-image-to-circle             /shapes/circle/                             301
+/blog/crop-image-to-circle/            /shapes/circle/                             301
+/tools/crop-photo-into-circle          /shapes/circle/                             301
+/tools/crop-photo-into-circle/         /shapes/circle/                             301
+/tools/crop-image-circle-profile-picture  /shapes/circle/                          301
+/tools/crop-image-circle-profile-picture/ /shapes/circle/                          301
+/tools/photoshop-circle-crop           /shapes/circle/                             301
+/tools/photoshop-circle-crop/          /shapes/circle/                             301
+/blog/crop-image-to-hexagon            /shapes/hexagon/                            301
+/blog/crop-image-to-hexagon/           /shapes/hexagon/                            301
+/tools/crop-image-hexagon              /shapes/hexagon/                            301
+/tools/crop-image-hexagon/             /shapes/hexagon/                            301
+/blog/crop-image-to-heart              /shapes/heart/                              301
+/blog/crop-image-to-heart/             /shapes/heart/                              301
+/blog/crop-image-to-star               /shapes/star/                               301
+/blog/crop-image-to-star/              /shapes/star/                               301
+/tools/crop-image-star-shape           /shapes/star/                               301
+/tools/crop-image-star-shape/          /shapes/star/                               301
+/blog/crop-image-to-diamond            /shapes/diamond/                            301
+/blog/crop-image-to-diamond/           /shapes/diamond/                            301
+/blog/compress-image-to-50kb           /tools/compress/                            301
+/blog/compress-image-to-50kb/          /tools/compress/                            301
+/blog/resize-image-online-free         /tools/resize/                              301
+/blog/resize-image-online-free/        /tools/resize/                              301
+/blog/batch-crop-multiple-images-into-shapes  /blog/image-shape-changer/           301
+/blog/batch-crop-multiple-images-into-shapes/ /blog/image-shape-changer/           301
+/blog/best-image-shape-changing-tool   /blog/free-image-shape-editor/              301
+/blog/best-image-shape-changing-tool/  /blog/free-image-shape-editor/              301
+/tools/crop-into-square                /shapes/square/                             301
+/tools/crop-into-square/               /shapes/square/                             301
+/tools/export-image-svg-online         /tools/svg-mask-photo/                    301
+/tools/export-image-svg-online/        /tools/svg-mask-photo/                    301
+/tools/social-media-profile-picture-sizes  /tools/avatar-dimensions-all-platforms/ 301
+/tools/social-media-profile-picture-sizes/ /tools/avatar-dimensions-all-platforms/ 301
+/tools/instagram-avatar-dimensions     /tools/instagram-profile-picture-size/      301
+/tools/instagram-avatar-dimensions/    /tools/instagram-profile-picture-size/      301
+/tools/etsy-product-photo-tips         /tools/etsy-listing-image-size/             301
+/tools/etsy-product-photo-tips/        /tools/etsy-listing-image-size/             301
+/tools/linkedin-photo-crop             /tools/linkedin-profile-picture-size/       301
+/tools/linkedin-photo-crop/            /tools/linkedin-profile-picture-size/       301
 
 # Individual routes without trailing slashes (fix GSC redirect errors by serving 200 directly)
 /tools                      /tools/index.html                      200
@@ -39,10 +71,10 @@ https://www.changeimageshape.com/*    https://changeimageshape.com/:splat    301
 /tools/crop-image-to-diamond      /shapes/diamond/             301
 /tools/youtube-banner-size        /tools/                      301
 /Change                           /                            301
-/tools/app-icon-size-guide        /tools/make-logo-circle/     301
-/tools/android-adaptive-icon-guide    /tools/make-logo-circle/     301
-/tools/android-adaptive-icon-guide/   /tools/make-logo-circle/     301
-/tools/app-icon-size-guide/           /tools/make-logo-circle/     301
+/tools/app-icon-size-guide           /tools/make-logo-circle/     301
+/tools/android-adaptive-icon-guide     /tools/make-logo-circle/     301
+/tools/android-adaptive-icon-guide/    /tools/make-logo-circle/     301
+/tools/app-icon-size-guide/            /tools/make-logo-circle/     301
 /tools/crop-image-rounded-square  /shapes/rounded-square/      301
 /compress                         /tools/compress/             301
 /compress/                        /tools/compress/             301

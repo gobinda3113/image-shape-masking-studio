@@ -80,50 +80,6 @@ export function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-// Google Consent Mode v2
-declare function gtag(command: string, target: string, config?: Record<string, any>): void;
-declare function gtag(command: 'consent', action: 'default' | 'update', config: Record<string, any>): void;
-declare function gtag(command: 'set', target: string, value: any): void;
-declare function gtag(command: 'js', date: Date): void;
-declare function gtag(command: 'config', target: string, config?: Record<string, any>): void;
-const CONSENT_KEY = 'oisc_consent';
-
-export type ConsentState = 'accepted' | 'rejected' | null;
-
-export function useConsent() {
-  const [consent, setConsentState] = useState<ConsentState>(() => {
-    if (typeof window === 'undefined') return null;
-    const saved = localStorage.getItem(CONSENT_KEY);
-    if (saved === 'accepted' || saved === 'rejected') return saved;
-    return null;
-  });
-
-  const grantAll = useCallback(() => {
-    setConsentState('accepted');
-    try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch {}
-    gtag('consent', 'update', {
-      ad_storage: 'granted',
-      analytics_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
-    });
-    document.dispatchEvent(new CustomEvent('consent:granted'));
-  }, []);
-
-  const rejectAll = useCallback(() => {
-    setConsentState('rejected');
-    try { localStorage.setItem(CONSENT_KEY, 'rejected'); } catch {}
-    gtag('consent', 'update', {
-      ad_storage: 'denied',
-      analytics_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-    });
-  }, []);
-
-  return { consent, grantAll, rejectAll };
-}
-
 // Toast system (simple)
 type ToastKind = 'info' | 'success' | 'danger';
 interface ToastMsg { id: number; text: string; kind: ToastKind; }

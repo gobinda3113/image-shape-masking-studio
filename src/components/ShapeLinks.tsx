@@ -8,7 +8,7 @@ const SHAPE_RELATIONS: Record<string, {label: string, path: string}[]> = {
   '/shapes/square': [
     { path: '/shapes/rectangle', label: 'Rectangle' },
     { path: '/shapes/rounded-square', label: 'Rounded Square' },
-    { path: '/tools/crop-into-square', label: 'Crop Into Square Tool' },
+    { path: '/tools/crop-image-square-instagram', label: 'Instagram Square Crop' },
   ],
   '/shapes/heart': [
     { path: '/shapes/star', label: 'Star Shape' },
@@ -18,12 +18,12 @@ const SHAPE_RELATIONS: Record<string, {label: string, path: string}[]> = {
   '/shapes/star': [
     { path: '/shapes/heart', label: 'Heart Shape' },
     { path: '/shapes/diamond', label: 'Diamond Shape' },
-    { path: '/tools/crop-image-star-shape', label: 'Crop Image Star Shape' },
+    { path: '/tools/svg-cut-file-cricut', label: 'SVG Cut File Cricut' },
   ],
   '/shapes/hexagon': [
     { path: '/shapes/triangle', label: 'Triangle Shape' },
     { path: '/shapes/circle', label: 'Circle Shape' },
-    { path: '/tools/crop-image-hexagon', label: 'Crop Image Hexagon' },
+    { path: '/tools/cut-out-shape-from-image', label: 'Cut Out Shape Tool' },
   ],
   '/shapes/triangle': [
     { path: '/shapes/diamond', label: 'Diamond Shape' },
@@ -48,22 +48,22 @@ const SHAPE_RELATIONS: Record<string, {label: string, path: string}[]> = {
   '/shapes/rectangle': [
     { path: '/shapes/square', label: 'Square Shape' },
     { path: '/shapes/vertical-rectangle', label: 'Vertical Rectangle' },
-    { path: '/tools/social-media-profile-picture-sizes', label: 'Social Media Sizes' },
+    { path: '/tools/avatar-dimensions-all-platforms', label: 'All Avatar Dimensions' },
   ],
   '/shapes/vertical-rectangle': [
     { path: '/shapes/rectangle', label: 'Rectangle Shape' },
     { path: '/shapes/vertical-ellipse', label: 'Vertical Ellipse' },
-    { path: '/tools/etsy-product-photo-tips', label: 'Etsy Product Photo Tool' },
+    { path: '/tools/etsy-listing-image-size', label: 'Etsy Listing Image Size' },
   ],
   '/shapes/ellipse': [
     { path: '/shapes/circle', label: 'Circle Shape' },
     { path: '/shapes/vertical-ellipse', label: 'Vertical Ellipse' },
-    { path: '/tools/photoshop-circle-crop', label: 'Photoshop Circle Crop Alternative' },
+    { path: '/tools/remove-background-shape-mask', label: 'Transparent PNG Mask' },
   ],
   '/shapes/vertical-ellipse': [
     { path: '/shapes/ellipse', label: 'Ellipse Shape' },
     { path: '/shapes/circle', label: 'Circle Shape' },
-    { path: '/tools/crop-image-circle-profile-picture', label: 'Circle Profile Picture' },
+    { path: '/tools/instagram-profile-picture-size', label: 'Instagram Profile Picture' },
   ],
 };
 

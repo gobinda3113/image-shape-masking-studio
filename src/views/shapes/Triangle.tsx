@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What's the best way to position a face inside a triangle crop?",
     "a": "Position faces in the upper-center area where the triangle is widest. The triangle narrows to a point at the bottom, so keep important content in the top half. Use the scale slider to zoom in or out for perfect framing."

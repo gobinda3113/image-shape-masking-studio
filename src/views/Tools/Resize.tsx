@@ -42,6 +42,7 @@ export function ResizePage({ onNavigate }: Props) {
   const [widthInput, setWidthInput] = useState('');
   const [heightInput, setHeightInput] = useState('');
   const [lockAspect, setLockAspect] = useState(true);
+  const [downloaded, setDownloaded] = useState(false);
   const [showBackConfirm, setShowBackConfirm] = useState(false);
   const [format, setFormat] = useState<OutFormat>('png');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -54,7 +55,34 @@ export function ResizePage({ onNavigate }: Props) {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewUrlRef = useRef<string | null>(null);
+  const isLeavingRef = useRef(false);
   const { encode: workerEncode } = useEncodeWorker();
+
+  const hasUnsaved = Boolean(img && !downloaded);
+  const hasUnsavedRef = useRef(hasUnsaved);
+  hasUnsavedRef.current = hasUnsaved;
+
+  useEffect(() => {
+    if (!hasUnsaved) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      if (isLeavingRef.current) return;
+      e.preventDefault();
+    };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [hasUnsaved]);
+
+  useEffect(() => {
+    if (!showBackConfirm) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowBackConfirm(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showBackConfirm]);
 
   // JSON-LD structured data
   useEffect(() => {
@@ -171,6 +199,7 @@ export function ResizePage({ onNavigate }: Props) {
       setFileName(file.name);
       setOriginalSize(file.size);
       setOriginalBlob(file);
+      setDownloaded(false);
       setNaturalW(loaded.naturalWidth);
       setNaturalH(loaded.naturalHeight);
       setWidth(loaded.naturalWidth);
@@ -206,9 +235,10 @@ export function ResizePage({ onNavigate }: Props) {
       if (n > MAX_DIM) { showToast(`Max size is ${MAX_DIM}px`, 'danger'); }
       const clamped = Math.min(n, MAX_DIM);
       setWidthState(clamped);
+      setDownloaded(false);
       if (lockAspect && width > 0 && height > 0) {
         const ratio = height / width;
-        const h = Math.max(1, Math.round(clamped * ratio));
+        const h = Math.max(1, Math.min(MAX_DIM, Math.round(clamped * ratio)));
         setHeightState(h);
         setHeightInput(String(h));
       }
@@ -230,9 +260,10 @@ export function ResizePage({ onNavigate }: Props) {
       if (n > MAX_DIM) { showToast(`Max size is ${MAX_DIM}px`, 'danger'); }
       const clamped = Math.min(n, MAX_DIM);
       setHeightState(clamped);
+      setDownloaded(false);
       if (lockAspect && width > 0 && height > 0) {
         const ratio = width / height;
-        const w = Math.max(1, Math.round(clamped * ratio));
+        const w = Math.max(1, Math.min(MAX_DIM, Math.round(clamped * ratio)));
         setWidthState(w);
         setWidthInput(String(w));
       }
@@ -240,26 +271,28 @@ export function ResizePage({ onNavigate }: Props) {
   }, [lockAspect, width, height]);
 
   const restoreWidth = useCallback(() => {
-    if (widthInput === '') setWidthInput(String(width));
-  }, [widthInput, width]);
+    setWidthInput(String(width));
+  }, [width]);
 
   const restoreHeight = useCallback(() => {
-    if (heightInput === '') setHeightInput(String(height));
-  }, [heightInput, height]);
+    setHeightInput(String(height));
+  }, [height]);
 
   // Apply a preset aspect ratio — keep current width, derive height
   const applyRatio = useCallback((rw: number, rh: number) => {
     const base = width || naturalW;
-    const h = Math.max(1, Math.round(base * (rh / rw)));
+    const h = Math.max(1, Math.min(MAX_DIM, Math.round(base * (rh / rw))));
     setWidth(base);
     setHeight(h);
     setWidthInput(String(base));
     setHeightInput(String(h));
+    setDownloaded(false);
   }, [width, naturalW, setWidth, setHeight]);
 
   const reset = useCallback(() => {
     setImg(null);
     setFileName('');
+    setDownloaded(false);
     if (previewUrlRef.current) {
       URL.revokeObjectURL(previewUrlRef.current);
       previewUrlRef.current = null;
@@ -278,11 +311,27 @@ export function ResizePage({ onNavigate }: Props) {
       const fmt = FORMATS.find(f => f.id === format)!;
       const base = fileName.replace(/\.[^.]+$/, '') || 'image';
       triggerDownload(blob, `changeimageshape.com-${base}-${width}x${height}.${fmt.ext}`);
+      setDownloaded(true);
       showToast('Downloaded', 'success');
     } finally {
       setBusy(false);
     }
   }, [encode, format, fileName, width, height]);
+
+  const handleBackClick = useCallback(() => {
+    if (!hasUnsavedRef.current) {
+      isLeavingRef.current = true;
+      go('/tools/');
+    } else {
+      setShowBackConfirm(true);
+    }
+  }, [go]);
+
+  const confirmLeave = useCallback(() => {
+    isLeavingRef.current = true;
+    setShowBackConfirm(false);
+    go('/tools/');
+  }, [go]);
 
   const nav = (e: React.MouseEvent, r: string) => { e.preventDefault(); go(r); };
 
@@ -296,7 +345,7 @@ export function ResizePage({ onNavigate }: Props) {
           <section className="page-section" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? '14px 16px 24px' : '16px 20px 24px', boxSizing: 'border-box' } : { paddingBottom: 32 }}>
             <div className="container-narrow" style={img ? { flex: 1, display: 'flex', flexDirection: 'column', width: '100%', minWidth: 0 } : {}}>
               <div style={{ marginBottom: 4, marginLeft: -8 }}>
-                <button className="btn btn-ghost btn-sm" onClick={() => setShowBackConfirm(true)}>
+                <button className="btn btn-ghost btn-sm" onClick={handleBackClick}>
                   ← Back to Tools
                 </button>
           </div>
@@ -416,7 +465,7 @@ export function ResizePage({ onNavigate }: Props) {
                     <button
                       key={f.id}
                       className={`btn ${format === f.id ? 'btn-primary' : 'btn-secondary'} btn-block`}
-                      onClick={() => setFormat(f.id)}
+                      onClick={() => { setFormat(f.id); setDownloaded(false); }}
                       aria-pressed={format === f.id}
                     >
                       {f.label}
@@ -464,6 +513,56 @@ export function ResizePage({ onNavigate }: Props) {
              <li><strong style={{ color: 'var(--color-text)' }}>400 × 400</strong> — the recommended dimension for LinkedIn and X/Twitter avatars</li>
              <li><strong style={{ color: 'var(--color-text)' }}>800 × 600</strong> — lightweight web previews that load fast on any connection</li>
            </ul>
+
+          <h2 style={{ fontSize: 20, marginBottom: 12 }}>Print-to-Pixel Conversion Table (300 DPI)</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 12 }}>
+            Printers and photo labs ask for physical inches, while digital screens use pixels. Multiply print inches
+            by <strong>300 DPI</strong> for lab-grade photo prints (or 150 DPI for wall posters viewed from a distance):
+          </p>
+          <div className="table-wrap">
+            <table className="spec-table">
+              <thead>
+                <tr>
+                  <th>Print Size (Inches)</th>
+                  <th>Aspect Ratio</th>
+                  <th>Minimum (150 DPI)</th>
+                  <th>Sharp Photo Lab (300 DPI)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>4 × 6 in</strong></td>
+                  <td>2:3</td>
+                  <td>600 × 900 px</td>
+                  <td>1200 × 1800 px</td>
+                </tr>
+                <tr>
+                  <td><strong>5 × 7 in</strong></td>
+                  <td>5:7</td>
+                  <td>750 × 1050 px</td>
+                  <td>1500 × 2100 px</td>
+                </tr>
+                <tr>
+                  <td><strong>8 × 10 in</strong></td>
+                  <td>4:5</td>
+                  <td>1200 × 1500 px</td>
+                  <td>2400 × 3000 px</td>
+                </tr>
+                <tr>
+                  <td><strong>US Letter (8.5 × 11 in)</strong></td>
+                  <td>17:22</td>
+                  <td>1275 × 1650 px</td>
+                  <td>2550 × 3300 px</td>
+                </tr>
+                <tr>
+                  <td><strong>A4 (8.3 × 11.7 in)</strong></td>
+                  <td>1:1.414</td>
+                  <td>1240 × 1754 px</td>
+                  <td>2480 × 3508 px</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <h2 style={{ fontSize: 20, marginBottom: 12 }}>Resize an Image to a Specific Size in KB</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-muted)', marginBottom: 24 }}>
@@ -514,27 +613,33 @@ export function ResizePage({ onNavigate }: Props) {
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <a href="/tools/compress/" className="btn btn-secondary" onClick={(e) => nav(e, '/tools/compress/')}>Compress an Image →</a>
             <a href="/editor/" className="btn btn-secondary" onClick={(e) => nav(e, '/editor/')}>Crop into a Shape →</a>
-            <a href="/blog/resize-image-online-free/" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/resize-image-online-free/')}>Resize Guide →</a>
+            <a href="/blog/3x4-and-passport-photo-crop-dimensions/" className="btn btn-ghost" onClick={(e) => nav(e, '/blog/3x4-and-passport-photo-crop-dimensions/')}>Passport &amp; 300 DPI Sizes →</a>
           </div>
         </div>
       </section>)}
 
       {showBackConfirm && (
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: 9999,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(0,0,0,0.5)',
-        }} onClick={() => setShowBackConfirm(false)}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="leave-resize-title"
+          style={{
+            position: 'fixed', inset: 0, zIndex: 9999,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'rgba(0,0,0,0.5)',
+          }}
+          onClick={() => setShowBackConfirm(false)}
+        >
           <div style={{
             background: 'var(--color-bg-elevated)', borderRadius: 16, padding: 32,
             maxWidth: 380, width: '90%', textAlign: 'center',
             boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
           }} onClick={e => e.stopPropagation()}>
-            <p style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the Resize tool?</p>
+            <p id="leave-resize-title" style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Leave the Resize tool?</p>
             <p className="text-muted" style={{ fontSize: 14, marginBottom: 24 }}>Changes will be lost.</p>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
               <button className="btn btn-secondary" onClick={() => setShowBackConfirm(false)}>Cancel</button>
-              <button className="btn btn-primary" onClick={() => go('/tools/')}>Leave</button>
+              <button className="btn btn-primary" onClick={confirmLeave}>Leave</button>
             </div>
           </div>
         </div>

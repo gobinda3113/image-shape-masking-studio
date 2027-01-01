@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What size should I use for Instagram square posts?",
     "a": "Instagram feed posts display at 1080×1080 px. Export at this resolution for the best quality on all devices. The editor has this as a preset option in the export panel."
@@ -163,10 +163,10 @@ export function SquareShapePage({ onNavigate }: Props) {
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            For a dedicated step-by-step workflow, see our{' '}
-            <a href="/tools/crop-into-square/">crop into square tool</a>,{' '}
-            <a href="/tools/crop-image-square-instagram/">square crop guide for Instagram</a>, or the{' '}
-            <a href="/tools/etsy-product-photo-tips/">Etsy product photo guide</a>.
+            Crop into square with preset templates:{' '}
+            <a href="/tools/crop-image-square-instagram/">square crop guide for Instagram</a>,{' '}
+            <a href="/tools/etsy-listing-image-size/">Etsy listing image size tool</a>, or compare tight vs. padded framing in our{' '}
+            <a href="/blog/square-image-cropper-without-cutting-edges/">1:1 square framing guide</a>.
           </p>
 
           <h2>Optimal Export Formats for Square Commerce Media</h2>

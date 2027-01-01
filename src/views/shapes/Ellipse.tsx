@@ -5,7 +5,7 @@ import ShapeLinks from '../../components/ShapeLinks';
 
 interface Props { onNavigate?: (r: string) => void; }
 
-const FAQS = [
+export const FAQS = [
   {
     "q": "What's the difference between an ellipse and a circle crop?",
     "a": "An ellipse is a stretched circle — wider horizontally or taller vertically. A circle is perfectly symmetrical. Use an ellipse when you want to fit more of a landscape or group photo into the frame without cutting off edges. Use a circle for symmetrical profile pictures and logos."
@@ -173,7 +173,7 @@ export function EllipseShapePage({ onNavigate }: Props) {
             Looking for different geometric frames? Compare with our{' '}
             <a href="/shapes/circle/">circle shape editor</a>,{' '}
             <a href="/shapes/vertical-ellipse/">vertical oval portrait tool</a>, or explore{' '}
-            <a href="/tools/social-media-profile-picture-sizes/">social media image dimensions</a>.
+            <a href="/tools/avatar-dimensions-all-platforms/">all platform avatar dimensions</a>.
           </p>
 
           <h2>Key Ellipse Tool Features</h2>
