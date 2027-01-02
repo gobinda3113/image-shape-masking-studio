@@ -3,66 +3,75 @@
 
 ## Essential Pages
 - [Home](https://changeimageshape.com/): Free image shape masking studio — crop, mask, and export
-- [Editor](https://changeimageshape.com/editor/): Web-based image shape editor with live preview
+- [Editor](https://changeimageshape.com/editor/): Web-based image shape editor with live preview (supports `#shape=circle`, `#shape=heart`, `#shape=star`, etc.)
 - [Tools](https://changeimageshape.com/tools/): All image tools — compress, resize, shape masking
 - [Templates](https://changeimageshape.com/templates/): Pre-made shape templates for quick editing
-- [Learn](https://changeimageshape.com/learn/): Tutorials and guides for image shape editing
+- [Learn](https://changeimageshape.com/learn/): Tutorials and guides for image shape editing (9 guides)
+- [Blog](https://changeimageshape.com/blog/): Tutorials, framing specs, and tool comparisons (12 articles)
 - [FAQ](https://changeimageshape.com/faq/): Frequently asked questions
 - [About](https://changeimageshape.com/about/): About Change Image Shape
 - [Contact](https://changeimageshape.com/contact/): Contact the team
+- [Chrome Extension](https://changeimageshape.com/extension/): Browser extension companion
 - [Privacy Policy](https://changeimageshape.com/privacy/): Privacy policy — client-side processing with zero image uploads
 - [Terms of Service](https://changeimageshape.com/terms/): Terms of service
 
 ## Shape Pages (13 total)
+- [All Shapes](https://changeimageshape.com/shapes/): Overview of all dedicated shape masking pages
 - [Circle](https://changeimageshape.com/shapes/circle/): Crop photos into circles, circular profile pictures, and round thumbnails
 - [Heart](https://changeimageshape.com/shapes/heart/): Crop image into a heart shape
-- [Star](https://changeimageshape.com/shapes/star/): Crop image into a star shape
+- [Star](https://changeimageshape.com/shapes/star/): Crop image into a star shape (4–16 points)
 - [Hexagon](https://changeimageshape.com/shapes/hexagon/): Crop image into a hexagon
 - [Triangle](https://changeimageshape.com/shapes/triangle/): Crop image into a triangle
 - [Diamond](https://changeimageshape.com/shapes/diamond/): Crop image into a diamond
-- [Square](https://changeimageshape.com/shapes/square/): Crop image into a square
+- [Square](https://changeimageshape.com/shapes/square/): Crop image into a 1:1 square
 - [Rounded Square](https://changeimageshape.com/shapes/rounded-square/): Crop image into a rounded square
-- [Squircle](https://changeimageshape.com/shapes/squircle/): Crop image into a squircle
-- [Rectangle](https://changeimageshape.com/shapes/rectangle/): Crop image into a rectangle
-- [Vertical Rectangle](https://changeimageshape.com/shapes/vertical-rectangle/): Crop image into a vertical rectangle
-- [Ellipse](https://changeimageshape.com/shapes/ellipse/): Crop image into an ellipse
-- [Vertical Ellipse](https://changeimageshape.com/shapes/vertical-ellipse/): Crop image into a vertical ellipse
+- [Squircle](https://changeimageshape.com/shapes/squircle/): Crop image into a continuous-curve squircle
+- [Rectangle](https://changeimageshape.com/shapes/rectangle/): Crop image into a widescreen rectangle
+- [Vertical Rectangle](https://changeimageshape.com/shapes/vertical-rectangle/): Crop image into a vertical 9:16 / 2:3 rectangle
+- [Ellipse](https://changeimageshape.com/shapes/ellipse/): Crop image into a horizontal oval/ellipse
+- [Vertical Ellipse](https://changeimageshape.com/shapes/vertical-ellipse/): Crop image into a tall vertical oval/ellipse
 
-## Use-Case & Utility Pages
+## Use-Case & Utility Pages (17 total)
 - [Make Logo Circle](https://changeimageshape.com/tools/make-logo-circle/): Circle logo maker — turn square logos into round badges without clipping corners
-- [Compress Image](https://changeimageshape.com/tools/compress/): Reduce JPEG, WebP, and PNG file sizes locally
+- [Compress Image](https://changeimageshape.com/tools/compress/): Shrink JPEG, WebP, and PNG file sizes locally with WebAssembly codecs
 - [Resize Image](https://changeimageshape.com/tools/resize/): Resize images to exact pixels or aspect ratios locally
 - [Crop Heart Shape](https://changeimageshape.com/tools/crop-image-heart-shape/): Heart-shaped cropping for cards, gifts, and social media
 - [Instagram Square Crop](https://changeimageshape.com/tools/crop-image-square-instagram/): Square cropping optimized for Instagram (1080×1080)
 - [Remove BG + Shape Mask](https://changeimageshape.com/tools/remove-background-shape-mask/): Crop shapes and export PNG/WebP with transparent backgrounds
-- [Discord Avatar Size](https://changeimageshape.com/tools/discord-avatar-size/): Crop to Discord avatar & server icon dimensions (512×512)
+- [Discord Avatar Size](https://changeimageshape.com/tools/discord-avatar-size/): Create 512×512 / 128×128 Discord avatars & server icons
 - [LinkedIn Profile Pic Size & Crop](https://changeimageshape.com/tools/linkedin-profile-picture-size/): Crop headshots to LinkedIn profile photo dimensions (400×400 / 800×800)
 - [Instagram Profile Pic Size](https://changeimageshape.com/tools/instagram-profile-picture-size/): Crop to Instagram profile picture dimensions (320×320 / 640×640)
 - [Etsy Listing Image Size](https://changeimageshape.com/tools/etsy-listing-image-size/): Etsy listing square cropper and product photo guide (1000×1000–3000×3000)
-- [Etsy Shop Icon Size](https://changeimageshape.com/tools/etsy-shop-icon-size/): Etsy shop icon size guide and circular cropper (500×500)
+- [Etsy Shop Icon Size](https://changeimageshape.com/tools/etsy-shop-icon-size/): Etsy shop icon circular cropper (500×500)
 - [Best Free Image Editor No Upload](https://changeimageshape.com/tools/best-free-image-editor-no-upload/): Privacy-first image editor that never uploads photos
-- [Avatar Dimensions All Platforms](https://changeimageshape.com/tools/avatar-dimensions-all-platforms/): Complete avatar size guide for Instagram, LinkedIn, Discord, YouTube, X, Facebook, TikTok, and Pinterest
-- [SVG Cut File for Cricut](https://changeimageshape.com/tools/svg-cut-file-cricut/): Create SVG cut files for Cricut machines
+- [Avatar Dimensions All Platforms](https://changeimageshape.com/tools/avatar-dimensions-all-platforms/): Avatar size specs for Instagram, LinkedIn, Discord, YouTube, X, Facebook, TikTok, and Pinterest
+- [SVG Cut File for Cricut](https://changeimageshape.com/tools/svg-cut-file-cricut/): Create SVG cut files for Cricut and Silhouette machines
 - [SVG Mask Photo & Export SVG](https://changeimageshape.com/tools/svg-mask-photo/): Apply SVG masks and export images to SVG vector format online
 - [Crop Irregular Shape](https://changeimageshape.com/tools/crop-irregular-shape/): Draw freehand/polygon outlines, blobs, or custom SVG masks
 - [Cut Out Shape from Image](https://changeimageshape.com/tools/cut-out-shape-from-image/): Cut pictures into shapes with transparent backgrounds
 
-## Blog Highlights
+## Blog Highlights (12 guides total)
 - [Image Shape Changer & Multi-Shape Batch ZIP](https://changeimageshape.com/blog/image-shape-changer/)
 - [Crop Irregular Shape Online](https://changeimageshape.com/blog/crop-irregular-shape-online/)
 - [Crop Photo to Shape in Google Slides, PowerPoint & Word](https://changeimageshape.com/blog/crop-photo-into-shape-word-powerpoint-google-slides/)
+- [How to Crop Photos Into Shapes on iPhone and Android](https://changeimageshape.com/blog/crop-photo-into-shape-iphone-android/)
 - [Crop Image to Triangle](https://changeimageshape.com/blog/crop-image-to-triangle/)
-- [Geometric Shapes](https://changeimageshape.com/blog/geometric-shapes/)
+- [Geometric Shapes, Blobs, Pills & Speech Bubbles](https://changeimageshape.com/blog/geometric-shapes/)
 - [Free Image Shape Editor Comparison](https://changeimageshape.com/blog/free-image-shape-editor/)
 - [Squircle vs Rounded Square](https://changeimageshape.com/blog/squircle-vs-rounded-square/)
+- [Make Die-Cut Stickers From Photos](https://changeimageshape.com/blog/make-die-cut-stickers-from-photos/)
+- [Crop an Image Into a Shield or Crest Badge](https://changeimageshape.com/blog/crop-image-into-shield-badge-crest/)
+- [CSS clip-path vs SVG Mask vs Pre-Cropped PNG](https://changeimageshape.com/blog/css-clip-path-vs-svg-mask-images/)
+- [3x4, 2x2 & Passport Photo Crop Dimensions](https://changeimageshape.com/blog/3x4-and-passport-photo-crop-dimensions/)
 
 ## Important Context
-- All image processing is 100% client-side in the browser using HTML5 Canvas and WebAssembly — images never leave the user's device.
-- No accounts, signups, or payments required. Free to use without watermarks.
+- All image processing is 100% client-side in the browser using HTML5 Canvas and WebAssembly (max `25 MB` upload per file) — images never leave the user's device.
+- No accounts, signups, or payments required for the web editor, compressor, or resizer. Zero watermarks.
 - Privacy-first: Analytics and optional ad scripts stay consent-gated (`Consent Mode v2 default: denied`) until user interaction/acceptance.
-- Supports 45+ preset shapes plus freehand/polygon drawing, organic blobs, and custom SVG path masking.
-- Exports: PNG (with alpha transparency), JPEG, WebP, SVG, and batch ZIP archives.
+- Supports 47 built-in preset masks across 6 categories, plus freehand/polygon drawing, organic blobs, and custom SVG path masking.
+- Exports: PNG (lossless 32-bit alpha), JPEG, WebP, SVG vector mask, and batch ZIP archives (up to 5 images at once), up to `4000×4000 px`.
 - Built with Astro, React 19, and TypeScript. Deployed on Cloudflare Pages with Cloudflare Email Sending Worker for contact inquiries.
 
 ## Full Details
-- [llms-full.txt](https://changeimageshape.com/llms-full.txt): Complete site structure including all tutorials, use-case pages, and blog guides
+- [llms-full.txt](https://changeimageshape.com/llms-full.txt): Complete site directory including all 64 indexable pages, editor hash parameters, and technical specs
+- [sitemap.xml](https://changeimageshape.com/sitemap.xml): XML sitemap covering all 64 canonical URLs

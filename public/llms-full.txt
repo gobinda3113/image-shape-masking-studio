@@ -2,6 +2,7 @@
 > Free online image shape masking studio. Select a shape, crop your photo, and download. Works for circles, hearts, stars, hexagons, custom polygons, and SVG masks. Pure client-side processing — your images never leave your device.
 
 ## Core Tools
+- [Home](https://changeimageshape.com/): Free online image shape masking studio — crop photos into circles, hearts, stars, and custom shapes locally in your browser
 - [Editor](https://changeimageshape.com/editor/): Full-featured image shape editor with canvas, 45+ preset shapes, freehand/polygon/SVG masking, adjustments, filters, and export up to 4000 px
 - [Compress](https://changeimageshape.com/tools/compress/): Compress JPEG, WebP, and PNG images while controlling quality and output file size
 - [Resize](https://changeimageshape.com/tools/resize/): Resize images to exact dimensions with aspect ratio control
@@ -38,7 +39,7 @@
 - [Crop Irregular Shape Online](https://changeimageshape.com/tools/crop-irregular-shape/): Draw freehand/polygon outlines, generate organic blobs, or upload custom SVG masks
 - [Cut Out Shape from Image](https://changeimageshape.com/tools/cut-out-shape-from-image/): Cut pictures into any shape with transparent background export
 
-## Tutorials
+## Tutorials (9 total)
 - [Getting Started](https://changeimageshape.com/learn/getting-started/): How to crop an image into a shape — beginner's guide
 - [Mastering Shapes](https://changeimageshape.com/learn/mastering-shapes/): Advanced shape selection and SVG mask techniques
 - [Adjustments & Fine-Tuning](https://changeimageshape.com/learn/adjustments-fine-tuning/): Brightness, contrast, saturation, and positioning controls
@@ -64,13 +65,13 @@
 - [Squircle vs Rounded Square — Differences & When to Use](https://changeimageshape.com/blog/squircle-vs-rounded-square/)
 
 ## Important Context
-- All image processing is 100% client-side in the browser using HTML5 Canvas and WebAssembly — images never leave the user's device.
-- No accounts, signups, or payments required. Free to use without watermarks.
+- All image processing is 100% client-side in the browser using HTML5 Canvas and WebAssembly (up to `25 MB` per file) — images never leave the user's device.
+- No accounts, signups, or payments required for web tools (`/editor/`, `/tools/compress/`, `/tools/resize/`). Zero watermarks.
 - Privacy-first: Analytics and optional ad scripts stay consent-gated (`Consent Mode v2 default: denied`) until user interaction/acceptance.
-- Supports 45+ preset shapes plus freehand/polygon drawing, organic blobs, and custom SVG paths.
-- Exports: PNG (with alpha transparency), JPEG, WebP, SVG, and ZIP.
+- Supports 47 built-in preset shapes across 6 categories, plus freehand/polygon drawing, organic blobs, and custom SVG paths.
+- Exports: PNG (32-bit alpha transparency), JPEG, WebP, SVG vector mask, and batch ZIP archives (up to 5 images), up to `4000×4000 px`.
 - Built with Astro, React 19, and TypeScript. Deployed on Cloudflare Pages with Cloudflare Email Sending Worker for `/api/contact`.
-- Editor supports URL hash presets such as `#shape=circle&width=1024&height=1024`.
+- Editor supports URL hash presets such as `#shape=circle`, `#shape=heart`, `#shape=star`, and `#mode=polygon|freehand|svg`.
 
 ## Information Pages
 - [All Shapes](https://changeimageshape.com/shapes/): Complete list of all 13 dedicated shape pages

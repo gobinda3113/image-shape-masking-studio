@@ -144,12 +144,25 @@ function getLastMod(path) {
 
 import fs from 'fs';
 
+const blogSrc = readFileSync('./src/views/blog/data.tsx', 'utf-8');
+const blogImageMap = {};
+const blogImgRegex = /slug:\s*'([^']+)'[\s\S]*?image:\s*'([^']+)'/g;
+let bMatch;
+while ((bMatch = blogImgRegex.exec(blogSrc)) !== null) {
+  blogImageMap[bMatch[1]] = bMatch[2].replace(/^\//, '');
+}
+
 function getCustomImage(path) {
   let customImage = ogImage;
   if (path.startsWith('/shapes/')) {
     const slug = path.replace('/shapes/', '').replace(/\/$/, '');
     if (fs.existsSync(join(PUBLIC, slug + '.webp'))) {
       customImage = `${BASE}/${slug}.webp`;
+    }
+  } else if (path.startsWith('/blog/')) {
+    const slug = path.replace('/blog/', '').replace(/\/$/, '');
+    if (blogImageMap[slug] && fs.existsSync(join(PUBLIC, blogImageMap[slug]))) {
+      customImage = `${BASE}/${blogImageMap[slug]}`;
     }
   } else if (path.startsWith('/tools/')) {
     const slug = path.replace('/tools/', '').replace(/\/$/, '');

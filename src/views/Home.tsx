@@ -365,20 +365,23 @@ export function HomePage({ onNavigate }: Props) {
           <h2 className="display-md" style={{ marginBottom: 16, textAlign: 'center' }}>Free Online Image Shape Editor: Crop Photos into Any Shape</h2>
           <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center', marginBottom: 16 }}>
             Need a <strong>photo shape editor</strong> to change image shape free for your profile pic, product shots, or art projects?
-            Use this free <a href="/editor/" onClick={(e) => nav(e, '/editor/')}>image shape cutter</a> to crop a photo into a circle, heart, star, or any pic shape you want.
-            This browser-based <a href="/editor/" onClick={(e) => nav(e, '/editor/')}>image shape editor</a> processes everything locally. Your images stay on your device.
+            Use this <a href="/tools/cut-out-shape-from-image/" onClick={(e) => nav(e, '/tools/cut-out-shape-from-image/')}>shape cutout tool</a> to crop a photo into a circle, heart, star, or any silhouette cleanly.
+            This browser-based image shape editor processes everything locally so your images never leave your device.
           </p>
           <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center', marginBottom: 16 }}>
-            This browser-based tool runs entirely on your device.
             Pick from 45+ ready-made shapes or use your own SVG mask.
-            Ideal for profile pictures, social media, e-commerce product photos, and creative projects.
+            Ideal for profile pictures, presentation decks (<a href="/blog/crop-photo-into-shape-word-powerpoint-google-slides/" onClick={(e) => nav(e, '/blog/crop-photo-into-shape-word-powerpoint-google-slides/')}>Word, PowerPoint &amp; Google Slides</a>), e-commerce product photos, and creative projects.
           </p>
           <p className="text-muted" style={{ fontSize: 16, lineHeight: 1.7, textAlign: 'center' }}>
-            Save your final images as PNG, WebP, or JPEG with transparent backgrounds.
-            <a href="/tools/make-logo-circle/" onClick={(e) => nav(e, '/tools/make-logo-circle/')}> Need a circle logo maker?</a>
-            Or <a href="/editor/" onClick={(e) => nav(e, '/editor/')}>crop pictures into shapes online</a>.
-            Browse popular shapes: <a href="/shapes/square/" onClick={(e) => nav(e, '/shapes/square/')}>square crop</a>, <a href="/shapes/heart/" onClick={(e) => nav(e, '/shapes/heart/')}>heart shape</a>, <a href="/shapes/star/" onClick={(e) => nav(e, '/shapes/star/')}>star cutout</a>.
-            Read our <a href="/shapes/circle/" onClick={(e) => nav(e, '/shapes/circle/')}>circle crop guide</a>, <a href="/blog/image-shape-changer/" onClick={(e) => nav(e, '/blog/image-shape-changer/')}>shape changer tutorial</a>, and <a href="/blog/free-image-shape-editor/" onClick={(e) => nav(e, '/blog/free-image-shape-editor/')}>editor comparison</a>.
+            Save your final images as PNG, WebP, JPEG, or SVG with transparent backgrounds.{' '}
+            <a href="/tools/make-logo-circle/" onClick={(e) => nav(e, '/tools/make-logo-circle/')}>Need a circle logo maker?</a>{' '}
+            Browse popular shapes:{' '}
+            <a href="/shapes/square/" onClick={(e) => nav(e, '/shapes/square/')}>square crop</a>,{' '}
+            <a href="/shapes/heart/" onClick={(e) => nav(e, '/shapes/heart/')}>heart shape</a>,{' '}
+            <a href="/shapes/star/" onClick={(e) => nav(e, '/shapes/star/')}>star cutout</a>.
+            Read our <a href="/shapes/circle/" onClick={(e) => nav(e, '/shapes/circle/')}>circle crop guide</a>,{' '}
+            <a href="/blog/image-shape-changer/" onClick={(e) => nav(e, '/blog/image-shape-changer/')}>shape changer tutorial</a>, and{' '}
+            <a href="/blog/free-image-shape-editor/" onClick={(e) => nav(e, '/blog/free-image-shape-editor/')}>editor comparison</a>.
           </p>
         </div>
       </section>
@@ -533,12 +536,12 @@ export function HomePage({ onNavigate }: Props) {
           </div>
           <div className="faq-list" style={{ maxWidth: 640, marginInline: 'auto' }}>
             {[
-              { q: 'How can I turn a picture into a circle without downloading software?', a: <>Our free online tool lets you fit any photo into a <a href="/shapes/circle/">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your <a href="/shapes/circle/">circle cropped image</a> as a transparent PNG. Software download and signup are not required. <a href="/learn/">View the full tutorial &rarr;</a></> },
-              { q: 'Can I cut out a shape from an image for free?', a: <>Yes. You can <a href="/learn/">cut out shape from image</a> completely free. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.</> },
+              { q: 'How can I turn a picture into a circle without downloading software?', a: <>Our free online tool lets you fit any photo into a <a href="/shapes/circle/">circle image mask</a> directly in your browser. Perfect for social media profile pictures (Instagram, LinkedIn, Discord), round logos, or product thumbnails. Upload, select the circle shape, and download your circle cropped image as a transparent PNG. Software download and signup are not required.</> },
+              { q: 'Can I cut out a shape from an image for free?', a: <>Yes. Check our <a href="/learn/export-quality/">export and shape masking guide</a> to cut out images completely free. Use cases include creating stickers for messaging apps, designing icons for websites, making Cricut/vinyl cut files, or framing product photos for e-commerce. Choose from 45+ preset shapes.</> },
               { q: 'What formats can I export my shape image to?', a: 'You can export your shape image as PNG (lossless with transparency, ideal for stickers, logos, and profile pictures), WebP (best compression for web assets), JPEG (smallest file for social media posts), or SVG (vector mask for design tools). Set custom dimensions up to 4000 px for sharp results.' },
-              { q: 'Does this work on mobile?', a: <>Yes, the editor is fully responsive on phones and tablets. Upload from your camera roll, <a href="/shapes/circle/">crop a pic in circle</a> for your social media avatar, and share directly from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.</> },
+              { q: 'Does this work on mobile?', a: <>Yes, the editor is fully responsive on phones and tablets. Follow our <a href="/blog/crop-photo-into-shape-iphone-android/">iPhone and Android guide</a> to upload from your camera roll, crop a pic in circle for your social media avatar, and share directly from your device. Works in Chrome, Safari, Firefox, and Edge on any screen size.</> },
               { q: 'Is my data safe when I upload images?', a: 'Your images never leave your device. All processing happens in your browser using the HTML5 Canvas API. Files are not uploaded to any server, copies are not stored, and third parties do not access your photos. Your privacy is guaranteed by the architecture of the tool itself.' },
-              { q: 'Can I use the exported images for commercial projects?', a: <>Yes. You own your images and can use them for any purpose: personal projects, social media content, <a href="/learn/">e-commerce product photos</a>, print materials, or commercial branding. Watermarks and attribution are not required.</> },
+              { q: 'Can I use the exported images for commercial projects?', a: <>Yes. You own your images and can use them for any purpose: personal projects, social media content, <a href="/tools/etsy-listing-image-size/">e-commerce product photos</a>, print materials, or commercial branding. Watermarks and attribution are not required.</> },
             ].map((faq, i) => (
               <div key={i} className={`faq-item ${openFaq === i ? 'open' : ''}`}>
                 <button className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}>

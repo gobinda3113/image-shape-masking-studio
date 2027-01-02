@@ -1,4 +1,45 @@
-# Search engines & AI crawlers — allowed
+# Search engines, AdSense verification bots & AI crawlers — allowed
+# AI guide directory: https://changeimageshape.com/llms.txt
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+Disallow: /legal
+
+User-agent: Googlebot
+Allow: /
+Disallow: /legal
+
+User-agent: GPTBot
+Allow: /
+Disallow: /legal
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /legal
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /legal
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /legal
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /legal
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /legal
+
+User-agent: CCBot
+Allow: /
+Disallow: /legal
+
 User-agent: *
 Allow: /
 Disallow: /legal
