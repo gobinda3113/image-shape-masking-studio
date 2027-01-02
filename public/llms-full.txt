@@ -49,21 +49,13 @@
 - [Export & Quality](https://changeimageshape.com/learn/export-quality/): Export options — PNG, JPEG, WebP, SVG — and quality optimization
 - [Batch Export & ZIP](https://changeimageshape.com/learn/batch-export-zip/): Download multiple shape-masked images as a ZIP archive
 
-## Blog Posts (20 total)
-- [Square Image Cropper: Tight 1:1 Crop vs Uncropped Square Fit](https://changeimageshape.com/blog/square-image-cropper-without-cutting-edges/)
-- [Circle Logo Maker: Turn a Square Mark or Photo Into a Badge](https://changeimageshape.com/blog/circle-logo-maker-from-photo-or-square-badge/)
+## Blog Posts (12 total)
 - [3x4, 2x2 & Passport Photo Crop Dimensions in Pixels](https://changeimageshape.com/blog/3x4-and-passport-photo-crop-dimensions/)
-- [PNG vs WebP vs SVG: Best Format for Shape-Cropped Images](https://changeimageshape.com/blog/png-vs-webp-vs-svg-for-shape-cutouts/)
 - [Make Die-Cut Sticker Graphics From Photos Free Online](https://changeimageshape.com/blog/make-die-cut-stickers-from-photos/)
-- [Organic Blob, Leaf & Droplet Photo Frames for Wellness](https://changeimageshape.com/blog/organic-blob-and-leaf-photo-frames/)
-- [Pill & Ring Image Frames: Modern UI Cutouts Without CSS](https://changeimageshape.com/blog/crop-image-into-pill-and-ring-frames/)
 - [Crop an Image Into a Shield or Crest Badge Online Free](https://changeimageshape.com/blog/crop-image-into-shield-badge-crest/)
-- [Put a Photo in a Speech Bubble or Cloud Shape Online](https://changeimageshape.com/blog/put-photo-in-speech-bubble-or-cloud-shape/)
 - [CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web](https://changeimageshape.com/blog/css-clip-path-vs-svg-mask-images/)
 - [How to Crop Photos Into Shapes on iPhone and Android](https://changeimageshape.com/blog/crop-photo-into-shape-iphone-android/)
-- [How to Crop an Image Into Any Shape Without Photoshop](https://changeimageshape.com/blog/crop-image-into-shape-without-photoshop/)
 - [Crop Photo to Shape in Google Slides, PowerPoint & Word](https://changeimageshape.com/blog/crop-photo-into-shape-word-powerpoint-google-slides/)
-- [Canva Frame vs Dedicated Shape Editor: Honest Comparison](https://changeimageshape.com/blog/crop-image-in-canva-vs-online-shape-editor/)
 - [Crop Irregular Shape Online — Freehand & Custom SVG](https://changeimageshape.com/blog/crop-irregular-shape-online/)
 - [Image Shape Changer — Multi-Shape Brand Kits & ZIP Export](https://changeimageshape.com/blog/image-shape-changer/)
 - [How to Crop an Image into a Triangle — Free Online Tool](https://changeimageshape.com/blog/crop-image-to-triangle/)

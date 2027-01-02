@@ -100,7 +100,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'crop-image-square-instagram',
-    related: [{"label":"Square Shape","url":"/shapes/square/"},{"label":"Uncropped vs Tight Square","url":"/blog/square-image-cropper-without-cutting-edges/"},{"label":"Resize Image","url":"/tools/resize/"}],
+    related: [{"label":"Square Shape","url":"/shapes/square/"},{"label":"Etsy Listing Size","url":"/tools/etsy-listing-image-size/"},{"label":"Resize Image","url":"/tools/resize/"}],
     title: 'Crop Image to Square for Instagram Free — 1:1 Cropper',
     h1: 'Crop Image to Square for Instagram',
     desc: 'Crop any photo into a crisp 1:1 square for Instagram feed posts and grid previews online free. Resize to 1080×1080 px privately in your browser.',
@@ -133,7 +133,7 @@ export const USE_CASE_PAGES: UseCasePage[] = [
   },
   {
     slug: 'remove-background-shape-mask',
-    related: [{"label":"Transparent Cutout Guide","url":"/tools/cut-out-shape-from-image/"},{"label":"PNG vs WebP vs SVG","url":"/blog/png-vs-webp-vs-svg-for-shape-cutouts/"},{"label":"Circle Shape","url":"/shapes/circle/"}],
+    related: [{"label":"Transparent Cutout Guide","url":"/tools/cut-out-shape-from-image/"},{"label":"Export & Quality Guide","url":"/learn/export-quality/"},{"label":"Circle Shape","url":"/shapes/circle/"}],
     title: 'PNG with Transparent Background — Shape Mask Cropper',
     h1: 'PNG with Transparent Background',
     desc: 'Cut out photos into custom shapes and export PNGs with transparent backgrounds online free. Choose circles, hearts, stars, or custom SVG masks.',

@@ -231,17 +231,9 @@
     "title": "Crop Irregular Shape Online — Freehand & Custom SVG",
     "desc": "Cut photos into any irregular shape in your browser. Draw freehand or polygon outlines, adjust organic blobs, or upload a custom SVG mask with zero uploads."
   },
-  "/blog/crop-image-in-canva-vs-online-shape-editor": {
-    "title": "Canva Frame vs Dedicated Shape Editor: Honest Comparison",
-    "desc": "Compare Canva photo frames against a dedicated browser shape editor for transparent PNG cutouts, custom SVG masks, local privacy, and free batch export."
-  },
   "/blog/crop-photo-into-shape-word-powerpoint-google-slides": {
     "title": "Crop Photo to Shape in Google Slides, PowerPoint & Word",
     "desc": "Exact clicks to change or crop a photo into a circle, heart, or hexagon in Google Slides, PowerPoint & Word—plus free transparent PNGs with zero stretching."
-  },
-  "/blog/crop-image-into-shape-without-photoshop": {
-    "title": "How to Crop an Image Into Any Shape Without Photoshop",
-    "desc": "Skip heavy desktop software and complex layer menus. Crop photos into circles, hearts, polygons, or custom SVG masks free right in your browser."
   },
   "/blog/crop-photo-into-shape-iphone-android": {
     "title": "How to Crop Photos Into Shapes on iPhone and Android",
@@ -251,41 +243,17 @@
     "title": "CSS clip-path vs SVG Mask vs Pre-Cropped PNG for Web",
     "desc": "Compare CSS clip-path, inline SVG masks, and pre-cropped transparent PNG or WebP assets for browser support, borders, drop shadows, and fast page load."
   },
-  "/blog/put-photo-in-speech-bubble-or-cloud-shape": {
-    "title": "Put a Photo in a Speech Bubble or Cloud Shape Online",
-    "desc": "Mask photos into a speech bubble or soft cloud shape free online for comics, classroom printables, and video thumbnails as transparent PNG or SVG."
-  },
   "/blog/crop-image-into-shield-badge-crest": {
     "title": "Crop an Image Into a Shield or Crest Badge Online Free",
     "desc": "Create crisp shield-shaped photos, esports clan crests, sports team badges, and verification seals online free as transparent PNG or vector SVG."
-  },
-  "/blog/crop-image-into-pill-and-ring-frames": {
-    "title": "Pill & Ring Image Frames: Modern UI Cutouts Without CSS",
-    "desc": "Create capsule pill thumbnails and circular ring photo frames online free. Export transparent PNG, WebP, or vector SVG for SaaS cards and avatars."
-  },
-  "/blog/organic-blob-and-leaf-photo-frames": {
-    "title": "Organic Blob, Leaf & Droplet Photo Frames for Wellness",
-    "desc": "Mask skincare, botany, and food photos into organic blobs, leaves, beans, and droplets free online. Use Complexity sliders and export transparent PNG or SVG."
   },
   "/blog/make-die-cut-stickers-from-photos": {
     "title": "Make Die-Cut Sticker Graphics From Photos Free Online",
     "desc": "Turn pet portraits, logos, and artwork into kiss-cut or die-cut stickers online. Trace outlines, add white offset borders, and export 300 DPI PNG or SVG."
   },
-  "/blog/png-vs-webp-vs-svg-for-shape-cutouts": {
-    "title": "PNG vs WebP vs SVG: Best Format for Shape-Cropped Images",
-    "desc": "Compare PNG, WebP, JPEG, and SVG for transparent shape cutouts. Pick the right export format for websites, Cricut cuts, print sheets, and email."
-  },
   "/blog/3x4-and-passport-photo-crop-dimensions": {
     "title": "3x4, 2x2 & Passport Photo Crop Dimensions in Pixels",
     "desc": "Convert 2x2 inch, 3x4 vertical, and 35x45 mm passport or visa photo ratios into exact 300 DPI pixels. Crop and resize IDs privately in your browser."
-  },
-  "/blog/circle-logo-maker-from-photo-or-square-badge": {
-    "title": "Circle Logo Maker: Turn a Square Mark or Photo Into a Badge",
-    "desc": "Turn any photo, monogram, or square logo into a clean circle badge free. Keep corner text unclipped with safe zoom padding and export PNG or SVG."
-  },
-  "/blog/square-image-cropper-without-cutting-edges": {
-    "title": "Square Image Cropper: Tight 1:1 Crop vs Uncropped Square Fit",
-    "desc": "Compare tight 1:1 cropping with padded square framing for Instagram, Amazon, and Etsy. Keep full photos uncropped with crisp borders in your browser."
   },
   "/tools/make-logo-circle": {
     "title": "Circle Logo Maker — Make Any Logo Round Online Free",

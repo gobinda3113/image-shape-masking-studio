@@ -163,10 +163,9 @@ export function SquareShapePage({ onNavigate }: Props) {
           </p>
 
           <p style={{ marginBottom: 32 }}>
-            Crop into square with preset templates:{' '}
-            <a href="/tools/crop-image-square-instagram/">square crop guide for Instagram</a>,{' '}
-            <a href="/tools/etsy-listing-image-size/">Etsy listing image size tool</a>, or compare tight vs. padded framing in our{' '}
-            <a href="/blog/square-image-cropper-without-cutting-edges/">1:1 square framing guide</a>.
+            Crop into a tight 1:1 square or zoom out for uncropped padded square framing using our{' '}
+            <a href="/tools/crop-image-square-instagram/">square crop guide for Instagram</a> or{' '}
+            <a href="/tools/etsy-listing-image-size/">Etsy listing image size tool</a>.
           </p>
 
           <h2>Optimal Export Formats for Square Commerce Media</h2>

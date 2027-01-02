@@ -48,8 +48,6 @@
 - [Cut Out Shape from Image](https://changeimageshape.com/tools/cut-out-shape-from-image/): Cut pictures into shapes with transparent backgrounds
 
 ## Blog Highlights
-- [Square Image Cropper: Tight vs Fit](https://changeimageshape.com/blog/square-image-cropper-without-cutting-edges/)
-- [Circle Logo Maker from Photo or Square Badge](https://changeimageshape.com/blog/circle-logo-maker-from-photo-or-square-badge/)
 - [Image Shape Changer & Multi-Shape Batch ZIP](https://changeimageshape.com/blog/image-shape-changer/)
 - [Crop Irregular Shape Online](https://changeimageshape.com/blog/crop-irregular-shape-online/)
 - [Crop Photo to Shape in Google Slides, PowerPoint & Word](https://changeimageshape.com/blog/crop-photo-into-shape-word-powerpoint-google-slides/)
